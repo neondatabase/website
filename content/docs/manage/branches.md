@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-18T16:21:47.223Z'
+updatedOn: '2026-12-23T13:18:15.418Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -629,13 +629,18 @@ You can use the Neon Console, CLI, or API. For more details, see [Instant restor
 
 ## Delete a branch
 
-Deleting a branch is a permanent action. Deleting a branch also deletes the databases and roles that belong to the branch as well as the compute associated with the branch. You cannot delete a branch that has child branches. The child branches must be deleted first. You also can't delete the default branch, a [protected branch](#protected-branch), or your project's last remaining [root branch](#root-branch).
+Deleting a branch deletes its databases, roles, and compute. Neon keeps the deleted branch for 7 days, then removes it permanently. To skip the wait, see [Delete a branch immediately](#delete-a-branch-immediately). You cannot delete a branch that has child branches. The child branches must be deleted first. You also can't delete the default branch, a [protected branch](#protected-branch), or your project's last remaining [root branch](#root-branch).
 
 If a delete is blocked, the CLI and API return one of these errors:
 
 - `cannot delete branch that has children`: delete the child branches first.
 - `cannot delete default branch`: set another branch as the default first.
 - `cannot delete the root branch`: this root branch can't be deleted. See [Root branch](#root-branch) for which root branches can be.
+- `cannot hard-delete: descendant branches are scheduled for deletion` (API only, with `hard_delete=true`): a branch below this one (a child branch, or a child of a child) was deleted without `hard_delete` and Neon is still keeping it. See [Delete a branch immediately](#delete-a-branch-immediately).
+
+<Admonition type="note" title="Rolling out">
+Neon is rolling out the 7-day hold on deleted branches, so your project might not have it yet. Until it does, deleting a branch removes it permanently right away.
+</Admonition>
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -744,6 +749,27 @@ For attribute definitions, find the [Delete branches](/docs/reference/api/branch
 <Admonition type="tip">
 For temporary branches, consider setting an expiration date when creating them to automate cleanup and reduce manual deletion overhead.
 </Admonition>
+
+### Delete a branch immediately
+
+To remove a branch permanently without the 7-day wait, add `hard_delete=true` to the [Delete branch](/docs/reference/api/branches/delete-project-branch) request:
+
+```bash
+curl -X 'DELETE' \
+  'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches/br-curly-wave-123456?hard_delete=true' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $NEON_API_KEY"
+```
+
+The request fails with `cannot hard-delete: descendant branches are scheduled for deletion` if a branch below this one was deleted without `hard_delete` and Neon is still keeping it. List branches with `include_deleted=true` to see every deleted branch that Neon is still keeping, then look for the ones below the branch you're deleting:
+
+```bash
+curl 'https://console.neon.tech/api/v2/projects/dry-heart-13671059/branches?include_deleted=true' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $NEON_API_KEY"
+```
+
+You can still delete the branch without `hard_delete`. Neon then keeps it for 7 days, like the branches below it.
 
 ## Check the data size
 
