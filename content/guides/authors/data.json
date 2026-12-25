@@ -164,5 +164,14 @@
       "title": "GitHub",
       "url": "https://github.com/supertj"
     }
+  },
+  "gauri": {
+    "name": "Gauri",
+    "position": "OLake",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/gauri-i"
+    },
+    "photo": ""
   }
 }
