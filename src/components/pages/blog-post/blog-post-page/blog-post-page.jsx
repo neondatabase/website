@@ -175,7 +175,7 @@ const BlogPostPage = ({
               />
             }
           />
-          <Aside title={title} slug={postUrl} tableOfContents={tableOfContents} />
+          <Aside tableOfContents={tableOfContents} />
           {showSocialShare && (
             <SocialShare
               className="col-span-full hidden lg:mt-14 lg:flex md:mt-10 sm:mt-8"
