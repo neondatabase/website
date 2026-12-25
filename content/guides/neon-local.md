@@ -465,7 +465,7 @@ Using Prisma with Neon’s serverless adapters requires a similar setup to the o
 
    ```typescript
    import { neonConfig } from '@neondatabase/serverless';
-   import { PrismaNeon, PrismaNeonHTTP } from '@prisma/adapter-neon';
+   import { PrismaNeon, PrismaNeonHttp } from '@prisma/adapter-neon';
    import { PrismaClient } from './generated/prisma/client.js';
    import ws from 'ws';
 
@@ -485,7 +485,7 @@ Using Prisma with Neon’s serverless adapters requires a similar setup to the o
    // HTTP Client:
    // - Ideal for stateless operations and quick queries
    // - Lower overhead for single queries
-   const adapterHttp = new PrismaNeonHTTP(connectionString, {});
+   const adapterHttp = new PrismaNeonHttp(connectionString, {});
    export const prismaClientHttp = new PrismaClient({ adapter: adapterHttp });
 
    // WebSocket Client:
