@@ -3,7 +3,7 @@ title: Managed Better Auth roadmap
 subtitle: What's supported today and what's coming next
 summary: >-
   Managed Better Auth roadmap showing supported frameworks (Next.js, Vite+React, TanStack
-  Router) and Better Auth plugins (email OTP, magic link, JWT, organization)
+  Router, Effect) and Better Auth plugins (email OTP, magic link, JWT, organization)
   alongside features still in progress. Check here to confirm whether MFA, admin
   plugin customization, or standalone frontend/backend architectures are available
   yet. Migration guides from Supabase and legacy Stack Auth, plus SDK references
@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/neon-auth/roadmap
-updatedOn: '2026-11-09T18:18:56.726Z'
+updatedOn: '2026-12-26T16:46:03.557Z'
 ---
 
 Managed Better Auth is in active development. This page shows what's currently supported and what we're working on next.
@@ -24,12 +24,13 @@ Managed Better Auth is generally available. We're actively working on additional
 
 ### Supported
 
-| Framework               | Status       | Quick start                                           |
-| ----------------------- | ------------ | ----------------------------------------------------- |
-| Next.js                 | ✅ Supported | [Get started](/docs/auth/quick-start/nextjs-api-only) |
-| Vite + React            | ✅ Supported | [Get started](/docs/auth/quick-start/react)           |
-| React + React Router    | ✅ Supported | [Get started](/docs/auth/quick-start/react)           |
-| React + TanStack Router | ✅ Supported | [Get started](/docs/auth/quick-start/tanstack-router) |
+| Framework               | Status       | Quick start                                                                        |
+| ----------------------- | ------------ | ---------------------------------------------------------------------------------- |
+| Next.js                 | ✅ Supported | [Get started](/docs/auth/quick-start/nextjs-api-only)                              |
+| Vite + React            | ✅ Supported | [Get started](/docs/auth/quick-start/react)                                        |
+| React + React Router    | ✅ Supported | [Get started](/docs/auth/quick-start/react)                                        |
+| React + TanStack Router | ✅ Supported | [Get started](/docs/auth/quick-start/tanstack-router)                              |
+| Effect `HttpApi`        | ✅ Supported | [README](https://github.com/neondatabase/neon-pkgs/tree/main/packages/auth#effect) |
 
 The [React quick start](/docs/auth/quick-start/react) steps through a **Vite** + React app. If you use **React Router** for URLs and layouts, use the same Managed Better Auth URL, `@neon/neon-js` client, and SDK calls from that guide, then integrate them into your router and route components. For file-based routing with TanStack, use the TanStack Router quick start instead.
 
@@ -87,11 +88,12 @@ Branch-aware auth (separate auth state per Neon branch) is supported; see [Branc
 
 ## SDK and UI references
 
-| Surface                           | Documentation                                            |
-| --------------------------------- | -------------------------------------------------------- |
-| TypeScript client SDK (`neon-js`) | [Neon TypeScript SDK](/docs/reference/javascript-sdk)    |
-| Next.js server SDK                | [Next.js Server SDK](/docs/auth/reference/nextjs-server) |
-| Pre-built UI components           | [UI components](/docs/auth/reference/ui-components)      |
+| Surface                              | Documentation                                                                      |
+| ------------------------------------ | ---------------------------------------------------------------------------------- |
+| TypeScript client SDK (`neon-js`)    | [Neon TypeScript SDK](/docs/reference/javascript-sdk)                              |
+| Next.js server SDK                   | [Next.js Server SDK](/docs/auth/reference/nextjs-server)                           |
+| Effect adapter (`@neon/auth/effect`) | [README](https://github.com/neondatabase/neon-pkgs/tree/main/packages/auth#effect) |
+| Pre-built UI components              | [UI components](/docs/auth/reference/ui-components)                                |
 
 ## Migration guides
 
