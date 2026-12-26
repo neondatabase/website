@@ -11,7 +11,7 @@ summary: >-
   responses small and cacheable, serving popular Object Storage files through a
   CDN, using Neon snapshots, adding replication filters, and routing traffic
   over Private Link.
-updatedOn: '2026-12-26T13:47:23.456Z'
+updatedOn: '2026-12-26T13:54:48.642Z'
 ---
 
 Network transfer is one of the usage metrics that affects your Neon bill. This guide explains what network transfer is, what causes it to increase, how to monitor it, and how to reduce it. For broader cost guidance, see [Cost optimization](/docs/introduction/cost-optimization). For plan allowances and pricing, see [Plans](/docs/introduction/plans).
@@ -309,6 +309,17 @@ export default {
 ```
 
 **Put a CDN in front of popular Object Storage files.** [Object Storage](/docs/storage/overview) doesn't use a CDN, so every download of a file counts toward network transfer. For public files that many people fetch, such as images or downloads, serve them through your own CDN with your production branch's endpoint as the origin, and set `Cache-Control` when you upload them. See [public_read buckets](/docs/storage/buckets#access-levels). Presigned URLs can't be cached because each one is unique.
+
+**Upload text files compressed.** Object Storage serves files as you uploaded them and doesn't compress them on download. For large text files such as JSON, CSV, or logs, gzip them before uploading and set `Content-Encoding: gzip` with an S3 client. Object Storage stores the header and returns it, so browsers and HTTP clients that accept gzip decompress the file automatically. In a test, a 378 KB JSON file uploaded this way downloaded as 26 KB.
+
+```bash
+gzip -k data.json
+aws s3api put-object --endpoint-url "$AWS_ENDPOINT_URL_S3" \
+  --bucket my-bucket --key data.json --body data.json.gz \
+  --content-type application/json --content-encoding gzip
+```
+
+A client that doesn't send `Accept-Encoding: gzip` still receives the gzipped bytes, so use this for files you serve to browsers or to your own code.
 
 **Reduce pg_dump frequency.** Use [Neon snapshots](/docs/guides/backup-restore) with [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) as a backup alternative that keeps data within Neon. Reserve `pg_dump` for migrations or situations that require an external copy. When you do run `pg_dump`, use `-t` to dump only specific tables, `--exclude-table` to skip large ones, or `--schema-only` if you only need the schema. Note that compression flags (`-Fc`, `-Z`) compress the output file on the client after the data has already been sent from Neon, so they do not reduce your billed network transfer.
 
