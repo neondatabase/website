@@ -586,6 +586,6 @@ The 15-second global timeout runs from the start of the first attempt. Each atte
 
 ## Testing and debugging
 
-Managed Better Auth does not currently support test events, event logs, or redelivery. To test webhooks during development, expose a local server using a tunneling tool (for example, ngrok) and configure the tunnel's **HTTPS hostname** as your webhook URL. Managed Better Auth rejects localhost, private IP addresses, and raw IP literals. See [Webhook URL requirements](#webhook-url-requirements).
+Managed Better Auth does not currently support test events, event logs, or redelivery. To test webhooks during development, expose a local server using a tunneling tool (for example, [ngrok](https://ngrok.com/) or the [Hookdeck CLI](https://hookdeck.com/docs/cli)) and configure the tunnel's **HTTPS hostname** as your webhook URL, or inspect incoming payloads without running a server using a temporary HTTPS endpoint such as [Hookdeck Inspect](https://inspect.hookdeck.com/webhooks/neon) or [Webhook.site](https://webhook.site). Managed Better Auth rejects localhost, private IP addresses, and raw IP literals. See [Webhook URL requirements](#webhook-url-requirements).
 
 <NeedHelp/>
