@@ -33,6 +33,13 @@ const GENERATED_PAGE_MARKDOWN_PATHS = {
   realtime: '/md/realtime.md',
   'case-studies': '/md/case-studies.md',
   examples: '/md/examples.md',
+  platforms: '/md/platforms.md',
+};
+
+// Single MDX pages outside CONTENT_ROUTES, converted to public/md/<key>.md by
+// copy-md-content. Each key must also be in GENERATED_PAGE_MARKDOWN_PATHS.
+const STANDALONE_PAGE_MARKDOWN_SOURCES = {
+  platforms: `${TEMPLATE_PAGES_DIR_PATH}/platforms.md`,
 };
 
 const EXCLUDED_ROUTES = ['guides', 'faqs', 'branching'];
@@ -50,6 +57,7 @@ const isUnusedOrSharedContent = (slug) =>
 module.exports = {
   CONTENT_ROUTES,
   GENERATED_PAGE_MARKDOWN_PATHS,
+  STANDALONE_PAGE_MARKDOWN_SOURCES,
   isUnusedOrSharedContent,
   EXCLUDED_ROUTES,
   EXCLUDED_DIRS,
