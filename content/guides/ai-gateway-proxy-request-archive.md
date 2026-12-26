@@ -4,8 +4,8 @@ subtitle: Deploy a Neon AI Gateway proxy on Neon Functions with a module that sa
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T05:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-25T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To keep a copy of prompts and responses from [Neon AI Gateway](/docs/ai-gateway/overview) next to its [log lines](/docs/ai-gateway/logs), deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its archive module. You start from an example app. For the keys and teams you pick, the module saves each request body, final response text, usage, and caller as a JSON object in a private [Object Storage](/docs/storage/overview) bucket. Each record gets a row in Postgres that holds its object key, so you can search the records with SQL.

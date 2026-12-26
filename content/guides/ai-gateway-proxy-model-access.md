@@ -4,8 +4,8 @@ subtitle: Add model allowlists, deny rules, and aliases to a Neon Function proxy
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T00:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-20T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To choose which [Neon AI Gateway](/docs/ai-gateway/overview) models each team and proxy key can call, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its model access module. The module reads allow rules, deny rules, and aliases from Neon Postgres. It checks each request before the proxy forwards it, and it filters the model lists that SDKs and coding agents read.

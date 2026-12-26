@@ -4,8 +4,8 @@ subtitle: Add a module to your Neon AI Gateway proxy on Neon Functions that logs
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T04:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-24T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To log the cost of each [Neon AI Gateway](/docs/ai-gateway/overview) request and trace it with OpenTelemetry, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) with its cost logs module on Neon Functions. The module prices each request with the proxy's [`model_prices` table](/guides/ai-gateway-proxy-neon-functions#store-model-prices). It writes a row to Postgres with the caller, tags, tokens, and cost, and exports spans to a collector you choose. The rows add per-caller detail to the gateway's [log lines](/docs/ai-gateway/logs) and [consumption metrics](/docs/guides/consumption-metrics).

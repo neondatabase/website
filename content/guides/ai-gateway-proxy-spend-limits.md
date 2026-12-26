@@ -4,8 +4,8 @@ subtitle: Add budgets with daily, weekly, monthly, and lifetime periods to a Neo
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-24T23:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-19T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To give each proxy key, user, and team its own budget on [Neon AI Gateway](/docs/ai-gateway/overview), add the spend limits module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. You keep the budgets in Neon Postgres, on top of your account's [usage limits](/docs/ai-gateway/models#rate-limits). Before the proxy forwards a request, it sets aside the most that request could cost, much like a card pre-authorization. If a budget can't cover it, the caller gets a `402` and the request never reaches the gateway.

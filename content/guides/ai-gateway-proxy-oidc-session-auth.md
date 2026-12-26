@@ -4,8 +4,8 @@ subtitle: Verify Managed Better Auth session JWTs and Vercel OIDC tokens in a Ne
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T03:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-23T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To call [Neon AI Gateway](/docs/ai-gateway/overview) from browsers and Vercel deployments without storing a credential, add two token resolvers to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The resolvers accept the session JWTs that [Managed Better Auth](/docs/auth/overview) issues to signed-in users, and the [OIDC tokens](https://vercel.com/docs/oidc) that Vercel issues to each deployment. The proxy checks each token's signature. A Postgres table lists the workloads it trusts.

@@ -4,8 +4,8 @@ subtitle: Retry failed model requests and fall back to other models in a Neon Fu
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T01:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-21T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To give every app and coding agent that calls [Neon AI Gateway](/docs/ai-gateway/overview) retries and model fallback, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its fallback module. The proxy retries failed attempts with exponential backoff, as the [troubleshooting page](/docs/ai-gateway/troubleshooting#upstream-errors) recommends. Then it moves to the next model in a fallback chain stored in Postgres and records each attempt.

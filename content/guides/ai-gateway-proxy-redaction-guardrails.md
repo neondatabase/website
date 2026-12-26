@@ -4,8 +4,8 @@ subtitle: Deploy a Neon AI Gateway proxy on Neon Functions that asks Jev to labe
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T06:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-26T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To keep personal data and secrets out of the prompts you send through Neon AI Gateway, add a redaction module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The module asks Jev, a decision model on the gateway's [Decisions](/docs/ai-gateway/decisions) endpoint, to label each value in a request. Jev decides which values are personal data, such as a name or a card number, and which are secrets. The module swaps the personal data for placeholders such as `[EMAIL_1]`, blocks secrets, and puts the values back in replies.

@@ -4,8 +4,8 @@ subtitle: Build a proxy that serves Neon AI Gateway's own API paths, authenticat
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-24T22:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-18T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To give each developer, app, and coding agent its own key for [Neon AI Gateway](/docs/ai-gateway/overview), run the proxy in this guide on a [Neon Function](/docs/compute/functions/overview). The proxy serves the gateway's own API paths. It checks each caller's proxy key against a hashed copy in Neon Postgres, then runs your policy hooks. Finally, it forwards the request with the gateway token that Neon injects into the function. A client that works with the gateway needs only a new base URL and key.

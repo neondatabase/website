@@ -4,8 +4,8 @@ subtitle: Deploy a Neon AI Gateway proxy on Neon Functions with a module that ke
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-25T02:00:00.000Z'
-updatedOn: '2026-12-26T21:58:59.320Z'
+createdAt: '2026-12-22T10:00:00.000Z'
+updatedOn: '2026-12-26T22:44:58.085Z'
 ---
 
 To fail over from [Neon AI Gateway](/docs/ai-gateway/overview) to your own OpenAI, Anthropic, or Google account, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with the `byok` module. The module keeps your provider keys as [function secrets](/docs/compute/functions/environment-variables#secrets-and-config-variables), reads routing rules from Postgres, and records which upstream served each request.
