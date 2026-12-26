@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-24T01:23:38.451Z'
+updatedOn: '2026-12-26T05:31:39.177Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -308,7 +308,8 @@ Enables [Neon Realtime](/docs/realtime/overview) on the branch, so clients can s
 ```ts
 preview: {
   realtime: {
-    allowedOrigins?: string[],  // "*", or http(s) origins with no path; max 16
+    // "*", or http(s) origins with no path; max 16
+    allowedOrigins?: string[] | ((branch: BranchTarget) => string[]),
   },
 },
 ```
@@ -322,9 +323,26 @@ Each origin must be `*` or an `http` or `https` origin with no path, query, or f
 | `false`              | Disables Realtime                                                 |
 | omitted              | Leaves Realtime unmanaged: whatever the branch has stays as it is |
 
-Realtime is a static field, so the `branch` closure can't set it per branch.
+The `branch` closure can't change Realtime. To use a different list per branch, for example one for production and one for previews, make `allowedOrigins` a function:
 
-On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
+```ts filename="neon.ts"
+import { defineConfig } from "@neon/config/v1";
+
+export default defineConfig({
+  preview: {
+    realtime: {
+      allowedOrigins: (branch) =>
+        branch.isDefault ? ["https://app.example.com"] : ["*"],
+    },
+  },
+});
+```
+
+The function receives the same [`BranchTarget`](#branchtarget-fields) as the `branch` closure. It must return a list for every branch and can't be async. A branch created with `neon checkout` gets its own list right away, instead of keeping its parent's. `neon config plan`, `neon deploy`, and `neon checkout` call the function. `neon dev` and `neon env pull` don't.
+
+The function form requires `@neon/config` 1.20.0 and Neon CLI 9.25.0 or later. Earlier versions stop with `preview.realtime: Invalid input` before they change anything.
+
+On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. That includes a branch you created in the Console, with the API, or with `neon branches create`, because it starts with its parent's list. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
 
 ## Branch policy
 
