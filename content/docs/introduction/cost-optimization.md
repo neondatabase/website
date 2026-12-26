@@ -15,7 +15,7 @@ summary: >-
   $1.50/branch-month over the plan allowance. Paid plans include 500 GB of
   public data transfer per project per month, then $0.09/GB.
 enableTableOfContents: true
-updatedOn: '2026-12-01T16:33:55.002Z'
+updatedOn: '2026-12-26T13:47:23.456Z'
 ---
 
 Managing your Neon costs effectively requires understanding how each billing factor works and implementing strategies to control usage. This guide provides actionable recommendations for optimizing costs across all billing metrics.
@@ -181,6 +181,8 @@ Public network transfer (egress) is the data sent over the public internet from 
 **Optimization strategies:**
 
 - **Optimize query results.** Select only the columns you need rather than using `SELECT *`. For large result sets, use pagination or streaming instead of fetching all rows at once.
+
+- **Keep function and file responses small.** Return only the data clients use from [Neon Functions](/docs/compute/functions/overview), let clients reuse responses with `Cache-Control` and `ETag` headers, and serve popular Object Storage files through a CDN. See [How to reduce network transfer](/docs/introduction/network-transfer#how-to-reduce-network-transfer).
 
 - **Consider logical replication costs.** [Logical replication](/docs/guides/logical-replication-neon) to external destinations counts as public data transfer. If you're replicating large amounts of data, factor this into your transfer costs.
 
