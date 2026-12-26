@@ -9,7 +9,7 @@ summary: >-
   cost controls, and evals.
 enableTableOfContents: true
 docType: Conceptual
-updatedOn: '2026-12-05T07:41:27.438Z'
+updatedOn: '2026-12-26T21:58:59.320Z'
 ---
 
 Each recipe covers one task, such as tool calling, structured output, or invoice extraction, and shows the code for it across the Vercel AI SDK, OpenAI SDK (TypeScript and Python), Mastra, provider-native SDKs where useful, and cURL. Every example reads `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` from your branch's environment.
@@ -57,6 +57,32 @@ Each recipe covers one task, such as tool calling, structured output, or invoice
 <a href="/docs/ai-gateway/recipes/per-user-cost-rate-limits" description="Track token spend per user in Postgres and enforce rolling rate and budget caps." icon="wallet">Per-user cost and rate limits</a>
 
 <a href="/docs/ai-gateway/recipes/evals" description="Compare models with LLM judges, System One decision models, and Promptfoo." icon="metrics">Evals</a>
+
+</DetailIconCards>
+
+## Proxy patterns
+
+These guides put a proxy on a Neon Function in front of AI Gateway. The proxy keeps the gateway's API paths, so SDKs and coding agents change only their base URL and key. Each guide after the first adds one policy module to the proxy:
+
+<DetailIconCards>
+
+<a href="/guides/ai-gateway-proxy-neon-functions" description="Deploy the proxy, issue proxy keys, and connect SDKs and coding agents." icon="network">API-compatible proxy</a>
+
+<a href="/guides/ai-gateway-proxy-spend-limits" description="Set daily, weekly, and monthly budgets per key, user, team, or branch." icon="wallet">Spend limits</a>
+
+<a href="/guides/ai-gateway-proxy-model-access" description="Allow, deny, and alias models per key and team." icon="filter">Model access</a>
+
+<a href="/guides/ai-gateway-proxy-retries-fallback" description="Retry 429 and 5xx responses and fall back to other models." icon="refresh">Retries and fallback</a>
+
+<a href="/guides/ai-gateway-proxy-byok-failover" description="Fail over to OpenAI, Anthropic, or Google with your own provider keys." icon="split-branch">Provider key fallback</a>
+
+<a href="/guides/ai-gateway-proxy-oidc-session-auth" description="Accept Managed Better Auth sessions and Vercel OIDC tokens instead of stored keys." icon="lock-landscape">OIDC and session tokens</a>
+
+<a href="/guides/ai-gateway-proxy-cost-logs-traces" description="Log tokens and cost per request in Postgres and export OpenTelemetry traces." icon="metrics">Cost logs and traces</a>
+
+<a href="/guides/ai-gateway-proxy-request-archive" description="Keep a copy of each request and response in Object Storage." icon="database">Request archive</a>
+
+<a href="/guides/ai-gateway-proxy-redaction-guardrails" description="Redact personal data, block secrets, and run guardrail checks." icon="privacy">Redaction and guardrails</a>
 
 </DetailIconCards>
 
