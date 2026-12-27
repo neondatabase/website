@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-24T16:35:49.948Z'
+updatedOn: '2026-12-27T11:02:39.034Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -126,7 +126,7 @@ See the [model catalog](/docs/ai-gateway/overview#available-models) for per-mode
 
 ### Image output pricing
 
-`gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate. `gemini-nano-banana-3` counts image tokens the same way and is currently free.
+`gemini-3-pro-image`, `gemini-3-1-flash-image`, `gemini-nano-banana-2-1`, and `gemini-nano-banana-3` bill each generated image as image output tokens, at a separate rate: the **Image output /M** price in the model catalog, also published as `cost.output_image` in [`/models.json`](https://neon.com/models.json). The prompt bills at the input rate, and text output, including thinking, at the output rate.
 
 The number of image tokens depends on the image size. Set it with `imageConfig.imageSize` on the [Gemini endpoint](/docs/ai-gateway/gemini). Requests that don't set it, including every chat completions request, generate a `1K` image.
 
@@ -142,10 +142,10 @@ The number of image tokens depends on the image size. Set it with `imageConfig.i
 | `gemini-nano-banana-2-1` | $30             | `1K` (default) | 1,120        | $0.034         |
 |                          |                 | `2K`           | 1,680        | $0.05          |
 |                          |                 | `4K`           | 3,780        | $0.113         |
-| `gemini-nano-banana-3`   | Free            | `1K` (default) | 1,120        | Free           |
-|                          |                 | `2K`           | 1,680        | Free           |
-|                          |                 | `4K`           | 3,780        | Free           |
-|                          |                 | `8K`           | 11,340       | Free           |
+| `gemini-nano-banana-3`   | $30             | `1K` (default) | 1,120        | $0.034         |
+|                          |                 | `2K`           | 1,680        | $0.05          |
+|                          |                 | `4K`           | 3,780        | $0.113         |
+|                          |                 | `8K`           | 11,340       | $0.34          |
 
 Cost per image is image tokens times the image output rate, rounded to a tenth of a cent, and leaves out prompt and thinking tokens. Every response reports the tokens it used: `usage.image_output_tokens` on chat completions, and the `IMAGE` entry of `usageMetadata.candidatesTokensDetails` on the Gemini endpoint. `gemini-3-pro-image` and `gemini-nano-banana-2-1` also return draft images while they think, marked `thought: true` on the Gemini endpoint. Usage counts only the final image.
 
