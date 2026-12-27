@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T19:08:05.154Z'
+updatedOn: '2026-12-27T19:10:23.998Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -423,7 +423,9 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
-If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [list the branch's roles](#list-roles) and look at the role's `updated_at`. A reset sets it to the time of the reset, and the other roles keep theirs. With the CLI, run `neon roles list --branch <branch> --output json`.
+
+You can also [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Operations don't name the role, and other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
 
 </TabItem>
 
