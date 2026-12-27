@@ -7,7 +7,7 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-26T05:31:39.177Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
@@ -32,7 +32,7 @@ Enabling Realtime turns on [logical replication](/docs/guides/logical-replicatio
 
 `--allowed-origin` sets the browser origins allowed to connect. Repeat the flag for each origin, up to 16. Each value must be `*`, which allows every origin, or an `http` or `https` origin with no path, query, or fragment, such as `https://app.example.com`. `*` can't be combined with other origins. The CLI checks the values before it sends the request.
 
-By default, any browser origin can connect. Pass `--allowed-origin` to limit connections to the origins you list. A new branch starts with its parent's list. Child branches created from a Realtime-enabled branch have Realtime enabled automatically. A new list can take about a minute to apply after the change finishes. Allowed origins only restrict browsers: a client that sends no `Origin` header, such as a server, can connect either way.
+By default, any browser origin can connect. Pass `--allowed-origin` to limit connections to the origins you list. A new branch starts with its parent's list. To give each branch its own list, use a function in [`neon.ts`](/docs/reference/neon-ts#realtime). Child branches created from a Realtime-enabled branch have Realtime enabled automatically. A new list can take about a minute to apply after the change finishes. Allowed origins only restrict browsers: a client that sends no `Origin` header, such as a server, can connect either way.
 
 ```bash
 neon realtime enable --allowed-origin https://app.example.com --allowed-origin http://localhost:3000
