@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-12-23T17:13:22.886Z'
+updatedOn: '2026-12-27T14:26:50.718Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -441,7 +441,7 @@ In production, cache the JWKS response and refresh it when you encounter an unkn
 
 ### Request the JWKS before the first sign-up
 
-On a new branch, the webhook for the first email and password sign-up can fail verification with `Key <kid> not found in JWKS`. A `401` from your receiver [isn't retried](#retry-behavior), and retries after a `5xx` fail the same way, so the user never gets the first code or link. With `user.before_create`, the sign-up is rejected.
+On a new branch, the webhook for the first email and password sign-up can fail verification: your receiver's `verifyWebhook` helper throws `Key <kid> not found in JWKS`. A `401` from your receiver [isn't retried](#retry-behavior), and retries after a `5xx` fail the same way, so the user never gets the first code or link. With `user.before_create`, the sign-up is rejected.
 
 To avoid this, request the JWKS once per branch, after you enable Managed Better Auth and before the first sign-up. For example, add this to your deploy script, with `NEON_AUTH_BASE_URL` set to the value `neon env pull` writes for your branch:
 
