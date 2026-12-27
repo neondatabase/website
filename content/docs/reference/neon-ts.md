@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-26T05:31:39.177Z'
+updatedOn: '2026-12-27T14:26:45.320Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -342,7 +342,7 @@ The function receives the same [`BranchTarget`](#branchtarget-fields) as the `br
 
 The function form requires `@neon/config` 1.20.0 and Neon CLI 9.25.0 or later. Earlier versions stop with `preview.realtime: Invalid input` before they change anything.
 
-On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. That includes a branch you created in the Console, with the API, or with `neon branches create`, because it starts with its parent's list. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
+On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. With a function, that includes a branch you created in the Console, with the API, or with `neon branches create`, because it starts with its parent's list. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
 
 ## Branch policy
 
