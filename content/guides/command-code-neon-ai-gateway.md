@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
@@ -26,7 +26,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Session** shows Command Code on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve each step, and reporting the output.
 
-![Command Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway-session.png)
+![Command Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Models** shows the `/model` picker with the models from `providers.json` under **Neon AI Gateway (byok)**.
 
-![Command Code /model picker listing Claude, GPT, Gemini, Kimi, and GLM models under Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway-models.png)
+![Command Code /model picker listing Claude, GPT, Gemini, Kimi, and GLM models under Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Implement** shows Kimi K3 making a change that Claude Opus 5.5 planned, with `implementing: neon/kimi-k3` in the status row. See [Plan with one model and implement with another](#plan-with-one-model-and-implement-with-another).
 
-![Command Code implementing an approved plan on Kimi K3 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway-implement.png)
+![Command Code implementing an approved plan on Kimi K3 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-implement.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 Before each model request, Command Code runs the key command from `providers.json`, which reads the token from your keychain or a token file. It then sends the request and its tool definitions to the endpoint set for that model. When the model asks for a tool, like a shell command or a file edit, Command Code runs it on your machine and sends the result in the next request. Your commands never reach the gateway, which only receives model requests:
 
-<InlineSvg src="/docs/guides/command-code-neon-ai-gateway-flow.svg" title="Command Code on your machine gets a Neon AI Gateway token by running the key command from providers.json, which reads your keychain or a token file, before each request. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, and GLM models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Command Code runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-flow.svg" title="Command Code on your machine gets a Neon AI Gateway token by running the key command from providers.json, which reads your keychain or a token file, before each request. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, and GLM models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Command Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

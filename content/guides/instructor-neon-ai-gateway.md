@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T13:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Instructor](https://python.useinstructor.com) is a Python library for getting structured data out of a model. You describe the result as a Pydantic class, and Instructor asks the model to fill it. It checks the reply against the class and asks again when the check fails. Its clients wrap the OpenAI, Anthropic, and Google GenAI SDKs. Each SDK takes a base URL, so each client sends its requests to the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
@@ -26,7 +26,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 **Structured reply** shows the primes check printing the list that Instructor parsed into a Pydantic model.
 
-![Terminal running check_connection.py and printing the first 10 primes through Neon AI Gateway](/docs/guides/instructor-neon-ai-gateway-session.png)
+![Terminal running check_connection.py and printing the first 10 primes through Neon AI Gateway](/docs/guides/instructor-neon-ai-gateway/instructor-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 **Streaming** shows a story arriving one paragraph at a time, then the names extracted from a sentence.
 
-![Terminal running stream.py with partial paragraph counts and three extracted people](/docs/guides/instructor-neon-ai-gateway-stream.png)
+![Terminal running stream.py with partial paragraph counts and three extracted people](/docs/guides/instructor-neon-ai-gateway/instructor-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 **Validation retry** shows the first reply rejected by a validator, followed by the second request and the list in the order the validator accepts.
 
-![Terminal running validation.py with a validation error message and a second request](/docs/guides/instructor-neon-ai-gateway-retry.png)
+![Terminal running validation.py with a validation error message and a second request](/docs/guides/instructor-neon-ai-gateway/instructor-neon-ai-gateway-retry.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 **Postgres** shows the tickets that Instructor extracted from two emails, read back from a `tickets` table in Neon.
 
-![Terminal running store_tickets.py and query_tickets.py with rows from the tickets table](/docs/guides/instructor-neon-ai-gateway-neon.png)
+![Terminal running store_tickets.py and query_tickets.py with rows from the tickets table](/docs/guides/instructor-neon-ai-gateway/instructor-neon-ai-gateway-neon.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 Your Python script creates a client, and the client holds the gateway base URL and the token from the environment. When the script calls `create`, Instructor adds the Pydantic schema to the request. It sends the schema as a tool definition or as a JSON schema, and the SDK posts the request to the endpoint for that client. The model replies with the fields, Instructor parses them into your class, and the script gets a Python object back. If the reply fails validation, Instructor sends the error in the next request.
 
-<InlineSvg src="/docs/guides/instructor-neon-ai-gateway-flow.svg" title="A Python script reads the gateway base URL and token from a .env file. Instructor sends each request with its Pydantic schema to the endpoint that matches the client, and the gateway returns the model's reply. Instructor parses the reply into a Pydantic object, and the script stores the object in a Lakebase Postgres table." />
+<InlineSvg src="/docs/guides/instructor-neon-ai-gateway/instructor-neon-ai-gateway-flow.svg" title="A Python script reads the gateway base URL and token from a .env file. Instructor sends each request with its Pydantic schema to the endpoint that matches the client, and the gateway returns the model's reply. Instructor parses the reply into a Pydantic object, and the script stores the object in a Lakebase Postgres table." />
 
 ## Prerequisites
 

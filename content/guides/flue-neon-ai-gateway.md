@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Flue](https://flueframework.com/) is an agent framework from the Astro team. You write an agent as a TypeScript function, declare its model with `useModel()`, and add tools, sandboxes, subagents, and MCP servers with hooks. Flue builds on Pi, a provider library, so each model that you name goes to the endpoint that its provider defines.
@@ -26,7 +26,7 @@ The tabs below show Flue 2.3.1 running through the gateway on Linux.
 
 **Session** shows Flue running the Assistant agent, writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Flue creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway-session.png)
+![Flue creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway/flue-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Flue 2.3.1 running through the gateway on Linux.
 
 **Models** shows the usage observer printing one line per model turn. The main agent runs Claude Sonnet 5.5, and the summarizer subagent runs Kimi K3 through Chat Completions.
 
-![Flue usage log showing Claude Sonnet 5.5 and Kimi K3 turns through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway-models.png)
+![Flue usage log showing Claude Sonnet 5.5 and Kimi K3 turns through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway/flue-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Flue 2.3.1 running through the gateway on Linux.
 
 **Streaming** shows a client that prints the reply as the gateway streams it back, one line at a time.
 
-![Flue streaming client printing a count from 1 to 12 through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway-stream.png)
+![Flue streaming client printing a count from 1 to 12 through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway/flue-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Flue 2.3.1 running through the gateway on Linux.
 
 **Tools** shows the agent calling the `is_prime` tool from a local MCP server twice, then answering from the results.
 
-![Flue agent calling MCP tools to check two numbers for primality through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway-tools.png)
+![Flue agent calling MCP tools to check two numbers for primality through Neon AI Gateway](/docs/guides/flue-neon-ai-gateway/flue-neon-ai-gateway-tools.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Flue 2.3.1 running through the gateway on Linux.
 
 Flue sends each model request with its tool definitions to the endpoint of the model's provider. When the model asks for a tool, Flue runs it on your machine and sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/flue-neon-ai-gateway-flow.svg" title="Flue on your machine reads the gateway URL and token from a .env file. It sends Claude models to the branch's /anthropic endpoint, GPT models to /openai/v1/responses, Gemini models to /gemini/v1beta, and Kimi and the other models to /v1/chat/completions. The gateway streams each reply back. When the reply asks for a tool, such as a shell command or a custom function, Flue runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/flue-neon-ai-gateway/flue-neon-ai-gateway-flow.svg" title="Flue on your machine reads the gateway URL and token from a .env file. It sends Claude models to the branch's /anthropic endpoint, GPT models to /openai/v1/responses, Gemini models to /gemini/v1beta, and Kimi and the other models to /v1/chat/completions. The gateway streams each reply back. When the reply asks for a tool, such as a shell command or a custom function, Flue runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

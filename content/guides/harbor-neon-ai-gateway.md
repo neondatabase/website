@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T21:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Harbor](https://harborframework.com/) is a framework from the creators of Terminal-Bench for evaluating agents and language models. It runs each task in a Docker sandbox, starts an agent such as Claude Code or Codex inside it, and checks the result with the task's tests.
@@ -26,7 +26,7 @@ The tabs below show Harbor 0.29.0 running Claude Code through the gateway on Lin
 
 **Run** shows the summary that `harbor run` prints after one task. The reward is `1.0`, which means the task's test passed.
 
-![Harbor run summary showing one trial with reward 1.0 for claude-haiku-5-5](/docs/guides/harbor-neon-ai-gateway-run.png)
+![Harbor run summary showing one trial with reward 1.0 for claude-haiku-5-5](/docs/guides/harbor-neon-ai-gateway/harbor-neon-ai-gateway-run.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Harbor 0.29.0 running Claude Code through the gateway on Lin
 
 **Results** shows the job in `harbor view`, with the trial's reward and cost.
 
-![Harbor viewer job page listing one rollout for claude-sonnet-5-5 with reward 1.00](/docs/guides/harbor-neon-ai-gateway-results.png)
+![Harbor viewer job page listing one rollout for claude-sonnet-5-5 with reward 1.00](/docs/guides/harbor-neon-ai-gateway/harbor-neon-ai-gateway-results.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Harbor 0.29.0 running Claude Code through the gateway on Lin
 
 **Trajectory** shows the trial's steps. The first step is the instruction, and the next step is the agent writing `primes.mjs` through Claude Code's tools.
 
-![Harbor viewer trajectory for one trial showing the instruction and the file write step](/docs/guides/harbor-neon-ai-gateway-trajectory.png)
+![Harbor viewer trajectory for one trial showing the instruction and the file write step](/docs/guides/harbor-neon-ai-gateway/harbor-neon-ai-gateway-trajectory.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Harbor 0.29.0 running Claude Code through the gateway on Lin
 
 Harbor reads the token from its own environment. You pass it to the agent with `--ae`. Harbor starts a Docker sandbox for the task, and the agent inside it sends each model request with its tools to your branch's gateway host. When the reply is a tool call, the agent runs the tool inside the sandbox and sends the output in the next request. The tests then check the files in the sandbox:
 
-<InlineSvg src="/docs/guides/harbor-neon-ai-gateway-flow.svg" title="Harbor on your machine reads a Neon AI Gateway token from your keychain or a token file, which you pass to the agent as an environment variable. Harbor starts a Docker task sandbox where the agent, such as Claude Code or Codex, runs and checks the result with the tests. The agent sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages and GPT models to /openai/v1/responses. The gateway streams the reply back to the sandbox." />
+<InlineSvg src="/docs/guides/harbor-neon-ai-gateway/harbor-neon-ai-gateway-flow.svg" title="Harbor on your machine reads a Neon AI Gateway token from your keychain or a token file, which you pass to the agent as an environment variable. Harbor starts a Docker task sandbox where the agent, such as Claude Code or Codex, runs and checks the result with the tests. The agent sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages and GPT models to /openai/v1/responses. The gateway streams the reply back to the sandbox." />
 
 ## Prerequisites
 

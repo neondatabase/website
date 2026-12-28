@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T10:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Haystack](https://haystack.deepset.ai/) is an open source Python framework from deepset for LLM applications. You use it to build pipelines of components, agents that call your own Python functions, and retrieval over your documents. Its generator components send each model request to a provider API. `OpenAIChatGenerator` sends Chat Completions requests, `OpenAIResponsesChatGenerator` sends OpenAI Responses requests, and `AnthropicChatGenerator` sends Anthropic Messages requests. The OpenAI classes take a base URL parameter, and the Anthropic class reads one from the `ANTHROPIC_BASE_URL` environment variable. Each one points at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
@@ -26,7 +26,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 **Session** shows an agent with two tools. It looks up the weather, converts the temperature to Fahrenheit, and prints each tool call and result before the final answer.
 
-![Haystack agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-session.png)
+![Haystack agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway/haystack-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 **Streaming** shows a numbered list that prints as the model writes it.
 
-![Haystack printing a streamed numbered list through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-streaming.png)
+![Haystack printing a streamed numbered list through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway/haystack-neon-ai-gateway-streaming.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 **Structured output** shows a Pydantic model filled from one chat reply, printed as JSON and as a Python object.
 
-![Haystack printing a City model through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-structured.png)
+![Haystack printing a City model through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway/haystack-neon-ai-gateway-structured.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 **Retrieval** shows a question answered from four short documents in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![Haystack answering from a Lakebase Postgres document store through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-retrieval.png)
+![Haystack answering from a Lakebase Postgres document store through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway/haystack-neon-ai-gateway-retrieval.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 Your Python script builds a generator with the gateway base URL and the token from the environment. When an agent runs, Haystack sends the messages and the tool definitions to the endpoint for that model. If the model asks for a tool, Haystack passes the request to your function, whose output goes back to the model in the next request. The gateway only receives model requests and embedding requests:
 
-<InlineSvg src="/docs/guides/haystack-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Haystack sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway returns the reply. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
+<InlineSvg src="/docs/guides/haystack-neon-ai-gateway/haystack-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Haystack sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway returns the reply. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 

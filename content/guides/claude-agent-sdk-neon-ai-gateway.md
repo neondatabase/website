@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 The [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) is Anthropic's library for building agents in Python and TypeScript. Your program calls `query()` with a prompt, and the SDK runs the same agent loop as Claude Code, with its built-in file and shell tools, permissions, sessions, subagents, and hooks.
@@ -26,7 +26,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Python** shows `primes.py` on Sonnet 5.5. The agent writes `primes.mjs`, runs it with Node.js, and reports the output.
 
-![Claude Agent SDK for Python running primes.py through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway-python-primes.png)
+![Claude Agent SDK for Python running primes.py through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-python-primes.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **TypeScript** shows `primes.mjs` on the same model, run with the TypeScript package.
 
-![Claude Agent SDK for TypeScript running primes.mjs through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway-typescript-primes.png)
+![Claude Agent SDK for TypeScript running primes.mjs through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-typescript-primes.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Hooks** shows a `PreToolUse` hook printing each Bash command before the tool runs.
 
-![Claude Agent SDK hook printing each Bash command before it runs](/docs/guides/claude-agent-sdk-neon-ai-gateway-hooks.png)
+![Claude Agent SDK hook printing each Bash command before it runs](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-hooks.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Subagents** shows the main agent calling the `prime-checker` subagent, which runs on Haiku 5.5 and reports back.
 
-![Claude Agent SDK calling a prime-checker subagent through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway-subagents.png)
+![Claude Agent SDK calling a prime-checker subagent through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-subagents.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 Your program passes the gateway's base URL and the token to the SDK in the `env` option. The SDK starts the bundled Claude Code CLI with those variables. The CLI sends each model request, with its tool definitions, to `/anthropic/v1/messages` on your branch's gateway host, and the gateway streams the reply back. When the model calls a built-in tool, the CLI runs it on your machine. When it calls a custom tool, your program runs the function and sends the result back.
 
-<InlineSvg src="/docs/guides/claude-agent-sdk-neon-ai-gateway-flow.svg" title="Your Python or TypeScript program starts the Claude Agent SDK with the gateway base URL and token in its env option. The SDK runs the Claude Code CLI, which sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host. The gateway streams the reply back, and a tool call runs in the CLI or in your program." />
+<InlineSvg src="/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-flow.svg" title="Your Python or TypeScript program starts the Claude Agent SDK with the gateway base URL and token in its env option. The SDK runs the Claude Code CLI, which sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host. The gateway streams the reply back, and a tool call runs in the CLI or in your program." />
 
 ## Prerequisites
 

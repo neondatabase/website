@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T09:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Pydantic AI](https://pydantic.dev/docs/ai/overview/) is a Python agent framework from the team behind Pydantic. You write a model object, attach Python functions as tools, and call `agent.run()` from your own code.
@@ -26,7 +26,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Session** shows `anthropic_messages.py` running the primes check on Claude Sonnet 5.5 and printing the list it returns.
 
-![Terminal output of anthropic_messages.py listing the first 10 primes through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway-session.png)
+![Terminal output of anthropic_messages.py listing the first 10 primes through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Web UI** shows the chat page from `web_ui.py` answering a question after the picker switches to Claude Sonnet 5.5.
 
-![Pydantic AI web chat UI with a Claude Sonnet 5.5 reply through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway-web.png)
+![Pydantic AI web chat UI with a Claude Sonnet 5.5 reply through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-web.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Models** shows the model picker in the same page, which lists GPT 5.5 and Claude Sonnet 5.5.
 
-![Pydantic AI web chat UI model picker listing GPT 5.5 and Claude Sonnet 5.5](/docs/guides/pydantic-ai-neon-ai-gateway-models.png)
+![Pydantic AI web chat UI model picker listing GPT 5.5 and Claude Sonnet 5.5](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Delegation** shows `delegate.py`, where a planner on GPT 5.5 calls a writer on Claude Haiku 5.5 for each section.
 
-![Terminal output of delegate.py with two sections written by a second agent through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway-delegate.png)
+![Terminal output of delegate.py with two sections written by a second agent through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-delegate.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 Your program builds a model object with the gateway URL and the token from the environment. When you call `agent.run()`, Pydantic AI sends the prompt and the tool definitions to that endpoint. If the model asks for a tool, Pydantic AI calls your Python function in your own process and sends the return value in the next request. The gateway only receives model requests.
 
-<InlineSvg src="/docs/guides/pydantic-ai-neon-ai-gateway-flow.svg" title="A Pydantic AI program on your machine reads the gateway URL and token from .env. It sends GPT requests to the branch's /openai/v1 endpoint, Claude requests to /anthropic, Gemini requests to /gemini, and the other models to Chat Completions at /v1. The gateway returns each reply. When the model asks for a tool, your Python function runs locally and its result goes into the next request." />
+<InlineSvg src="/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-flow.svg" title="A Pydantic AI program on your machine reads the gateway URL and token from .env. It sends GPT requests to the branch's /openai/v1 endpoint, Claude requests to /anthropic, Gemini requests to /gemini, and the other models to Chat Completions at /v1. The gateway returns each reply. When the model asks for a tool, your Python function runs locally and its result goes into the next request." />
 
 ## Prerequisites
 

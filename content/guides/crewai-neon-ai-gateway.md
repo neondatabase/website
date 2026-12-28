@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T02:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [CrewAI](https://docs.crewai.com/) is a Python framework for building teams of agents. You give each agent a role, a goal, and tools, then group the agents into a crew or a flow. Each agent calls a language model through CrewAI's `LLM` class.
@@ -26,7 +26,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Session** shows the `primes.py` agent on Claude Sonnet 5.5. The agent calls the `first_primes` tool, which runs in the Python process, and then returns the list.
 
-![CrewAI running primes.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](/docs/guides/crewai-neon-ai-gateway-session.png)
+![CrewAI running primes.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Models** runs the same task on Claude Haiku 5.5 through Anthropic Messages, GPT 5.5 through Responses, and Kimi K3 through Chat Completions. Each run prints the same list.
 
-![Three runs of primes.py in a terminal, one each for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](/docs/guides/crewai-neon-ai-gateway-models.png)
+![Three runs of primes.py in a terminal, one each for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Memory** shows the memory browser from `crewai memory`, which lists a release-notes memory that the embeddings endpoint stored.
 
-![CrewAI memory browser listing the saved memory: The release notes go out on Fridays.](/docs/guides/crewai-neon-ai-gateway-memory.png)
+![CrewAI memory browser listing the saved memory: The release notes go out on Fridays.](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-memory.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 Your program builds a model object for each agent, with the gateway's base URL and the token from the environment. When an agent runs, CrewAI sends each model request together with the tool definitions to the endpoint for that model. When the model asks for a tool, CrewAI runs the Python function on your machine and sends the result in the next request. The gateway only receives model requests and embedding requests:
 
-<InlineSvg src="/docs/guides/crewai-neon-ai-gateway-flow.svg" title="CrewAI on your machine reads the Neon AI Gateway token and base URL from a .env file. Each agent sends its model requests to the gateway endpoint for its model family: Claude to /anthropic/v1/messages, GPT to /openai/v1/responses, and the other families to /v1/chat/completions. Knowledge and memory send embedding requests to /v1/embeddings. When the model asks for a tool, CrewAI runs the Python function on your machine and sends the result in the next request." />
+<InlineSvg src="/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-flow.svg" title="CrewAI on your machine reads the Neon AI Gateway token and base URL from a .env file. Each agent sends its model requests to the gateway endpoint for its model family: Claude to /anthropic/v1/messages, GPT to /openai/v1/responses, and the other families to /v1/chat/completions. Knowledge and memory send embedding requests to /v1/embeddings. When the model asks for a tool, CrewAI runs the Python function on your machine and sends the result in the next request." />
 
 ## Prerequisites
 
