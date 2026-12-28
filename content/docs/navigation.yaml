@@ -1073,6 +1073,8 @@
               slug: /guides/cherry-studio-neon-ai-gateway
             - title: Claude Code
               slug: /guides/claude-code-neon-ai-gateway
+            - title: Claude Desktop
+              slug: /guides/claude-desktop-neon-ai-gateway
             - title: Cline
               slug: /guides/cline-neon-ai-gateway
             - title: Codex CLI
@@ -1123,6 +1125,8 @@
               slug: /guides/letta-code-neon-ai-gateway
             - title: LibreChat
               slug: /guides/librechat-neon-ai-gateway
+            - title: llm CLI
+              slug: /guides/llm-cli-neon-ai-gateway
             - title: LobeHub
               slug: /guides/lobehub-neon-ai-gateway
             - title: mini-swe-agent
@@ -1161,6 +1165,46 @@
               slug: /guides/zcode-neon-ai-gateway
             - title: Zed
               slug: /guides/zed-neon-ai-gateway
+        - section: Agent frameworks
+          items:
+            - title: Claude Agent SDK
+              slug: /guides/claude-agent-sdk-neon-ai-gateway
+            - title: CrewAI
+              slug: /guides/crewai-neon-ai-gateway
+            - title: DSPy
+              slug: /guides/dspy-neon-ai-gateway
+            - title: eve
+              slug: /guides/eve-neon-ai-gateway
+            - title: Flue
+              slug: /guides/flue-neon-ai-gateway
+            - title: Genkit
+              slug: /guides/genkit-neon-ai-gateway
+            - title: Google ADK
+              slug: /guides/google-adk-neon-ai-gateway
+            - title: Haystack
+              slug: /guides/haystack-neon-ai-gateway
+            - title: Instructor
+              slug: /guides/instructor-neon-ai-gateway
+            - title: LangChain
+              slug: /guides/langchain-neon-ai-gateway
+            - title: Langfuse
+              slug: /guides/langfuse-neon-ai-gateway
+            - title: LiteLLM
+              slug: /guides/litellm-neon-ai-gateway
+            - title: LlamaIndex
+              slug: /guides/llamaindex-neon-ai-gateway
+            - title: Microsoft Agent Framework
+              slug: /guides/microsoft-agent-framework-neon-ai-gateway
+            - title: OpenAI Agents SDK
+              slug: /guides/openai-agents-sdk-neon-ai-gateway
+            - title: promptfoo
+              slug: /guides/promptfoo-neon-ai-gateway
+            - title: Pydantic AI
+              slug: /guides/pydantic-ai-neon-ai-gateway
+            - title: smolagents
+              slug: /guides/smolagents-neon-ai-gateway
+            - title: Strands Agents
+              slug: /guides/strands-agents-neon-ai-gateway
         - section: APIs
           items:
             - title: Chat completions

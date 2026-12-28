@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-24T10:38:34.573Z'
+updatedOn: '2026-12-28T09:35:17.619Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
@@ -30,6 +30,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 <a href="/guides/android-studio-neon-ai-gateway" description="Google's Android IDE, with Agent mode on the gateway through a third-party model provider." icon="android-studio">Android Studio</a>
 
 <a href="/guides/claude-code-neon-ai-gateway" description="Anthropic's coding agent, without an Anthropic API key or a Claude plan." icon="claude-code">Claude Code</a>
+
+<a href="/guides/claude-desktop-neon-ai-gateway" description="Anthropic's desktop app with Third-Party Inference, running Chat and the Code tab on gateway Claude models." icon="claude">Claude Desktop</a>
 
 <a href="/guides/cline-neon-ai-gateway" description="Open-source coding agent for VS Code and the terminal, with a Neon provider in VS Code." icon="cline">Cline</a>
 
@@ -74,6 +76,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 <a href="/guides/kimi-code-neon-ai-gateway" description="Moonshot AI's terminal coding agent, started with kimi." icon="kimi">Kimi Code CLI</a>
 
 <a href="/guides/letta-code-neon-ai-gateway" description="Terminal coding agent with memory that persists across sessions, connected through a provider mod." icon="letta">Letta Code</a>
+
+<a href="/guides/llm-cli-neon-ai-gateway" description="Simon Willison's command-line tool for prompts, chat, tools, and schemas, with gateway models in extra-openai-models.yaml." icon="llm-cli">llm CLI</a>
 
 <a href="/guides/mistral-vibe-neon-ai-gateway" description="Mistral AI's open-source terminal coding agent, started with vibe." icon="mistral">Mistral Vibe</a>
 
@@ -191,6 +195,52 @@ Run benchmark tasks with coding agents that use the gateway as their model provi
 <a href="/guides/harbor-neon-ai-gateway" description="Run benchmark tasks with Claude Code and Codex in sandboxes, on gateway models." icon="harbor">Harbor</a>
 
 <a href="/guides/mini-swe-agent-neon-ai-gateway" description="Minimal software engineering agent that runs bash commands, used for SWE-bench runs on gateway models." icon="mini-swe-agent">mini-swe-agent</a>
+
+</DetailIconCards>
+
+## Agent frameworks
+
+Build your own agents with a framework that sends its model requests to the gateway:
+
+<DetailIconCards>
+
+<a href="/guides/claude-agent-sdk-neon-ai-gateway" description="Anthropic's Python and TypeScript SDK for agents built on the Claude Code harness, with sessions in Neon Postgres." icon="claude">Claude Agent SDK</a>
+
+<a href="/guides/crewai-neon-ai-gateway" description="Python framework for crews of agents, with Claude, GPT, and other models plus knowledge embeddings." icon="crewai">CrewAI</a>
+
+<a href="/guides/dspy-neon-ai-gateway" description="Python framework for programming language models with signatures, ReAct agents, and optimizers on gateway models." icon="dspy">DSPy</a>
+
+<a href="/guides/eve-neon-ai-gateway" description="Filesystem-first TypeScript framework for durable agents, using the Neon AI SDK provider, with approvals, subagents, skills, and evals." icon="eve">eve</a>
+
+<a href="/guides/flue-neon-ai-gateway" description="TypeScript agent framework built on Pi, with sandboxes, MCP tools, subagents, and conversations stored in Neon Postgres." icon="flue">Flue</a>
+
+<a href="/guides/genkit-neon-ai-gateway" description="Google's open source TypeScript framework, with flows, Dotprompt files, the Developer UI, and a pgvector retriever on Neon." icon="genkit">Genkit</a>
+
+<a href="/guides/google-adk-neon-ai-gateway" description="Google's Python agent framework, with Gemini, Claude, GPT, and other models, and sessions in Neon Postgres." icon="google-adk">Google ADK</a>
+
+<a href="/guides/haystack-neon-ai-gateway" description="deepset's Python framework for agents and pipelines, with gateway generators, embedders, and a pgvector store on Neon." icon="haystack">Haystack</a>
+
+<a href="/guides/instructor-neon-ai-gateway" description="Python library for structured outputs from Pydantic models, with validation retries, streaming partials, and rows in Neon Postgres." icon="instructor">Instructor</a>
+
+<a href="/guides/langchain-neon-ai-gateway" description="Python and TypeScript framework for agents, with checkpoints and pgvector embeddings in Neon Postgres." icon="langchain">LangChain</a>
+
+<a href="/guides/langfuse-neon-ai-gateway" description="Open source LLM tracing for Python and TypeScript agents, self-hosted with its Postgres database on Neon." icon="langfuse">Langfuse</a>
+
+<a href="/guides/litellm-neon-ai-gateway" description="Python SDK and proxy that call every gateway endpoint, with proxy virtual keys stored in Neon Postgres." icon="litellm">LiteLLM</a>
+
+<a href="/guides/llamaindex-neon-ai-gateway" description="Python framework for agents and RAG, with gateway models and embeddings stored in Neon pgvector." icon="llamaindex">LlamaIndex</a>
+
+<a href="/guides/microsoft-agent-framework-neon-ai-gateway" description="Microsoft's Python agent framework, with clients for every gateway endpoint, workflows, MCP tools, DevUI, and RAG on Neon pgvector." icon="microsoft-agent-framework">Microsoft Agent Framework</a>
+
+<a href="/guides/openai-agents-sdk-neon-ai-gateway" description="OpenAI's Python and TypeScript SDK for agents with tools, handoffs, and guardrails, with sessions in Neon Postgres." icon="openai">OpenAI Agents SDK</a>
+
+<a href="/guides/promptfoo-neon-ai-gateway" description="Open source eval CLI that compares gateway models side by side, with model-graded and embedding assertions." icon="promptfoo">promptfoo</a>
+
+<a href="/guides/pydantic-ai-neon-ai-gateway" description="Python agent framework with typed outputs and dependencies, gateway embeddings, and message history in Neon Postgres." icon="pydantic-ai">Pydantic AI</a>
+
+<a href="/guides/smolagents-neon-ai-gateway" description="Hugging Face's Python agent library, with code-writing agents, tool-calling agents, and a Gradio UI." icon="huggingface">smolagents</a>
+
+<a href="/guides/strands-agents-neon-ai-gateway" description="Python SDK for model-driven agents, with model classes for every gateway endpoint, MCP tools, and multi-agent swarms." icon="strands">Strands Agents</a>
 
 </DetailIconCards>
 
