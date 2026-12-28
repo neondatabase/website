@@ -4,8 +4,8 @@ subtitle: Point an eve agent's model at Neon AI Gateway's Chat Completions, Open
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T17:30:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T07:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [eve](https://eve.dev) is a framework for durable AI agents. You describe an agent as files, such as its instructions, tools, skills, and schedules, and eve runs each conversation as a session that survives restarts. The agent's model is set in `agent/agent.ts`, and that model can be any AI SDK language model object.

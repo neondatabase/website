@@ -4,8 +4,8 @@ subtitle: Connect Strands Agents' model classes to Neon AI Gateway's Chat Comple
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T14:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T03:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Strands Agents](https://strandsagents.com/docs/user-guide/sdk/model-providers/) is an open-source Python SDK from AWS for building agents. You write a short program that creates an `Agent`, gives it a model and some tools, and calls it with a prompt. When it runs, the SDK sends each model request, along with the tool definitions, to the provider behind the model object.

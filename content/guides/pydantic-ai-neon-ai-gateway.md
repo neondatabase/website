@@ -4,8 +4,8 @@ subtitle: Run Pydantic AI agents on Claude, GPT, Gemini, Kimi, GLM, Qwen, and Gr
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T09:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T23:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Pydantic AI](https://pydantic.dev/docs/ai/overview/) is a Python agent framework from the team behind Pydantic. You write a model object, attach Python functions as tools, and call `agent.run()` from your own code.

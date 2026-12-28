@@ -4,8 +4,8 @@ subtitle: Connect LangChain agents in Python and TypeScript to Neon AI Gateway's
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T00:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T17:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [LangChain](https://www.langchain.com/langchain) is a framework for building apps and agents with language models, in Python and TypeScript. It gives you model classes, tools, and an agent loop that runs on [LangGraph](https://www.langchain.com/langgraph). Each model class sends its requests to a base URL that you set.

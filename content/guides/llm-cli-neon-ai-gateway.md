@@ -4,8 +4,8 @@ subtitle: Connect the llm command-line tool to Neon AI Gateway's Chat Completion
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T15:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T13:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [llm](https://llm.datasette.io) is a command-line tool for prompts, chat, tools, and embeddings, written by Simon Willison. It stores each prompt and response in a SQLite database, so you can read your history with `llm logs`.

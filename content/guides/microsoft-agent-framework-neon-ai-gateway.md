@@ -4,8 +4,8 @@ subtitle: Connect Microsoft Agent Framework's Python clients to Neon AI Gateway'
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T09:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T08:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) is a Python and .NET library for building agents. You write a small program, create an `Agent` with a model client and a few tool functions, and the library sends each model request for you. Each client class in the Python package sends requests to one provider API. `OpenAIChatCompletionClient` sends Chat Completions requests, `OpenAIChatClient` sends OpenAI Responses requests, `AnthropicClient` sends Anthropic Messages requests, and `GeminiChatClient` sends Gemini requests. The first three take a base URL, and the Gemini client takes a Google client that holds one. Point each one at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and its requests go there.

@@ -4,8 +4,8 @@ subtitle: Point the Chat and Code tabs of Claude Desktop at Neon AI Gateway's An
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T17:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T06:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Claude Desktop](https://claude.com/download) is Anthropic's desktop app. It has a Chat tab for conversations and a Code tab that runs Claude Code sessions. Its Third-Party Inference setting sends those sessions to a gateway instead of Anthropic's own service, and [Neon AI Gateway](/docs/ai-gateway/overview) can be that gateway.

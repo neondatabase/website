@@ -4,8 +4,8 @@ subtitle: Connect the Claude Agent SDK for Python and TypeScript to Neon AI Gate
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T13:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T02:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 The [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) is Anthropic's library for building agents in Python and TypeScript. Your program calls `query()` with a prompt, and the SDK runs the same agent loop as Claude Code, with its built-in file and shell tools, permissions, sessions, subagents, and hooks.
