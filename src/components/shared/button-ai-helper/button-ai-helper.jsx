@@ -1,18 +1,13 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useTheme } from 'next-themes';
 import PropTypes from 'prop-types';
 import { useMemo, useRef, useState } from 'react';
 
 import Button from 'components/shared/button';
 import { aiChatSettings, getInkeepBaseSettings } from 'lib/inkeep-settings';
+import DocsChatModal from 'components/shared/inkeep-trigger/docs-chat-modal';
 import sendGtagEvent from 'utils/send-gtag-event';
-
-const InkeepModalChat = dynamic(
-  () => import('@inkeep/cxkit-react').then((mod) => mod.InkeepModalChat),
-  { ssr: false }
-);
 
 const ButtonAiHelper = ({
   className,
@@ -79,7 +74,7 @@ const ButtonAiHelper = ({
       <Button className={className} theme="white-filled" size="new" onClick={handleButtonClick}>
         {children}
       </Button>
-      <InkeepModalChat {...inkeepModalProps} />
+      <DocsChatModal {...inkeepModalProps} />
     </>
   );
 };

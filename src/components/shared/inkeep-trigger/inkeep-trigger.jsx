@@ -1,6 +1,5 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import PropTypes from 'prop-types';
@@ -9,17 +8,13 @@ import { useEffect, useRef, useState } from 'react';
 import { FAQS_BASE_PATH } from 'constants/faqs';
 import { GUIDES_BASE_PATH } from 'constants/guides';
 import { aiChatSettings, getInkeepBaseSettings } from 'lib/inkeep-settings';
+import DocsChatModal, { isSnapshot, neonDocsChat } from './docs-chat-modal';
 import sendGtagEvent from 'utils/send-gtag-event';
 import { SITE_SEARCH_CATEGORIES } from 'utils/site-search-request';
 
 import InkeepAIButton from './inkeep-ai-button';
 import InkeepSearch from './inkeep-search';
 import SiteSearchModal from './site-search-modal';
-
-const InkeepModalChat = dynamic(
-  () => import('@inkeep/cxkit-react').then((mod) => mod.InkeepModalChat),
-  { ssr: false }
-);
 
 // Each section searches its own content by default; the modal's filter widens it.
 const SECTION_CATEGORIES = {
@@ -52,12 +47,21 @@ const InkeepTrigger = ({
   const latestInputMessageRef = useRef('');
   const pendingAskRef = useRef('');
 
+  const trigger = useRef(null);
   useEffect(() => {
+    if (!trigger.current?.getClientRects().length) return;
     const urlParams = new URLSearchParams(window.location.search);
-    const chatId = urlParams.get('chatId');
+    const chatId = urlParams.get('chatId') ?? urlParams.get('conversationId');
 
     if (chatId) {
-      setSharedChatId(chatId);
+      if (neonDocsChat) {
+        // Consume once. Closing this modal drops its live token and a later open starts fresh.
+        const url = new URL(window.location.href);
+        url.searchParams.delete('chatId');
+        url.searchParams.delete('conversationId');
+        window.history.replaceState(window.history.state, '', url);
+      }
+      setSharedChatId(!neonDocsChat || isSnapshot(chatId) ? chatId : null);
       setIsChatOpen(true);
     }
   }, []);
@@ -105,7 +109,10 @@ const InkeepTrigger = ({
     modalSettings: {
       isOpen: isChatOpen,
       onOpenChange: (open) => {
-        if (!open) pendingAskRef.current = '';
+        if (!open) {
+          pendingAskRef.current = '';
+          if (neonDocsChat) setSharedChatId(null);
+        }
         setIsChatOpen(open);
       },
     },
@@ -126,7 +133,7 @@ const InkeepTrigger = ({
   };
 
   return (
-    <div className="flex items-center gap-x-2">
+    <div className="flex items-center gap-x-2" ref={trigger}>
       <InkeepSearch
         className={className}
         handleClick={() => setIsSearchOpen(true)}
@@ -155,7 +162,7 @@ const InkeepTrigger = ({
               }
         }
       />
-      {isChatOpen && <InkeepModalChat {...chatModalProps} />}
+      {isChatOpen && <DocsChatModal {...chatModalProps} />}
     </div>
   );
 };
