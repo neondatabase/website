@@ -1,3 +1,5 @@
+const { randomUUID } = require('node:crypto');
+
 const { expect, test } = require('@playwright/test');
 
 const ready = (page) => page.getByRole('button', { name: 'Upvote Message' });
@@ -37,7 +39,10 @@ test.describe('Neon Docs chat', () => {
     await page.goto(path + '?chatId=conv_old', { waitUntil: 'domcontentloaded' });
     const box = input(page);
     await expect(box).toBeFocused();
-    await box.fill('Where do I find my Neon connection string?');
+    const branch = 'preview-' + randomUUID().slice(0, 8);
+    await box.fill(
+      `My development branch is named ${branch}. Where do I find its connection string?`
+    );
     await box.press('Shift+Enter');
     await expect(box).toHaveValue(/\n$/);
     await box.press('Enter');
@@ -60,9 +65,13 @@ test.describe('Neon Docs chat', () => {
       await expect(ready(tab)).toHaveCount(1);
       await tab.getByRole('button', { name: 'Downvote Message' }).click();
       await expect(tab.getByRole('status')).toHaveText('Feedback saved');
-      await input(tab).fill('How would I use it with Python?');
+      const followup =
+        'Which exact development branch name did I give you earlier? Just reply with the name.';
+      await input(tab).fill(followup);
       await input(tab).press('Enter');
       await expect(ready(tab)).toHaveCount(2, { timeout: 75000 });
+      const transcript = await tab.getByRole('log').innerText();
+      expect(transcript.split(followup)[1]).toContain(branch);
       await tab.goto(link.href, { waitUntil: 'domcontentloaded' });
       await expect(ready(tab)).toHaveCount(1);
       await page.getByRole('button', { name: 'Clear' }).click();
