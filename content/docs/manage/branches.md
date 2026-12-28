@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-28T13:06:39.377Z'
+updatedOn: '2026-12-28T13:44:13.059Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -629,7 +629,7 @@ You can use the Neon Console, CLI, or API. For more details, see [Instant restor
 
 ## Delete a branch
 
-Deleting a branch deletes its databases, roles, and compute. Neon keeps the deleted branch for 7 days, then removes it permanently. To skip the wait, see [Delete a branch immediately](#delete-a-branch-immediately). You cannot delete a branch that has child branches. The child branches must be deleted first. You also can't delete the default branch, a [protected branch](#protected-branch), or your project's last remaining [root branch](#root-branch).
+Deleting a branch deletes its databases, roles, and compute. If your project has the 7-day hold (see **Rolling out** below), Neon keeps the deleted branch for 7 days, then removes it permanently. To skip the wait, see [Delete a branch immediately](#delete-a-branch-immediately). You cannot delete a branch that has child branches. The child branches must be deleted first. You also can't delete the default branch, a [protected branch](#protected-branch), or your project's last remaining [root branch](#root-branch).
 
 If a delete is blocked, the CLI and API return one of these errors:
 
@@ -775,7 +775,7 @@ You can still delete the branch without `hard_delete`. Neon then keeps it for 7 
 
 <EarlyAccessProps feature_name="Branch recovery" />
 
-When you delete a branch, or a branch expires, Neon keeps it for 7 days before removing it permanently, unless you [delete it immediately](#delete-a-branch-immediately). During those 7 days, you can recover the branch with the Neon API. Recovery brings back the branch and its data, along with the computes that were deleted with it.
+If your project has the 7-day hold, Neon keeps a deleted or expired branch for 7 days before removing it permanently, unless you [delete it immediately](#delete-a-branch-immediately). During those 7 days, you can recover the branch with the Neon API. Recovery brings back the branch and its data, along with the computes that were deleted with it.
 
 Branch recovery isn't on for every project yet. Until it's on for yours, a recover request fails with `branch recovery is not available for this project`.
 
