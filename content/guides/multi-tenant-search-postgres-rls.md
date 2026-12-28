@@ -4,7 +4,7 @@ subtitle: 'Combine keyword and vector search in a Vite app with Neon Functions, 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-27T00:00:00.000Z'
-updatedOn: '2026-12-28T10:13:58.400Z'
+updatedOn: '2026-12-28T10:44:24.191Z'
 ---
 
 Hybrid search combines keyword matching with vector similarity, but it ranks every row a query matches. If two workspaces store documents in the same `documents` table, a search for a shared term returns both workspaces' documents to every signed-in user. You need a filter that scopes rows to the caller's identity.
@@ -683,7 +683,7 @@ export function AuthForm({ mode, onModeChange }: AuthFormProps) {
 
 Create `src/components/workspace-form.tsx`. It renders the name and slug fields and calls `organization.create()` from the Organization plugin with `keepCurrentActiveOrganization: true`. Creating a workspace adds the creator as its owner and leaves the current active workspace in place. The search panel selects the first workspace when the session has none.
 
-```tsx filename="src/components/workspace-form.tsx" showLineNumbers
+```tsx filename="src/components/workspace-form.tsx" showLineNumbers collapse={34-92}
 import { useState, type FormEvent } from 'react';
 import { neon } from '../lib/neon';
 
@@ -813,7 +813,7 @@ export function WorkspaceSetup({ onCreated }: { onCreated: () => void | Promise<
 
 Create `src/components/search-panel.tsx`. It loads the user's workspaces and gets a fresh JWT from the current session. It then asks the Neon Function for the query embedding and calls the `hybrid_search` function through the Data API. The header has a workspace switcher, and the page has a "Create another workspace" form.
 
-```tsx filename="src/components/search-panel.tsx" showLineNumbers
+```tsx filename="src/components/search-panel.tsx" showLineNumbers collapse={164-293}
 import { useEffect, useState, type FormEvent } from 'react';
 import { embedQuery } from '../lib/embed';
 import { neon } from '../lib/neon';
