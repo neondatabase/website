@@ -107,7 +107,8 @@ describe('PALETTE_PRODUCTS', () => {
         expect.objectContaining({ title: item.title, href: item.to, description: item.description })
       );
     }
-    for (const palette of PALETTE_PRODUCTS.filter(({ id }) => id !== 'data-api')) {
+    const offMenu = ['data-api', 'lakebase-search'];
+    for (const palette of PALETTE_PRODUCTS.filter(({ id }) => !offMenu.includes(id))) {
       const menuItem = menuItems.find(({ to }) => to === palette.href);
       expect(menuItem, palette.id).toBeDefined();
       expect(palette.description).toBe(menuItem.description);
@@ -122,8 +123,9 @@ describe('PALETTE_PRODUCTS', () => {
     });
     expect(byId.auth).toMatchObject({ href: '/auth', docsHref: '/docs/auth/overview' });
     expect(byId.lakebase).toMatchObject({ href: '/lakebase', docsHref: '/docs/postgres/overview' });
+    expect(byId.realtime).toMatchObject({ href: '/realtime', docsHref: '/docs/realtime/overview' });
     // Docs-only products have no second link.
-    for (const id of ['realtime', 'data-api', 'lakebase-search']) {
+    for (const id of ['branching', 'data-api', 'lakebase-search']) {
       expect(byId[id].href.startsWith('/docs/'), id).toBe(true);
       expect(byId[id].docsHref, id).toBeUndefined();
     }

@@ -32,7 +32,8 @@ const PRODUCT_SPECS = [
   },
   {
     id: 'realtime',
-    menuTo: LINKS.realtime,
+    menuTo: LINKS.realtimePage,
+    docsHref: LINKS.realtime,
     keywords: ['live', 'subscriptions', 'websockets', 'reactive', 'sync'],
   },
   {
@@ -57,14 +58,15 @@ const PRODUCT_SPECS = [
   },
   {
     id: 'branching',
-    menuTo: LINKS.branching,
-    docsHref: LINKS.docsBranching,
+    menuTo: LINKS.branchYourBackend,
     keywords: ['branch', 'branches', 'preview', 'copy', 'dev environments'],
   },
+  // Lakebase Search left the header menu; it's still in the docs nav Products lane.
   {
     id: 'lakebase-search',
-    menuTo: LINKS.lakebaseSearch,
     title: 'Lakebase Search',
+    description: 'Vector, keyword, and hybrid search',
+    href: '/docs/ai/lakebase-search',
     keywords: ['search', 'vector', 'pgvector', 'embeddings', 'hybrid', 'full-text', 'keyword'],
   },
 ];
