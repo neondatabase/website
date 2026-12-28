@@ -14,7 +14,7 @@ authors:
   - andre-landgraf
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v3.jpg'
-  alt: Dark blog cover graphic with the Neon logo and the headline "Build your first software factory on Neon".
+  alt: A metallic spiral track beside a timeline showing a Sentry error, an agent committing a fix, and a pull request being merged, next to the headline "Build your first software factory on Neon".
 isFeatured: true
 seo:
   title: 'Build your first software factory on Neon - Neon'
