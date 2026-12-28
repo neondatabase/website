@@ -196,6 +196,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/copilot.svg',
     darkIconPath: '/images/technology-logos/copilot-dark.svg',
   },
+  crewai: {
+    name: 'crewai',
+    lightIconPath: '/images/technology-logos/crewai.svg',
+    darkIconPath: '/images/technology-logos/crewai-dark.svg',
+  },
   crush: {
     name: 'crush',
     lightIconPath: '/images/technology-logos/crush.svg',
@@ -261,6 +266,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/drizzle.svg',
     darkIconPath: '/images/technology-logos/drizzle-dark.svg',
   },
+  dspy: {
+    name: 'dspy',
+    lightIconPath: '/images/technology-logos/dspy.svg',
+    darkIconPath: '/images/technology-logos/dspy-dark.svg',
+  },
   elixir: {
     name: 'elixir',
     lightIconPath: '/images/technology-logos/elixir.svg',
@@ -280,6 +290,11 @@ const ICONS_CONFIG = {
     name: 'estuary',
     lightIconPath: '/images/technology-logos/estuary.svg',
     darkIconPath: null,
+  },
+  eve: {
+    name: 'eve',
+    lightIconPath: '/images/technology-logos/eve.svg',
+    darkIconPath: '/images/technology-logos/eve-dark.svg',
   },
   exograph: {
     name: 'exograph',
@@ -311,6 +326,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/fivetran.svg',
     darkIconPath: null,
   },
+  flue: {
+    name: 'flue',
+    lightIconPath: '/images/technology-logos/flue.svg',
+    darkIconPath: '/images/technology-logos/flue-dark.svg',
+  },
   fly: {
     name: 'fly',
     lightIconPath: '/images/technology-logos/fly.svg',
@@ -341,6 +361,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/geminicli.svg',
     darkIconPath: '/images/technology-logos/geminicli-dark.svg',
   },
+  genkit: {
+    name: 'genkit',
+    lightIconPath: '/images/technology-logos/genkit.svg',
+    darkIconPath: '/images/technology-logos/genkit-dark.svg',
+  },
   github: {
     name: 'github',
     lightIconPath: '/images/technology-logos/github.svg',
@@ -350,6 +375,11 @@ const ICONS_CONFIG = {
     name: 'go',
     lightIconPath: '/images/technology-logos/go.svg',
     darkIconPath: null,
+  },
+  'google-adk': {
+    name: 'google-adk',
+    lightIconPath: '/images/technology-logos/google-adk.svg',
+    darkIconPath: '/images/technology-logos/google-adk-dark.svg',
   },
   'google-cloud-sql': {
     name: 'google-cloud-sql',
@@ -396,6 +426,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/hasura.svg',
     darkIconPath: null,
   },
+  haystack: {
+    name: 'haystack',
+    lightIconPath: '/images/technology-logos/haystack.svg',
+    darkIconPath: '/images/technology-logos/haystack-dark.svg',
+  },
   'hermes-agent': {
     name: 'hermes-agent',
     lightIconPath: '/images/technology-logos/hermes-agent.svg',
@@ -411,6 +446,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/hono.svg',
     darkIconPath: null,
   },
+  huggingface: {
+    name: 'huggingface',
+    lightIconPath: '/images/technology-logos/huggingface.svg',
+    darkIconPath: '/images/technology-logos/huggingface-dark.svg',
+  },
   imagekit: {
     name: 'imagekit',
     lightIconPath: '/images/technology-logos/imagekit.svg',
@@ -425,6 +465,11 @@ const ICONS_CONFIG = {
     name: 'instabox',
     lightIconPath: '/images/technology-logos/instabox.svg',
     darkIconPath: '/images/technology-logos/instabox-dark.svg',
+  },
+  instructor: {
+    name: 'instructor',
+    lightIconPath: '/images/technology-logos/instructor.svg',
+    darkIconPath: '/images/technology-logos/instructor-dark.svg',
   },
   jan: {
     name: 'jan',
@@ -501,6 +546,16 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/kysely.svg',
     darkIconPath: '/images/technology-logos/kysely-dark.svg',
   },
+  langchain: {
+    name: 'langchain',
+    lightIconPath: '/images/technology-logos/langchain.svg',
+    darkIconPath: '/images/technology-logos/langchain-dark.svg',
+  },
+  langfuse: {
+    name: 'langfuse',
+    lightIconPath: '/images/technology-logos/langfuse.svg',
+    darkIconPath: '/images/technology-logos/langfuse-dark.svg',
+  },
   laravel: {
     name: 'laravel',
     lightIconPath: '/images/technology-logos/laravel.svg',
@@ -520,6 +575,21 @@ const ICONS_CONFIG = {
     name: 'liquibase',
     lightIconPath: '/images/technology-logos/liquibase.svg',
     darkIconPath: '/images/technology-logos/liquibase-dark.svg',
+  },
+  litellm: {
+    name: 'litellm',
+    lightIconPath: '/images/technology-logos/litellm.svg',
+    darkIconPath: '/images/technology-logos/litellm-dark.svg',
+  },
+  llamaindex: {
+    name: 'llamaindex',
+    lightIconPath: '/images/technology-logos/llamaindex.svg',
+    darkIconPath: '/images/technology-logos/llamaindex-dark.svg',
+  },
+  'llm-cli': {
+    name: 'llm-cli',
+    lightIconPath: '/images/technology-logos/llm-cli.svg',
+    darkIconPath: '/images/technology-logos/llm-cli-dark.svg',
   },
   lobehub: {
     name: 'lobehub',
@@ -560,6 +630,11 @@ const ICONS_CONFIG = {
     name: 'micronaut',
     lightIconPath: '/images/technology-logos/micronaut.svg',
     darkIconPath: '/images/technology-logos/micronaut-dark.svg',
+  },
+  'microsoft-agent-framework': {
+    name: 'microsoft-agent-framework',
+    lightIconPath: '/images/technology-logos/microsoft-agent-framework.svg',
+    darkIconPath: '/images/technology-logos/microsoft-agent-framework-dark.svg',
   },
   'mini-swe-agent': {
     name: 'mini-swe-agent',
@@ -636,6 +711,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/open-webui.svg',
     darkIconPath: '/images/technology-logos/open-webui-dark.svg',
   },
+  openai: {
+    name: 'openai',
+    lightIconPath: '/images/technology-logos/openai.svg',
+    darkIconPath: '/images/technology-logos/openai-dark.svg',
+  },
   opencode: {
     name: 'opencode',
     lightIconPath: '/images/technology-logos/opencode.svg',
@@ -686,10 +766,20 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/prisma.svg',
     darkIconPath: '/images/technology-logos/prisma-dark.svg',
   },
+  promptfoo: {
+    name: 'promptfoo',
+    lightIconPath: '/images/technology-logos/promptfoo.svg',
+    darkIconPath: '/images/technology-logos/promptfoo-dark.svg',
+  },
   proxyai: {
     name: 'proxyai',
     lightIconPath: '/images/technology-logos/proxyai.svg',
     darkIconPath: '/images/technology-logos/proxyai-dark.svg',
+  },
+  'pydantic-ai': {
+    name: 'pydantic-ai',
+    lightIconPath: '/images/technology-logos/pydantic-ai.svg',
+    darkIconPath: '/images/technology-logos/pydantic-ai-dark.svg',
   },
   python: {
     name: 'python',
@@ -805,6 +895,11 @@ const ICONS_CONFIG = {
     name: 'stepzen',
     lightIconPath: '/images/technology-logos/stepzen.svg',
     darkIconPath: '/images/technology-logos/stepzen-dark.svg',
+  },
+  strands: {
+    name: 'strands',
+    lightIconPath: '/images/technology-logos/strands.svg',
+    darkIconPath: '/images/technology-logos/strands-dark.svg',
   },
   strix: {
     name: 'strix',

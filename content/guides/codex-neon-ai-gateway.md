@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), the API that Codex talks to, for each branch of your project. You can use it as a model provider for Codex with a Neon credential instead.
@@ -24,7 +24,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Session** shows Codex on GPT-6.1 Sol writing `primes.mjs` with a patch, running it with `node`, and reporting the output. Each step is a tool call that the model streamed through the gateway and Codex ran on your machine.
 
-![Codex creating and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/codex-neon-ai-gateway-session.png)
+![Codex creating and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Status** shows `/status` with `neon` as the model provider.
 
-![Codex /status showing the neon model provider and GPT-6.1 Sol](/docs/guides/codex-neon-ai-gateway-status.png)
+![Codex /status showing the neon model provider and GPT-6.1 Sol](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-status.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Models** shows the `/model` picker, which lists only models that the gateway serves after you add the model catalog in this guide.
 
-![Codex /model picker listing GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 models](/docs/guides/codex-neon-ai-gateway-model.png)
+![Codex /model picker listing GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 models](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-model.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 Codex sends all model requests to the gateway with `stream: true`. When the model requests a tool, such as a shell command or file patch, Codex runs it on your machine, in its sandbox, and sends the output back in the next request. The gateway only sees model requests. It never runs your commands:
 
-<InlineSvg src="/docs/guides/codex-neon-ai-gateway-flow.svg" title="Codex reads a Neon AI Gateway token from your keychain or a token file with its auth command. Codex on your machine sends each model request with its tools to the Neon AI Gateway OpenAI Responses endpoint, which sends it to the GPT model and streams the events back. When the response ends in a tool call, such as a shell command or a file patch, Codex runs it in its sandbox on your machine and sends the output to the gateway in the next request." />
+<InlineSvg src="/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-flow.svg" title="Codex reads a Neon AI Gateway token from your keychain or a token file with its auth command. Codex on your machine sends each model request with its tools to the Neon AI Gateway OpenAI Responses endpoint, which sends it to the GPT model and streams the events back. When the response ends in a tool call, such as a shell command or a file patch, Codex runs it in its sandbox on your machine and sends the output to the gateway in the next request." />
 
 ## Prerequisites
 

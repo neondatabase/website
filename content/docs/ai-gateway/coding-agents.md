@@ -31,6 +31,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/claude-code-neon-ai-gateway" description="Anthropic's coding agent, without an Anthropic API key or a Claude plan." icon="claude-code">Claude Code</a>
 
+<a href="/guides/claude-desktop-neon-ai-gateway" description="Anthropic's desktop app with Third-Party Inference, running Chat and the Code tab on gateway Claude models." icon="claude">Claude Desktop</a>
+
 <a href="/guides/cline-neon-ai-gateway" description="Open-source coding agent for VS Code and the terminal, with a Neon provider in VS Code." icon="cline">Cline</a>
 
 <a href="/guides/codex-neon-ai-gateway" description="OpenAI's terminal coding agent, without an OpenAI API key or a ChatGPT plan." icon="codex">Codex CLI</a>
@@ -74,6 +76,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 <a href="/guides/kimi-code-neon-ai-gateway" description="Moonshot AI's terminal coding agent, started with kimi." icon="kimi">Kimi Code CLI</a>
 
 <a href="/guides/letta-code-neon-ai-gateway" description="Terminal coding agent with memory that persists across sessions, connected through a provider mod." icon="letta">Letta Code</a>
+
+<a href="/guides/llm-cli-neon-ai-gateway" description="Simon Willison's command-line tool for prompts, chat, tools, and schemas, with gateway models in extra-openai-models.yaml." icon="llm-cli">llm CLI</a>
 
 <a href="/guides/mistral-vibe-neon-ai-gateway" description="Mistral AI's open-source terminal coding agent, started with vibe." icon="mistral">Mistral Vibe</a>
 
@@ -193,6 +197,52 @@ Run benchmark tasks with coding agents that use the gateway as their model provi
 <a href="/guides/harbor-neon-ai-gateway" description="Run benchmark tasks with Claude Code and Codex in sandboxes, on gateway models." icon="harbor">Harbor</a>
 
 <a href="/guides/mini-swe-agent-neon-ai-gateway" description="Minimal software engineering agent that runs bash commands, used for SWE-bench runs on gateway models." icon="mini-swe-agent">mini-swe-agent</a>
+
+</DetailIconCards>
+
+## Agent frameworks
+
+Build your own agents with a framework that sends its model requests to the gateway:
+
+<DetailIconCards>
+
+<a href="/guides/claude-agent-sdk-neon-ai-gateway" description="Anthropic's Python and TypeScript SDK for agents built on the Claude Code harness, with sessions in Lakebase Postgres." icon="claude">Claude Agent SDK</a>
+
+<a href="/guides/crewai-neon-ai-gateway" description="Python framework for crews of agents, with Claude, GPT, and other models plus knowledge embeddings." icon="crewai">CrewAI</a>
+
+<a href="/guides/dspy-neon-ai-gateway" description="Python framework for programming language models with signatures, ReAct agents, and optimizers on gateway models." icon="dspy">DSPy</a>
+
+<a href="/guides/eve-neon-ai-gateway" description="Filesystem-first TypeScript framework for durable agents, using the Neon AI SDK provider, with approvals, subagents, skills, and evals." icon="eve">eve</a>
+
+<a href="/guides/flue-neon-ai-gateway" description="TypeScript agent framework built on Pi, with sandboxes, MCP tools, subagents, and conversations stored in Lakebase Postgres." icon="flue">Flue</a>
+
+<a href="/guides/genkit-neon-ai-gateway" description="Google's open source TypeScript framework, with flows, Dotprompt files, the Developer UI, and a pgvector retriever on Neon." icon="genkit">Genkit</a>
+
+<a href="/guides/google-adk-neon-ai-gateway" description="Google's Python agent framework, with Gemini, Claude, GPT, and other models, and sessions in Lakebase Postgres." icon="google-adk">Google ADK</a>
+
+<a href="/guides/haystack-neon-ai-gateway" description="deepset's Python framework for agents and pipelines, with gateway generators, embedders, and a pgvector store on Neon." icon="haystack">Haystack</a>
+
+<a href="/guides/instructor-neon-ai-gateway" description="Python library for structured outputs from Pydantic models, with validation retries, streaming partials, and rows in Lakebase Postgres." icon="instructor">Instructor</a>
+
+<a href="/guides/langchain-neon-ai-gateway" description="Python and TypeScript framework for agents, with checkpoints and pgvector embeddings in Lakebase Postgres." icon="langchain">LangChain</a>
+
+<a href="/guides/langfuse-neon-ai-gateway" description="Open source LLM tracing for Python and TypeScript agents, self-hosted with its Postgres database on Neon." icon="langfuse">Langfuse</a>
+
+<a href="/guides/litellm-neon-ai-gateway" description="Python SDK and proxy that call every gateway endpoint, with proxy virtual keys stored in Lakebase Postgres." icon="litellm">LiteLLM</a>
+
+<a href="/guides/llamaindex-neon-ai-gateway" description="Python framework for agents and RAG, with gateway models and embeddings stored in Neon pgvector." icon="llamaindex">LlamaIndex</a>
+
+<a href="/guides/microsoft-agent-framework-neon-ai-gateway" description="Microsoft's Python agent framework, with clients for every gateway endpoint, workflows, MCP tools, DevUI, and RAG on Neon pgvector." icon="microsoft-agent-framework">Microsoft Agent Framework</a>
+
+<a href="/guides/openai-agents-sdk-neon-ai-gateway" description="OpenAI's Python and TypeScript SDK for agents with tools, handoffs, and guardrails, with sessions in Lakebase Postgres." icon="openai">OpenAI Agents SDK</a>
+
+<a href="/guides/promptfoo-neon-ai-gateway" description="Open source eval CLI that compares gateway models side by side, with model-graded and embedding assertions." icon="promptfoo">Promptfoo</a>
+
+<a href="/guides/pydantic-ai-neon-ai-gateway" description="Python agent framework with typed outputs and dependencies, gateway embeddings, and message history in Lakebase Postgres." icon="pydantic-ai">Pydantic AI</a>
+
+<a href="/guides/smolagents-neon-ai-gateway" description="Hugging Face's Python agent library, with code-writing agents, tool-calling agents, and a Gradio UI." icon="huggingface">smolagents</a>
+
+<a href="/guides/strands-agents-neon-ai-gateway" description="Python SDK for model-driven agents, with model classes for every gateway endpoint, MCP tools, and multi-agent swarms." icon="strands">Strands Agents</a>
 
 </DetailIconCards>
 
