@@ -4,8 +4,8 @@ subtitle: Register Neon AI Gateway as a Flue provider with Anthropic, Responses,
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T15:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T04:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Flue](https://flueframework.com/) is an agent framework from the Astro team. You write an agent as a TypeScript function, declare its model with `useModel()`, and add tools, sandboxes, subagents, and MCP servers with hooks. Flue builds on Pi, a provider library, so each model that you name goes to the endpoint that its provider defines.

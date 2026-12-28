@@ -4,8 +4,8 @@ subtitle: Connect the OpenAI Agents SDK for Python and TypeScript to Neon AI Gat
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T04:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T21:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 The [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) is a library for Python and TypeScript where you define agents with instructions, tools, handoffs, and guardrails, and your program runs them. The Python package is `openai-agents`, and the TypeScript package is `@openai/agents`.

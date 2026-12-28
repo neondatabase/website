@@ -4,8 +4,8 @@ subtitle: Compare Neon AI Gateway models with Promptfoo through the Anthropic Me
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T14:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T12:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Promptfoo](https://www.promptfoo.dev/) is an open source command line tool for testing prompts and models. You list the prompts, the models, and the checks in one config file, and Promptfoo runs each prompt against each model and grades the answers. Its OpenAI provider takes an `apiBaseUrl` and an `apiKeyEnvar`. One config can send Chat Completions requests to `/v1`, Responses requests to `/openai/v1`, and embedding requests to `/v1/embeddings`. Its Anthropic provider takes a base URL too, and sends Anthropic Messages requests to `/anthropic`.

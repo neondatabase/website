@@ -4,8 +4,8 @@ subtitle: Connect Haystack's OpenAI and Anthropic components to Neon AI Gateway'
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T09:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Haystack](https://haystack.deepset.ai/) is an open source Python framework from deepset for LLM applications. You use it to build pipelines of components, agents that call your own Python functions, and retrieval over your documents. Its generator components send each model request to a provider API. `OpenAIChatGenerator` sends Chat Completions requests, `OpenAIResponsesChatGenerator` sends OpenAI Responses requests, and `AnthropicChatGenerator` sends Anthropic Messages requests. The OpenAI classes take a base URL parameter, and the Anthropic class reads one from the `ANTHROPIC_BASE_URL` environment variable. Each one points at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
