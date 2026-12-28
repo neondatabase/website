@@ -71,6 +71,9 @@
   width: 100%;
   white-space: pre-line;
 }
+.intro > p + p {
+  margin-top: 10px;
+}
 .examples {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -95,9 +98,14 @@
   background: var(--subtle);
 }
 .user {
-  margin: 16px 0 16px auto;
-  width: fit-content;
-  max-width: 90%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 24px 0;
+}
+.user p {
+  max-width: 80%;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 8px;
@@ -173,7 +181,9 @@
 .composer textarea {
   min-width: 0;
   flex: 1;
-  height: 40px;
+  min-height: 40px;
+  max-height: 140px;
+  field-sizing: content;
   padding: 9px 16px;
   resize: none;
   outline: none;

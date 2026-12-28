@@ -11,6 +11,7 @@ import {
   MenuItems,
 } from '@headlessui/react';
 import PropTypes from 'prop-types';
+import { LuUserRound } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 
 import LINKS from 'constants/links';
@@ -121,7 +122,9 @@ export default function DocsChat({ settings, onClose, snapshotId }) {
             <div className={styles.row}>
               <SparksIcon className={styles.avatar} />
               <div className={styles.intro}>
-                {settings.introMessage}
+                {settings.introMessage.split(/\n\n+/).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
                 {!chat.messages.length && ready && (
                   <div className={styles.examples}>
                     {settings.exampleQuestions.map((q) => (
@@ -136,7 +139,10 @@ export default function DocsChat({ settings, onClose, snapshotId }) {
             {chat.messages.map((m, i) => (
               <div className={m.role === 'user' ? styles.user : styles.row} key={m.id}>
                 {m.role === 'user' ? (
-                  <p>{m.text}</p>
+                  <>
+                    <LuUserRound className={styles.avatar} aria-hidden />
+                    <p>{m.text}</p>
+                  </>
                 ) : (
                   <>
                     <SparksIcon className={styles.avatar} />
