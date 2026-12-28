@@ -1,0 +1,88 @@
+<svg viewBox="0 40 880 264" width="880" height="264" xmlns="http://www.w3.org/2000/svg" data-name="jog-neon-branch-per-pull-request-flow" role="img" aria-label="On each push to a pull request, the test job on a Jog runner runs the tests on the Neon branch preview/pr-N, which create-branch-action makes from main or reset-branch-action puts back to main&#x27;s data. When the pull request closes, the cleanup job on a Jog runner deletes the branch.">
+<defs><marker id="jog-neon-branch-per-pull-request-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="jog-neon-branch-per-pull-request-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="jog-neon-branch-per-pull-request-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="jog-neon-branch-per-pull-request-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .code, svg[data-name="jog-neon-branch-per-pull-request-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .green { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .tick { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="jog-neon-branch-per-pull-request-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="200" height="74" rx="10" class="box"/>
+  <g transform="translate(40,74) scale(0.611111)" style="fill: var(--fg)"><g clip-path="url(#jog-neon-branch-per-pull-request-flow-clip0_7688_10867)">
+<path d="M18 0C27.945 0 36 8.055 36 18C35.999 21.7715 34.8154 25.4477 32.6156 28.5111C30.4159 31.5746 27.3108 33.8712 23.7375 35.0775C22.8375 35.2575 22.5 34.695 22.5 34.2225C22.5 33.615 22.5225 31.68 22.5225 29.2725C22.5225 27.585 21.96 26.505 21.3075 25.9425C25.3125 25.4925 29.52 23.9625 29.52 17.055C29.52 15.075 28.8225 13.4775 27.675 12.2175C27.855 11.7675 28.485 9.9225 27.495 7.4475C27.495 7.4475 25.9875 6.9525 22.545 9.2925C21.105 8.8875 19.575 8.685 18.045 8.685C16.515 8.685 14.985 8.8875 13.545 9.2925C10.1025 6.975 8.595 7.4475 8.595 7.4475C7.605 9.9225 8.235 11.7675 8.415 12.2175C7.2675 13.4775 6.57 15.0975 6.57 17.055C6.57 23.94 10.755 25.4925 14.76 25.9425C14.2425 26.3925 13.77 27.18 13.6125 28.35C12.5775 28.8225 9.99 29.5875 8.37 26.865C8.0325 26.325 7.02 24.9975 5.6025 25.02C4.095 25.0425 4.995 25.875 5.625 26.2125C6.39 26.64 7.2675 28.2375 7.47 28.755C7.83 29.7675 9 31.7025 13.5225 30.87C13.5225 32.3775 13.545 33.795 13.545 34.2225C13.545 34.695 13.2075 35.235 12.3075 35.0775C8.72244 33.8842 5.60415 31.5923 3.395 28.5269C1.18586 25.4616 -0.00198108 21.7784 2.4802e-06 18C2.4802e-06 8.055 8.055 0 18 0Z" style="fill: var(--fg)"/>
+</g>
+<defs>
+<clipPath id="jog-neon-branch-per-pull-request-flow-clip0_7688_10867">
+<rect width="36" height="36" style="fill: var(--fg)"/>
+</clipPath>
+</defs></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">GitHub</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">pull request</text>
+  <rect x="330" y="60" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(338.76,66.87) scale(0.035417)" style="fill: var(--fg)"><g transform="translate(474.8 650.3) scale(0.6)"><g transform="scale(1 -1)" style="fill: var(--fg)"><path transform="translate(0 0)" d="M12.1 -248.6Q-16.4 -248.6 -36.1 -240.6Q-55.8 -232.5 -66.6 -219.1Q-77.5 -205.7 -80.7 -190.2Q-74.9 -166.9 -58.8 -155.3Q-42.8 -143.7 -19.3 -143.7Q1.6 -143.7 18.9 -152.4Q36.1 -161.1 53.1 -179.9L91.3 -218.2V-223.6H59.7V-212.1Q68.9 -206.3 75.1 -198Q81.4 -189.8 86.9 -174.3Q94.7 -151.1 97.9 -115.1Q101.2 -79.2 101.8 -28.9Q102.4 21.4 102.4 88.2V256.3Q102.4 298.1 101.9 326Q101.4 354 99.4 384.4L26.4 395.4V426.3L189.8 484.8L203.9 475L200.7 339.1V71.8Q200.7 -0.4 196.1 -50.1Q191.6 -99.8 178.4 -133.6Q165.2 -167.4 140.2 -192.8Q111.9 -221.1 81.7 -234.9Q51.4 -248.6 12.1 -248.6Z"/></g><circle cx="148.6" cy="-644" r="66" style="fill: var(--fg)"/></g></g>
+  <text x="380" y="90.5" class="label" text-anchor="start">Jog runner</text>
+  <text x="380" y="110.5" class="code" text-anchor="start">test job</text>
+  <rect x="640" y="60" width="216" height="74" rx="10" class="box accent"/>
+  <g transform="translate(656,74.5) scale(0.9167)" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+  <text x="690" y="90.5" class="label" text-anchor="start">Neon branch</text>
+  <text x="690" y="110.5" class="code" text-anchor="start">preview/pr-N</text>
+  <rect x="330" y="210" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(338.76,216.87) scale(0.035417)" style="fill: var(--fg)"><g transform="translate(474.8 650.3) scale(0.6)"><g transform="scale(1 -1)" style="fill: var(--fg)"><path transform="translate(0 0)" d="M12.1 -248.6Q-16.4 -248.6 -36.1 -240.6Q-55.8 -232.5 -66.6 -219.1Q-77.5 -205.7 -80.7 -190.2Q-74.9 -166.9 -58.8 -155.3Q-42.8 -143.7 -19.3 -143.7Q1.6 -143.7 18.9 -152.4Q36.1 -161.1 53.1 -179.9L91.3 -218.2V-223.6H59.7V-212.1Q68.9 -206.3 75.1 -198Q81.4 -189.8 86.9 -174.3Q94.7 -151.1 97.9 -115.1Q101.2 -79.2 101.8 -28.9Q102.4 21.4 102.4 88.2V256.3Q102.4 298.1 101.9 326Q101.4 354 99.4 384.4L26.4 395.4V426.3L189.8 484.8L203.9 475L200.7 339.1V71.8Q200.7 -0.4 196.1 -50.1Q191.6 -99.8 178.4 -133.6Q165.2 -167.4 140.2 -192.8Q111.9 -221.1 81.7 -234.9Q51.4 -248.6 12.1 -248.6Z"/></g><circle cx="148.6" cy="-644" r="66" style="fill: var(--fg)"/></g></g>
+  <text x="380" y="240.5" class="label" text-anchor="start">Jog runner</text>
+  <text x="380" y="260.5" class="code" text-anchor="start">cleanup job</text>
+  <rect x="640" y="210" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(656,224.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="690" y="240.5" class="label" text-anchor="start">Postgres</text>
+  <text x="690" y="260.5" class="code" text-anchor="start">main</text>
+  <path d="M224,97 L326,97" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-flow-g)"/>
+  <text x="275.0" y="88" class="small green" text-anchor="middle">push</text>
+  <path d="M550,97 L636,97" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-flow-g)"/>
+  <text x="593.0" y="88" class="small green" text-anchor="middle">tests</text>
+  <path d="M748,210 L748,138" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-flow-g)"/>
+  <text x="758" y="178" class="small" text-anchor="start">branch or reset</text>
+  <path d="M224,128 L326,214" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-flow-g)"/>
+  <text x="232" y="186" class="small green" text-anchor="start">close</text>
+  <path d="M550,214 L636,138" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-flow-g)"/>
+  <text x="560" y="160" class="small green" text-anchor="start">delete</text>
+</svg>

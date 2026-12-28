@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-24T10:38:34.573Z'
+updatedOn: '2026-12-28T13:54:16.900Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
@@ -149,6 +149,8 @@ These guides run Claude Code, Codex, OpenCode, and other agents on hosted machin
 <a href="/guides/agent37-coding-agents-neon-ai-gateway" description="Create Claude Code, Codex, and OpenCode agents from a Next.js app, each with its own gateway credential." icon="agent37">Coding agents on Agent37</a>
 
 <a href="/guides/boxd-coding-agents-neon-ai-gateway" description="Run Claude Code, Codex, and OpenCode on boxd machines that hold only a placeholder for the gateway token." icon="boxd">Coding agents on boxd</a>
+
+<a href="/guides/jog-coding-agents-neon-ai-gateway" description="Review pull requests with Claude Code, Codex, and OpenCode on Jog runners, with one gateway credential." icon="jog">Coding agents on Jog</a>
 
 <a href="/guides/upstash-box-neon-ai-gateway" description="Turn a GitHub issue into a pull request with OpenCode in a disposable sandbox." icon="upstash">OpenCode in Upstash Box</a>
 
