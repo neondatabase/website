@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T23:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [ZCode](https://zcode.z.ai/en) is the agentic development environment from Z.ai, a desktop app that reads your project, edits files, and runs commands in a terminal.
@@ -74,7 +74,7 @@ ZCode reads the token from the `apiKey` field in `config.json`. The token is sto
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir zcode-neon && cd zcode-neon
 neon link --project-name zcode --region-id aws-us-east-2
@@ -90,7 +90,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name zcode -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -101,7 +101,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name zcode -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -118,7 +118,7 @@ A separate credential for ZCode lets you rotate or revoke it without affecting t
 
 Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -129,7 +129,7 @@ Branch            main (br-green-thunder-bnjg46kd)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -216,7 +216,7 @@ Both providers stay in `config.json`. The next command writes the token into the
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; jq --arg k "$(security find-generic-password -a "$USER" -s neon-ai-gateway -w)" \
   '.provider |= map_values(.options.apiKey = $k)' ~/.zcode/v2/config.json > ~/.zcode/v2/config.json.tmp) \
   && mv ~/.zcode/v2/config.json.tmp ~/.zcode/v2/config.json
@@ -228,7 +228,7 @@ The command reads the token from the `neon-ai-gateway` keychain item and needs [
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; jq --arg k "$(cat ~/.neon-ai-gateway-token)" \
   '.provider |= map_values(.options.apiKey = $k)' ~/.zcode/v2/config.json > ~/.zcode/v2/config.json.tmp) \
   && mv ~/.zcode/v2/config.json.tmp ~/.zcode/v2/config.json
@@ -294,7 +294,7 @@ After a turn that changed files, ZCode lists the changed files with the number o
 
 Rotating replaces the token and keeps the same token ID. Find the `zcode` credential's token ID (`nak_live_...`) in the output of `neon credentials list`, then rotate it and save the new token to the file:
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -303,7 +303,7 @@ Then quit ZCode, run the write command from [Configure ZCode](#configure-zcode) 
 
 To stop ZCode from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 

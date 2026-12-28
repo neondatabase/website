@@ -4,7 +4,7 @@ subtitle: 'Subscribe to data in realtime with live SQL queries.'
 summary: >-
   A live SQL query is a query you subscribe to instead of running once. Realtime makes any SQL query live on standard Postgres, including joins, aggregates, functions and extensions.
 enableTableOfContents: true
-updatedOn: '2026-12-18T01:05:14.152Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 A live SQL query is a query you subscribe to, instead of running it once. You get the current results straight away, then the changes as writes land, so your app always has the latest answer without polling.
@@ -25,7 +25,7 @@ const realtime = createRealtime({
 
 // Any SQL query, including joins, aggregates, functions and extensions
 const query = rawSql("select id, body from messages where channel_id = $1", [channelId])
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await realtime.query(query).seal()
 ```
 
 `NEON_REALTIME_SECRET` is the branch's Realtime secret. Keep it on the server. `db` is the name of the database your queries run against, such as `neondb`. Use the database name from your `DATABASE_URL`, because the SDK doesn't read that variable.

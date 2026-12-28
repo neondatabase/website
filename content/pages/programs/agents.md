@@ -4,7 +4,13 @@ subtitle: Pricing, limits, and incentives for platforms whose agents create a ba
 hero:
   label: Programs
   image: /images/pages/use-cases/agent-plan.svg
-  alt: Agent Plan benefits include Launch-rate compute, a sponsored free tier, and a shared Slack channel
+  animation: agent-plan
+  imageWidth: 576
+  imageHeight: 236
+  panel: true
+  panelPaddingY: 92
+  minHeight: 736
+  alt: Agent Plan pricing from $0.106 per CU-hour, unlimited projects, and up to $25K in credits
   buttonText: Apply for the Agent Plan
   buttonUrl: '#agent-form'
 summary: >-

@@ -15,7 +15,7 @@ summary: >-
 redirectFrom:
   - /docs/get-started/projects
   - /docs/get-started/setting-up-a-project
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -28,7 +28,7 @@ When you add a new project, Neon creates the following resources by default:
 - A single primary read-write compute. This is the compute associated with the branch. For more information, see [Manage computes](/docs/manage/computes).
 - A Postgres database that resides on the project's default branch. If you did not specify your own database name when creating the project, the database created is named `neondb`.
 - A Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a default role named `neondb_owner`.
-- Postgres storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 1 GB of Postgres storage per project, shared across all branches. This is separate from [Object Storage](/docs/storage/overview), which has its own allowance.
+- Postgres storage depends on your [Neon plan](/docs/introduction/plans). **On paid plans (Launch and Scale), there's no hard per-branch size limit**; your storage grows with your usage, and you pay only for the storage you use. The Free plan includes 1 GB of Postgres storage per project. The limit is enforced on each branch: writes fail on a branch once its databases reach 1 GB. This is separate from [Object Storage](/docs/storage/overview), which has its own allowance.
 
 ## Create a project
 
@@ -42,7 +42,7 @@ You can create a project from the Console or the Neon CLI. To create one with th
 
 1. Navigate to the [Neon Console](https://console.neon.tech).
 2. Click **New Project**.
-3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). Project names are limited to 64 characters.
+3. Enter a **Project name** and choose a **Region** (the cloud provider is part of the region). In the Console, a project name can be up to 64 characters. The API and CLI accept up to 256.
 4. Under **Services**, choose what to enable. **Postgres database** is on by default (expand it to set the **Postgres version**). Where the selected region supports them, you can also enable **Object storage**, **Functions**, **AI gateway**, and **Neon Auth**. Services that aren't available in the selected region aren't shown.
 5. Click **Create project**.
 
@@ -189,6 +189,10 @@ By default, Neon allows IP addresses from `0.0.0.0`, which means that Neon accep
 
 <Admonition type="warning" title="IP Allow restricts Postgres connections only">
 It doesn't protect the Data API, Realtime, Managed Better Auth, Object Storage, the AI Gateway, or function URLs. Realtime, Managed Better Auth, and database connections from Neon Functions also stop working while IP Allow is enabled. See [IP Allow and other Neon services](/docs/introduction/ip-allow#ip-allow-and-other-neon-services).
+</Admonition>
+
+<Admonition type="important" title="Organization Admin required">
+For a project in an organization, only an organization Admin can change the IP allowlist. A project-scoped API key can't. With the API, sending `allowed_ips` without that access fails the whole update with `404 Not Found`, even if the value is unchanged. See [Network access settings](/docs/manage/user-permissions#network-access-settings).
 </Admonition>
 
 <Admonition type="note">

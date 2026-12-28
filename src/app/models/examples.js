@@ -247,6 +247,9 @@ const curlChat = (model, nativeDialect, responsesOnly, arrayContent) => {
     id: 'curl',
     title: 'cURL',
     endpoint: '/v1/chat/completions',
+    variantReason: arrayContent
+      ? 'This model returns message.content as an array of blocks. Read the text from the block with type "text".'
+      : undefined,
     content: `curl "\${NEON_AI_GATEWAY_BASE_URL}/v1/chat/completions" \\
   -H "Authorization: Bearer \${NEON_AI_GATEWAY_TOKEN}" \\
   -H "Content-Type: application/json" \\
@@ -599,8 +602,9 @@ print(sizes)
 // `image_url` block in chat completions `content`, or as an `inlineData` part on the Gemini route.
 // gemini-3-pro-image also returns draft images while it thinks; those parts set `thought` and are
 // not billed, so the Gemini variants skip them. The OpenAI SDK variants are left out: the SDKs
-// type `content` as a string, and this content is always an array.
-const nativeImageExamples = (model) => {
+// type `content` as a string, and this content is always an array. `format` is the measured
+// `imageOutputFormat`, so the saved file's extension matches its bytes.
+const nativeImageExamples = (model, format = 'png') => {
   const genaiPath = `/gemini/v1beta/models/${model}:generateContent`;
   return [
     tsExample({
@@ -618,7 +622,7 @@ const { files, usage } = await generateText({
 });
 
 for (const [i, file] of files.entries()) {
-  await writeFile(\`image-\${i}.png\`, file.uint8Array);
+  await writeFile(\`image-\${i}.${format}\`, file.uint8Array);
 }
 console.log(files.length, usage.raw);
 `,
@@ -650,7 +654,7 @@ const images = (response.candidates?.[0]?.content?.parts ?? []).flatMap((part) =
   part.inlineData?.data && !part.thought ? [part.inlineData.data] : [],
 );
 for (const [i, data] of images.entries()) {
-  await writeFile(\`image-\${i}.png\`, Buffer.from(data, "base64"));
+  await writeFile(\`image-\${i}.${format}\`, Buffer.from(data, "base64"));
 }
 console.log(images.length, response.usageMetadata);
 `,
@@ -690,7 +694,7 @@ images = [
     if part.inline_data and not part.thought
 ]
 for i, data in enumerate(images):
-    with open(f"image-{i}.png", "wb") as f:
+    with open(f"image-{i}.${format}", "wb") as f:
         f.write(data)
 print(len(images), response.usage_metadata)
 `,
@@ -712,7 +716,7 @@ curl -sS --fail-with-body "\${NEON_AI_GATEWAY_BASE_URL}/v1/chat/completions" \\
 
 jq -er '.choices[0].message.content[] | select(.type == "image_url") | .image_url.url' response.json \\
   | sed 's/^data:image\\/[a-z]*;base64,//' \\
-  | base64 --decode > image.png
+  | base64 --decode > image.${format}
 `,
     }),
   ];
@@ -844,7 +848,7 @@ export function buildExamples(modelId, useCase, caps) {
   }
 
   if (useCase === 'image-generation') {
-    if (caps.imageOutput) return { examples: nativeImageExamples(modelId) };
+    if (caps.imageOutput) return { examples: nativeImageExamples(modelId, caps.imageOutputFormat) };
     return caps.imageGeneration
       ? { examples: imageExamples(modelId) }
       : {

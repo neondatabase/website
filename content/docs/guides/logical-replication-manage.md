@@ -192,7 +192,7 @@ Replication slots are typically created automatically with new subscriptions, bu
 SELECT pg_create_logical_replication_slot('my_replication_slot', 'pgoutput');
 ```
 
-The first value, `my_replication_slot` is the name given to the replication slot. The second value is the [decoder plugin](#decoder-plugins) the slot should use.
+The first value, `my_replication_slot` is the name given to the replication slot. The second value is the [decoder plugin](/docs/guides/logical-replication-concepts#decoder-plugins) the slot should use.
 
 The `max_replication_slots` configuration parameter defines the maximum number of replication slots that can be used to manage database replication connections. Each replication slot tracks changes in the publisher database to ensure that the connected subscriber stays up to date. You'll want a replication slot for each replication connection. For example, if you expect to have 10 separate subscribers replicating from your database, you would set `max_replication_slots` to 10 to accommodate each connection.
 

@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-15T23:57:04.191Z'
+updatedOn: '2026-12-23T16:32:58.108Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -25,9 +25,9 @@ neon deploy
 | `--env-pull`        | `true`                    | Pull the branch's env vars into a local `.env` after a successful apply (`--no-env-pull` to skip)    |
 | `--branch`          | linked branch             | Target branch ID or name                                                                             |
 | `--project-id`      | linked project            | Project ID                                                                                           |
-| `--update-existing` | `false`                   | Override branch settings that differ from `neon.ts` without asking                                   |
+| `--update-existing` | `false`                   | Override branch settings without asking and resend declared Auth secrets that Neon masks             |
 | `--allow-protected` | `false`                   | Apply to a branch marked protected on Neon without asking                                            |
-| `--yes`, `-y`       | `false`                   | Answer yes to both confirmations: `--update-existing` and `--allow-protected`                        |
+| `--yes`, `-y`       | `false`                   | Approve overrides and protected branch changes without forcing a resend of masked Auth secrets       |
 
 In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` waits for each function's build to finish before it returns; pass `--no-wait` to return once each deployment is accepted. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
 
@@ -255,5 +255,11 @@ DELETE /projects/{project_id}/branches/{branch_id}/functions/{slug}
 
 </TabItem>
 </Tabs>
+
+#### Functions and branches
+
+A child branch inherits its parent's functions as they are when the branch is created. They appear in the child's function list and serve from the child's own branch-specific URLs, against the child's data. Later deploys on the parent don't update existing child branches.
+
+Deletion is branch-local. Deleting an inherited function on a child branch removes it from that branch only; the parent and any sibling branches keep their copies. Deleting a function on the parent doesn't remove copies already inherited by existing child branches.
 
 <NeedHelp/>

@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-24T10:38:34.573Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
@@ -26,6 +26,8 @@ Each guide creates a credential for the agent, points the agent at your branch's
 <DetailIconCards cols={3}>
 
 <a href="/guides/aider-neon-ai-gateway" description="Open-source pair programmer that edits and commits files in your git repository." icon="aider">Aider</a>
+
+<a href="/guides/android-studio-neon-ai-gateway" description="Google's Android IDE, with Agent mode on the gateway through a third-party model provider." icon="android-studio">Android Studio</a>
 
 <a href="/guides/claude-code-neon-ai-gateway" description="Anthropic's coding agent, without an Anthropic API key or a Claude plan." icon="claude-code">Claude Code</a>
 
@@ -45,9 +47,13 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/factory-droid-neon-ai-gateway" description="Factory's coding agent, run headless with droid exec and custom models." icon="factory-droid">Factory Droid</a>
 
+<a href="/guides/fast-agent-neon-ai-gateway" description="Open-source agent framework and CLI built around MCP, with a provider for each gateway endpoint." icon="fast-agent">fast-agent</a>
+
 <a href="/guides/forgecode-neon-ai-gateway" description="Open-source terminal coding agent, started with forge." icon="forgecode">ForgeCode</a>
 
 <a href="/guides/fx-neon-ai-gateway" description="Terminal coding agent with a custom connection for each gateway endpoint." icon="fx">fx</a>
+
+<a href="/guides/gemini-cli-neon-ai-gateway" description="Google's terminal coding agent on the gateway's Gemini endpoint, without a Google sign-in." icon="geminicli">Gemini CLI</a>
 
 <a href="/guides/github-copilot-cli-neon-ai-gateway" description="GitHub's terminal coding agent in bring your own key mode, without a GitHub sign-in." icon="copilot">GitHub Copilot CLI</a>
 
@@ -63,11 +69,19 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/kilo-code-neon-ai-gateway" description="Open-source coding agent for the terminal and VS Code, with a built-in neon provider." icon="kilo-code">Kilo Code</a>
 
+<a href="/guides/kimchi-neon-ai-gateway" description="Open-source terminal coding agent with custom providers in models.json, with no Kimchi account." icon="kimchi">Kimchi</a>
+
 <a href="/guides/kimi-code-neon-ai-gateway" description="Moonshot AI's terminal coding agent, started with kimi." icon="kimi">Kimi Code CLI</a>
+
+<a href="/guides/letta-code-neon-ai-gateway" description="Terminal coding agent with memory that persists across sessions, connected through a provider mod." icon="letta">Letta Code</a>
 
 <a href="/guides/mistral-vibe-neon-ai-gateway" description="Mistral AI's open-source terminal coding agent, started with vibe." icon="mistral">Mistral Vibe</a>
 
+<a href="/guides/nanobot-neon-ai-gateway" description="Self-hosted personal AI assistant with tools and memory, started with nanobot." icon="nanobot">nanobot</a>
+
 <a href="/guides/omp-neon-ai-gateway" description="Open-source fork of Pi, with the gateway as a custom provider in models.yml." icon="omp">omp</a>
+
+<a href="/guides/open-interpreter-neon-ai-gateway" description="Terminal coding agent forked from Codex, with a harness for each model family." icon="open-interpreter">Open Interpreter</a>
 
 <a href="/guides/opencode-neon-ai-gateway" description="Open-source terminal coding agent with a built-in neon provider, for V2 and V1." icon="opencode">OpenCode</a>
 
@@ -75,7 +89,19 @@ Each guide creates a credential for the agent, points the agent at your branch's
 
 <a href="/guides/pi-neon-ai-gateway" description="Open-source terminal coding agent, with the gateway added as a custom provider." icon="pi">Pi</a>
 
+<a href="/guides/poolside-neon-ai-gateway" description="Poolside's terminal coding agent in standalone mode, with gateway models and no Poolside account." icon="poolside">Poolside</a>
+
+<a href="/guides/proxyai-neon-ai-gateway" description="JetBrains IDE plugin, formerly CodeGPT, with Chat and Agent tabs on a Custom OpenAI provider." icon="proxyai">ProxyAI</a>
+
+<a href="/guides/qoder-cli-neon-ai-gateway" description="Qoder's terminal coding agent, with gateway models added as custom models after a Qoder sign-in." icon="qoder">Qoder CLI</a>
+
 <a href="/guides/qwen-code-neon-ai-gateway" description="Qwen's terminal coding agent, with Anthropic, OpenAI, and Gemini providers." icon="qwen">Qwen Code</a>
+
+<a href="/guides/stakpak-neon-ai-gateway" description="Open-source terminal agent for DevOps work, with Claude on Anthropic Messages and other models on Chat Completions." icon="stakpak">Stakpak</a>
+
+<a href="/guides/strix-neon-ai-gateway" description="Open-source security testing agent that scans apps you own, with its sandboxed tools driven by gateway models." icon="strix">Strix</a>
+
+<a href="/guides/t3-code-neon-ai-gateway" description="App that runs Codex and Claude Code on your machine, with each agent pointed at the gateway." icon="t3code">T3 Code</a>
 
 <a href="/guides/zcode-neon-ai-gateway" description="Z.ai's desktop agent app, with the gateway as custom providers for GLM, Kimi, Grok, and GPT." icon="zai">ZCode</a>
 
@@ -120,15 +146,15 @@ These guides run Claude Code, Codex, OpenCode, and other agents on hosted machin
 
 <DetailIconCards>
 
-<a href="/guides/agent37-coding-agents-neon-ai-gateway" description="Create Claude Code, Codex, and OpenCode agents from a Next.js app, each with its own gateway credential." icon="laptop">Coding agents on Agent37</a>
+<a href="/guides/agent37-coding-agents-neon-ai-gateway" description="Create Claude Code, Codex, and OpenCode agents from a Next.js app, each with its own gateway credential." icon="agent37">Coding agents on Agent37</a>
 
-<a href="/guides/boxd-coding-agents-neon-ai-gateway" description="Run Claude Code, Codex, and OpenCode on boxd machines that hold only a placeholder for the gateway token." icon="lock-landscape">Coding agents on boxd</a>
+<a href="/guides/boxd-coding-agents-neon-ai-gateway" description="Run Claude Code, Codex, and OpenCode on boxd machines that hold only a placeholder for the gateway token." icon="boxd">Coding agents on boxd</a>
 
-<a href="/guides/upstash-box-neon-ai-gateway" description="Turn a GitHub issue into a pull request with OpenCode in a disposable sandbox." icon="github">OpenCode in Upstash Box</a>
+<a href="/guides/upstash-box-neon-ai-gateway" description="Turn a GitHub issue into a pull request with OpenCode in a disposable sandbox." icon="upstash">OpenCode in Upstash Box</a>
 
-<a href="/guides/mastra-upstash-box-neon" description="Answer Slack questions with a Mastra agent whose tools run in a fresh sandbox, with a Neon branch for each session." icon="split-branch">Mastra agent with Upstash Box</a>
+<a href="/guides/mastra-upstash-box-neon" description="Answer Slack questions with a Mastra agent whose tools run in a fresh sandbox, with a Neon branch for each session." icon="mastra">Mastra agent with Upstash Box</a>
 
-<a href="/guides/instabox-computer-use-agent" description="Drive a Linux desktop with a vision model and record every step in Lakebase Postgres and Object Storage." icon="screen">Computer-use agent on InstaBox</a>
+<a href="/guides/instabox-computer-use-agent" description="Drive a Linux desktop with a vision model and record every step in Lakebase Postgres and Object Storage." icon="instabox">Computer-use agent on InstaBox</a>
 
 </DetailIconCards>
 
@@ -138,7 +164,19 @@ These guides connect chat interfaces to the gateway, each with its own credentia
 
 <DetailIconCards>
 
-<a href="/guides/chatbox-neon-ai-gateway" description="Desktop chat client, with the gateway as a custom provider for Claude, GPT, and other models." icon="gui">Chatbox</a>
+<a href="/guides/aionui-neon-ai-gateway" description="Open-source desktop cowork app with built-in agents, MCP tools, and scheduled tasks on gateway models." icon="aionui">AionUi</a>
+
+<a href="/guides/anythingllm-neon-ai-gateway" description="Chat and document search app in Docker, with gateway models, MCP tools, and Neon Postgres as its vector store." icon="anythingllm">AnythingLLM</a>
+
+<a href="/guides/cherry-studio-neon-ai-gateway" description="Desktop chat client with a custom provider for Claude, GPT, and other models, each on its own API protocol." icon="cherry-studio">Cherry Studio</a>
+
+<a href="/guides/chatbox-neon-ai-gateway" description="Desktop chat client, with the gateway as a custom provider for Claude, GPT, and other models." icon="chatbox">Chatbox</a>
+
+<a href="/guides/jan-neon-ai-gateway" description="Open-source desktop chat app, with the gateway as a custom provider and MCP tools." icon="jan">Jan</a>
+
+<a href="/guides/librechat-neon-ai-gateway" description="Self-hosted chat app in Docker, with gateway models, agents with MCP tools, and file search on gateway embeddings." icon="librechat">LibreChat</a>
+
+<a href="/guides/lobehub-neon-ai-gateway" description="Self-hosted chat and agent platform in Docker, with Neon Postgres and gateway models on two providers." icon="lobehub">LobeHub</a>
 
 <a href="/guides/open-webui-neon-ai-gateway" description="Self-hosted chat interface, with gateway models, native tool calls, and embeddings for RAG." icon="open-webui">Open WebUI</a>
 
@@ -150,7 +188,9 @@ Run benchmark tasks with coding agents that use the gateway as their model provi
 
 <DetailIconCards>
 
-<a href="/guides/harbor-neon-ai-gateway" description="Run benchmark tasks with Claude Code and Codex in sandboxes, on gateway models." icon="chart-bar">Harbor</a>
+<a href="/guides/harbor-neon-ai-gateway" description="Run benchmark tasks with Claude Code and Codex in sandboxes, on gateway models." icon="harbor">Harbor</a>
+
+<a href="/guides/mini-swe-agent-neon-ai-gateway" description="Minimal software engineering agent that runs bash commands, used for SWE-bench runs on gateway models." icon="mini-swe-agent">mini-swe-agent</a>
 
 </DetailIconCards>
 

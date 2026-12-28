@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-22T13:38:12.039Z'
+updatedOn: '2026-12-23T13:53:10.638Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -351,6 +351,8 @@ The [React and TanStack&nbsp;DB bindings](./reactivity) keep their `refreshQuery
 
 A callback that returns a malformed sealed query or a different query fingerprint stops automatic renewal with a `QUERY_REFRESH_FAILED` error. To recover, fix the callback and call `subscription.renew(replacement)` with a valid sealed query for the same query. After successful renewal, automatic renewal resumes unless you explicitly stopped it. Temporary request failures keep retrying, including through capability expiry and transport outages.
 
+`renew()` works only on a subscription that's still open. After a page reload or a process restart, the old subscription is gone, and a new one can't pick up where it stopped. `subscribe()` takes no saved position, so you can't fetch only the changes you missed. By default, a new subscription loads the query's full current result. To show rows while it loads, pass rows you saved as `initialData`, as a [server render](./ssr) does.
+
 ## Handle errors
 
 When automatic recovery stops, the subscription moves to `error`, and its `error` is a [`LiveQueryError`](../sdks/typescript/client#client-livequeryerror) with:
@@ -419,5 +421,15 @@ To check a query's full error from the terminal without writing code, run [`neon
 <Admonition type="warning" title="Development only">
 Full error details can expose schema, table and column names to anyone who subscribes, including through any error message your UI shows. Never turn on `debugMode` in production.
 </Admonition>
+
+### Check the service logs
+
+Realtime writes service logs to the branch under the `function` source, with service name `neon-function/neonrealtimesocket` and scope name `realtime-proxy`. Read them with `neon logs query --source function --scope-name realtime-proxy --since 1h`.
+
+The entries below are logged at `INFO`, including refused subscriptions, so a `WARN` filter doesn't show them. Filter on the event name instead.
+
+**Subscription refused? Look for `neon_realtime_query_rejected`.** The line has `refusal_class` set to `time_dependent` when the query calls a time function such as `now()`, and its `error.message` gives the reason. The same message appears in the terminal when you run `neon realtime subscribe --debug`. Pass the time as a parameter instead of calling the function in SQL.
+
+**Connection closed with `subscriptions_admitted` set to `0`? No subscription on it was accepted.** Each connection logs `public_connection_opened` and `public_connection_closed`. The closed line has `lifetime_ms` and `subscriptions_admitted`, so you can see how long a client stayed connected and whether any of its subscriptions started. A refused query, like the one above, shows as zero admitted subscriptions.
 
 <NeedHelp/>

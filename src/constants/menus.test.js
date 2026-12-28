@@ -15,6 +15,22 @@ describe('Product navigation', () => {
 
     expect(items.find((item) => item.title === title)?.to).toBe(path);
   });
+
+  it('balances the Features column with Core Primitives and links to the feature docs', () => {
+    const { sections } = MENUS.header.find(({ text }) => text === 'Product');
+    const primitives = sections.find(({ title }) => title === 'Core Primitives');
+    const features = sections.find(({ title }) => title === 'Features');
+
+    expect(features.items).toHaveLength(primitives.items.length);
+    expect(features.items.map(({ to }) => to)).toEqual([
+      '/docs/concepts/branch-your-backend',
+      '/docs/ai/agent-setup',
+      '/docs/get-started/backend-overview',
+      '/docs/introduction/autoscaling',
+      '/docs/postgres/backup-restore/branch-restore',
+      '/docs/introduction/architecture-overview',
+    ]);
+  });
 });
 
 describe('Solutions navigation', () => {

@@ -18,7 +18,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-spending-limits/cover.jpg
   alt: Neon billing card with a $100 monthly limit, $42.13 spent so far, and Suspend projects selected
-isFeatured: false
+isFeatured: true
 seo:
   title: Neon spending limits and monthly cost examples - Neon
   description: >-

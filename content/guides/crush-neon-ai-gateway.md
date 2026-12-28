@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T11:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Crush](https://github.com/charmbracelet/crush) is Charm's coding agent that runs in the terminal. You start it with the `crush` command, and it reads your code, edits files, and runs commands.
@@ -66,7 +66,7 @@ When Crush starts, it runs the `$(...)` command in each provider's `--api-key` v
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir crush-neon && cd crush-neon
 neon link --project-name crush --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name crush -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name crush -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for Crush lets you rotate or revoke it without affecting t
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-wispy-dream-bna6fp94)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -234,7 +234,7 @@ model add neon-openai/gpt-5-5 --name "GPT-5.5" \
   --reasoning-level low --reasoning-level medium --reasoning-level high
 ```
 
-```bash
+```bash filename="Terminal"
 crush run -m neon-openai/gpt-5-5 --reasoning-effort high "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 
@@ -248,7 +248,7 @@ Rotating replaces the token and keeps the same token ID. Find the `crush` creden
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -257,7 +257,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -277,7 +277,7 @@ Exit the session, then start Crush again, so it reads the new token.
 
 To stop Crush from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -303,7 +303,7 @@ By default, Crush asks before it writes a file or runs a shell command. The prom
 
 Start Crush with `--yolo`, or `-y`, to skip the prompts. According to Crush's permissions docs, it still refuses commands on its list of dangerous commands, such as `curl` and `sudo`. Add `-yy`, or `--sysadmin`, to allow those too. Crush prints a warning when sysadmin mode is active:
 
-```bash
+```bash filename="Terminal"
 crush --yolo
 ```
 
@@ -313,7 +313,7 @@ Use `--yolo` only in a folder you can discard.
 
 `crush run` runs one prompt, prints the reply, and exits. It doesn't ask for approval, so tool calls in that run go through without a prompt. Run it only in a folder or job you can discard:
 
-```bash
+```bash filename="Terminal"
 crush run "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 

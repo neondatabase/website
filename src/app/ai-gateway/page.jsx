@@ -8,6 +8,7 @@ import BackendServices from 'components/pages/backend-platform/backend-services'
 import BuiltForAgents from 'components/pages/backend-platform/built-for-agents';
 import BackendHero from 'components/pages/backend-platform/hero';
 import Faq from 'components/shared/faq';
+import JsonLd from 'components/shared/json-ld';
 import ProductBenefits from 'components/shared/product-benefits';
 import {
   aiGatewayPageContent,
@@ -20,7 +21,7 @@ import simplifiedBillingImage from 'images/pages/ai-gateway/gateway-benefits/sim
 import unifiedAccessImage from 'images/pages/ai-gateway/gateway-benefits/unified-access.jpg';
 import { getCodingAgentGuides } from 'utils/coding-agent-guides';
 import getMetadata from 'utils/get-metadata';
-import getWebPageJsonLd from 'utils/get-web-page-json-ld';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 const ITEM_IMAGES = {
   'unified-access': unifiedAccessImage,
@@ -30,19 +31,17 @@ const ITEM_IMAGES = {
 
 export const metadata = getMetadata(SEO_DATA.aiGateway);
 
-const jsonLd = getWebPageJsonLd({
-  ...SEO_DATA.aiGateway,
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.aiGateway,
   updatedOn: aiGatewayPageContent.updatedOn,
+  faqItems: aiGatewayPageContent.faqItems,
 });
 
 const codingAgentGuides = getCodingAgentGuides();
 
 const AiGatewayPage = () => (
   <BackendPlatformPage>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <JsonLd data={jsonLd} id="ai-gateway-json-ld" />
     <BackendHero
       className="hero relative pt-40"
       content={aiGatewayPageContent.hero}

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T09:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [fx](https://fx.sh/) is an open-source coding agent for the terminal. You start it with the `fx` command, and it reads your code, edits files, and runs commands.
@@ -68,7 +68,7 @@ fx reads the token from the environment variable that each connection names, and
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir fx-neon && cd fx-neon
 neon link --project-name fx --region-id aws-us-east-2
@@ -84,7 +84,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name fx -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -95,7 +95,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name fx -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -112,7 +112,7 @@ A separate credential for fx lets you rotate or revoke it without affecting the 
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -123,7 +123,7 @@ Branch            main (br-proud-glitter-bowahlmm)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -266,7 +266,7 @@ fx writes `primes.mjs`, runs it with `node`, and replies with the first 10 prime
 
 To check the active connection from the command line, run `fx status`:
 
-```bash
+```bash filename="Terminal"
 fx status
 ```
 
@@ -306,7 +306,7 @@ Run `/effort` to pick a reasoning level for the current model, and pass `--effor
 
 Rotating replaces the token and keeps the same token ID. Find the `fx` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -316,7 +316,7 @@ The list also shows revoked credentials, so if more than one has the name `fx`, 
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -325,7 +325,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -344,7 +344,7 @@ Exit that session, then run `fx -c` in the same folder to continue the most rece
 
 To stop fx from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -356,7 +356,7 @@ A revoked credential returns an `HTTP 401` error, and in `fx ask`, the message s
 
 `fx ask` runs one prompt, prints the answer, and exits. Pass the flags after `ask`, as in `fx ask --provider neon-anthropic --model claude-sonnet-5-5`. Add `--json` when a script needs to read the result. The final answer is in `final_output`:
 
-```bash
+```bash filename="Terminal"
 fx ask --json --provider neon-anthropic --model claude-sonnet-5-5 "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." | jq -r .final_output
 ```
 

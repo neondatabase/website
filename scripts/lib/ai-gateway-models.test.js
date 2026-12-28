@@ -1,6 +1,13 @@
+import fs from 'fs';
+
 import { describe, expect, it, vi } from 'vitest';
 
-import { buildCatalog, fetchAiGatewayModels, toCatalogEntry } from './ai-gateway-models.mjs';
+import {
+  buildCatalog,
+  fetchAiGatewayModels,
+  skipInvalidModels,
+  toCatalogEntry,
+} from './ai-gateway-models.mjs';
 
 // Trimmed from a real /v1/models listing item.
 const GPT = {
@@ -232,5 +239,46 @@ describe('fetchAiGatewayModels', () => {
     await expect(
       fetchAiGatewayModels({ baseUrl: 'https://gw.example', token: 't', fetchImpl: down })
     ).rejects.toThrow(/network down/);
+  });
+});
+
+describe('skipInvalidModels', () => {
+  const committedCatalog = JSON.parse(fs.readFileSync('src/app/models.json/data.json', 'utf8'));
+  const [id, good] = Object.entries(committedCatalog.neon.models).find(
+    ([, m]) => m.cost?.input > 0 && !m.type
+  );
+  const committed = {
+    ...committedCatalog,
+    neon: { ...committedCatalog.neon, models: { [id]: good } },
+  };
+  const withModels = (models) => ({ ...committed, neon: { ...committed.neon, models } });
+  const broken = (m) => ({ ...m, reasoning: false, reasoning_options: [{ type: 'toggle' }] });
+
+  it('leaves a valid catalog alone', () => {
+    const { catalog, skipped } = skipInvalidModels(committed, committed);
+    expect(catalog).toEqual(committed);
+    expect(skipped).toEqual([]);
+  });
+
+  it('keeps the committed entry when the listing entry is invalid', () => {
+    const { catalog, skipped } = skipInvalidModels(withModels({ [id]: broken(good) }), committed);
+    expect(catalog.neon.models[id]).toBe(good);
+    expect(skipped).toMatchObject([{ id, kept: true }]);
+  });
+
+  it('drops an invalid new model and publishes a new $0 model as free', () => {
+    const fresh = (newId, over = {}) => ({ ...good, id: newId, ...over });
+    const { catalog, skipped } = skipInvalidModels(
+      withModels({
+        [id]: good,
+        'new-bad': broken(fresh('new-bad')),
+        'new-free': fresh('new-free', { cost: { input: 0, output: 0 } }),
+        'new-ok': fresh('new-ok'),
+      }),
+      committed
+    );
+    expect(Object.keys(catalog.neon.models)).toEqual([id, 'new-free', 'new-ok']);
+    expect(catalog.neon.models['new-free'].cost).toEqual({ input: 0, output: 0 });
+    expect(skipped.map((s) => [s.id, s.kept])).toEqual([['new-bad', false]]);
   });
 });

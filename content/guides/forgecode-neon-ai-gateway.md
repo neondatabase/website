@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T16:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [ForgeCode](https://forgecode.dev) is a terminal coding agent that you start with the `forge` command. Its source code is in the [ForgeCode repository](https://github.com/tailcallhq/forgecode).
@@ -68,7 +68,7 @@ When you start `forge`, the shell function in the steps below writes the token f
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir forgecode-neon && cd forgecode-neon
 neon link --project-name forgecode --region-id aws-us-east-2
@@ -84,7 +84,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name forgecode -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -95,7 +95,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name forgecode -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -112,7 +112,7 @@ New projects also have a `Default AI gateway credential`. A separate credential 
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -123,7 +123,7 @@ Branch            main (br-falling-pine-bol9l3y2)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -249,7 +249,7 @@ You can also enter each key at a prompt with `forge provider login`, once for ea
 
 Run `forge` in a project directory, or pass a prompt with `-p`. Use the function from the previous step:
 
-```bash
+```bash filename="Terminal"
 forge -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 
@@ -270,7 +270,7 @@ Run `:config-model` in a session to open the model picker. Forge lists the model
 
 To set the default from the shell, run `forge config set model`:
 
-```bash
+```bash filename="Terminal"
 forge config set model neon_claude claude-sonnet-5-5
 ```
 
@@ -294,7 +294,7 @@ According to the [ForgeCode README](https://github.com/tailcallhq/forgecode), `:
 
 Rotating replaces the token and keeps the same token ID. Find the `forgecode` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -304,7 +304,7 @@ The list also shows revoked credentials, so if more than one has the name `forge
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -313,7 +313,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -331,7 +331,7 @@ ERROR: POST https://br-falling-pine-bol9l3y2-api.ai.c-11.us-east-2.aws.neon.tech
 
 Exit that session and start a new one. Revoking the credential produces the same `401` error:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -363,7 +363,7 @@ Run it with `forge --agent claude-reviewer -p "<prompt>"`, or pick it with `:age
 
 Headless mode runs one prompt, prints the reply, and exits. Pass the prompt with `-p`:
 
-```bash
+```bash filename="Terminal"
 forge -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 

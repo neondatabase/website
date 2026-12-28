@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/security/security
   - /docs/security
   - /docs/introduction/security
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-22T19:02:14.129Z'
 ---
 
 Neon secures the infrastructure your data runs on. You decide who can reach your account, your projects, and your data. This page walks through the controls you have at each layer and links to the page that sets each one up.
@@ -110,6 +110,17 @@ Don't rely on that to catch a leak. GitHub doesn't scan private repositories or 
 - Use environment variables instead of hardcoding credentials.
 - Store credentials in a secret manager, such as AWS Secrets Manager or HashiCorp Vault.
 - If a credential is exposed, [rotate it](#rotate-after-a-leak-or-breach).
+
+## Least-privilege application roles
+
+Reserve roles with `neon_superuser` privileges (including the default database owner role and roles created in the Neon Console or API) for administrative tasks. For application workloads, provision a role scoped to the minimum privileges it needs:
+
+- Use the Neon CLI to create a read-only or read-write role for a single database and schema in one command: `neon roles create --name <role_name> --access read_only --database <db>` or `neon roles create --name <role_name> --access read_write --database <db>`.
+- For custom grants, create a role with SQL and rotate its initial password with `neon roles reset-password` so the final credential never appears in SQL query history.
+
+See [Manage roles](/docs/manage/roles) and [Manage database access](/docs/manage/database-access) for provisioning steps, SQL grant patterns, and default `public` schema privileges.
+
+Neon's system role `cloud_admin` owns the `postgres` and `template1` databases and built-in `pg_catalog` functions, so `neon_superuser` roles can't revoke `PUBLIC` privileges on those system objects. When you need a hard isolation boundary between databases, environments, or tenants, use separate Neon projects.
 
 ## Rotate credentials
 

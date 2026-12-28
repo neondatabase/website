@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T21:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-22T20:08:17.396Z'
 ---
 
 [Harbor](https://harborframework.com/) is a framework from the creators of Terminal-Bench for evaluating agents and language models. It runs each task in a Docker sandbox, starts an agent such as Claude Code or Codex inside it, and checks the result with the task's tests.
@@ -68,7 +68,7 @@ Harbor reads the token from its own environment. You pass it to the agent with `
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir harbor-neon && cd harbor-neon
 neon link --project-name harbor --region-id aws-us-east-2
@@ -84,7 +84,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name harbor -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -95,7 +95,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name harbor -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -112,7 +112,7 @@ New projects also have a `Default AI gateway credential`, but a separate credent
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -123,7 +123,7 @@ Branch            main (br-autumn-wind-bok9u3k0)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -140,13 +140,13 @@ Each agent uses a different path on that base URL. Claude Code uses `base_url` w
 
 Harbor reads the token from its own environment, so export it before you run `harbor`. On macOS, read it from the keychain:
 
-```bash
+```bash filename="Terminal"
 export NEON_AI_GATEWAY_TOKEN="$(security find-generic-password -a "$USER" -s neon-ai-gateway -w)"
 ```
 
 On Linux and WSL, read it from the token file:
 
-```bash
+```bash filename="Terminal"
 export NEON_AI_GATEWAY_TOKEN="$(cat ~/.neon-ai-gateway-token)"
 ```
 
@@ -223,7 +223,7 @@ echo "$ok" > /logs/verifier/reward.txt
 
 Run the task from the folder that contains `hb-primes`. The `--ae` values set the agent's environment, and `--n-tasks 1` limits the run to one task:
 
-```bash
+```bash filename="Terminal"
 harbor run \
   --path ./hb-primes \
   --agent claude-code \
@@ -246,7 +246,7 @@ nak_live_0a1b2c3d4e5f60718293a4b5c6d7e8f9  harbor  user            ai_gateway:in
 
 Codex uses the OpenAI Responses endpoint, so it uses `OPENAI_API_KEY` for the token and `OPENAI_BASE_URL` for the endpoint:
 
-```bash
+```bash filename="Terminal"
 harbor run \
   --path ./hb-primes \
   --agent codex \
@@ -260,7 +260,7 @@ harbor run \
 
 Harbor stores each run in a `jobs` folder in the directory where you ran it. Each job has a `result.json` file, and each trial has its own folder with the agent's log, the verifier's output, and the reward. Open the results in Harbor's viewer:
 
-```bash
+```bash filename="Terminal"
 harbor view jobs
 ```
 
@@ -283,7 +283,7 @@ The verifier is the part of the task that checks the agent's work, and some veri
 
 Create a second credential named `harbor-verifier` and save its token to `~/.neon-ai-gateway-verifier-token`. Use the file command from the Linux and WSL tab, with the name and file changed. Then export it and pass it with `--ve`:
 
-```bash
+```bash filename="Terminal"
 export NEON_VERIFIER_TOKEN="$(cat ~/.neon-ai-gateway-verifier-token)"
 harbor run \
   --path ./hb-primes \
@@ -302,7 +302,7 @@ According to Harbor's [environment variables docs](https://harborframework.com/d
 
 Rotating replaces the token and keeps the same token ID. Find the `harbor` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -312,7 +312,7 @@ The list also shows revoked credentials. If more than one is named `harbor`, run
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -321,7 +321,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -334,7 +334,7 @@ After a rotation, the old token stops working, so export the new token in each s
 
 To stop Harbor from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
