@@ -6,7 +6,7 @@ summary: >-
   AI Gateway. Required for codex model variants, which do not work with the
   chat completions endpoint.
 enableTableOfContents: true
-updatedOn: '2026-12-22T16:52:26.615Z'
+updatedOn: '2026-12-28T19:47:40.305Z'
 ---
 
 The OpenAI Responses endpoint exposes the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses) through Neon AI Gateway. Use it with the OpenAI SDK's `responses.create()` method by changing only the `baseURL`.
@@ -32,31 +32,34 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## Supported models
 
-This endpoint accepts OpenAI models only:
+This endpoint accepts the OpenAI, xAI, and Amazon models below:
 
-| Model ID        | Notes                  |
-| --------------- | ---------------------- |
-| `gpt-6-3-astra` |                        |
-| `gpt-6-2-astra` |                        |
-| `gpt-6-2-sol`   |                        |
-| `gpt-6-astra`   |                        |
-| `gpt-6-1-terra` |                        |
-| `gpt-6-1-sol`   |                        |
-| `gpt-6-sol`     |                        |
-| `gpt-6-luna`    |                        |
-| `gpt-5-6-sol`   |                        |
-| `gpt-5-6-terra` |                        |
-| `gpt-5-6-luna`  |                        |
-| `gpt-5-5`       |                        |
-| `gpt-5-5-pro`   | Requires this endpoint |
-| `gpt-5-4`       |                        |
-| `gpt-5-4-mini`  |                        |
-| `gpt-5-4-nano`  |                        |
-| `gpt-5-3-codex` | Requires this endpoint |
-| `gpt-5-2`       |                        |
-| `gpt-5-1`       |                        |
+| Model ID          | Notes                  |
+| ----------------- | ---------------------- |
+| `gpt-6-3-astra`   |                        |
+| `gpt-6-2-astra`   |                        |
+| `gpt-6-2-sol`     |                        |
+| `gpt-6-astra`     |                        |
+| `gpt-6-1-terra`   |                        |
+| `gpt-6-1-sol`     |                        |
+| `gpt-6-sol`       |                        |
+| `gpt-6-luna`      |                        |
+| `gpt-5-6-sol`     |                        |
+| `gpt-5-6-terra`   |                        |
+| `gpt-5-6-luna`    |                        |
+| `gpt-5-5`         |                        |
+| `gpt-5-5-pro`     | Requires this endpoint |
+| `gpt-5-4`         |                        |
+| `gpt-5-4-mini`    |                        |
+| `gpt-5-4-nano`    |                        |
+| `gpt-5-3-codex`   | Requires this endpoint |
+| `gpt-5-2`         |                        |
+| `gpt-5-1`         |                        |
+| `grok-4-7`        |                        |
+| `grok-4-6`        |                        |
+| `amazon-ergo-1-0` |                        |
 
-Sending a non-OpenAI model ID returns `400 model "<model-id>" is not available on the openai_responses endpoint`.
+Sending any other model ID returns `400 model "<model-id>" is not available on the openai_responses endpoint`.
 
 ## Basic request
 
