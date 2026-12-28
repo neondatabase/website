@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 The [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) is Anthropic's library for building agents in Python and TypeScript. Your program calls `query()` with a prompt, and the SDK runs the same agent loop as Claude Code, with its built-in file and shell tools, permissions, sessions, subagents, and hooks.
@@ -14,7 +14,7 @@ The SDK starts the Claude Code CLI as a subprocess, and that CLI sends each mode
 
 The SDK speaks only the Anthropic Messages API, so this guide covers Claude models. The SDK authenticates with one Neon credential. The gateway bills its usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to save the credential and the gateway URL in a `.env` file and load them in your program. You'll also run the primes task, add a custom tool, and use permissions, streaming, sessions, subagents, hooks, settings files, and a Neon Postgres session store.
+This guide shows how to save the credential and the gateway URL in a `.env` file and load them in your program. You'll also run the primes task, add a custom tool, and use permissions, streaming, sessions, subagents, hooks, settings files, and a Lakebase Postgres session store.
 
 ## Demo
 
@@ -269,7 +269,7 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name              Principal Type  Scopes             Created At
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  claude-agent-sdk  user            ai_gateway:invoke  2026-12-28T10:02:41Z
+nak_live_...                               claude-agent-sdk  user            ai_gateway:invoke  2026-12-28T10:02:41Z
 ```
 
 ## Choose a model
@@ -860,7 +860,7 @@ await ask('settings disabled', []);
 
 Leave the option out to load all three sources, which is the default. That default also loads a project's `.claude/settings.json` hooks, so a hook in a cloned repository runs too. Pass an empty list when you run code from a folder you don't trust. Set it to an empty list to ignore all settings files, including `~/.claude/settings.json` on your machine. Keep the gateway variables in the `env` option, so the example reads them from one place.
 
-## Store sessions in Neon Postgres
+## Store sessions in Postgres on Neon
 
 By default, the SDK keeps each session's transcript on local disk. A session store adapter copies each transcript entry to your own storage while the session runs. When a session resumes on a machine without the local file, the SDK loads the transcript from that storage. The adapter below keeps the entries in a Postgres table on the same Neon project. Add the connection string to `.env`:
 
@@ -1009,7 +1009,7 @@ export async function createPgSessionStore() {
 
 </CodeTabs>
 
-The store creates its table the first time it connects. Each entry keeps its `uuid` in a column with a unique index, so a retried write doesn't store the same entry twice. The session example below runs the first turn with one config directory and resumes it with a second, empty one. The second run has no local transcript, so it reads the session from Neon Postgres:
+The store creates its table the first time it connects. Each entry keeps its `uuid` in a column with a unique index, so a retried write doesn't store the same entry twice. The session example below runs the first turn with one config directory and resumes it with a second, empty one. The second run has no local transcript, so it reads the session from the database:
 
 <CodeTabs labels={["Python", "TypeScript"]}>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T13:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Instructor](https://python.useinstructor.com) is a Python library for getting structured data out of a model. You describe the result as a Pydantic class, and Instructor asks the model to fill it. It checks the reply against the class and asks again when the check fails. Its clients wrap the OpenAI, Anthropic, and Google GenAI SDKs. Each SDK takes a base URL, so each client sends its requests to the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
@@ -14,13 +14,13 @@ The OpenAI client uses [Chat Completions](/docs/ai-gateway/chat-completions) at 
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect Instructor to each endpoint and how to check the connection with a structured reply. You'll also stream partial objects, retry a reply that fails validation, send an image, run parallel tool calls, and store the extracted objects in Neon Postgres.
+This guide shows how to connect Instructor to each endpoint and how to check the connection with a structured reply. You'll also stream partial objects, retry a reply that fails validation, send an image, run parallel tool calls, and store the extracted objects in Lakebase Postgres.
 
 ## Demo
 
 These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
-<Tabs labels={["Structured reply", "Streaming", "Validation retry", "Neon Postgres"]}>
+<Tabs labels={["Structured reply", "Streaming", "Validation retry", "Postgres"]}>
 
 <TabItem>
 
@@ -48,7 +48,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 <TabItem>
 
-**Neon Postgres** shows the tickets that Instructor extracted from two emails, read back from a `tickets` table in Neon.
+**Postgres** shows the tickets that Instructor extracted from two emails, read back from a `tickets` table in Neon.
 
 ![Terminal running store_tickets.py and query_tickets.py with rows from the tickets table](/docs/guides/instructor-neon-ai-gateway-neon.png)
 
@@ -60,7 +60,7 @@ These tabs show Instructor 1.18.0 running through the gateway on Linux.
 
 Your Python script creates a client, and the client holds the gateway base URL and the token from the environment. When the script calls `create`, Instructor adds the Pydantic schema to the request. It sends the schema as a tool definition or as a JSON schema, and the SDK posts the request to the endpoint for that client. The model replies with the fields, Instructor parses them into your class, and the script gets a Python object back. If the reply fails validation, Instructor sends the error in the next request.
 
-<InlineSvg src="/docs/guides/instructor-neon-ai-gateway-flow.svg" title="A Python script reads the gateway base URL and token from a .env file. Instructor sends each request with its Pydantic schema to the endpoint that matches the client, and the gateway returns the model's reply. Instructor parses the reply into a Pydantic object, and the script stores the object in a Neon Postgres table." />
+<InlineSvg src="/docs/guides/instructor-neon-ai-gateway-flow.svg" title="A Python script reads the gateway base URL and token from a .env file. Instructor sends each request with its Pydantic schema to the endpoint that matches the client, and the gateway returns the model's reply. Instructor parses the reply into a Pydantic object, and the script stores the object in a Lakebase Postgres table." />
 
 ## Prerequisites
 
@@ -334,8 +334,8 @@ To see the credential on the Neon side, run `neon credentials list`. Each creden
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_1a2b3c4d5e6f708192a3b4c5d6e7f809  instructor                         user            ai_gateway:invoke            2026-12-29T13:00:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               instructor                         user            ai_gateway:invoke            2026-12-29T13:00:01Z
 ```
 
 ## Choose a model
@@ -600,7 +600,7 @@ uv run --env-file .env python parallel.py
 
 Each output line starts with the class name of one call, such as `Weather`, and shows the fields the model filled in.
 
-## Store extracted objects in Neon Postgres
+## Store extracted objects in Postgres on Neon
 
 The objects Instructor returns are plain Pydantic objects, so the script can write them to any database. This example extracts one ticket for each email with `create_iterable` and `kimi-k3`, then inserts each ticket into a `tickets` table in your Neon project. The script creates the table the first time it runs. Use the connection string that `neon env pull` writes to `.env`:
 

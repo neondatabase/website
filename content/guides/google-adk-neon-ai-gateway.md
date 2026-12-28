@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T11:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) is an open-source Python framework for building agents, giving them tools, and combining them into multi-agent systems. Each ADK model class sends requests to the endpoint you give it, so your code decides where the requests go.
@@ -14,7 +14,7 @@ updatedOn: '2026-12-28T09:35:17.619Z'
 
 One Neon credential covers all four endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to set up an ADK project, point each model class at its gateway endpoint, and test the agents in the ADK web UI. You'll also stream replies, pass work to sub-agents, connect MCP tools, and keep sessions in Neon Postgres.
+This guide shows how to set up an ADK project, point each model class at its gateway endpoint, and test the agents in the ADK web UI. You'll also stream replies, pass work to sub-agents, connect MCP tools, and keep sessions in Lakebase Postgres.
 
 ## Demo
 
@@ -117,7 +117,7 @@ uv init --bare --python 3.13
 uv add "google-adk[extensions,mcp,db]" asyncpg python-dotenv mcp-server-time
 ```
 
-The `extensions` extra brings in LiteLLM and the Anthropic SDK, `mcp` brings the MCP client that the [MCP tools](#give-an-agent-mcp-tools) section uses, and `db` brings SQLAlchemy for [session storage](#store-sessions-in-neon-postgres). The `asyncpg` package is the Postgres driver that session storage needs, `python-dotenv` loads `.env` in scripts, and `mcp-server-time` is the example MCP server.
+The `extensions` extra brings in LiteLLM and the Anthropic SDK, `mcp` brings the MCP client that the [MCP tools](#give-an-agent-mcp-tools) section uses, and `db` brings SQLAlchemy for [session storage](#store-sessions-in-postgres-on-neon). The `asyncpg` package is the Postgres driver that session storage needs, `python-dotenv` loads `.env` in scripts, and `mcp-server-time` is the example MCP server.
 
 ## Connect Google ADK to the gateway
 
@@ -282,9 +282,9 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a  Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
-nak_live_2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b  google-adk                         user            ai_gateway:invoke            2026-12-28T04:17:29Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
+nak_live_...                               google-adk                         user            ai_gateway:invoke            2026-12-28T04:17:29Z
 ```
 
 ## Choose a model
@@ -398,9 +398,9 @@ The first 10 primes are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.
 
 You need the `load_dotenv()` call here. `adk run` and `adk web` load `.env` for you, but a plain Python script does not, so the script has to load it before it imports an agent. Without that call, the `os.environ` lookups in the agent module raise a `KeyError`.
 
-## Store sessions in Neon Postgres
+## Store sessions in Postgres on Neon
 
-ADK keeps sessions in memory unless you give the runner a session service. `DatabaseSessionService` writes sessions and events to a SQL database through SQLAlchemy. Neon Postgres works with it, so the session history can stay on the same project as your data. Add the connection string to `.env` with the Neon CLI:
+ADK keeps sessions in memory unless you give the runner a session service. `DatabaseSessionService` writes sessions and events to a SQL database through SQLAlchemy. Postgres works with it, so the session history can stay on the same project as your data. Add the connection string to `.env` with the Neon CLI:
 
 ```bash filename="Terminal"
 neon env pull --env DATABASE_URL --file .env
@@ -693,7 +693,7 @@ No, not through the gateway. The gateway serves hosted models, and it doesn't ru
 </FaqItem>
 
 <FaqItem question="Does the ADK web UI need a Google account?">
-No. `adk web` runs a local server, and it doesn't sign in to any account. According to the ADK docs, it stores sessions in a SQLite file for each agent by default. The script in [Store sessions in Neon Postgres](#store-sessions-in-neon-postgres) keeps them in your project instead.
+No. `adk web` runs a local server, and it doesn't sign in to any account. According to the ADK docs, it stores sessions in a SQLite file for each agent by default. The script in [Store sessions in Postgres on Neon](#store-sessions-in-postgres-on-neon) keeps them in your project instead.
 </FaqItem>
 
 <FaqItem question="Should each agent use its own credential?">

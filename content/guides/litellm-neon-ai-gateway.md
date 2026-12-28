@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T01:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [LiteLLM](https://www.litellm.ai/) is a Python library that gives many model providers one function signature. You call `litellm.completion()` with a model name such as `anthropic/claude-sonnet-5-5`, and LiteLLM turns the call into the request that the provider's API expects. The LiteLLM Proxy runs the same library as a server, so your apps can send requests to one OpenAI-compatible address.
@@ -14,7 +14,7 @@ LiteLLM has no Neon provider, so each model name points at a [Neon AI Gateway](/
 
 One Neon credential covers all of them. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to call the gateway from Python with `litellm.completion()`, stream replies, get structured output, create embeddings, and cache Claude prompts. You'll also run the LiteLLM Proxy in Docker, store its virtual keys and spend in Neon Postgres, and call it with the OpenAI SDK.
+This guide shows how to call the gateway from Python with `litellm.completion()`, stream replies, get structured output, create embeddings, and cache Claude prompts. You'll also run the LiteLLM Proxy in Docker, store its virtual keys and spend in Lakebase Postgres, and call it with the OpenAI SDK.
 
 ## Demo
 
@@ -212,9 +212,9 @@ To view the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a  Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  litellm                            user            ai_gateway:invoke            2026-12-19T06:37:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
+nak_live_...                               litellm                            user            ai_gateway:invoke            2026-12-19T06:37:01Z
 ```
 
 The `litellm` row is the credential stored in the `.env` file. Its token ID starts with `nak_live_`, and the token doesn't appear in this list.
@@ -232,7 +232,7 @@ These model families work with tool calls through the gateway. Copy each model I
 
 The SDK calls Gemini through the native `gemini/` provider on the Gemini endpoint, and the proxy config in [Run the LiteLLM Proxy in Docker](#run-the-litellm-proxy-in-docker) routes Gemini through Chat Completions instead. Both routes work with the gateway.
 
-To add a model, copy its ID from the catalog and pass it to `primes_agent.py` or `route()`. Check its context window and output limits in [`models.json`](https://neon.com/models.json). LiteLLM doesn't have prices for some Neon model IDs, such as `gpt-5-5`, so `litellm.completion_cost()` returns `0.0` for them. Your AI Gateway balance tracks the actual charges.
+To add a model, copy its ID from the catalog and pass it to `primes_agent.py` or `route()`. Check its context window and output limits in [`models.json`](https://neon.com/models.json). LiteLLM doesn't have prices for some Neon model IDs, such as `openai/gpt-5-5`, so `litellm.completion_cost()` returns `0.0` for them. Your AI Gateway balance tracks the actual charges.
 
 ## Rotate and revoke the credential
 
@@ -364,7 +364,7 @@ response = litellm.embedding(
 print(len(response.data), "vectors of", len(response.data[0]["embedding"]), "dimensions")
 ```
 
-The output reports two vectors of 1024 dimensions. To search them, store the vectors in a vector index, such as the [pgvector](/docs/extensions/pgvector) extension in Neon Postgres.
+The output reports two vectors of 1024 dimensions. To search them, store the vectors in a vector index, such as the [pgvector](/docs/extensions/pgvector) extension in Postgres.
 
 ## Cache Claude prompts
 
@@ -456,7 +456,7 @@ for model in ["gpt-5-5", "claude-sonnet-5-5", "gemini-3-8-flash", "kimi-k3"]:
 
 Install the SDK with `python -m pip install openai` and run the client in a second terminal where you exported `LITELLM_MASTER_KEY`. The client uses the model names from `model_list`, not the gateway's model IDs.
 
-## Create virtual keys in Neon Postgres
+## Create virtual keys in Postgres on Neon
 
 A database adds virtual keys, which are keys with their own model list and budget. Point the proxy at a Postgres database with `DATABASE_URL` and add the admin UI login. The proxy creates its tables when it starts.
 

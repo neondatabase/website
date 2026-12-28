@@ -8,7 +8,7 @@ summary: >-
   AI Gateway balance. Learn which gateway endpoint an agent needs and how to
   connect it.
 enableTableOfContents: true
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 Coding agents usually need a provider API key or a subscription. [Claude Code](/guides/claude-code-neon-ai-gateway) expects an Anthropic API key or a Claude plan, and the [Codex CLI](/guides/codex-neon-ai-gateway) expects an OpenAI API key or a ChatGPT plan. [Neon AI Gateway](/docs/ai-gateway/overview) can be their model provider instead. Each agent sends its model requests to your branch's gateway endpoint with a Neon credential, and the gateway routes them to Claude, GPT, Gemini, and open-weight models like Kimi and GLM.
@@ -204,7 +204,7 @@ Build your own agents with a framework that sends its model requests to the gate
 
 <DetailIconCards>
 
-<a href="/guides/claude-agent-sdk-neon-ai-gateway" description="Anthropic's Python and TypeScript SDK for agents built on the Claude Code harness, with sessions in Neon Postgres." icon="claude">Claude Agent SDK</a>
+<a href="/guides/claude-agent-sdk-neon-ai-gateway" description="Anthropic's Python and TypeScript SDK for agents built on the Claude Code harness, with sessions in Lakebase Postgres." icon="claude">Claude Agent SDK</a>
 
 <a href="/guides/crewai-neon-ai-gateway" description="Python framework for crews of agents, with Claude, GPT, and other models plus knowledge embeddings." icon="crewai">CrewAI</a>
 
@@ -212,31 +212,31 @@ Build your own agents with a framework that sends its model requests to the gate
 
 <a href="/guides/eve-neon-ai-gateway" description="Filesystem-first TypeScript framework for durable agents, using the Neon AI SDK provider, with approvals, subagents, skills, and evals." icon="eve">eve</a>
 
-<a href="/guides/flue-neon-ai-gateway" description="TypeScript agent framework built on Pi, with sandboxes, MCP tools, subagents, and conversations stored in Neon Postgres." icon="flue">Flue</a>
+<a href="/guides/flue-neon-ai-gateway" description="TypeScript agent framework built on Pi, with sandboxes, MCP tools, subagents, and conversations stored in Lakebase Postgres." icon="flue">Flue</a>
 
 <a href="/guides/genkit-neon-ai-gateway" description="Google's open source TypeScript framework, with flows, Dotprompt files, the Developer UI, and a pgvector retriever on Neon." icon="genkit">Genkit</a>
 
-<a href="/guides/google-adk-neon-ai-gateway" description="Google's Python agent framework, with Gemini, Claude, GPT, and other models, and sessions in Neon Postgres." icon="google-adk">Google ADK</a>
+<a href="/guides/google-adk-neon-ai-gateway" description="Google's Python agent framework, with Gemini, Claude, GPT, and other models, and sessions in Lakebase Postgres." icon="google-adk">Google ADK</a>
 
 <a href="/guides/haystack-neon-ai-gateway" description="deepset's Python framework for agents and pipelines, with gateway generators, embedders, and a pgvector store on Neon." icon="haystack">Haystack</a>
 
-<a href="/guides/instructor-neon-ai-gateway" description="Python library for structured outputs from Pydantic models, with validation retries, streaming partials, and rows in Neon Postgres." icon="instructor">Instructor</a>
+<a href="/guides/instructor-neon-ai-gateway" description="Python library for structured outputs from Pydantic models, with validation retries, streaming partials, and rows in Lakebase Postgres." icon="instructor">Instructor</a>
 
-<a href="/guides/langchain-neon-ai-gateway" description="Python and TypeScript framework for agents, with checkpoints and pgvector embeddings in Neon Postgres." icon="langchain">LangChain</a>
+<a href="/guides/langchain-neon-ai-gateway" description="Python and TypeScript framework for agents, with checkpoints and pgvector embeddings in Lakebase Postgres." icon="langchain">LangChain</a>
 
 <a href="/guides/langfuse-neon-ai-gateway" description="Open source LLM tracing for Python and TypeScript agents, self-hosted with its Postgres database on Neon." icon="langfuse">Langfuse</a>
 
-<a href="/guides/litellm-neon-ai-gateway" description="Python SDK and proxy that call every gateway endpoint, with proxy virtual keys stored in Neon Postgres." icon="litellm">LiteLLM</a>
+<a href="/guides/litellm-neon-ai-gateway" description="Python SDK and proxy that call every gateway endpoint, with proxy virtual keys stored in Lakebase Postgres." icon="litellm">LiteLLM</a>
 
 <a href="/guides/llamaindex-neon-ai-gateway" description="Python framework for agents and RAG, with gateway models and embeddings stored in Neon pgvector." icon="llamaindex">LlamaIndex</a>
 
 <a href="/guides/microsoft-agent-framework-neon-ai-gateway" description="Microsoft's Python agent framework, with clients for every gateway endpoint, workflows, MCP tools, DevUI, and RAG on Neon pgvector." icon="microsoft-agent-framework">Microsoft Agent Framework</a>
 
-<a href="/guides/openai-agents-sdk-neon-ai-gateway" description="OpenAI's Python and TypeScript SDK for agents with tools, handoffs, and guardrails, with sessions in Neon Postgres." icon="openai">OpenAI Agents SDK</a>
+<a href="/guides/openai-agents-sdk-neon-ai-gateway" description="OpenAI's Python and TypeScript SDK for agents with tools, handoffs, and guardrails, with sessions in Lakebase Postgres." icon="openai">OpenAI Agents SDK</a>
 
-<a href="/guides/promptfoo-neon-ai-gateway" description="Open source eval CLI that compares gateway models side by side, with model-graded and embedding assertions." icon="promptfoo">promptfoo</a>
+<a href="/guides/promptfoo-neon-ai-gateway" description="Open source eval CLI that compares gateway models side by side, with model-graded and embedding assertions." icon="promptfoo">Promptfoo</a>
 
-<a href="/guides/pydantic-ai-neon-ai-gateway" description="Python agent framework with typed outputs and dependencies, gateway embeddings, and message history in Neon Postgres." icon="pydantic-ai">Pydantic AI</a>
+<a href="/guides/pydantic-ai-neon-ai-gateway" description="Python agent framework with typed outputs and dependencies, gateway embeddings, and message history in Lakebase Postgres." icon="pydantic-ai">Pydantic AI</a>
 
 <a href="/guides/smolagents-neon-ai-gateway" description="Hugging Face's Python agent library, with code-writing agents, tool-calling agents, and a Gradio UI." icon="huggingface">smolagents</a>
 

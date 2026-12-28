@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T09:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Pydantic AI](https://pydantic.dev/docs/ai/overview/) is a Python agent framework from the team behind Pydantic. You write a model object, attach Python functions as tools, and call `agent.run()` from your own code.
@@ -14,7 +14,7 @@ Each model class talks to one API, and each one takes a base URL. `OpenAIChatMod
 
 One Neon credential covers all four endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to read the gateway URL and token from a `.env` file, connect each endpoint, and check the connection with a tool. You'll also stream replies, get structured output, call MCP tools, delegate work to a second agent, create embeddings, and store message history in Neon Postgres.
+This guide shows how to read the gateway URL and token from a `.env` file, connect each endpoint, and check the connection with a tool. You'll also stream replies, get structured output, call MCP tools, delegate work to a second agent, create embeddings, and store message history in Lakebase Postgres.
 
 ## Demo
 
@@ -295,8 +295,8 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  pydantic-ai                        user            ai_gateway:invoke            2026-12-28T09:00:00Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               pydantic-ai                        user            ai_gateway:invoke            2026-12-28T09:00:00Z
 ```
 
 ## Choose a model
@@ -518,7 +518,7 @@ Start the client with `uv run --env-file .env mcp_client.py`. For a remote serve
 
 ## Delegate work to a second agent
 
-A tool can run another agent. This example has a planner on GPT 5.5 that calls a `write_section` tool for each topic, and the tool runs a writer on Claude Haiku 5.5. The writer receives `usage=ctx.usage`, which adds its requests to the planner's usage totals, so `result.usage()` covers both agents. The [multi-agent guide](https://pydantic.dev/docs/ai/guides/multi-agent-applications/) describes this pattern.
+A tool can run another agent. This example has a planner on GPT 5.5 that calls a `write_section` tool for each topic, and the tool runs a writer on Claude Haiku 5.5. The writer receives `usage=ctx.usage`, which adds its requests to the planner's usage totals, so `result.usage` covers both agents. The [multi-agent guide](https://pydantic.dev/docs/ai/guides/multi-agent-applications/) describes this pattern.
 
 ```python filename="delegate.py"
 import os
@@ -602,7 +602,7 @@ asyncio.run(main())
 
 Start `embeddings.py` with `uv run --env-file .env embeddings.py`. The output shows the number of vectors and the length of each one. The catalog lists two more embedding models, `gte-large-en` and `bge-large-en`. To use one of them, change the model ID.
 
-## Store message history in Neon Postgres
+## Store message history in Postgres on Neon
 
 Pydantic AI keeps a conversation in the message objects that `result.all_messages()` returns. This example saves those messages as JSON in a `chat_messages` table and loads them back on the next run for the same session. `ModelMessagesTypeAdapter` turns the stored JSON back into message objects. The table sits in the same Neon project as the gateway, so the `DATABASE_URL` variable goes into the same `.env` file.
 

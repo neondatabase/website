@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T00:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [LangChain](https://www.langchain.com/langchain) is a framework for building apps and agents with language models, in Python and TypeScript. It gives you model classes, tools, and an agent loop that runs on [LangGraph](https://www.langchain.com/langgraph). Each model class sends its requests to a base URL that you set.
@@ -14,7 +14,7 @@ updatedOn: '2026-12-28T09:35:17.619Z'
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect LangChain to each endpoint and check an agent that calls a tool. You'll also stream replies, get structured output, call MCP tools, store embeddings in Neon Postgres, and save agent memory in Neon Postgres.
+This guide shows how to connect LangChain to each endpoint and check an agent that calls a tool. You'll also stream replies, get structured output, call MCP tools, store embeddings in Lakebase Postgres, and save agent memory in Postgres.
 
 ## Demo
 
@@ -417,7 +417,7 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name       Principal Type  Scopes             Created At
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  langchain  user            ai_gateway:invoke  2026-12-09T19:02:11Z
+nak_live_...                               langchain  user            ai_gateway:invoke  2026-12-09T19:02:11Z
 ```
 
 ## Choose a model
@@ -852,9 +852,9 @@ await client.close();
 
 </CodeTabs>
 
-## Store embeddings in Neon Postgres
+## Store embeddings in Postgres on Neon
 
-Embeddings turn text into vectors, and a vector store keeps them in a table that you can search by meaning. `OpenAIEmbeddings` sends the text to `<base>/v1/embeddings` with the `qwen3-embedding-0-6b` model, which returns 1024-dimensional vectors. The vector store writes them to Neon Postgres through `pgvector`.
+Embeddings turn text into vectors, and a vector store keeps them in a table that you can search by meaning. `OpenAIEmbeddings` sends the text to `<base>/v1/embeddings` with the `qwen3-embedding-0-6b` model, which returns 1024-dimensional vectors. The vector store writes them to Postgres through `pgvector`.
 
 Add the connection string to `.env`, then install the Postgres packages. Python uses `langchain-postgres`, and TypeScript uses the `pgvector` store in `@langchain/community`:
 
@@ -950,9 +950,9 @@ await store.end();
 
 The Python example writes to a table named `docs`, and the TypeScript example writes to `docs_ts`, so running both leaves two separate tables.
 
-## Save agent memory in Neon Postgres
+## Save agent memory in Postgres on Neon
 
-A LangGraph checkpointer saves the state of each conversation thread in Neon Postgres. Pass the same `thread_id` to later calls, and the agent reads the earlier messages from the database. The `setup` call creates the checkpoint tables the first time it runs.
+A LangGraph checkpointer saves the state of each conversation thread in Postgres. Pass the same `thread_id` to later calls, and the agent reads the earlier messages from the database. The `setup` call creates the checkpoint tables the first time it runs.
 
 Install the checkpointer package in your project, using `langgraph-checkpoint-postgres` for Python and `@langchain/langgraph-checkpoint-postgres` for TypeScript:
 
@@ -1029,7 +1029,7 @@ await checkpointer.end();
 
 </CodeTabs>
 
-The [LangGraph with Neon](/guides/langgraph-neon) guide builds a full agent on Neon Postgres and goes further into the graph structure.
+The [LangGraph with Neon](/guides/langgraph-neon) guide builds a full agent on Postgres and goes further into the graph structure.
 
 ## Run LangChain in scripts and CI
 
@@ -1066,7 +1066,7 @@ This happens with a GPT model on the Chat Completions base URL when the request 
 <details>
 <summary>ERESOLVE unable to resolve dependency tree</summary>
 
-npm stops on this error when you install `@langchain/community` without the `--legacy-peer-deps` flag. Install it with `npm install --legacy-peer-deps @langchain/community pg`, as shown in [Store embeddings in Neon Postgres](#store-embeddings-in-neon-postgres).
+npm stops on this error when you install `@langchain/community` without the `--legacy-peer-deps` flag. Install it with `npm install --legacy-peer-deps @langchain/community pg`, as shown in [Store embeddings in Postgres on Neon](#store-embeddings-in-postgres-on-neon).
 
 </details>
 

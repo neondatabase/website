@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T17:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Claude Desktop](https://claude.com/download) is Anthropic's desktop app. It has a Chat tab for conversations and a Code tab that runs Claude Code sessions. Its Third-Party Inference setting sends those sessions to a gateway instead of Anthropic's own service, and [Neon AI Gateway](/docs/ai-gateway/overview) can be that gateway.
@@ -219,7 +219,7 @@ Claude Desktop writes the file, runs it, and prints the first 10 primes, as in t
 
 ```text
 Token ID                                   Name            Principal Type  Scopes             Created At
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  claude-desktop  user            ai_gateway:invoke  2026-12-28T17:02:11Z
+nak_live_...                               claude-desktop  user            ai_gateway:invoke  2026-12-28T17:02:11Z
 ```
 
 ## Choose a model

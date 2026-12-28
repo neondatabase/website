@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T04:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 The [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) is a library for Python and TypeScript where you define agents with instructions, tools, handoffs, and guardrails, and your program runs them. The Python package is `openai-agents`, and the TypeScript package is `@openai/agents`.
@@ -14,7 +14,7 @@ The SDK sends GPT models to OpenAI's Responses API by default. Its model classes
 
 One Neon credential works for the model families in this guide on both endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to point the SDK at the gateway in Python and TypeScript, and how to turn off the SDK's tracing upload. You'll also run tools, streaming, structured output, handoffs, guardrails, and MCP servers through the gateway. You'll finish by storing agent sessions in a Neon Postgres database.
+This guide shows how to point the SDK at the gateway in Python and TypeScript, and how to turn off the SDK's tracing upload. You'll also run tools, streaming, structured output, handoffs, guardrails, and MCP servers through the gateway. You'll finish by storing agent sessions in a Lakebase Postgres database.
 
 ## Demo
 
@@ -42,7 +42,7 @@ The tabs below show the OpenAI Agents SDK 0.29.0 for Python and 0.25.0 for TypeS
 
 **Sessions in Neon** shows the session example recalling a value from an earlier run. The lines below it count the rows that the SDK wrote to the session tables in your Neon project.
 
-![Python session example recalling a value stored in Neon Postgres through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway-sessions.png)
+![Python session example recalling a value stored in Lakebase Postgres through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway-sessions.png)
 
 </TabItem>
 
@@ -308,9 +308,9 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a  Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  openai-agents-sdk                  user            ai_gateway:invoke            2026-12-19T06:37:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
+nak_live_...                               openai-agents-sdk                  user            ai_gateway:invoke            2026-12-19T06:37:01Z
 ```
 
 ## Choose a model
@@ -796,7 +796,7 @@ try {
 
 To try the MCP example, run `uv run python mcp_agent.py` or `node --env-file=.env mcp-agent.ts` from the project folder.
 
-## Store sessions in Neon Postgres
+## Store sessions in Postgres on Neon
 
 A session keeps the conversation history, so the next run remembers the earlier turns. The Python SDK has a SQLAlchemy session that stores history in any database that SQLAlchemy supports. This section stores it in your Neon project and covers the Python SDK only.
 
@@ -1073,8 +1073,8 @@ Yes, if you have an OpenAI API key for the trace upload. Use that key for the up
 Use GPT, Gemini, Kimi, GLM, Qwen, Grok, Llama, or gpt-oss models for structured output. Claude models return an error for it.
 </FaqItem>
 
-<FaqItem question="Can I store sessions in a database other than Neon Postgres?">
-Yes. The Python SDK's SQLAlchemy session takes a SQLAlchemy URL, so the driver in the URL must be async. This guide covers Neon Postgres only.
+<FaqItem question="Can I store sessions in a database other than Lakebase Postgres?">
+Yes. The Python SDK's SQLAlchemy session takes a SQLAlchemy URL, so the driver in the URL must be async. This guide covers Lakebase Postgres only.
 </FaqItem>
 
 </Faq>

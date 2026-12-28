@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T07:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [DSPy](https://dspy.ai) is a Python framework for language model programs. You describe a step with a signature, such as `question -> answer`, and DSPy builds the prompt, sends it to a model, and parses the reply. Its `dspy.LM` class takes a model name and an `api_base`, so you can point it at a gateway. `dspy.Embedder` takes the same two settings for embeddings.
@@ -241,9 +241,9 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a  Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  dspy                               user            ai_gateway:invoke            2026-12-19T06:37:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               Default object storage credential  user            storage:read, storage:write  2026-12-19T06:36:10Z
+nak_live_...                               dspy                               user            ai_gateway:invoke            2026-12-19T06:37:01Z
 ```
 
 ## Choose a model
@@ -610,7 +610,7 @@ No. DSPy 3.5 has a native engine that handles the `openai/` and `anthropic/` pre
 </FaqItem>
 
 <FaqItem question="Does DSPy have a Postgres store or a way to pass work between agents?">
-DSPy's documentation doesn't describe a Postgres store, memory backed by a database, or a way to pass a conversation from one agent to another. To use Neon Postgres with DSPy, call it from your own code, as the [Python guide](/docs/guides/python) shows. To combine agents, call one module from another in Python.
+DSPy's documentation doesn't describe a Postgres store, memory backed by a database, or a way to pass a conversation from one agent to another. To use Postgres on Neon with DSPy, call it from your own code, as the [Python guide](/docs/guides/python) shows. To combine agents, call one module from another in Python.
 </FaqItem>
 
 <FaqItem question="Can I use a model that the table doesn't list?">

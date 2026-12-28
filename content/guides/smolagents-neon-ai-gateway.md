@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T10:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [smolagents](https://github.com/huggingface/smolagents) is a Python library from Hugging Face for building agents. An agent gets a model and some tools, and it either writes Python code that calls the tools (`CodeAgent`) or asks for tool calls in JSON (`ToolCallingAgent`). Two of its model classes take a base URL, so you can point them at [Neon AI Gateway](/docs/ai-gateway/overview). The `OpenAIModel` class sends requests to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions), and the `LiteLLMModel` class sends Claude requests to the gateway's [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages).
@@ -290,7 +290,7 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name        Principal Type  Scopes             Created At
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  smolagents  user            ai_gateway:invoke  2026-12-28T10:05:12Z
+nak_live_...                               smolagents  user            ai_gateway:invoke  2026-12-28T10:05:12Z
 ```
 
 ## Choose a model
@@ -649,7 +649,7 @@ GRADIO_ANALYTICS_ENABLED=False uv run python gradio_app.py
 
 Open `http://127.0.0.1:7860` in your browser and send the primes task. The Gradio tab shows the code the agent wrote and the output of each step, as shown in the [Gradio UI](#demo) tab.
 
-The `launch` method of `GradioUI` defaults to `share=True`, which creates a public link through Gradio, so this command passes `share=False`. `GRADIO_ANALYTICS_ENABLED=False` turns off Gradio's usage analytics, which are on by default.
+The command passes `share=False`, so Gradio doesn't create a public link. `GRADIO_ANALYTICS_ENABLED=False` turns off Gradio's usage analytics, which are on by default.
 
 ## Check which calls leave the gateway
 
@@ -715,7 +715,7 @@ The gateway doesn't accept the token that smolagents sent. The same error comes 
 No. The examples read one Neon credential from `.env` and send each model request to the gateway. The gateway bills the usage to your AI Gateway prepaid balance. The examples don't use the Hugging Face Hub, so they don't need a Hugging Face token either.
 </FaqItem>
 
-<FaqItem question="Does smolagents keep agent memory in Neon Postgres?">
+<FaqItem question="Does smolagents keep agent memory in Lakebase Postgres?">
 No. smolagents keeps a run's steps in memory inside the Python process. That memory is gone when the process exits. smolagents has no Postgres integration, so this guide doesn't store memory in Neon.
 </FaqItem>
 

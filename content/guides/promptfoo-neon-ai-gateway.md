@@ -1,14 +1,14 @@
 ---
-title: Use promptfoo with Neon AI Gateway
-subtitle: Compare Neon AI Gateway models with promptfoo through the Anthropic Messages, OpenAI Responses, Chat Completions, and embeddings endpoints, with one Neon credential for grading and CI.
+title: Use Promptfoo with Neon AI Gateway
+subtitle: Compare Neon AI Gateway models with Promptfoo through the Anthropic Messages, OpenAI Responses, Chat Completions, and embeddings endpoints, with one Neon credential for grading and CI.
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T14:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
-[promptfoo](https://www.promptfoo.dev/) is an open source command line tool for testing prompts and models. You list the prompts, the models, and the checks in one config file, and promptfoo runs each prompt against each model and grades the answers. Its OpenAI provider takes an `apiBaseUrl` and an `apiKeyEnvar`. One config can send Chat Completions requests to `/v1`, Responses requests to `/openai/v1`, and embedding requests to `/v1/embeddings`. Its Anthropic provider takes a base URL too, and sends Anthropic Messages requests to `/anthropic`.
+[Promptfoo](https://www.promptfoo.dev/) is an open source command line tool for testing prompts and models. You list the prompts, the models, and the checks in one config file, and Promptfoo runs each prompt against each model and grades the answers. Its OpenAI provider takes an `apiBaseUrl` and an `apiKeyEnvar`. One config can send Chat Completions requests to `/v1`, Responses requests to `/openai/v1`, and embedding requests to `/v1/embeddings`. Its Anthropic provider takes a base URL too, and sends Anthropic Messages requests to `/anthropic`.
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
@@ -16,7 +16,7 @@ This guide shows how to compare models on one prompt set and grade the answers. 
 
 ## Demo
 
-The tabs below show promptfoo 0.128.0 running through the gateway on Linux.
+The tabs below show Promptfoo 0.128.0 running through the gateway on Linux.
 
 <Tabs labels={["Viewer", "Tool calls", "CI run"]}>
 
@@ -24,7 +24,7 @@ The tabs below show promptfoo 0.128.0 running through the gateway on Linux.
 
 **Viewer** shows the results page that `promptfoo view` opens. Each column is one model, and each row is one test case with its pass count and grades.
 
-![promptfoo viewer comparing Neon AI Gateway models on one prompt set](/docs/guides/promptfoo-neon-ai-gateway-viewer.png)
+![Promptfoo viewer comparing Neon AI Gateway models on one prompt set](/docs/guides/promptfoo-neon-ai-gateway-viewer.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show promptfoo 0.128.0 running through the gateway on Linux.
 
 **Tool calls** shows one prompt sent to three endpoints. Each model calls the `list_primes` tool with a count of 10, and the assertions pass.
 
-![promptfoo tool call run through Neon AI Gateway on three endpoints](/docs/guides/promptfoo-neon-ai-gateway-tool-calls.png)
+![Promptfoo tool call run through Neon AI Gateway on three endpoints](/docs/guides/promptfoo-neon-ai-gateway-tool-calls.png)
 
 </TabItem>
 
@@ -40,17 +40,17 @@ The tabs below show promptfoo 0.128.0 running through the gateway on Linux.
 
 **CI run** shows the eval script with only the two gateway variables set. Promptfoo prints the summary and exits with code 0.
 
-![promptfoo CI script passing through Neon AI Gateway](/docs/guides/promptfoo-neon-ai-gateway-ci.png)
+![Promptfoo CI script passing through Neon AI Gateway](/docs/guides/promptfoo-neon-ai-gateway-ci.png)
 
 </TabItem>
 
 </Tabs>
 
-## How promptfoo uses the gateway
+## How Promptfoo uses the gateway
 
-Your config file names each model and gives each provider the gateway base URL and the environment variable name for the token. When you run `promptfoo eval`, promptfoo sends each request to the endpoint for that provider, and the gateway forwards it to the model. Promptfoo reads the answers, runs the assertions, and sends the grading requests to the judge model through the same gateway.
+Your config file names each model and gives each provider the gateway base URL and the environment variable name for the token. When you run `promptfoo eval`, Promptfoo sends each request to the endpoint for that provider, and the gateway forwards it to the model. Promptfoo reads the answers, runs the assertions, and sends the grading requests to the judge model through the same gateway.
 
-<InlineSvg src="/docs/guides/promptfoo-neon-ai-gateway-flow.svg" title="A promptfoo config file on your machine reads the gateway base URL and token from a .env file. promptfoo sends each model request, grading request, and embedding request to the matching endpoint of your branch. The gateway returns the answers for promptfoo to grade." />
+<InlineSvg src="/docs/guides/promptfoo-neon-ai-gateway-flow.svg" title="A Promptfoo config file on your machine reads the gateway base URL and token from a .env file. Promptfoo sends each model request, grading request, and embedding request to the matching endpoint of your branch. The gateway returns the answers for Promptfoo to grade." />
 
 ## Prerequisites
 
@@ -84,7 +84,7 @@ chmod 600 .env
 
 The base URL has the form `https://br-<name>-api.ai.<cell>.<region>.aws.neon.tech`. The config below adds the endpoint path to it, so the base URL has no `/v1` at the end.
 
-## Create a credential for promptfoo
+## Create a credential for Promptfoo
 
 A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gateway:invoke` scope. It's tied to a branch and works on that branch and the branches created from it. See [AI Gateway authentication](/docs/ai-gateway/authentication) for details. The command below creates a credential named `promptfoo` and appends its token to `.env` as `NEON_AI_GATEWAY_TOKEN`. The awk filter writes only that one line, so the token doesn't appear in your terminal:
 
@@ -93,9 +93,9 @@ neon credentials create --scope ai_gateway:invoke --name promptfoo -o yaml \
   | awk '/^api_token:/ {print "NEON_AI_GATEWAY_TOKEN=" $2}' >> .env
 ```
 
-A separate credential lets you rotate or revoke the token for promptfoo without affecting the `Default AI gateway credential` that new projects get, or the credentials your apps use.
+A separate credential lets you rotate or revoke the token for Promptfoo without affecting the `Default AI gateway credential` that new projects get, or the credentials your apps use.
 
-## Install promptfoo
+## Install Promptfoo
 
 Install the CLI from npm:
 
@@ -104,7 +104,7 @@ npm i -g promptfoo@latest
 promptfoo --version
 ```
 
-The second command prints the installed version. Promptfoo loads a `.env` file from the directory where you run it, according to [promptfoo's command line docs](https://www.promptfoo.dev/docs/usage/command-line/). Run every command from the project directory, so the config files find both gateway variables.
+The second command prints the installed version. Promptfoo loads a `.env` file from the directory where you run it, according to [Promptfoo's command line docs](https://www.promptfoo.dev/docs/usage/command-line/). Run every command from the project directory, so the config files find both gateway variables.
 
 ## Add the gateway as a provider
 
@@ -166,7 +166,7 @@ tests:
         value: 'Gives the exact order A (1:00), D (1:30), C (2:00), B (2:30).'
 ```
 
-The Anthropic provider leaves out `temperature`. Claude Sonnet 5.5 deprecates that setting, and promptfoo prints a warning when it's present.
+The Anthropic provider leaves out `temperature`. Claude Sonnet 5.5 deprecates that setting, and Promptfoo prints a warning when it's present.
 
 ## Check the connection
 
@@ -262,7 +262,7 @@ module.exports = (output) => {
 };
 ```
 
-Run the config with caching turned off, so promptfoo makes a fresh request to each model:
+Run the config with caching turned off, so Promptfoo makes a fresh request to each model:
 
 ```bash filename="Terminal"
 promptfoo eval -c tool-calls.yaml --no-cache
@@ -293,13 +293,13 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 Promptfoo reads `.env` when a run starts, so run the eval again after you rotate. A run that still uses the old token gets the `401` error shown in [Troubleshooting](#troubleshooting).
 
-To stop promptfoo from calling models, revoke the credential:
+To stop Promptfoo from calling models, revoke the credential:
 
 ```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
-To connect again, create a new credential as in [Create a credential for promptfoo](#create-a-credential-for-promptfoo).
+To connect again, create a new credential as in [Create a credential for Promptfoo](#create-a-credential-for-promptfoo).
 
 </Steps>
 
@@ -378,7 +378,7 @@ The viewer reads the same runs that `promptfoo eval` writes, so run the eval fir
 
 ## Cache results
 
-Promptfoo caches each response on disk. When you run a config that hasn't changed, promptfoo reads the cached answers and sends no new requests to the gateway. Caching is on by default, and `--no-cache` turns it off for one run. Set `PROMPTFOO_CACHE_PATH` to move the cache to another folder. Run `promptfoo cache clear` to empty it.
+Promptfoo caches each response on disk. When you run a config that hasn't changed, Promptfoo reads the cached answers and sends no new requests to the gateway. Caching is on by default, and `--no-cache` turns it off for one run. Set `PROMPTFOO_CACHE_PATH` to move the cache to another folder. Run `promptfoo cache clear` to empty it.
 
 ## Run evals in CI
 
@@ -425,8 +425,8 @@ Promptfoo's validator raises this error before it sends the request. Use `openai
 
 <Faq>
 
-<FaqItem question="Does promptfoo send my data to its servers?">
-Not in this guide. The commands run promptfoo on your machine, the CI script sets `PROMPTFOO_DISABLE_TELEMETRY=1`, and no command runs `promptfoo share`.
+<FaqItem question="Does Promptfoo send my data to its servers?">
+Not in this guide. The commands run Promptfoo on your machine, the CI script sets `PROMPTFOO_DISABLE_TELEMETRY=1`, and no command runs `promptfoo share`.
 </FaqItem>
 
 <FaqItem question="Why does the Gemini native provider fail?">
@@ -434,7 +434,7 @@ This guide sends Gemini models through `openai:chat:<model>` on `/v1`, because t
 </FaqItem>
 
 <FaqItem question="Can I use red teaming with the gateway?">
-This guide doesn't cover red teaming, because promptfoo's red team plugins need its remote generation service.
+This guide doesn't cover red teaming, because Promptfoo's red team plugins need its remote generation service.
 </FaqItem>
 
 <FaqItem question="Why does the judge use a different model?">

@@ -5,16 +5,16 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T10:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Haystack](https://haystack.deepset.ai/) is an open source Python framework from deepset for LLM applications. You use it to build pipelines of components, agents that call your own Python functions, and retrieval over your documents. Its generator components send each model request to a provider API. `OpenAIChatGenerator` sends Chat Completions requests, `OpenAIResponsesChatGenerator` sends OpenAI Responses requests, and `AnthropicChatGenerator` sends Anthropic Messages requests. The OpenAI classes take a base URL parameter, and the Anthropic class reads one from the `ANTHROPIC_BASE_URL` environment variable. Each one points at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
 
-Embeddings take the same route. `OpenAIDocumentEmbedder` and `OpenAITextEmbedder` accept a base URL, so they call the gateway's `/v1/embeddings` endpoint. The vectors go to a table in Neon Postgres through `PgvectorDocumentStore`.
+Embeddings take the same route. `OpenAIDocumentEmbedder` and `OpenAITextEmbedder` accept a base URL, so they call the gateway's `/v1/embeddings` endpoint. The vectors go to a table in Postgres through `PgvectorDocumentStore`.
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect Haystack to each endpoint and how to check the connection with a tool call. You'll also run an agent with two tools, stream a reply, get structured output, build a pipeline, and store embeddings in Neon Postgres for retrieval.
+This guide shows how to connect Haystack to each endpoint and how to check the connection with a tool call. You'll also run an agent with two tools, stream a reply, get structured output, build a pipeline, and store embeddings in Lakebase Postgres for retrieval.
 
 ## Demo
 
@@ -48,9 +48,9 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 <TabItem>
 
-**Retrieval** shows a question answered from four short documents in a Neon Postgres table, with the embeddings made through the gateway.
+**Retrieval** shows a question answered from four short documents in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![Haystack answering from a Neon Postgres document store through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-retrieval.png)
+![Haystack answering from a Lakebase Postgres document store through Neon AI Gateway](/docs/guides/haystack-neon-ai-gateway-retrieval.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Haystack 3.6.0 running through the gateway on Linux.
 
 Your Python script builds a generator with the gateway base URL and the token from the environment. When an agent runs, Haystack sends the messages and the tool definitions to the endpoint for that model. If the model asks for a tool, Haystack passes the request to your function, whose output goes back to the model in the next request. The gateway only receives model requests and embedding requests:
 
-<InlineSvg src="/docs/guides/haystack-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Haystack sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway returns the reply. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Neon Postgres." />
+<InlineSvg src="/docs/guides/haystack-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Haystack sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway returns the reply. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 
@@ -288,7 +288,7 @@ These model families work with tool calls through the gateway. Copy each model I
 | GPT                                               | `OpenAIResponsesChatGenerator` | `gpt-5-5`           | OpenAI Responses   |
 | Gemini, Kimi, GLM, Qwen, Grok, Llama, and gpt-oss | `OpenAIChatGenerator`          | `kimi-k3`           | Chat Completions   |
 
-To use another model, change `model` to its ID in the catalog, and keep the generator for its family. The GPT family also works through `OpenAIChatGenerator` on Chat Completions. Haystack's docs say that for GPT-6 models with tools on Chat Completions, the generator sends `reasoning_effort` as `none` unless you set it.
+To use another model, change `model` to its ID in the catalog, and keep the generator for its family. The GPT family also works through `OpenAIChatGenerator` on Chat Completions.
 
 Take the `max_tokens` value, if you set one, from the `limit.output` field of that model in [neon.com/models.json](https://neon.com/models.json), so it fits the model's output limit.
 
@@ -492,7 +492,7 @@ uv run --env-file .env python pipeline.py
 
 The output is one sentence from the model. Each run can word it differently.
 
-## Store embeddings in Neon Postgres
+## Store embeddings in Postgres on Neon
 
 This section adds retrieval. The first script writes four short documents to a table on your Neon branch, with one 1024-dimension vector for each document. The second script embeds a question, finds the closest documents in the table, and asks the model to answer from them. Both scripts use `qwen3-embedding-0-6b` through the gateway's `/v1/embeddings` endpoint.
 

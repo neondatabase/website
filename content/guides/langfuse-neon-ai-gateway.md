@@ -1,11 +1,11 @@
 ---
 title: Use Langfuse with Neon AI Gateway
-subtitle: Trace Python and TypeScript agents that call Neon AI Gateway's Chat Completions, OpenAI Responses, and Anthropic Messages endpoints, with Langfuse's configuration in Neon Postgres and one Neon credential.
+subtitle: Trace Python and TypeScript agents that call Neon AI Gateway's Chat Completions, OpenAI Responses, and Anthropic Messages endpoints, with Langfuse's configuration in Lakebase Postgres and one Neon credential.
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T16:30:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Langfuse](https://langfuse.com/docs) is an open-source platform for tracing LLM applications. Your code wraps the OpenAI or Anthropic client, and Langfuse records each model call as a generation. A generation shows its input, output, tool calls, token usage, and cost, nested under the run that made it.
@@ -14,7 +14,7 @@ Langfuse doesn't call models. Your agents do, through the OpenAI and Anthropic S
 
 One Neon credential covers these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to run a self-hosted Langfuse on Neon Postgres, trace Python and TypeScript agents that call the gateway, and price the model names that the gateway returns. You'll also rotate the credential and check what Langfuse stores.
+This guide shows how to run a self-hosted Langfuse with Postgres on Neon, trace Python and TypeScript agents that call the gateway, and price the model names that the gateway returns. You'll also rotate the credential and check what Langfuse stores.
 
 ## Demo
 
@@ -52,9 +52,9 @@ The tabs below show Langfuse 4.106.0, with the langfuse 5.3.0 Python SDK, record
 
 Your program starts a trace with a decorator and calls the gateway through a wrapped SDK client. The client takes the base URL and the token from the environment. Each model call becomes a generation inside the trace, and each Python function you decorate becomes a span. The tool functions run in your program, so the gateway doesn't receive them.
 
-Langfuse stores the trace in two places. Its server keeps the trace events in ClickHouse and the configuration, such as projects, API keys, and model prices, in Neon Postgres. Compose runs ClickHouse, Redis, and MinIO for you.
+Langfuse stores the trace in two places. Its server keeps the trace events in ClickHouse and the configuration, such as projects, API keys, and model prices, in Postgres. Compose runs ClickHouse, Redis, and MinIO for you.
 
-<InlineSvg src="/docs/guides/langfuse-neon-ai-gateway-flow.svg" title="A Python or TypeScript agent on your machine calls the Neon AI Gateway endpoints through Langfuse-wrapped SDK clients, and a self-hosted Langfuse server stores the traces in ClickHouse and its configuration in Neon Postgres." />
+<InlineSvg src="/docs/guides/langfuse-neon-ai-gateway-flow.svg" title="A Python or TypeScript agent on your machine calls the Neon AI Gateway endpoints through Langfuse-wrapped SDK clients, and a self-hosted Langfuse server stores the traces in ClickHouse and its configuration in Lakebase Postgres." />
 
 ## Prerequisites
 
@@ -101,7 +101,7 @@ neon credentials create --scope ai_gateway:invoke --name langfuse -o yaml \
 
 A separate credential lets you rotate or revoke the token for the agents without affecting the `Default AI gateway credential` that new projects get, or the credentials your apps use.
 
-## Run Langfuse on Neon Postgres
+## Run Langfuse with Postgres on Neon
 
 Clone the Langfuse repository at the release this guide uses:
 
@@ -631,7 +631,7 @@ The TypeScript wrapper leaves the input counts out of the usage it records for R
 </FaqItem>
 
 <FaqItem question="Does Langfuse need its own Neon credential?">
-Langfuse doesn't need a gateway credential. It connects to Neon Postgres with the connection string in `langfuse/.env`, and the gateway token goes only to the agents.
+Langfuse doesn't need a gateway credential. It connects to Postgres with the connection string in `langfuse/.env`, and the gateway token goes only to the agents.
 </FaqItem>
 
 </Faq>

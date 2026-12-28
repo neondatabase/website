@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Flue](https://flueframework.com/) is an agent framework from the Astro team. You write an agent as a TypeScript function, declare its model with `useModel()`, and add tools, sandboxes, subagents, and MCP servers with hooks. Flue builds on Pi, a provider library, so each model that you name goes to the endpoint that its provider defines.
@@ -14,7 +14,7 @@ Flue doesn't have a fixed gateway setting. You register a provider with `setProv
 
 One Neon credential covers all four endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to read the gateway URL and token from a `.env` file, register the gateway as a provider, and run an agent. You'll also give the agent tools, stream its replies, run a subagent on another model, connect MCP tools, store conversations in Neon Postgres, and serve the agent over HTTP.
+This guide shows how to read the gateway URL and token from a `.env` file, register the gateway as a provider, and run an agent. You'll also give the agent tools, stream its replies, run a subagent on another model, connect MCP tools, store conversations in Lakebase Postgres, and serve the agent over HTTP.
 
 ## Demo
 
@@ -248,8 +248,8 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  flue                               user            ai_gateway:invoke            2026-12-28T04:10:02Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               flue                               user            ai_gateway:invoke            2026-12-28T04:10:02Z
 ```
 
 ## Choose a model
@@ -588,9 +588,9 @@ export function Report() {
 
 Run it with `npx flue run src/agents/report.ts --message "Make a prime report up to 40."`, and the agent answers through GPT 5.5 on the Responses endpoint. The nested prompt returns the report fields to the tool.
 
-## Store conversations in Neon Postgres
+## Store conversations in Postgres on Neon
 
-By default, `flue run` stores conversations in a local SQLite file, and a server stores them in memory. A `src/db.ts` file moves them to Neon Postgres, so a conversation survives restarts and continues from another process. Copy the connection string into `.env` from the same project, then install the Postgres adapter and a driver:
+By default, `flue run` stores conversations in a local SQLite file, and a server stores them in memory. A `src/db.ts` file moves them to Postgres, so a conversation survives restarts and continues from another process. Copy the connection string into `.env` from the same project, then install the Postgres adapter and a driver:
 
 ```bash filename="Terminal"
 neon env pull --env DATABASE_URL --file .env

@@ -5,16 +5,16 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T09:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) is a Python and .NET library for building agents. You write a small program, create an `Agent` with a model client and a few tool functions, and the library sends each model request for you. Each client class in the Python package sends requests to one provider API. `OpenAIChatCompletionClient` sends Chat Completions requests, `OpenAIChatClient` sends OpenAI Responses requests, `AnthropicClient` sends Anthropic Messages requests, and `GeminiChatClient` sends Gemini requests. The first three take a base URL, and the Gemini client takes a Google client that holds one. Point each one at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and its requests go there.
 
-Embeddings use the same base URL. `OpenAIEmbeddingClient` calls the gateway's `/v1/embeddings` endpoint, and the vectors can go to a Neon Postgres table through the `agent-framework-postgres` package.
+Embeddings use the same base URL. `OpenAIEmbeddingClient` calls the gateway's `/v1/embeddings` endpoint, and the vectors can go to a Postgres table through the `agent-framework-postgres` package.
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect Microsoft Agent Framework to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, keep a session, and add middleware. You'll run a sequential workflow, give an agent MCP tools, trace runs with OpenTelemetry, search embeddings in Neon Postgres, and open the DevUI web app.
+This guide shows how to connect Microsoft Agent Framework to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, keep a session, and add middleware. You'll run a sequential workflow, give an agent MCP tools, trace runs with OpenTelemetry, search embeddings in Lakebase Postgres, and open the DevUI web app.
 
 ## Demo
 
@@ -52,7 +52,7 @@ The tabs below show Microsoft Agent Framework 1.29.0 running through the gateway
 
 Your Python script creates a client object, and the client holds the gateway base URL and the token from the environment. When the script runs the agent, the library sends the request with the tool definitions to the endpoint for that client. If the model asks for a tool, the library runs your Python function and sends its output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/microsoft-agent-framework-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Microsoft Agent Framework sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Neon Postgres." />
+<InlineSvg src="/docs/guides/microsoft-agent-framework-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Microsoft Agent Framework sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 
@@ -330,8 +330,8 @@ To see the credential on the Neon side, run `neon credentials list`. Each creden
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  agent-framework                    user            ai_gateway:invoke            2026-12-29T09:00:00Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               agent-framework                    user            ai_gateway:invoke            2026-12-29T09:00:00Z
 ```
 
 ## Choose a model
@@ -693,11 +693,11 @@ asyncio.run(main())
 
 The `TEXT` line prints first, followed by a long block of span data. Each span names the operation it covers, and the model call spans show the model ID.
 
-## Search embeddings in Neon Postgres
+## Search embeddings in Postgres on Neon
 
-Retrieval adds notes to a Neon Postgres table, then answers a question from the closest notes. The embeddings come from `qwen3-embedding-0-6b` through the gateway's `/v1/embeddings` endpoint. The `pgvector` extension stores the vectors, and `agent-framework-postgres` manages the collection.
+Retrieval adds notes to a Postgres table, then answers a question from the closest notes. The embeddings come from `qwen3-embedding-0-6b` through the gateway's `/v1/embeddings` endpoint. The `pgvector` extension stores the vectors, and `agent-framework-postgres` manages the collection.
 
-Add the Neon Postgres connection string to `.env`, then enable the extension:
+Add the connection string for Postgres on Neon to `.env`, then enable the extension:
 
 ```bash filename="Terminal"
 neon env pull --env DATABASE_URL --file .env

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Strands Agents](https://strandsagents.com/docs/user-guide/sdk/model-providers/) is an open-source Python SDK from AWS for building agents. You write a short program that creates an `Agent`, gives it a model and some tools, and calls it with a prompt. When it runs, the SDK sends each model request, along with the tool definitions, to the provider behind the model object.
@@ -324,8 +324,8 @@ To see the credential on the Neon side, run `neon credentials list`. Each creden
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  strands                            user            ai_gateway:invoke            2026-12-28T04:36:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               strands                            user            ai_gateway:invoke            2026-12-28T04:36:01Z
 ```
 
 ## Choose a model

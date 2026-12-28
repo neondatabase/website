@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T11:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [Genkit](https://genkit.dev) is Google's open source framework for AI apps and agents in TypeScript, Go, Python, and Dart. Genkit sends the model requests for the flows, tools, and prompts you write in code. The TypeScript setup in this guide uses two official plugins. The `@genkit-ai/compat-oai` plugin sends Chat Completions requests to any OpenAI-compatible base URL, and the `@genkit-ai/anthropic` plugin sends Anthropic Messages requests. Both plugins reach [Neon AI Gateway](/docs/ai-gateway/overview) through the matching endpoint of your branch.
@@ -14,7 +14,7 @@ Genkit's Chat Completions plugin also covers embeddings. Its embedder calls the 
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect Genkit to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, run a prompt file and a flow in the Developer UI, and store embeddings in Neon Postgres for a retriever.
+This guide shows how to connect Genkit to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, run a prompt file and a flow in the Developer UI, and store embeddings in Lakebase Postgres for a retriever.
 
 ## Demo
 
@@ -40,7 +40,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 <TabItem>
 
-**Trace** shows one run of the `askNotes` flow. The retriever embeds the question and reads the notes from Neon Postgres, then the model answers from them.
+**Trace** shows one run of the `askNotes` flow. The retriever embeds the question and reads the notes from Postgres, then the model answers from them.
 
 ![Genkit trace of the askNotes flow with the retriever, embedder, and model spans](/docs/guides/genkit-neon-ai-gateway-trace.png)
 
@@ -52,7 +52,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 Your TypeScript program creates a Genkit instance with the two plugins, and each plugin holds the gateway base URL and the token from the environment. When the program calls `ai.generate`, Genkit sends the request with the tool definitions to the endpoint for that model. If the model asks for a tool, Genkit runs your function and sends its result in the next request. The gateway only receives model requests and embedding requests:
 
-<InlineSvg src="/docs/guides/genkit-neon-ai-gateway-flow.svg" title="A TypeScript program on your machine reads the gateway base URL and token from a .env file. Genkit sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the program runs your function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Neon Postgres." />
+<InlineSvg src="/docs/guides/genkit-neon-ai-gateway-flow.svg" title="A TypeScript program on your machine reads the gateway base URL and token from a .env file. Genkit sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the program runs your function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 
@@ -231,8 +231,8 @@ The list comes from the return value of `firstPrimes`, so the model called the f
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  genkit                             user            ai_gateway:invoke            2026-12-29T11:00:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               genkit                             user            ai_gateway:invoke            2026-12-29T11:00:01Z
 ```
 
 ## Choose a model
@@ -409,7 +409,7 @@ npx tsx --env-file=.env src/embed.ts
 1024
 ```
 
-## Store and search embeddings in Neon Postgres
+## Store and search embeddings in Postgres on Neon
 
 Genkit's [pgvector guide](https://genkit.dev/docs/integrations/pgvector/) gives a pattern for a retriever backed by Postgres. This section follows that pattern with the `postgres` and `pgvector` packages and the gateway embedder. Add the packages and the connection string to `.env`:
 

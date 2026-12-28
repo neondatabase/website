@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T02:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [CrewAI](https://docs.crewai.com/) is a Python framework for building teams of agents. You give each agent a role, a goal, and tools, then group the agents into a crew or a flow. Each agent calls a language model through CrewAI's `LLM` class.
@@ -315,9 +315,9 @@ To see the credential on the Neon side, run `neon credentials list`:
 
 ```text
 Token ID                                   Name                          Principal Type  Scopes             Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential  user            ai_gateway:invoke  2026-12-28T02:08:12Z
-nak_live_5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a  Default object storage credential  user        storage:read, storage:write  2026-12-28T02:08:12Z
-nak_live_0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f  crewai                        user            ai_gateway:invoke  2026-12-28T02:10:44Z
+nak_live_...                               Default AI gateway credential  user            ai_gateway:invoke  2026-12-28T02:08:12Z
+nak_live_...                               Default object storage credential  user        storage:read, storage:write  2026-12-28T02:08:12Z
+nak_live_...                               crewai                        user            ai_gateway:invoke  2026-12-28T02:10:44Z
 ```
 
 ## Choose a model
@@ -737,7 +737,7 @@ The gateway doesn't accept the token that CrewAI sent. The same error comes back
 No. The examples read one Neon credential from `.env` and send each model request to the gateway. The gateway bills the usage to your AI Gateway prepaid balance.
 </FaqItem>
 
-<FaqItem question="Does CrewAI store memory or knowledge in Neon Postgres?">
+<FaqItem question="Does CrewAI store memory or knowledge in Lakebase Postgres?">
 No. CrewAI keeps memory in a local LanceDB store and knowledge in a local Qdrant store by default. CrewAI's flow persistence uses a local SQLite file. This guide doesn't add a Postgres backend, so the data stays in the local folders.
 </FaqItem>
 

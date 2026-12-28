@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T03:00:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:09:18.629Z'
 ---
 
 [LlamaIndex](https://www.llamaindex.ai/) is a Python framework for LLM applications. You use it to build agents that call your own functions, to answer questions from your documents, and to extract structured data from text. Each of its model classes sends requests to one provider API, and each one takes a base URL. `OpenAILike` sends Chat Completions requests, `OpenAIResponses` sends OpenAI Responses requests, `Anthropic` sends Anthropic Messages requests, and `GoogleGenAI` sends Gemini requests. Point each class at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and the class sends its requests there.
@@ -14,7 +14,7 @@ Embeddings use the same pattern. `OpenAIEmbedding` takes an `api_base` and calls
 
 One Neon credential covers all of these endpoints. The gateway bills usage to your AI Gateway [prepaid balance](/docs/ai-gateway/prepaid-credits) at each provider's list price, with no Neon markup. You can rotate or revoke the credential with the Neon CLI.
 
-This guide shows how to connect LlamaIndex to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, run an agent with two tools, pass control between agents, give an agent MCP tools, and store embeddings in Neon Postgres.
+This guide shows how to connect LlamaIndex to each endpoint and how to check the connection with a tool call. You'll also stream replies, get structured output, run an agent with two tools, pass control between agents, give an agent MCP tools, and store embeddings in Lakebase Postgres.
 
 ## Demo
 
@@ -48,9 +48,9 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 <TabItem>
 
-**Retrieval** shows a question answered from a short document stored in a Neon Postgres table, with the embeddings made through the gateway.
+**Retrieval** shows a question answered from a short document stored in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![LlamaIndex answering from a Neon Postgres vector store through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-rag.png)
+![LlamaIndex answering from a Lakebase Postgres vector store through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-rag.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 Your Python script creates a model object, and the model object holds the gateway base URL and the token from the environment. When the script calls the agent, LlamaIndex sends the request with the tool definitions to the endpoint for that model. If the model asks for a tool, LlamaIndex runs your Python function and sends its output back in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/llamaindex-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. LlamaIndex sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Neon Postgres." />
+<InlineSvg src="/docs/guides/llamaindex-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. LlamaIndex sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 
@@ -314,8 +314,8 @@ To see the credential on the Neon side, run `neon credentials list`. Each creden
 
 ```text
 Token ID                                   Name                               Principal Type  Scopes                       Created At
-nak_live_4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f  Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
-nak_live_6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b  llamaindex                         user            ai_gateway:invoke            2026-12-28T03:20:01Z
+nak_live_...                               Default AI gateway credential      user            ai_gateway:invoke            2026-12-19T06:36:10Z
+nak_live_...                               llamaindex                         user            ai_gateway:invoke            2026-12-28T03:20:01Z
 ```
 
 ## Choose a model
@@ -623,7 +623,7 @@ uv run --env-file .env python mcp_agent.py
 
 The reply comes from the `bakery_hours` tool on the MCP server, so the hours match `mcp_server.py`.
 
-## Store embeddings in Neon Postgres
+## Store embeddings in Postgres on Neon
 
 This section adds retrieval. The script stores embeddings of a document in a table on your Neon branch, and the query script answers questions from that table. The embeddings come from `qwen3-embedding-0-6b` through the gateway's `/v1/embeddings` endpoint, which returns one 1024-dimension vector for each text.
 
