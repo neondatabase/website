@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:44:24.361Z'
+updatedOn: '2026-12-28T16:43:23.873Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -47,7 +47,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
 ```
 
 <Callout title="Using neon.ts?">
-If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your local `.env` automatically, with no manual creation step. See [Authentication](/docs/ai-gateway/authentication) for details.
+If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your env file automatically, with no manual creation step: each `envFiles` entry in `neon.ts`, otherwise an existing `.env`, otherwise `.env.local`. The examples below read `.env`, so load `.env.local` too if that's where they landed. See [Authentication](/docs/ai-gateway/authentication) for details.
 </Callout>
 
 If you didn't use `neon env pull`, store the credential as an environment variable:
