@@ -16,7 +16,7 @@ Neon injects connection strings, credentials, and service URLs automatically at 
 
 Each variable is present only when its service is enabled on the branch. `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, for example, are undefined on a functions-only branch with no Postgres database.
 
-The injected `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and `PG*` variables connect to the `neondb` database as `neondb_owner`, the role created with the project. Creating other roles, with SQL or with the Console, CLI, or API, doesn't change that. To connect as a restricted role instead, set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` to that role's connection strings with `--env` (see [At deploy time](#at-deploy-time)). Override the five `PG*` variables too. Otherwise `PGPASSWORD` still holds the owner's password.
+The injected `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and the five `PG*` variables in the table below connect to the `neondb` database as `neondb_owner`, the role created with the project. Creating other roles, with SQL or with the Console, CLI, or API, doesn't change that. To connect as a restricted role instead, set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` to that role's connection strings with `--env` (see [At deploy time](#at-deploy-time)). Override those five `PG*` variables too. Otherwise `PGPASSWORD` still holds the owner's password.
 
 | Variable                                     | Service             | Description                                                                                                              |
 | -------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
