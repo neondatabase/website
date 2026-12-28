@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 To call [Neon AI Gateway](/docs/ai-gateway/overview) from browsers and Vercel deployments without storing a credential, add two token resolvers to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The resolvers accept the session JWTs that [Managed Better Auth](/docs/auth/overview) issues to signed-in users, and the [OIDC tokens](https://vercel.com/docs/oidc) that Vercel issues to each deployment. The proxy checks each token's signature. A Postgres table lists the workloads it trusts.
@@ -22,7 +22,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Browser** is a page that signs in with Managed Better Auth. It streams a Claude reply through the proxy and uses the session JWT as its key.
 
-![A browser page signed in as alice@example.com, streaming a two-sentence explanation of Postgres MVCC through the proxy](/docs/guides/ai-gateway-proxy-oidc-session-auth-browser.png)
+![A browser page signed in as alice@example.com, streaming a two-sentence explanation of Postgres MVCC through the proxy](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-browser.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Vercel** shows a Vercel Function that streams a reply with its OIDC token. It also shows the caller the proxy resolves for the production deployment.
 
-![A terminal calling a Vercel Function that streams a reply through the proxy, then its whoami route, which shows source oidc, the trusted name, team web, and environment production](/docs/guides/ai-gateway-proxy-oidc-session-auth-vercel.png)
+![A terminal calling a Vercel Function that streams a reply through the proxy, then its whoami route, which shows source oidc, the trusted name, team web, and environment production](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-vercel.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Claude Code** writes and runs `primes.mjs`. Its `apiKeyHelper` reads a session JWT, so the proxy sees each request as the signed-in user.
 
-![Claude Code 2.1.358 on Sonnet 5.5 writing primes.mjs and running it with node, which prints the first 10 primes](/docs/guides/ai-gateway-proxy-oidc-session-auth-claude-code.png)
+![Claude Code 2.1.358 on Sonnet 5.5 writing primes.mjs and running it with node, which prints the first 10 primes](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-claude-code.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Resolvers** shows the caller the proxy resolves for five credentials: a session JWT, a Vercel OIDC token, an exchanged key, a proxy key, and an unknown key.
 
-![A terminal calling the whoami route with five credentials: a session JWT resolves to source jwt, a Vercel token to oidc, an exchanged key and a proxy key to key, and an unknown key returns invalid_api_key](/docs/guides/ai-gateway-proxy-oidc-session-auth-resolvers.png)
+![A terminal calling the whoami route with five credentials: a session JWT resolves to source jwt, a Vercel token to oidc, an exchanged key and a proxy key to key, and an unknown key returns invalid_api_key](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-resolvers.png)
 
 </TabItem>
 
@@ -56,7 +56,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 For each credential a caller sends, the base proxy tries its resolvers in order. The first one that returns a caller wins. `sessionJwt` takes tokens whose issuer is your branch's Managed Better Auth URL. `trustedOidc` takes tokens from an issuer in the `trusted_issuers` table, and it rejects any other JWT. A token that isn't a JWT falls through to the base `proxyKeys` resolver. Policies, forwarding, and usage then run as in the base proxy. The caller's `userId` and `team` come from the token:
 
-<InlineSvg src="/docs/guides/ai-gateway-proxy-oidc-session-auth-flow.svg" title="A browser app sends a Managed Better Auth session JWT, a Vercel Function sends its OIDC token, and a coding agent sends a session JWT, an exchanged key, or a proxy key to the AI Gateway proxy on Neon Functions. The proxy answers CORS preflight requests, then tries the sessionJwt, trustedOidc, and proxyKeys resolvers in order. sessionJwt verifies the token against the branch's Managed Better Auth keys, trustedOidc reads the trusted_issuers table and verifies the token against Vercel's keys, and proxyKeys reads the proxy_keys table. The proxy forwards the request with the injected gateway token to the Neon AI Gateway paths for Chat Completions, Responses, Anthropic Messages, Gemini, embeddings, and models, and streams the reply back." />
+<InlineSvg src="/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-flow.svg" title="A browser app sends a Managed Better Auth session JWT, a Vercel Function sends its OIDC token, and a coding agent sends a session JWT, an exchanged key, or a proxy key to the AI Gateway proxy on Neon Functions. The proxy answers CORS preflight requests, then tries the sessionJwt, trustedOidc, and proxyKeys resolvers in order. sessionJwt verifies the token against the branch's Managed Better Auth keys, trustedOidc reads the trusted_issuers table and verifies the token against Vercel's keys, and proxyKeys reads the proxy_keys table. The proxy forwards the request with the injected gateway token to the Neon AI Gateway paths for Chat Completions, Responses, Anthropic Messages, Gemini, embeddings, and models, and streams the reply back." />
 
 The order comes from one line in `src/resolvers.ts`:
 

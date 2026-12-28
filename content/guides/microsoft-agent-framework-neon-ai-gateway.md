@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T09:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) is a Python and .NET library for building agents. You write a small program, create an `Agent` with a model client and a few tool functions, and the library sends each model request for you. Each client class in the Python package sends requests to one provider API. `OpenAIChatCompletionClient` sends Chat Completions requests, `OpenAIChatClient` sends OpenAI Responses requests, `AnthropicClient` sends Anthropic Messages requests, and `GeminiChatClient` sends Gemini requests. The first three take a base URL, and the Gemini client takes a Google client that holds one. Point each one at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and its requests go there.
@@ -26,7 +26,7 @@ The tabs below show Microsoft Agent Framework 1.29.0 running through the gateway
 
 **Primes check** shows an agent calling a Python function for the first ten primes, then listing them in its reply.
 
-![Microsoft Agent Framework printing the first ten primes after a tool call through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway-terminal-check.png)
+![Microsoft Agent Framework printing the first ten primes after a tool call through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway/microsoft-agent-framework-neon-ai-gateway-terminal-check.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Microsoft Agent Framework 1.29.0 running through the gateway
 
 **Structured output** shows a Pydantic model filled from one reply and printed as a Python object.
 
-![Microsoft Agent Framework printing a Release model extracted through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway-terminal-structured.png)
+![Microsoft Agent Framework printing a Release model extracted through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway/microsoft-agent-framework-neon-ai-gateway-terminal-structured.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Microsoft Agent Framework 1.29.0 running through the gateway
 
 **DevUI** shows the agent's chat page after a run. The events panel on the right lists each function call and its result.
 
-![Microsoft Agent Framework DevUI showing a primes conversation through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway-devui-run.png)
+![Microsoft Agent Framework DevUI showing a primes conversation through Neon AI Gateway](/docs/guides/microsoft-agent-framework-neon-ai-gateway/microsoft-agent-framework-neon-ai-gateway-devui-run.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Microsoft Agent Framework 1.29.0 running through the gateway
 
 Your Python script creates a client object, and the client holds the gateway base URL and the token from the environment. When the script runs the agent, the library sends the request with the tool definitions to the endpoint for that client. If the model asks for a tool, the library runs your Python function and sends its output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/microsoft-agent-framework-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Microsoft Agent Framework sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
+<InlineSvg src="/docs/guides/microsoft-agent-framework-neon-ai-gateway/microsoft-agent-framework-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. Microsoft Agent Framework sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 

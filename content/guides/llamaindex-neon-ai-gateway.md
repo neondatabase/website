@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T03:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [LlamaIndex](https://www.llamaindex.ai/) is a Python framework for LLM applications. You use it to build agents that call your own functions, to answer questions from your documents, and to extract structured data from text. Each of its model classes sends requests to one provider API, and each one takes a base URL. `OpenAILike` sends Chat Completions requests, `OpenAIResponses` sends OpenAI Responses requests, `Anthropic` sends Anthropic Messages requests, and `GoogleGenAI` sends Gemini requests. Point each class at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and the class sends its requests there.
@@ -26,7 +26,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Session** shows an agent with two tools. It looks up the weather, converts the temperature to Fahrenheit, and prints each tool call and result before the final answer.
 
-![LlamaIndex agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-session.png)
+![LlamaIndex agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Multi-agent** shows a weather agent that passes the conversion to a second agent, which calls its own tool.
 
-![LlamaIndex AgentWorkflow passing control from WeatherAgent to ConversionAgent through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-handoff.png)
+![LlamaIndex AgentWorkflow passing control from WeatherAgent to ConversionAgent through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-handoff.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Structured output** shows a Pydantic model filled from one chat reply, printed as a Python object and as JSON.
 
-![LlamaIndex structured output printing a City model through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-structured.png)
+![LlamaIndex structured output printing a City model through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-structured.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Retrieval** shows a question answered from a short document stored in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![LlamaIndex answering from a Lakebase Postgres vector store through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway-rag.png)
+![LlamaIndex answering from a Lakebase Postgres vector store through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-rag.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 Your Python script creates a model object, and the model object holds the gateway base URL and the token from the environment. When the script calls the agent, LlamaIndex sends the request with the tool definitions to the endpoint for that model. If the model asks for a tool, LlamaIndex runs your Python function and sends its output back in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/llamaindex-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. LlamaIndex sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
+<InlineSvg src="/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-flow.svg" title="A Python script on your machine reads the gateway base URL and token from a .env file. LlamaIndex sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 

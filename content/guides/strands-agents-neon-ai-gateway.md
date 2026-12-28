@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Strands Agents](https://strandsagents.com/docs/user-guide/sdk/model-providers/) is an open-source Python SDK from AWS for building agents. You write a short program that creates an `Agent`, gives it a model and some tools, and calls it with a prompt. When it runs, the SDK sends each model request, along with the tool definitions, to the provider behind the model object.
@@ -28,7 +28,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Session** shows `check_connection.py` calling the `first_primes` tool on Claude Sonnet 5.5 and listing the result.
 
-![Strands Agents calling first_primes on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway-session.png)
+![Strands Agents calling first_primes on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Streaming** shows `stream_reply.py` printing a reply as the model writes it, on GPT 5.5 through the OpenAI Responses endpoint.
 
-![Strands Agents streaming a haiku from GPT 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway-stream.png)
+![Strands Agents streaming a haiku from GPT 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Structured output** shows `structured_output.py` filling a Pydantic model from a tool call.
 
-![Strands Agents returning a structured prime report from Grok 4.7 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway-structured.png)
+![Strands Agents returning a structured prime report from Grok 4.7 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-structured.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Agents as tools** shows `agents_as_tools.py`, where Claude calls a prime specialist agent and adds up its result.
 
-![Strands Agents running a specialist agent as a tool through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway-agents.png)
+![Strands Agents running a specialist agent as a tool through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-agents.png)
 
 </TabItem>
 
@@ -62,7 +62,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 Your Python script creates a model object with the gateway base URL and the token from the environment. When you call the agent, Strands sends the prompt and the tool definitions to the endpoint of that model object. If the model asks for a tool, Strands runs your Python function and sends the result in the next request. The gateway only receives model requests, and your tool functions run on your machine.
 
-<InlineSvg src="/docs/guides/strands-agents-neon-ai-gateway-flow.svg" title="A Python script on your machine creates a Strands model object with the gateway base URL and the token from a .env file. Strands sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request." />
+<InlineSvg src="/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-flow.svg" title="A Python script on your machine creates a Strands model object with the gateway base URL and the token from a .env file. Strands sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request." />
 
 ## Prerequisites
 

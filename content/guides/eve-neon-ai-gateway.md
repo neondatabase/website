@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T17:30:00.000Z'
-updatedOn: '2026-12-28T09:35:17.619Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [eve](https://eve.dev) is a framework for durable AI agents. You describe an agent as files, such as its instructions, tools, skills, and schedules, and eve runs each conversation as a session that survives restarts. The agent's model is set in `agent/agent.ts`, and that model can be any AI SDK language model object.
@@ -26,7 +26,7 @@ The tabs below show eve 1.27.0 running through the gateway on Linux. The Session
 
 **Session** shows the eve terminal UI running the primes task on Claude Sonnet 5.5. The tool call comes first, then the list that the tool returned.
 
-![Terminal running eve dev, showing a get_primes tool call and the first 10 primes](/docs/guides/eve-neon-ai-gateway-session.png)
+![Terminal running eve dev, showing a get_primes tool call and the first 10 primes](/docs/guides/eve-neon-ai-gateway/eve-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show eve 1.27.0 running through the gateway on Linux. The Session
 
 **Approval** shows the approval card for the `publish_primes` tool. The call runs only after you choose Yes.
 
-![Terminal running eve dev, showing the approval card for publish_primes](/docs/guides/eve-neon-ai-gateway-approval.png)
+![Terminal running eve dev, showing the approval card for publish_primes](/docs/guides/eve-neon-ai-gateway/eve-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show eve 1.27.0 running through the gateway on Linux. The Session
 
 **Subagent** shows the parent Claude agent calling the `primes_checker` subagent, which runs GPT 5.5 on the Responses endpoint.
 
-![Terminal running eve dev, showing a primes_checker subagent call and its answer](/docs/guides/eve-neon-ai-gateway-subagent.png)
+![Terminal running eve dev, showing a primes_checker subagent call and its answer](/docs/guides/eve-neon-ai-gateway/eve-neon-ai-gateway-subagent.png)
 
 </TabItem>
 
@@ -54,7 +54,7 @@ eve reads the agent's model from `agent/agent.ts`. That file calls `neon()` with
 
 When the model asks for a tool, eve runs the tool function on your machine and sends the result in the next request. The gateway only receives model requests, and it never runs your tools.
 
-<InlineSvg src="/docs/guides/eve-neon-ai-gateway-flow.svg" title="An eve agent reads the gateway base URL and a Neon token from a .env file. Its model sends each request to one gateway endpoint, Chat Completions, OpenAI Responses, or Anthropic Messages, on the branch's gateway host. The gateway returns the streamed reply. When the reply asks for a tool, eve runs the tool on your machine and sends the result in the next request." />
+<InlineSvg src="/docs/guides/eve-neon-ai-gateway/eve-neon-ai-gateway-flow.svg" title="An eve agent reads the gateway base URL and a Neon token from a .env file. Its model sends each request to one gateway endpoint, Chat Completions, OpenAI Responses, or Anthropic Messages, on the branch's gateway host. The gateway returns the streamed reply. When the reply asks for a tool, eve runs the tool on your machine and sends the result in the next request." />
 
 ## Prerequisites
 

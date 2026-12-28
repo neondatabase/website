@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T01:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [LiteLLM](https://www.litellm.ai/) is a Python library that gives many model providers one function signature. You call `litellm.completion()` with a model name such as `anthropic/claude-sonnet-5-5`, and LiteLLM turns the call into the request that the provider's API expects. The LiteLLM Proxy runs the same library as a server, so your apps can send requests to one OpenAI-compatible address.
@@ -26,7 +26,7 @@ The tabs below show LiteLLM 1.115.0 running through the gateway on Linux, and th
 
 **Session** shows the Python agent from [Check the connection](#check-the-connection) running `gpt-5-5` through the gateway. It writes `primes.mjs`, runs it with `node`, and prints the output.
 
-![LiteLLM agent creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](/docs/guides/litellm-neon-ai-gateway-session.png)
+![LiteLLM agent creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](/docs/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LiteLLM 1.115.0 running through the gateway on Linux, and th
 
 **Models** shows the LiteLLM Proxy Model Management page, which lists the models from `config.yaml`. The proxy reads them from the file at startup and routes each request to the endpoint in its entry.
 
-![LiteLLM Proxy Model Management page listing the models from config.yaml](/docs/guides/litellm-neon-ai-gateway-models.png)
+![LiteLLM Proxy Model Management page listing the models from config.yaml](/docs/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show LiteLLM 1.115.0 running through the gateway on Linux, and th
 
 Your program calls LiteLLM with a model name and an `api_base`. LiteLLM reads the prefix in the model name, such as `anthropic/`, to choose the request format. It then sends the request to the `api_base`, with the token in the header that the provider expects. When the model asks for a tool, LiteLLM returns the tool call to your code. Your code runs the tool on your machine and calls LiteLLM again with the result. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/litellm-neon-ai-gateway-flow.svg" title="A LiteLLM program or LiteLLM Proxy on your machine reads the Neon AI Gateway token from a .env file. LiteLLM sends Claude requests to your branch's /anthropic endpoint, GPT requests to /openai/v1/responses, Gemini requests to /gemini/v1beta, and the other models to /v1/chat/completions. The gateway returns each reply. When the reply asks for a tool, your program runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-flow.svg" title="A LiteLLM program or LiteLLM Proxy on your machine reads the Neon AI Gateway token from a .env file. LiteLLM sends Claude requests to your branch's /anthropic endpoint, GPT requests to /openai/v1/responses, Gemini requests to /gemini/v1beta, and the other models to /v1/chat/completions. The gateway returns each reply. When the reply asks for a tool, your program runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

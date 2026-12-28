@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-29T11:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Genkit](https://genkit.dev) is Google's open source framework for AI apps and agents in TypeScript, Go, Python, and Dart. Genkit sends the model requests for the flows, tools, and prompts you write in code. The TypeScript setup in this guide uses two official plugins. The `@genkit-ai/compat-oai` plugin sends Chat Completions requests to any OpenAI-compatible base URL, and the `@genkit-ai/anthropic` plugin sends Anthropic Messages requests. Both plugins reach [Neon AI Gateway](/docs/ai-gateway/overview) through the matching endpoint of your branch.
@@ -26,7 +26,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Session** shows the connection check. Genkit calls the `firstPrimes` tool through Chat Completions, then prints the list that the tool returned.
 
-![Genkit printing the first 10 prime numbers through Neon AI Gateway](/docs/guides/genkit-neon-ai-gateway-session.png)
+![Genkit printing the first 10 prime numbers through Neon AI Gateway](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Developer UI** shows the flows, the prompt, the models, the embedder, and the retriever that the app registers, along with the trace history.
 
-![Genkit Developer UI listing the flows, prompt, models, embedder, and retriever of the app](/docs/guides/genkit-neon-ai-gateway-dev-ui.png)
+![Genkit Developer UI listing the flows, prompt, models, embedder, and retriever of the app](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-dev-ui.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Trace** shows one run of the `askNotes` flow. The retriever embeds the question and reads the notes from Postgres, then the model answers from them.
 
-![Genkit trace of the askNotes flow with the retriever, embedder, and model spans](/docs/guides/genkit-neon-ai-gateway-trace.png)
+![Genkit trace of the askNotes flow with the retriever, embedder, and model spans](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-trace.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 Your TypeScript program creates a Genkit instance with the two plugins, and each plugin holds the gateway base URL and the token from the environment. When the program calls `ai.generate`, Genkit sends the request with the tool definitions to the endpoint for that model. If the model asks for a tool, Genkit runs your function and sends its result in the next request. The gateway only receives model requests and embedding requests:
 
-<InlineSvg src="/docs/guides/genkit-neon-ai-gateway-flow.svg" title="A TypeScript program on your machine reads the gateway base URL and token from a .env file. Genkit sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the program runs your function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
+<InlineSvg src="/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-flow.svg" title="A TypeScript program on your machine reads the gateway base URL and token from a .env file. Genkit sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the program runs your function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Lakebase Postgres." />
 
 ## Prerequisites
 

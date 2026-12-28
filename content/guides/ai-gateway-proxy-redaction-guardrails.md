@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-26T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 To keep personal data and secrets out of the prompts you send through Neon AI Gateway, add a redaction module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The module asks Jev, a decision model on the gateway's [Decisions](/docs/ai-gateway/decisions) endpoint, to label each value in a request. Jev decides which values are personal data, such as a name or a card number, and which are secrets. The module swaps the personal data for placeholders such as `[EMAIL_1]`, blocks secrets, and puts the values back in replies.
@@ -22,7 +22,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Gateway view** shows the body that a test function received in place of the gateway. The name, email address, phone number, and card number all arrived as placeholders.
 
-![A curl request through the proxy on a preview branch, and the echoed body with [NAME_1], [EMAIL_1], [PHONE_1], and [CARD_1] in place of the values](/docs/guides/ai-gateway-proxy-redaction-guardrails-gateway-view.png)
+![A curl request through the proxy on a preview branch, and the echoed body with [NAME_1], [EMAIL_1], [PHONE_1], and [CARD_1] in place of the values](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-gateway-view.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Claude Code** runs version 2.1.358 with a test key that doesn't restore placeholders. The model repeats the fake name, email address, and API key back as placeholders, which shows what it received.
 
-![Claude Code through the proxy, with the model repeating [NAME_1], [EMAIL_1], and [SECRET_1] in place of the values in the prompt](/docs/guides/ai-gateway-proxy-redaction-guardrails-claude-code.png)
+![Claude Code through the proxy, with the model repeating [NAME_1], [EMAIL_1], and [SECRET_1] in place of the values in the prompt](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-claude-code.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Blocked secret** shows a prompt that includes an AWS access key ID. The proxy stops it with a `400`.
 
-![Claude Code showing API Error: 400 Request blocked by the redaction policy: it contains secret](/docs/guides/ai-gateway-proxy-redaction-guardrails-blocked.png)
+![Claude Code showing API Error: 400 Request blocked by the redaction policy: it contains secret](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-blocked.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Audit** shows a SQL report of the day's detections, grouped by label and action. It has counts and guardrail scores, but no values.
 
-![A psql report from redaction_events listing labels such as email, person_name, secret, and prompt_injection with request counts, hits, and scores](/docs/guides/ai-gateway-proxy-redaction-guardrails-audit.png)
+![A psql report from redaction_events listing labels such as email, person_name, secret, and prompt_injection with request counts, hits, and scores](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-audit.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ For each request, the module reads the caller's rules from Postgres and collects
 
 The module then swaps each labeled value for a placeholder. It keeps the values for that request in memory, and it puts them back in the reply:
 
-<InlineSvg src="/docs/guides/ai-gateway-proxy-redaction-guardrails-flow.svg" title="A caller sends a prompt with a name and an email address to the proxy on Neon Functions. The redaction module reads its rules from Postgres, finds candidate values, and asks Jev on the gateway's /typesafe/v1/systemone endpoint to label each one. It replaces the labeled values with placeholders such as [EMAIL_1] and forwards the request to Neon AI Gateway. The reply comes back with placeholders, and the module puts the values back before the reply reaches the caller. A request with a secret gets a 400 from the proxy, and each request writes counts per label to Postgres." />
+<InlineSvg src="/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-flow.svg" title="A caller sends a prompt with a name and an email address to the proxy on Neon Functions. The redaction module reads its rules from Postgres, finds candidate values, and asks Jev on the gateway's /typesafe/v1/systemone endpoint to label each one. It replaces the labeled values with placeholders such as [EMAIL_1] and forwards the request to Neon AI Gateway. The reply comes back with placeholders, and the module puts the values back before the reply reaches the caller. A request with a secret gets a 400 from the proxy, and each request writes counts per label to Postgres." />
 
 Jev reads each candidate with the text around it, so those values leave the proxy in the Decisions request. TypeSafe AI hosts Jev. [AI Gateway data retention](/docs/ai-gateway/data-retention#typesafe-ai-data-retention) describes what TypeSafe AI keeps. The model and the gateway's chat endpoints receive only the placeholders.
 

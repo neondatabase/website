@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T00:00:00.000Z'
-updatedOn: '2026-12-28T13:09:18.629Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [LangChain](https://www.langchain.com/langchain) is a framework for building apps and agents with language models, in Python and TypeScript. It gives you model classes, tools, and an agent loop that runs on [LangGraph](https://www.langchain.com/langgraph). Each model class sends its requests to a base URL that you set.
@@ -26,7 +26,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **Python** shows `agent.py` calling a tool to get the first 10 prime numbers and printing the reply.
 
-![LangChain agent.py running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway-python.png)
+![LangChain agent.py running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-python.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **TypeScript** shows `agent.ts` with the same tool and prompt, run with `tsx`.
 
-![LangChain agent.ts running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway-typescript.png)
+![LangChain agent.ts running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-typescript.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **Streaming** shows `stream.py` printing the reply as the model sends it.
 
-![LangChain stream.py printing a streamed reply through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway-streaming.png)
+![LangChain stream.py printing a streamed reply through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-streaming.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 Your program creates a model object with the gateway URL and the token from an environment file. When you call the model or an agent, LangChain sends the messages and the tool definitions to the endpoint for that model. If the reply asks for a tool, your program runs the function and LangChain sends the result in the next request. The gateway only receives model requests, and your tool functions run on your machine:
 
-<InlineSvg src="/docs/guides/langchain-neon-ai-gateway-flow.svg" title="A Python or TypeScript program on your machine creates LangChain model objects with the token from a .env file. LangChain sends each model request, with the tool definitions, to the Neon AI Gateway endpoint for that model on your branch's host. When the reply asks for a tool, your program runs the function and LangChain sends the result in the next request." />
+<InlineSvg src="/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-flow.svg" title="A Python or TypeScript program on your machine creates LangChain model objects with the token from a .env file. LangChain sends each model request, with the tool definitions, to the Neon AI Gateway endpoint for that model on your branch's host. When the reply asks for a tool, your program runs the function and LangChain sends the result in the next request." />
 
 ## Prerequisites
 
