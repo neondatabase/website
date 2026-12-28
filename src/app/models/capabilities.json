@@ -935,6 +935,17 @@
       "responses": true,
       "webSearch": true,
       "imageGeneration": true
+    },
+    {
+      "id": "amazon-ergo-1-0",
+      "owner": "amazon",
+      "entitled": true,
+      "chat": "conforms",
+      "deviations": [],
+      "nativeDialect": "anthropic",
+      "responses": true,
+      "webSearch": false,
+      "imageGeneration": false
     }
   ]
 }

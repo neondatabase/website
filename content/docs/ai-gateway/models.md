@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-27T11:02:39.034Z'
+updatedOn: '2026-12-28T19:47:40.305Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -166,6 +166,7 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 | Google Gemini 4 Hydrogen, Gemini Helium | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
 | Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
 | Meta, Zhipu AI, Moonshot AI, DeepSeek   | `/v1/chat/completions`   | Chat completions only, except `kimi-k3-1-pro-fast`, which also works on `/anthropic/v1/messages`                                                 |
+| Amazon Ergo 1.0                         | `/v1/chat/completions`   | Also works on `/anthropic/v1/messages` and `/openai/v1/responses`. Reasoning counts toward `max_tokens`, so a low limit can return no text       |
 | Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                                                            |
 | Alibaba, BAAI (embedding models)        | `/v1/embeddings`         | No chat completions. Returns a vector, not text                                                                                                  |
 | TypeSafe AI (decision models)           | `/typesafe/v1/systemone` | No chat completions. Returns answers to questions, not text. See [Decisions](/docs/ai-gateway/decisions)                                         |
