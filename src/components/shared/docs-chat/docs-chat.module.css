@@ -1,0 +1,248 @@
+.dialog {
+  position: relative;
+  z-index: 100;
+  color: #344054;
+  font-size: 15px;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(12 13 13 / 30%);
+}
+.position {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5vh 12px 16px;
+}
+.panel {
+  --border: #d5d9e0;
+  --muted: #677385;
+  --bg: white;
+  --subtle: #f8f9fa;
+  --accent: #05f;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90dvh;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+  line-height: 1.5;
+}
+:global(.dark) .panel,
+:global([data-theme='dark']) .panel {
+  --border: #34363c;
+  --muted: #a5a8ad;
+  --bg: #09090b;
+  --subtle: #1b1b20;
+  --accent: #00e599;
+  color: #e4e5e7;
+}
+:global(.dark) .backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+.log {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 0;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 0;
+}
+.avatar {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--accent);
+}
+.intro {
+  width: 100%;
+  white-space: pre-line;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0 8px;
+}
+.examples button,
+.footer button,
+.menu {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.examples button {
+  min-height: 40px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.examples button:hover,
+.footer button:hover,
+.actions button:hover {
+  background: var(--subtle);
+}
+.user {
+  margin: 16px 0 16px auto;
+  width: fit-content;
+  max-width: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  background: var(--subtle);
+  padding: 8px 12px;
+}
+.message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.message :is(p, pre, ul, ol, table, blockquote) {
+  margin: 0 0 10px;
+}
+.message ul,
+.message ol {
+  padding-left: 20px;
+  list-style: revert;
+}
+.message a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.message pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 5px;
+  background: var(--subtle);
+}
+.message table {
+  display: block;
+  overflow-x: auto;
+}
+.message :is(td, th) {
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+}
+.message :is(h1, h2, h3, h4) {
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0;
+}
+.actions button {
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.actions button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.actions svg {
+  width: 15px;
+  height: 15px;
+}
+.down {
+  transform: rotate(180deg);
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--subtle);
+}
+.composer:focus-within {
+  outline: 1px solid var(--border);
+}
+.composer textarea {
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  padding: 9px 16px;
+  resize: none;
+  outline: none;
+  background: transparent;
+}
+.composer button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+}
+.composer button:disabled {
+  opacity: 0.35;
+  background: var(--border);
+  color: var(--muted);
+}
+.composer svg {
+  width: 16px;
+  height: 16px;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.footer button {
+  min-height: 30px;
+  padding: 3px 10px;
+}
+.brand {
+  margin-right: auto;
+  color: var(--muted);
+}
+.help {
+  position: relative;
+}
+.menu {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 4px);
+  right: 0;
+  min-width: 144px;
+  padding: 4px;
+}
+.menu a {
+  display: block;
+  padding: 6px 10px;
+}
+.menu a:focus,
+.menu a:hover {
+  background: var(--subtle);
+}
+.notice {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 612px) {
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .brand {
+    flex: 1 0 100%;
+  }
+}
