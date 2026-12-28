@@ -11,7 +11,7 @@ summary: >-
   organizations, inviting and removing members, and checking role permissions
   client-side.
 enableTableOfContents: true
-updatedOn: '2026-12-07T16:05:52.169Z'
+updatedOn: '2026-12-28T10:49:01.913Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and comes with a pre-configured Organization plugin, so your app can support multi-tenancy without additional setup.
@@ -38,7 +38,7 @@ Better Auth also has a **Teams** feature (sub-groups within an org); that featur
 
 ## Example application
 
-**[neon-auth-orgs-example](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example)** is a multi-tenant sample that uses the Organization plugin with **Drizzle** and **`@neon/auth`** (see that folder’s README for **bun** setup from the monorepo root). For other runnable Managed Better Auth apps, see [Example applications](/docs/auth/about#example-applications).
+**[neon-auth-orgs-example](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example)** is a multi-tenant sample that uses the Organization plugin with **Drizzle** and **`@neon/auth`** (see that folder’s README for **bun** setup from the monorepo root). For a step-by-step Next.js tutorial, see [Build a multi-tenant SaaS workspace app with Managed Better Auth organizations](/guides/multi-tenant-workspaces-nextjs). For other runnable Managed Better Auth apps, see [Example applications](/docs/auth/about#example-applications).
 
 ## Configure the organization plugin
 
@@ -615,7 +615,7 @@ You can check permissions on the client side using `checkRolePermission`:
 
 ```ts
 const canDelete = authClient.organization.checkRolePermission({
-  permission: {
+  permissions: {
     organization: ['delete'],
   },
   role: 'admin', // returns false, admins cannot delete orgs
