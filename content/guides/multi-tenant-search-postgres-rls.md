@@ -4,7 +4,7 @@ subtitle: 'Combine keyword and vector search in a Vite app with Neon Functions, 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-27T00:00:00.000Z'
-updatedOn: '2026-12-28T10:44:24.191Z'
+updatedOn: '2026-12-28T16:49:46.452Z'
 ---
 
 Hybrid search combines keyword matching with vector similarity, but it ranks every row a query matches. If two workspaces store documents in the same `documents` table, a search for a shared term returns both workspaces' documents to every signed-in user. You need a filter that scopes rows to the caller's identity.
@@ -125,15 +125,14 @@ export default defineConfig({
 });
 ```
 
-Remove `hello` from `functions` because `neon link` added it for the placeholder file you deleted. Leaving it in makes `neon deploy` fail because `./hello.ts` no longer exists. If you already deployed `hello` to a branch, remove the deployed function with `neon functions delete hello`.
+Remove `hello` from `functions` block in `neon.ts` if you haven't already. The `embed` function is the only one you need for this guide.
 
 The configuration file specifies:
 
 - `auth: true`: Enables Managed Better Auth on the branch.
 - `dataApi: true`: Enables the Data API with Managed Better Auth as its identity provider.
 - `aiGateway: true`: Enables the AI Gateway for embedding requests.
-- `functions.embed`: Declares a Neon Function named **Embed query** with the permanent slug `embed` and the handler at `functions/embed.ts`. Neon injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL` into the function at runtime.
-- `ALLOWED_ORIGINS`: Comma-separated origins the function allows for CORS. It defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
+- `functions.embed`: Declares a Neon Function named **Embed query** with the permanent slug `embed` and the handler at `functions/embed.ts`. Neon injects the necessary Auth, JWKS, and AI Gateway variables into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
 - `branch`: Sets a 7-day TTL on new non-default branches while keeping the default branch persistent.
 
 Run `neon deploy` to provision the services and deploy the placeholder function on your default branch:
@@ -152,47 +151,22 @@ Applied changes
       env set    ALLOWED_ORIGINS
 
 Function URLs
-  • embed: https://br-cool-darkness-a1b2c3d4-embed.compute.c-2.us-east-2.aws.neon.tech/
+  • embed: https://br-cool-darkness-a1b2c3d4-embed.compute.c-10.us-east-2.aws.neon.tech/
 
 Pulled 10 Neon variables into .env.local
 ```
 
 The `.env.local` file now contains `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NEON_BRANCH`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, `NEON_DATA_API_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL`.
 
-## Update the environment file
-
-Add the deployed function URL to `.env.local` as `VITE_EMBED_URL`. The rest of the variables that need to reach the browser are already there, and Vite exposes the two Auth and Data API URLs through `envPrefix` in `vite.config.ts` later in the guide:
-
-```env filename=".env.local"
-# Written by the Neon CLI
-DATABASE_URL="postgresql://alex:AbC123dEf@ep-cool-darkness-123456-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-DATABASE_URL_UNPOOLED="postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-NEON_BRANCH="main"
-NEON_BRANCH_ID="br-cool-darkness-a1b2c3d4"
-NEON_FUNCTION_HOST_SUFFIX=".compute.c-2.us-east-2.aws.neon.tech"
-NEON_AUTH_BASE_URL="https://ep-cool-darkness-123456.neonauth.us-east-1.aws.neon.tech/neondb/auth"
-NEON_AUTH_JWKS_URL="https://ep-cool-darkness-123456.neonauth.us-east-1.aws.neon.tech/neondb/auth/.well-known/jwks.json"
-NEON_DATA_API_URL="https://ep-cool-darkness-123456.apirest.us-east-1.aws.neon.tech/neondb/rest/v1"
-NEON_AI_GATEWAY_TOKEN="nt_live_..."
-NEON_AI_GATEWAY_BASE_URL="https://br-cool-darkness-a1b2c3d4-api.ai.c-2.us-east-2.aws.neon.tech"
-
-# Exposed to the browser by Vite
-VITE_EMBED_URL="https://br-cool-darkness-a1b2c3d4-embed.compute.c-2.us-east-2.aws.neon.tech"
-```
-
-<Admonition type="note">
-Use the HTTPS Auth and Data API URLs for browser code, not `DATABASE_URL`. The Postgres connection strings contain a password and are only for migrations and the seed script. The public URLs identify the Auth and Data API services and hold no credentials.
-</Admonition>
-
-The migrations and seed script use `DATABASE_URL_UNPOOLED` so schema changes run on a direct connection. Keep `NEON_AUTH_JWKS_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL` on the server. The Neon Function and the seed script use them, and the browser never receives them.
+Using `NEON_BRANCH_ID` and `NEON_FUNCTION_HOST_SUFFIX`, you can derive any function's URL on the branch: `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. The app builds the embed URL from them in the browser.
 
 ## Create the schema and RLS policy with Drizzle
 
-The app owns one table:
+The app owns one table, `documents`, which stores each document, its workspace, its embedding, and a generated `tsvector` for BM25.
 
-- `documents` stores each document, its workspace, its embedding, and a generated `tsvector` for BM25.
+The Organization plugin owns the rest. Managed Better Auth creates and maintains `neon_auth.organization`, `neon_auth.member`, and `neon_auth.invitation` in the `neon_auth` schema.
 
-The Organization plugin owns the rest. Managed Better Auth creates and maintains `neon_auth.organization`, `neon_auth.member`, and `neon_auth.invitation` in the `neon_auth` schema. You don't write workspace or membership tables, policies, or migrations for them. Drizzle defines the `documents` table and its RLS policy. Two custom SQL migrations add the Lakebase extensions and grants, which Drizzle doesn't model directly. The app uses Drizzle only for database setup and seeding, and queries Postgres through the Data API.
+You will use Drizzle to define the `documents` table and its RLS policy. Two custom SQL migrations add the Lakebase extensions and grants, which Drizzle doesn't model directly. The app uses Drizzle only for database setup and seeding, and queries Postgres through the Data API.
 
 ### Configure Drizzle
 
@@ -268,19 +242,15 @@ export const documents = pgTable(
 ).enableRLS();
 ```
 
-The schema relies on a few details:
+The schema defines the `documents` table and turns on RLS with a `SELECT` policy for the `authenticated` role. Managed Better Auth creates that role, and the Data API sets it for every signed-in user, so `.existing()` tells Drizzle not to create it. Without RLS, every signed-in user could read every row in the table.
 
-- **`authenticated` is an existing role.** `pgRole('authenticated').existing()` tells Drizzle that the Data API creates this role, so Drizzle doesn't try to manage it in migrations.
-- **RLS applies to every table scan.** `.enableRLS()` turns on RLS for the table, and the `pgPolicy` limits which rows `authenticated` can read. A table with RLS disabled returns every row to any authenticated user ([RLS states](/docs/data-api/access-control#understanding-rls-states)).
-- **The policy reads the active workspace from the JWT.** `auth.jwt()` returns the JWT payload as JSONB. The `o` claim describes the session's active workspace, and `-> 'o' ->> 'id'` extracts its ID as text. The comparison keeps only rows in that workspace. Wrap the extraction in `(SELECT ...)` so Postgres evaluates it once per query instead of once per row ([Auth RLS InitPlan](/docs/data-api/database-advisor#auth-rls-initplan)).
-- **A token with no `o` claim matches no rows.** The comparison is NULL when the claim is missing, so a signed-in user with no active workspace sees nothing. The policy fails closed.
-- **`organization_id` is text with no foreign key.** JWT claims are strings, and Managed Better Auth manages the `neon_auth.organization` table, so `documents` doesn't couple to the managed schema. The seed script resolves workspace slugs to IDs at runtime.
-- **The vector column matches the embedding model.** `vector('embedding', { dimensions: 1024 })` matches the output size of `qwen3-embedding-0-6b`.
-- **`body_tsv` is generated by Postgres.** Drizzle maps the `tsvector` type with `customType` and defines `body_tsv` as a stored generated column over `title` and `body`.
+The policy limits reads to rows where `organization_id` matches `auth.jwt() -> 'o' ->> 'id'`, the active workspace ID from the JWT's `o` claim. Wrapping the lookup in `(SELECT ...)` makes Postgres evaluate it once per query instead of once per row. When the claim is missing, the comparison is NULL and the user sees no rows, so the policy fails closed.
+
+The `body_tsv` column is a stored generated column. Postgres builds it from `title` and `body` as a `tsvector` for BM25 keyword search, so the app never writes to it directly.
 
 ### Create the database connection
 
-Create `src/lib/db/index.ts`. The seed script imports this pool and Drizzle instance. The Vite app itself uses the Data API, so the browser never imports `pg`.
+Create `src/lib/db/index.ts` to export a Postgres connection pool and a Drizzle instance:
 
 ```ts filename="src/lib/db/index.ts" showLineNumbers
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -288,7 +258,7 @@ import { Pool } from 'pg';
 import * as schema from './schema';
 
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL,
   max: 5,
 });
 
@@ -301,7 +271,7 @@ export const db = drizzle(pool, { schema });
 
 ### Generate and apply migrations
 
-Lakebase Search requires Postgres 16 or later, and new Neon projects use a supported version. The Data API and Managed Better Auth must already be deployed because the RLS policy uses the `authenticated` role and `auth.jwt()`.
+You'll create three migrations: one for the Lakebase extensions, one for the table, index, RLS, and policy, and one for the grants. The migrations run in order by filename.
 
 First, create a custom migration for the Lakebase extensions:
 
@@ -364,8 +334,14 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Expose only the two public Neon URLs, never other NEON_ variables such as tokens
-  envPrefix: ['VITE_', 'NEON_AUTH_BASE_URL', 'NEON_DATA_API_URL'],
+  // Expose only public Neon URLs and function URL parts, never secrets such as tokens
+  envPrefix: [
+    'VITE_',
+    'NEON_AUTH_BASE_URL',
+    'NEON_DATA_API_URL',
+    'NEON_BRANCH_ID',
+    'NEON_FUNCTION_HOST_SUFFIX',
+  ],
 });
 ```
 
@@ -375,7 +351,7 @@ Replace the generated `src/index.css` with the Tailwind import:
 @import 'tailwindcss';
 ```
 
-The `envPrefix` tells Vite to expose `NEON_AUTH_BASE_URL` and `NEON_DATA_API_URL` to the browser by name. Listing the two names instead of the `NEON_` prefix keeps `NEON_AI_GATEWAY_TOKEN`, `DATABASE_URL`, and any other Neon variable out of the bundle. Vite exposes every `VITE_` variable by default, which is why the function URL uses the `VITE_EMBED_URL` name.
+The `envPrefix` tells Vite to expose the Auth and Data API URLs, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX` to the browser by name. Listing those names instead of the `NEON_` prefix keeps `NEON_AI_GATEWAY_TOKEN`, `DATABASE_URL`, and any other Neon variable out of the bundle. The branch ID and host suffix are public identifiers that make up the embed function URL, so they're safe to ship in the browser bundle.
 
 ### Initialize the Neon client
 
@@ -387,7 +363,8 @@ Create `src/vite-env.d.ts` so TypeScript knows the environment variables Vite ex
 interface ImportMetaEnv {
   readonly NEON_AUTH_BASE_URL: string;
   readonly NEON_DATA_API_URL: string;
-  readonly VITE_EMBED_URL: string;
+  readonly NEON_BRANCH_ID: string;
+  readonly NEON_FUNCTION_HOST_SUFFIX: string;
 }
 
 interface ImportMeta {
@@ -489,12 +466,14 @@ neon deploy
 Create `src/lib/embed.ts` to call the function from the browser. It sends the session token in the `Authorization` header and returns the embedding vector:
 
 ```typescript filename="src/lib/embed.ts" showLineNumbers
+const embedUrl = `https://${import.meta.env.NEON_BRANCH_ID}-embed${import.meta.env.NEON_FUNCTION_HOST_SUFFIX}`;
+
 export async function embedQuery(query: string, token: string): Promise<number[]> {
   if (!query.trim()) {
     throw new Error('Enter a search query.');
   }
 
-  const response = await fetch(import.meta.env.VITE_EMBED_URL, {
+  const response = await fetch(embedUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -1457,10 +1436,11 @@ Before going live:
    neon deploy --env .env.local
    ```
 
-2. **Build the frontend with production variables:** Set `VITE_EMBED_URL`, `NEON_AUTH_BASE_URL`, and `NEON_DATA_API_URL` in your host's build settings, or create `.env.production` before building. Vite inlines these values at build time, so rebuild when the branch's URLs change.
+2. **Build the frontend with production variables:** Set `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AUTH_BASE_URL`, and `NEON_DATA_API_URL` in your host's build settings, or create `.env.production` before building. Vite inlines these values at build time, so rebuild when the branch's URLs change.
 
    ```env filename=".env.production"
-   VITE_EMBED_URL="https://br-cool-darkness-a1b2c3d4-embed.compute.c-2.us-east-2.aws.neon.tech"
+   NEON_BRANCH_ID="br-cool-darkness-a1b2c3d4"
+   NEON_FUNCTION_HOST_SUFFIX=".compute.c-10.us-east-2.aws.neon.tech"
    NEON_AUTH_BASE_URL="https://ep-cool-darkness-123456.neonauth.us-east-1.aws.neon.tech/neondb/auth"
    NEON_DATA_API_URL="https://ep-cool-darkness-123456.apirest.us-east-1.aws.neon.tech/neondb/rest/v1"
    ```
@@ -1497,7 +1477,7 @@ RLS filters every `documents` scan, including both CTEs. If you also filter by t
 
 ### Keep the AI Gateway token on the server
 
-Only `functions/embed.ts` and `scripts/seed.ts` read `NEON_AI_GATEWAY_TOKEN`. The function verifies the user's JWT before calling AI Gateway, so signed-out visitors can't spend your credits. The browser only receives `VITE_EMBED_URL`, `NEON_AUTH_BASE_URL`, and `NEON_DATA_API_URL`. Never add the token or `NEON_AI_GATEWAY_TOKEN` to `envPrefix` or a `VITE_` variable.
+Only `functions/embed.ts` and `scripts/seed.ts` read `NEON_AI_GATEWAY_TOKEN`. The function verifies the user's JWT before calling AI Gateway, so signed-out visitors can't spend your credits. The browser only receives `NEON_AUTH_BASE_URL`, `NEON_DATA_API_URL`, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX`. Never add the token or `NEON_AI_GATEWAY_TOKEN` to `envPrefix` or a `VITE_` variable.
 
 ## Resources
 
