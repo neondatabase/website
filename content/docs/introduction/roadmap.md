@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/conceptual-guides/roadmap
   - /docs/reference/roadmap
   - /docs/community/public-preview
-updatedOn: '2026-12-24T13:26:19.924Z'
+updatedOn: '2026-12-19T12:15:27.603Z'
 ---
 
 This page has two lists: [what's coming](#whats-coming) and [what we've shipped recently](#what-weve-shipped-recently). Items in **What's coming** are planned or in progress. They're grouped by product area, not listed in priority order, and don't have committed dates, so plans can change. For release-by-release detail, see the [Changelog](/docs/changelog).
@@ -72,6 +72,7 @@ For plugin-level status, see the [Managed Better Auth roadmap](/docs/auth/roadma
 - **Exported backups**: Export backups of your databases to storage outside Neon that you control.
 - **External backup systems**: Send Neon backups to the backup tools you already use.
 - **Cross-region and cross-cloud backups**: Keep snapshots and exported backups in a different region or cloud provider from your project, so a regional outage doesn't affect your backups.
+- **Branch recovery**: Restore a deleted branch for a short period after you delete it, as you can with [deleted projects](/docs/manage/projects#recover-a-deleted-project) today.
 - **Snapshots on any branch**: Create [snapshots and backup schedules](/docs/guides/backup-restore) on child branches, not only root branches.
 
 ### High availability
@@ -112,7 +113,6 @@ Want something that isn't listed? Tell us in our Discord feedback channel.
 
 ## What we've shipped recently
 
-- **Branch recovery**: Recover a deleted or expired branch with the Neon API for 7 days after it's deleted, as you can with deleted projects. [Learn more](/docs/manage/branches#recover-a-deleted-branch).
 - **Realtime on Claimable Neon**: Claimable projects now support Neon Realtime, so an agent can build a live app you can try before you sign up. [Learn more](/docs/cli/claim#create).
 - **Test Tables editor changes on protected branches**: On a protected branch, run a Tables editor change in a disposable branch first and check the result before you apply it. [Learn more](/docs/guides/tables#test-changes-on-a-protected-branch).
 - **Spending limits that suspend services**: Set a monthly spending limit for your organization, and Neon suspends Postgres compute, Functions, and Object Storage access when usage reaches it. Limits can still be notifications only. [Learn more](/docs/introduction/spending-limits).
