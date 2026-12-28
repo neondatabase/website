@@ -11,7 +11,7 @@ summary: >-
   Postgres 18 and later, the gen_random_uuid() vs uuid-ossp tradeoff, and
   indexing considerations.
 enableTableOfContents: true
-updatedOn: '2026-12-28T23:27:30.260Z'
+updatedOn: '2026-12-28T23:34:27.304Z'
 ---
 
 `UUID` stands for `Universally Unique Identifier`. A `UUID` is a 128-bit value used to ensure global uniqueness across tables and databases.
@@ -27,7 +27,7 @@ UUIDs are stored as 128-bit values, represented as a sequence of hexadecimal dig
 - `123e4567-e89b-12d3-a456-426655440000`, or
 - `a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11`
 
-Postgres accepts UUID values in the above format, while also allowing uppercase letters and missing hyphen separators. You can also generate them using functions like `gen_random_uuid()` which is available natively in Postgres, or the `uuid_generate_v4()` function which requires the `uuid-ossp` extension. On Postgres 18 and later, `uuidv7()` generates time-ordered UUIDs. See [Use UUIDv7 for primary keys](#use-uuidv7-for-primary-keys).
+Postgres accepts UUID values in the above format, while also allowing uppercase letters and missing hyphen separators. You can also generate them using functions like `gen_random_uuid()` which is available natively in Postgres, or the `uuid_generate_v4()` function which requires the `uuid-ossp` extension. On Postgres 18 and later, `uuidv7()` generates time-ordered UUIDs. See [Using UUIDv7 for primary keys](#using-uuidv7-for-primary-keys).
 
 ## Example usage
 
@@ -113,7 +113,9 @@ This query returns the following:
 | f303866d-d08a-48a7-81c3-c30486149d87   | Orange | 3.99  |
 ```
 
-### Use UUIDv7 for primary keys
+On Postgres 18 and later, `uuidv7()` is usually a better primary key default than `gen_random_uuid()`. See [Using UUIDv7 for primary keys](#using-uuidv7-for-primary-keys).
+
+### Using UUIDv7 for primary keys
 
 `gen_random_uuid()` generates version 4 UUIDs, which are random. As a primary key, each new row lands at a random place in the index, so inserts touch pages all over the index and the index grows larger than it needs to.
 
@@ -177,7 +179,7 @@ Notice that the `serial_id` column hints at the number of rows already present i
 ## Additional considerations
 
 - **Randomness and uniqueness**: UUIDs are designed to be globally unique, but there's an extremely small probability of generating a duplicate UUID. If you're automatically generating UUIDs at insertion, and a duplicate UUID is generated, the insertion will fail. In the rare event that a collision occurs, applications that generate UUIDs should implement a retry mechanism.
-- **Performance and indexing**: Random (version 4) UUIDs spread inserts across the whole index. On Postgres 18 and later, [UUIDv7](#use-uuidv7-for-primary-keys) keys keep inserts at the end of the index. UUIDs are larger than traditional integer IDs, requiring more storage space. Index structures on UUID columns therefore consume more storage as well. However, in terms of performance for read-heavy workloads, leveraging indexed UUID columns for filtering or sorting can significantly improve query performance. In this context, you have to evaluate the tradeoff between storage efficiency and query performance.
+- **Performance and indexing**: Random (version 4) UUIDs spread inserts across the whole index. On Postgres 18 and later, [UUIDv7](#using-uuidv7-for-primary-keys) keys keep inserts at the end of the index. UUIDs are larger than traditional integer IDs, requiring more storage space. Index structures on UUID columns therefore consume more storage as well. However, in terms of performance for read-heavy workloads, leveraging indexed UUID columns for filtering or sorting can significantly improve query performance. In this context, you have to evaluate the tradeoff between storage efficiency and query performance.
 - **Readability**: UUIDs are not human-readable, which can make debugging or manual inspection of data more challenging.
 
 ## Resources
