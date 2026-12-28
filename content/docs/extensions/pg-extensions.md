@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/extensions/pg_extensions
   - /docs/extensions/overview
   - /docs/postgresql/extensions
-updatedOn: '2026-12-22T14:20:47.089Z'
+updatedOn: '2026-12-28T09:43:03.356Z'
 ---
 
 Neon supports the Postgres extensions shown below. Extension versions may differ by Postgres version. A dash (`-`) indicates an extension is not yet supported for that version.
@@ -296,7 +296,7 @@ Important notes about libraries for Postgres extensions:
 
 ### Enabling preloaded libraries
 
-You can enable available libraries using the `preloaded_libraries` object in a [Create project](/docs/reference/api/projects/create-project) or [Update project](/docs/reference/api/projects/update-project) API call. For example, this `Update project` call enables the specified libraries for the Neon project. When running this call, you have to provide a [Neon project ID](/docs/reference/glossary#project-id) and a [Neon API key](/docs/manage/api-keys).
+You can enable available libraries using the `preload_libraries` object in a [Create project](/docs/reference/api/projects/create-project) or [Update project](/docs/reference/api/projects/update-project) API call. For example, this `Update project` call enables the specified libraries for the Neon project. When running this call, you have to provide a [Neon project ID](/docs/reference/glossary#project-id) and a [Neon API key](/docs/manage/api-keys).
 
 ```bash
 curl --request PATCH \
