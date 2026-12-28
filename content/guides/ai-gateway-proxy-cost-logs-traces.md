@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-24T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T09:49:46.957Z'
 ---
 
 To log the cost of each [Neon AI Gateway](/docs/ai-gateway/overview) request and trace it with OpenTelemetry, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) with its cost logs module on Neon Functions. The module prices each request with the proxy's [`model_prices` table](/guides/ai-gateway-proxy-neon-functions#store-model-prices). It writes a row to Postgres with the caller, tags, tokens, and cost, and exports spans to a collector you choose. The rows add per-caller detail to the gateway's [log lines](/docs/ai-gateway/logs) and [consumption metrics](/docs/guides/consumption-metrics).
@@ -159,10 +159,15 @@ id:  1a2b3c4d
 key: npk_1a2b3c4d_FAKEKEYFAKEKEYFAKEKEYFAKEKEY0000
 ```
 
-Save the key in your shell. Then send a request with two tags, and print the response headers:
+Paste the key at the `read -rs` prompt, which keeps it out of your shell history:
 
 ```bash filename="Terminal"
-export PROXY_KEY=npk_1a2b3c4d_FAKEKEYFAKEKEYFAKEKEYFAKEKEY0000
+read -rs PROXY_KEY && export PROXY_KEY
+```
+
+Then send a request with two tags, and print the response headers:
+
+```bash filename="Terminal"
 curl -s -D - -o /dev/null "$PROXY_URL/v1/chat/completions" \
   -H "Authorization: Bearer $PROXY_KEY" \
   -H 'Content-Type: application/json' \

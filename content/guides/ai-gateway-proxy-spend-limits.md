@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-19T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T09:49:46.957Z'
 ---
 
 To give each proxy key, user, and team its own budget on [Neon AI Gateway](/docs/ai-gateway/overview), add the spend limits module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. You keep the budgets in Neon Postgres, on top of your account's [usage limits](/docs/ai-gateway/models#rate-limits). Before the proxy forwards a request, it sets aside the most that request could cost, much like a card pre-authorization. If a budget can't cover it, the caller gets a `402` and the request never reaches the gateway.
@@ -493,7 +493,7 @@ The OpenAI SDK [retries `429` responses](https://github.com/openai/openai-node#r
 
 </CodeTabs>
 
-Each SDK surfaces the error a little differently. The OpenAI SDK sets `err.code` from the body, the Anthropic SDK throws a `PaymentRequiredError`, the Google Gen AI SDK puts the JSON body in `err.message`, and the AI SDK's `APICallError` carries the message. To try one, lower your key's budget below a single hold, then run it with your key exported, for example `node examples/openai-402.ts`.
+Each SDK surfaces the error a little differently. The OpenAI SDK sets `err.code` from the body, and the Anthropic SDK throws a `PaymentRequiredError`. The Google Gen AI SDK puts the JSON body in `err.message`, and the AI SDK's `APICallError` carries the message. To try one, lower your key's budget below a single hold. Then run it with your key exported, for example `node examples/openai-402.ts`.
 
 ### Handle the error in Claude Code
 
@@ -732,7 +732,7 @@ FROM spend_ledger WHERE status = 'reserved' AND created_at < now() - interval '1
 <Faq>
 
 <FaqItem question="Why does the proxy return 402 and not 429?">
-Because clients treat them differently. The OpenAI SDK and [Claude Code](/guides/claude-code-neon-ai-gateway#usage-limits) retry a `429` after a short wait, which won't help when a budget is used up, while the clients in this guide treat a `402` as final. A `402` also tells you that the proxy refused the request, since the gateway's own usage limits return `429`.
+Because clients treat them differently. The OpenAI SDK and [Claude Code](/guides/claude-code-neon-ai-gateway#usage-limits) retry a `429` after a short wait, which won't help when a budget is used up. The clients in this guide treat a `402` as final. A `402` also tells you that the proxy refused the request, since the gateway's own usage limits return `429`.
 </FaqItem>
 
 <FaqItem question="Do blocked or failed requests count against a budget?">

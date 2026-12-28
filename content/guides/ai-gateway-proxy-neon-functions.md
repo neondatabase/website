@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-18T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T09:49:46.957Z'
 ---
 
 To give each developer, app, and coding agent its own key for [Neon AI Gateway](/docs/ai-gateway/overview), run the proxy in this guide on a [Neon Function](/docs/compute/functions/overview). The proxy serves the gateway's own API paths. It checks each caller's proxy key against a hashed copy in Neon Postgres, then runs your policy hooks. Finally, it forwards the request with the gateway token that Neon injects into the function. A client that works with the gateway needs only a new base URL and key.
@@ -177,7 +177,7 @@ Next, `src/forward.ts` sends the request to the same path on the gateway host in
 
 - It passes on only the request headers that the gateway forwards to model providers, as [Forwarded headers](/docs/ai-gateway/anthropic-messages#forwarded-headers) lists. A custom header that a policy reads, such as a session ID, stays in the proxy.
 - To change the model, a policy sets `ctx.req.model`. `forward()` writes that into the body, or into the path for Gemini.
-- Streamed Chat Completions send usage only when the request asks for it. So `forward()` adds `stream_options.include_usage`, and the usage reader strips the extra usage chunk before it reaches the caller.
+- On a streamed Chat Completions request, `forward()` always asks the gateway for usage, so `after()` gets the token counts. If the caller didn't set `stream_options.include_usage`, `forward()` adds it, and the usage reader drops the usage-only chunk from the reply. A caller that wants that chunk sets `stream_options.include_usage` itself.
 - If a policy sets `ctx.state.upstream` to send a request to another API, `forward()` uses that API's own headers. It never sends the gateway token there.
 - An abort signal only stops the wait for response headers. That way, a policy's timeout can't cut off a stream that has already started.
 

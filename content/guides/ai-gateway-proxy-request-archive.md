@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-25T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T09:49:46.957Z'
 ---
 
 To keep a copy of prompts and responses from [Neon AI Gateway](/docs/ai-gateway/overview) next to its [log lines](/docs/ai-gateway/logs), deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its archive module. You start from an example app. For the keys and teams you pick, the module saves each request body, final response text, usage, and caller as a JSON object in a private [Object Storage](/docs/storage/overview) bucket. Each record gets a row in Postgres that holds its object key, so you can search the records with SQL.
@@ -254,10 +254,15 @@ Create a key with the archive turned on in its metadata:
 node --env-file=.env.local scripts/keys.ts create --name alex-archive --user alex --meta '{"archive": true}'
 ```
 
-The script prints the key once and keeps only its hash. Save the key in `PROXY_KEY`, then send a request:
+The script prints the key once and keeps only its hash. Paste it at the `read -rs` prompt, which keeps it out of your shell history:
 
 ```bash filename="Terminal"
-export PROXY_KEY=npk_1a2b3c4d_FAKEKEYFAKEKEYFAKEKEYFAKEKEY0000
+read -rs PROXY_KEY && export PROXY_KEY
+```
+
+Then send a request:
+
+```bash filename="Terminal"
 curl -s "$PROXY_URL/v1/chat/completions" \
   -H "Authorization: Bearer $PROXY_KEY" \
   -H 'content-type: application/json' \
@@ -546,11 +551,11 @@ jq '{prompt, text: .response.text, usage}' record.json
 
 ### Share a record with a presigned URL from the Neon API
 
-The Neon API has a presign endpoint, which is in Beta. It returns a URL that downloads one object without a credential. Put the object key in the path, URL-encoded:
+The Neon API has a presign endpoint, which is in Beta. It returns a URL that downloads one object without a credential. Put the object key in the path, URL-encoded, and replace `<project_id>` and `<branch_id>` with your own IDs. The `.neon` file holds the project ID, and `.env.local` holds the branch ID as `NEON_BRANCH_ID`:
 
 ```bash filename="Terminal"
 KEY=$(node -p 'encodeURIComponent("requests/2026/12/25/2723b76a/257bd0fb-7de1-4020-aa6d-833f502f2951.json")')
-neon api "/projects/aged-resonance-56403815/branches/br-odd-silence-boyq9676/buckets/ai-archive/objects/$KEY/presign" \
+neon api "/projects/<project_id>/branches/<branch_id>/buckets/ai-archive/objects/$KEY/presign" \
   -X POST -d '{"operation": "download", "expires_in_seconds": 900}' > presign.json
 curl -s "$(jq -r .url presign.json)" | jq .prompt
 ```
