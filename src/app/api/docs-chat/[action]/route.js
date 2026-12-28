@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
 
-const actions = new Set(['send', 'share', 'snapshot', 'feedback', 'snapshot-feedback']);
+const actions = new Set(['send', 'stop', 'share', 'snapshot', 'feedback', 'snapshot-feedback']);
 
 export async function POST(request, { params }) {
   if (process.env.NEXT_PUBLIC_NEON_DOCS_CHAT !== 'true') return new Response(null, { status: 404 });

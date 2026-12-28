@@ -81,6 +81,26 @@ test.describe('Neon Docs chat', () => {
     }
   });
 
+  test('stops an answer and can send a follow-up in that chat', async ({ page }) => {
+    test.setTimeout(150000);
+    const unexpected = [];
+    await page.route(inkeep, (route) => {
+      unexpected.push(new URL(route.request().url()).hostname);
+      return route.abort();
+    });
+    await page.goto(path + '?chatId=conv_old', { waitUntil: 'domcontentloaded' });
+    await input(page).fill('How do I connect a Python app to Neon?');
+    await input(page).press('Enter');
+    const stopped = page.waitForResponse((res) => res.url().endsWith('/api/docs-chat/stop'));
+    await page.getByRole('button', { name: 'Stop', exact: true }).click();
+    expect((await stopped).ok()).toBe(true);
+    await expect(ready(page)).toHaveCount(1, { timeout: 75000 });
+    await input(page).fill('Where do I find the connection details?');
+    await input(page).press('Enter');
+    await expect(ready(page)).toHaveCount(2, { timeout: 75000 });
+    expect(unexpected).toEqual([]);
+  });
+
   test('retries an interrupted stream using the same submission and renders images as text', async ({
     page,
   }) => {

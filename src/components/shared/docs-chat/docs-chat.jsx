@@ -11,8 +11,8 @@ import {
   MenuItems,
 } from '@headlessui/react';
 import PropTypes from 'prop-types';
-import { LuUserRound } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
+import { LuUserRound } from 'react-icons/lu';
 
 import LINKS from 'constants/links';
 import CopyIcon from 'icons/copy.inline.svg';
@@ -223,23 +223,29 @@ export default function DocsChat({ settings, onClose, snapshotId }) {
                 ))}
               </MenuItems>
             </Menu>
-            {!!chat.messages.length && (
-              <>
-                <button disabled={!ready} onClick={copyShare}>
-                  Share
-                </button>
-                <button
-                  disabled={chat.phase === 'sending' || chat.phase === 'clearing'}
-                  onClick={() => {
-                    void chat.clear();
-                    setDraft('');
-                    setNotice('');
-                    input.current?.focus();
-                  }}
-                >
-                  Clear
-                </button>
-              </>
+            {chat.phase === 'sending' ? (
+              <button disabled={!chat.canStop} onClick={() => action(chat.stop, '')}>
+                Stop
+              </button>
+            ) : (
+              !!chat.messages.length && (
+                <>
+                  <button disabled={!ready} onClick={copyShare}>
+                    Share
+                  </button>
+                  <button
+                    disabled={chat.phase === 'clearing'}
+                    onClick={() => {
+                      void chat.clear();
+                      setDraft('');
+                      setNotice('');
+                      input.current?.focus();
+                    }}
+                  >
+                    Clear
+                  </button>
+                </>
+              )
             )}
           </div>
           <span role="status" className={notice ? styles.notice : 'sr-only'}>

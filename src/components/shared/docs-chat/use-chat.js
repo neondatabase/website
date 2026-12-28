@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Shared by the Docs modal and Console Ask AI. Each host supplies its authenticated
 // request and initial history. The browser sends only the current question.
-async function readReply(response, accept) {
+async function readReply(response, onMeta, accept) {
   if (!response.ok || !response.body) throw new Error('Chat request failed');
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let pending = '';
@@ -19,8 +19,11 @@ async function readReply(response, accept) {
         const event = /^event: ?(\w+)/m.exec(block)?.[1];
         if (!event) continue; // Keep-alive comment.
         const data = JSON.parse(/^data: ?(.+)$/m.exec(block)?.[1] ?? 'null');
-        if (event === 'meta') replyId = data.replyId;
-        else if (event === 'text' && replyId) accept(replyId, data.text);
+        if (event === 'meta') {
+          replyId = data.replyId;
+          onMeta();
+        } else if (event === 'text' && replyId) accept(replyId, data.text);
+        else if (event === 'stopped' && replyId === data.replyId) accept(replyId, data.text, true);
         else if (event === 'done' && replyId && data.replyId === replyId) return;
         else throw new Error('Invalid reply');
       }
@@ -41,7 +44,9 @@ export function useChat(transport) {
   const [messages, setMessages] = useState([]);
   const [phase, setPhase] = useState('loading');
   const [attempt, setAttempt] = useState(0);
+  const [canStop, setCanStop] = useState(false);
   const live = useRef(null);
+  const stream = useRef(null);
   const thread = useRef(null);
   const pending = useRef(null);
   const busy = useRef(true);
@@ -55,6 +60,8 @@ export function useChat(transport) {
     busy.current = true;
     thread.current = null;
     pending.current = null;
+    stream.current = null;
+    setCanStop(false);
     setPhase('loading');
     setMessages([]);
     transport
@@ -88,6 +95,8 @@ export function useChat(transport) {
       if ((retry && !pending.current) || (!retry && (pending.current || !draft.trim())))
         return false;
       const turn = retry ? pending.current : { id: crypto.randomUUID(), text: draft.trim() };
+      const active = { turn, length: 0, stopping: false };
+      stream.current = active;
       pending.current = turn;
       busy.current = true;
       pinned.current = true;
@@ -115,12 +124,24 @@ export function useChat(transport) {
           return false;
         }
         let text = '';
-        await readReply(response, (replyId, delta) => {
-          text += delta;
-          const answer = { id: replyId, role: 'assistant', text };
-          if (!signal.aborted) setMessages((previous) => [...previous.slice(0, -1), answer]);
-        });
+        let lastAnswer;
+        await readReply(
+          response,
+          () => {
+            if (!signal.aborted) setCanStop(true);
+          },
+          (replyId, delta, stopped) => {
+            text = stopped ? delta : text + delta;
+            active.length = text.length;
+            const answer = { id: replyId, role: 'assistant', text };
+            lastAnswer = answer;
+            if (!signal.aborted && (!active.stopping || stopped))
+              setMessages((previous) => [...previous.slice(0, -1), answer]);
+          }
+        );
         if (!signal.aborted) {
+          if (active.stopping && lastAnswer)
+            setMessages((previous) => [...previous.slice(0, -1), lastAnswer]);
           session.persisted = true;
           pending.current = null;
           setPhase('ready');
@@ -131,12 +152,41 @@ export function useChat(transport) {
           setPhase('sendError');
         }
       } finally {
-        if (!signal.aborted) busy.current = false;
+        if (!signal.aborted) {
+          busy.current = false;
+          stream.current = null;
+          setCanStop(false);
+        }
       }
       return true;
     },
     [transport]
   );
+
+  const stop = async () => {
+    const active = stream.current;
+    if (!active || active.stopping || !canStop) return;
+    active.stopping = true;
+    setCanStop(false);
+    try {
+      const response = await transport.request(
+        'stop',
+        {
+          threadId: thread.current.threadId,
+          messageId: active.turn.id,
+          length: active.length,
+        },
+        live.current.signal
+      );
+      if (!response.ok) throw new Error('Stop failed');
+    } catch (err) {
+      if (stream.current === active && !live.current.signal.aborted) {
+        active.stopping = false;
+        setCanStop(true);
+        throw err;
+      }
+    }
+  };
 
   const clear = async () => {
     const session = thread.current;
@@ -189,6 +239,8 @@ export function useChat(transport) {
     messages,
     phase,
     send,
+    stop,
+    canStop,
     clear,
     feedback,
     session: thread.current,
