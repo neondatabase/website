@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-28T10:46:58.047Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for [software factories](/software-factory), REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -45,7 +45,7 @@ The `ID` column is what you pass to `neon functions new`.
 
 Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
 
-Read the template's README before you install it. Open **Template source** on the template's page, or browse [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
+Read the template's README before you install it. Open **Source code** on the template's page, or browse [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
 
 <Steps>
 
