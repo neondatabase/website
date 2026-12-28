@@ -423,7 +423,7 @@ Each Neon project is created with a default branch (named `main` if the project 
 
 For more information, see [Default branch](#default-branch).
 
-If the branch you set as default runs production, keep it a [root branch](#root-branch). Backup schedules and manual snapshots on a child branch depend on your account supporting them.
+If the branch you set as default runs production, keep it a [root branch](#root-branch). Backup schedules and manual snapshots work on root branches. On a child branch, they depend on your account supporting them.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -791,7 +791,7 @@ The number of root branches allowed in a project depends on your Neon plan.
 
 #### If your production branch is a child branch
 
-Some projects use a child branch as their production branch, for example a `main` branch created from `production` and then set as the default. Backup schedules and manual snapshots on a child branch depend on your account supporting them. Instant restore still works on it. Your existing snapshots and schedules on the root branch keep working after you change the default branch.
+Some projects use a child branch as their production branch, for example a `main` branch created from `production` and then set as the default. Backup schedules and manual snapshots work on root branches, but on a child branch they depend on your account supporting them. Instant restore still works on it. Your existing snapshots and schedules on the root branch keep working after you change the default branch.
 
 You can't convert a child branch to a root branch in place. If your account doesn't support snapshots and backup schedules on child branches, you can still get them on your production data. Copy the branch into a new project with the [Import Data Assistant](/docs/import/import-data-assistant). The assistant imports your database into a new root branch named `import` in the new project, which you then set as the default branch. The new project has new connection strings, so point your applications at it. The assistant supports databases under 10 GB. For a larger database, or to keep the branch in its current project, contact [Neon Support](/docs/introduction/support) to ask about converting it to a root branch.
 

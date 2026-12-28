@@ -159,7 +159,7 @@ curl --request POST \
 
 ## Create snapshots manually
 
-Snapshots capture the state of your branch at a point in time. You can create snapshots manually (on root branches only). You can restore to these snapshots from any branch in your project.
+Snapshots capture the state of your branch at a point in time. You can create snapshots manually on root branches, and on child branches if your account supports them. You can restore to these snapshots from any branch in your project.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
