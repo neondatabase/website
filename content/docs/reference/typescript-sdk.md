@@ -10,7 +10,7 @@ summary: >-
   automatic retries, readiness polling, and auto-pagination built in. A raw
   1:1 layer exposes every endpoint and is generated from the Neon OpenAPI spec.
 enableTableOfContents: true
-updatedOn: '2026-12-29T04:27:08.088Z'
+updatedOn: '2026-12-29T04:31:57.451Z'
 ---
 
 <InfoBlock>
@@ -75,16 +75,16 @@ Nearly every method needs a `projectId`, and branch-scoped methods also need a `
 
 `createNeonClient(config)` accepts:
 
-| Option             | Type                                        | Default                            | Purpose                                                                                                                                                |
-| ------------------ | ------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `apiKey`           | `string \| () => string \| Promise<string>` | required                           | Bearer credential. A function is called per request, for short-lived tokens                                                                            |
-| `throwOnError`     | `boolean`                                   | `false`                            | Throw a `NeonError` instead of returning `{ data, error }`. Overridable per call                                                                       |
-| `waitForReadiness` | `boolean`                                   | `false`                            | Poll provisioning operations to completion before resolving. Overridable per call                                                                      |
-| `wait`             | `{ pollIntervalMs?, timeoutMs? }`           | `1000` / `300000`                  | Tuning for the readiness poller                                                                                                                        |
-| `retries`          | `number`                                    | `2`                                | Automatic retries on safe statuses (423, 429, 503). A 401 to an OAuth access token is retried once, after a second; a 401 to an API key is not retried |
-| `baseUrl`          | `string`                                    | `https://console.neon.tech/api/v2` | Override the API base URL                                                                                                                              |
-| `fetch`            | `typeof fetch`                              | global `fetch`                     | Custom fetch, for proxies, tests, or non-global runtimes                                                                                               |
-| `orgId`            | `string`                                    | none                               | Default organization id, applied to project create/list and as the transfer source org. Overridable per call                                           |
+| Option             | Type                                        | Default                            | Purpose                                                                                                                                                                                            |
+| ------------------ | ------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apiKey`           | `string \| () => string \| Promise<string>` | required                           | Bearer credential. A function is called per request, for short-lived tokens                                                                                                                        |
+| `throwOnError`     | `boolean`                                   | `false`                            | Throw a `NeonError` instead of returning `{ data, error }`. Overridable per call                                                                                                                   |
+| `waitForReadiness` | `boolean`                                   | `false`                            | Poll provisioning operations to completion before resolving. Overridable per call                                                                                                                  |
+| `wait`             | `{ pollIntervalMs?, timeoutMs? }`           | `1000` / `300000`                  | Tuning for the readiness poller                                                                                                                                                                    |
+| `retries`          | `number`                                    | `2`                                | Automatic retries on safe statuses (423, 429, 503). A 401 to an OAuth access token is retried once, after at least a second, unless `retries` is `0`; a 401 to an API key (`napi_`) is not retried |
+| `baseUrl`          | `string`                                    | `https://console.neon.tech/api/v2` | Override the API base URL                                                                                                                                                                          |
+| `fetch`            | `typeof fetch`                              | global `fetch`                     | Custom fetch, for proxies, tests, or non-global runtimes                                                                                                                                           |
+| `orgId`            | `string`                                    | none                               | Default organization id, applied to project create/list and as the transfer source org. Overridable per call                                                                                       |
 
 ```ts
 const neon = createNeonClient({
