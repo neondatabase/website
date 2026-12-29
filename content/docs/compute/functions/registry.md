@@ -6,7 +6,7 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-29T02:46:28.252Z'
+updatedOn: '2026-12-29T02:56:26.880Z'
 ---
 
 The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`neondatabase/registry`](https://github.com/neondatabase/registry). To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
@@ -28,7 +28,7 @@ registry/
         └── <operation>.ts   # one module per operation
 ```
 
-The CLI lists templates from `registry.json`, and installing one copies the files in `registry/<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
+The CLI lists templates from `registry.json`, and installing one copies the files in `<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
 
 <Steps>
 
@@ -251,7 +251,7 @@ Neon CLI 9.4.0 and later read the catalog index and the template files from the 
 
 For each template in the index, neon.com serves its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there.
 
-Neon CLI 8.11.0 to 9.3.2 read an older index at `https://neon.com/functions/registry/registry.json`. New templates aren't added to it, so [update the CLI](/docs/cli/install#upgrade) to get them.
+Neon CLI 8.11.0 to 9.3.2 read an older index at `https://neon.com/functions/registry/registry.json`. They also download template files from an older copy. New templates and fixes don't reach either, so [update the CLI](/docs/cli/install#upgrade) to get them.
 
 The CLI's parser and these schemas define the format together. If your template needs a field the parser doesn't know yet, see "Changing the schema" in [CONTRIBUTING.md](https://github.com/neondatabase/registry/blob/main/CONTRIBUTING.md) before you use it.
 

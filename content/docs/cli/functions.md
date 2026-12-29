@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-29T02:46:28.252Z'
+updatedOn: '2026-12-29T02:56:26.880Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -91,7 +91,7 @@ neon functions add api --source ./api
 
 ## neon functions templates (#templates)
 
-Browse the templates at [neon.com/functions/templates](/functions/templates). For the end-to-end workflow, see [Use function templates](/docs/compute/functions/templates). The live catalog is [registry.json](https://raw.githubusercontent.com/neondatabase/registry/main/registry.json). To contribute your own, see [Contribute a function template](/docs/compute/functions/registry).
+Browse the templates at [neon.com/functions/templates](/functions/templates). For the end-to-end workflow, see [Use function templates](/docs/compute/functions/templates). The live catalog is [registry.json](https://raw.githubusercontent.com/neondatabase/registry/main/registry.json). Neon CLI versions before 9.4.0 don't list new templates. To contribute your own, see [Contribute a function template](/docs/compute/functions/registry).
 
 <CliSubcommands command="functions templates" anchorParts="templates" />
 
