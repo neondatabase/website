@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/extensions-intro
-updatedOn: '2026-10-22T21:15:47.000Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 Browse supported Postgres extensions by category.
@@ -260,7 +260,7 @@ Browse supported Postgres extensions by category.
 
 <a href="/docs/extensions/postgresql-anonymizer" description="Provides data masking and anonymization capabilities for protecting personally identifiable information (PII) and sensitive data in Postgres databases" icon="data">anon</a>
 
-<a href="/docs/extensions/pg_session_jwt" description="Handle authenticated sessions through JWTs for use with RLS policies" icon="check">pg_session_jwt</a>
+<a href="/docs/extensions/pg_session_jwt" description="Legacy JWT session functions. New RLS policies use the neon_auth functions" icon="check">pg_session_jwt</a>
 
 <a href="/docs/extensions/pgcrypto" description="Offers cryptographic functions, allowing for encryption and hashing of data within Postgres" icon="check">pgcrypto</a>
 

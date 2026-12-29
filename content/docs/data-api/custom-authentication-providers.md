@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:45.507Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
@@ -397,4 +397,4 @@ GET https://ep-example.apirest.us-east-1.aws.neon.tech/neondb/rest/v1/posts
 Authorization: Bearer {your_jwt_token}
 ```
 
-Then set up [Row-Level Security policies](/docs/data-api/get-started#create-a-table-with-rls) to control data access using the `auth.user_id()` function, which extracts the user ID from your JWT.
+Then set up [Row-Level Security policies](/docs/data-api/get-started#create-a-table-with-rls) to control data access using the `neon_auth.user_id()` function, which extracts the user ID from your JWT. Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).

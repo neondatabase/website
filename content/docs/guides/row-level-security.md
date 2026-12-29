@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-rls
-updatedOn: '2026-11-09T20:09:39.000Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 <InfoBlock>
@@ -26,9 +26,9 @@ updatedOn: '2026-11-09T20:09:39.000Z'
 
 </InfoBlock>
 
-Row-Level Security (RLS) is a Postgres feature that controls access to individual rows in a table based on the current user. Here's a simple example that limits the `notes` a user can see by matching rows where their `user_id` matches the session's `auth.user_id()`.
+Row-Level Security (RLS) is a Postgres feature that controls access to individual rows in a table based on the current user. Here's a simple example that limits the `notes` a user can see by matching rows where their `user_id` matches the session's `neon_auth.user_id()`. Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).
 
-The `auth.user_id()` function is available after you [enable the Data API](/docs/data-api/get-started) on a branch. The example also needs a `notes` table. Create one, and grant the `authenticated` role access to it. RLS filters the rows, but the role still needs table privileges first:
+The `neon_auth.user_id()` function reads the user ID from requests that come through the [Data API](/docs/data-api/get-started), so enable it on your branch first. The example also needs a `notes` table. Create one, and grant the `authenticated` role access to it. RLS filters the rows, but the role still needs table privileges first:
 
 ```sql
 CREATE TABLE notes (
@@ -48,7 +48,7 @@ ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
 
 -- Create a policy that only allows users to access their own notes
 CREATE POLICY "users_can_only_access_own_notes" ON notes
-  FOR ALL USING (auth.user_id() = user_id);
+  FOR ALL USING (neon_auth.user_id() = user_id);
 ```
 
 The policy has no `WITH CHECK` clause, so Postgres applies the same condition to new and changed rows. A user can't insert a row for another user, or change a row's `user_id` to another user's ID.
@@ -61,8 +61,8 @@ The **Data API** turns your database tables on a given branch into a REST API. E
 
 ### How it works
 
-- The Data API handles JWT validation and provides the `auth.user_id()` function.
-- Your RLS policies use `auth.user_id()` to control access.
+- The Data API handles JWT validation. The `neon_auth.user_id()` function returns the user ID from the JWT.
+- Your RLS policies use `neon_auth.user_id()` to control access.
 - Grant the `authenticated` role the table privileges it needs. The Data API doesn't add its own permission layer, so grants and policies together decide what each request can access.
 
 <DetailIconCards>

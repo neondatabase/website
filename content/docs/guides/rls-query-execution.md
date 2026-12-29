@@ -10,7 +10,7 @@ summary: >-
   schema to wire up the runtime connection layer, whether from a frontend using
   the Data API or a backend using the Neon serverless driver.
 enableTableOfContents: true
-updatedOn: '2026-11-13T16:12:47.000Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 <InfoBlock>
@@ -67,7 +67,7 @@ GRANT USAGE ON SCHEMA public TO authenticated_backend;
 
 ### 2. Map the custom role in Drizzle
 
-Once the role exists, map it in your Drizzle schema to apply RLS policies for that specific role.
+Once the role exists, map it in your Drizzle schema to apply RLS policies for that specific role. Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).
 
 ```typescript {5,19-23,25-29}
 import { sql } from 'drizzle-orm';
@@ -82,7 +82,7 @@ export const todos = pgTable(
     id: bigint({ mode: 'number' }).primaryKey(),
     userId: text()
       .notNull()
-      .default(sql`(auth.user_id())`),
+      .default(sql`(neon_auth.user_id())`),
     task: text().notNull(),
     isComplete: boolean().notNull().default(false),
   },
@@ -128,7 +128,7 @@ export const todos = pgTable(
     id: bigint({ mode: 'number' }).primaryKey(),
     userId: text()
       .notNull()
-      .default(sql`(auth.user_id())`),
+      .default(sql`(neon_auth.user_id())`),
     task: text().notNull(),
     isComplete: boolean().notNull().default(false),
   },

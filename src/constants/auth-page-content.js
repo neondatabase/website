@@ -1,6 +1,6 @@
 const authPageContent = {
   // Bump when this page's copy changes; shown on the page and in its Markdown version.
-  updatedOn: '2026-12-22',
+  updatedOn: '2026-12-29',
   slug: 'auth',
   pageLabel: 'Auth',
   backendServices: {
@@ -63,7 +63,7 @@ const authPageContent = {
     {
       question: 'How do I restrict users to their own rows in Postgres?',
       answer:
-        '<p>With the Neon Data API, enable <a href="/docs/guides/row-level-security">Row-Level Security</a> on each exposed table. Write policies that compare the signed-in user’s ID from <code>auth.user_id()</code> with the owner ID on each row.</p>',
+        '<p>With the Neon Data API, enable <a href="/docs/guides/row-level-security">Row-Level Security</a> on each exposed table. Write policies that compare the signed-in user’s ID from <code>neon_auth.user_id()</code> with the owner ID on each row.</p>',
     },
     {
       question: 'Which Better Auth plugins does Neon support?',

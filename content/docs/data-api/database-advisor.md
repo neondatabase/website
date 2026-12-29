@@ -11,7 +11,7 @@ summary: >-
   levels INFO, WARN, or ERROR, and are accessible via the Neon Console or the
   REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-07T16:31:41.173Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 The Data API Advisors analyze your database schema and configuration to detect security and performance issues for tables and objects exposed by the [Data API](/docs/data-api/overview) feature. They run a set of checks against your database and report issues with severity levels and recommended fixes.
@@ -184,7 +184,7 @@ ALTER TABLE <schema>.<table> ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY restrict_access ON <schema>.<table>
   FOR SELECT
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
 Alternatively, move sensitive columns to a separate table with its own RLS policies, or remove the schema from the Data API's exposed schemas if API access is not needed.
@@ -292,7 +292,7 @@ For example, replace:
 CREATE POLICY role_based_access ON public.documents
   FOR SELECT
   USING (
-    (SELECT role FROM neon_auth.user WHERE id = (SELECT auth.uid())) = 'admin'
+    (SELECT role FROM neon_auth.user WHERE id = (SELECT neon_auth.uid())) = 'admin'
   );
 ```
 
@@ -301,7 +301,7 @@ With a policy based on a stable identifier:
 ```sql
 CREATE POLICY owner_access ON public.documents
   FOR SELECT
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
 </details>
@@ -349,7 +349,7 @@ DROP POLICY <policy_name> ON <schema>.<table>;
 
 CREATE POLICY <new_policy_name> ON <schema>.<table>
   FOR <action>
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
 If you need broad read access combined with restricted writes, use a restrictive policy:
@@ -358,7 +358,7 @@ If you need broad read access combined with restricted writes, use a restrictive
 CREATE POLICY restrict_writes ON <schema>.<table>
   AS RESTRICTIVE
   FOR UPDATE
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
 </details>
@@ -510,7 +510,7 @@ CREATE OR REPLACE FUNCTION public.secure_foreign_read()
 AS $$
   SELECT id, data, author_id
   FROM private.<foreign_table>
-  WHERE author_id = (SELECT auth.uid());
+  WHERE author_id = (SELECT neon_auth.uid());
 $$;
 ```
 
@@ -561,7 +561,7 @@ If the table should be accessible, create an appropriate RLS policy:
 ```sql
 CREATE POLICY select_own_rows ON <schema>.<table>
   FOR SELECT
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
 If blocking all access is intentional, make it explicit with a denial policy:
@@ -584,7 +584,7 @@ See [Secure your app with RLS](/docs/guides/rls-tutorial) for a step-by-step gui
 
 **Severity:** WARN
 
-When RLS policies call functions like `auth.uid()` or `current_setting()` directly, PostgreSQL may re-evaluate them for every row the query touches. At scale, this adds significant overhead. Wrapping the call in a subquery caches the result for the duration of the query.
+When RLS policies call functions like `neon_auth.uid()` or `current_setting()` directly, PostgreSQL may re-evaluate them for every row the query touches. At scale, this adds significant overhead. Wrapping the call in a subquery caches the result for the duration of the query.
 
 See [RLS performance with subqueries](/docs/guides/rls-tutorial) for more context.
 
@@ -596,14 +596,14 @@ Wrap the function call in a `SELECT` subquery:
 ```sql
 -- Before (re-evaluated per row):
 CREATE POLICY access_policy ON documents
-  USING (auth.uid() = user_id);
+  USING (neon_auth.uid() = user_id);
 
 -- After (evaluated once per query):
 CREATE POLICY access_policy ON documents
-  USING ((SELECT auth.uid()) = user_id);
+  USING ((SELECT neon_auth.uid()) = user_id);
 ```
 
-This applies to `auth.uid()`, `auth.role()`, `auth.jwt()`, `auth.email()`, and `current_setting()` calls in RLS policies.
+This applies to calls of the `neon_auth` functions (`neon_auth.user_id()`, `neon_auth.uid()`, `neon_auth.jwt()`, `neon_auth.organization()`, and `neon_auth.organization_id()`), of `auth.uid()`, `auth.role()`, `auth.jwt()`, and `auth.email()`, and of `current_setting()` in RLS policies.
 
 </details>
 

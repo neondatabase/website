@@ -737,6 +737,8 @@
                   slug: data-api/custom-authentication-providers
                 - title: Data API Advisors
                   slug: data-api/database-advisor
+                - title: Migrate to the neon_auth functions
+                  slug: data-api/migrate-auth-functions
             - title: Tools
               items:
                 - title: Auth and Data API SDK

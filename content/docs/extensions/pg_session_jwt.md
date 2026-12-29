@@ -1,22 +1,22 @@
 ---
 title: The pg_session_jwt extension
-subtitle: Handle authenticated sessions through JWTs in Postgres
+subtitle: Legacy JWT session functions for Postgres
 summary: >-
   The `pg_session_jwt` Postgres extension validates JWT tokens using a JWK and
-  exposes `auth.user_id()`, `auth.session()`, and `auth.uid()` to extract the
-  `sub` claim for use in Row-Level Security policies. It powers the Neon Data
-  API, which installs and configures the extension automatically; without a JWK
-  it falls back to PostgREST-compatible `request.jwt.claims`. Use this page
-  when building custom auth setups outside the Data API or writing RLS policies
-  that filter rows by authenticated user identity.
+  exposes `auth.user_id()`, `auth.uid()`, and `auth.session()` to read the
+  token's claims. Neon's Data API RLS policies now use the plain SQL
+  `neon_auth` functions instead. Use this page for databases that still call
+  the extension's `auth.*` functions, to find their `neon_auth` replacements,
+  or for custom setups that validate tokens inside Postgres with a JWK.
 enableTableOfContents: true
-updatedOn: '2026-11-29T12:30:56.926Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 <InfoBlock>
 
 <DocsList title="Related resources" theme="docs">
-  <a href="/docs/data-api/overview">Neon Data API</a>
+  <a href="/docs/data-api/migrate-auth-functions">Migrate to the neon_auth functions</a>
+  <a href="/docs/data-api/access-control">Access control & security</a>
   <a href="/docs/data-api/custom-authentication-providers">Custom authentication providers</a>
   <a href="/docs/guides/row-level-security">Row-Level Security (RLS)</a>
 </DocsList>
@@ -27,88 +27,38 @@ updatedOn: '2026-11-29T12:30:56.926Z'
 
 </InfoBlock>
 
-<Admonition type="important">
-The `pg_session_jwt` extension is automatically installed when you enable the [Neon Data API](/docs/data-api/overview) for a branch. Do not install this extension manually.
+<Admonition type="important" title="Use the neon_auth functions for new policies">
+For Data API Row-Level Security policies, use the `neon_auth` functions, such as `neon_auth.user_id()`. They are plain SQL functions and don't need this extension. Neon Auth creates them in your database; with another auth provider, create them with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth). To move existing policies off the `auth.*` functions, see [Migrate to the neon_auth functions](/docs/data-api/migrate-auth-functions).
 </Admonition>
+
+The `pg_session_jwt` extension is installed automatically when you enable the [Neon Data API](/docs/data-api/overview) for a branch. Do not install this extension manually.
 
 `pg_session_jwt` isn't available on Postgres 19 yet, so the Data API doesn't support Postgres 19 projects.
 
-The `pg_session_jwt` extension is a Postgres extension designed to handle authenticated sessions through JSON Web Tokens (JWTs). When configured with a JWK (JSON Web Key), it verifies JWT authenticity. When operating without a JWK, it falls back to using PostgREST-compatible JWT claims.
-
-This extension powers the [Neon Data API](/docs/data-api/overview), enabling secure session management and Row-Level Security (RLS) based on user identity.
-
-## Features
-
-- **JWT session initialization** using a JWK (JSON Web Key) for secure JWT validation
-- **Flexible authentication modes**: use either JWK-validated JWTs or PostgREST-compatible JWT claims
-- **User ID retrieval** directly from the database for use in RLS policies
-- **JSONB-based storage** and retrieval of session information
-
-## How it works
-
-The extension can operate in two modes:
-
-### With JWK validation
-
-When a JWK is configured, the extension validates JWT signatures and extracts user information from verified tokens. This is the mode used by the Neon Data API.
-
-### With PostgREST-compatible JWT claims
-
-When operating without a JWK, the extension works with PostgREST-compatible JWT claims via the `request.jwt.claims` parameter. This provides compatibility with PostgREST's JWT handling.
+The `pg_session_jwt` extension is a Postgres extension designed to handle authenticated sessions through JSON Web Tokens (JWTs). When configured with a JWK (JSON Web Key), it verifies JWT authenticity. When operating without a JWK, it falls back to using PostgREST-compatible JWT claims from the `request.jwt.claims` setting. With the Data API, the extension reads the claims the Data API sets for each request after it verifies the token, the same claims the `neon_auth` functions read.
 
 ## Functions
 
-The `pg_session_jwt` extension provides functions in the `auth` schema:
+The `pg_session_jwt` extension provides functions in the `auth` schema. For each one used in RLS policies there is a `neon_auth` replacement:
 
-### auth.user_id()
+| Function                       | Returns | Replacement                   |
+| ------------------------------ | ------- | ----------------------------- |
+| `auth.user_id()`               | `text`  | `neon_auth.user_id()`         |
+| `auth.uid()`                   | `uuid`  | `neon_auth.uid()`             |
+| `auth.session()`, `auth.jwt()` | `jsonb` | `neon_auth.jwt()`             |
+| `auth.organization()`          | `jsonb` | `neon_auth.organization()`    |
+| `auth.organization_id()`       | `uuid`  | `neon_auth.organization_id()` |
 
-Returns the user ID (`sub` claim) from the current session's JWT.
+- `auth.user_id()` returns the user ID (`sub` claim) from the current session's JWT.
+- `auth.uid()` is similar to `auth.user_id()` but returns the `uuid` type. It expects the `sub` claim to be a valid UUID, otherwise it returns `NULL`.
+- `auth.session()` returns the entire JWT payload as `jsonb`, giving you access to all claims in the token. `auth.jwt()` is an alias for `auth.session()`.
+- `auth.organization()` and `auth.organization_id()` read the `o` (active organization) claim that Neon Auth tokens carry, and return `NULL` when it's missing or isn't an object.
 
-```sql
-SELECT auth.user_id();
-```
+The two sets of functions differ in a few edge cases, for example when no claims are set. See [Behavior differences](/docs/data-api/migrate-auth-functions#behavior-differences).
 
-This function is commonly used in RLS policies to filter data by the authenticated user:
-
-```sql
-CREATE POLICY "Users can only see their own data"
-  ON todos
-  FOR SELECT
-  USING (user_id = auth.user_id());
-```
-
-### auth.session()
-
-Returns the entire JWT payload as JSONB, giving you access to all claims in the token.
-
-```sql
-SELECT auth.session();
-```
-
-### auth.jwt()
-
-Alias for `auth.session()`.
-
-### auth.uid()
-
-Similar to `auth.user_id()` but returns UUID type. Expects the `sub` claim to be a valid UUID, otherwise returns NULL.
-
-```sql
-SELECT auth.uid();
-```
-
-## Usage with Neon Data API
-
-The `pg_session_jwt` extension is automatically configured when you enable the [Neon Data API](/docs/data-api/overview). The Data API handles JWT validation using your configured authentication provider's JWKS URL.
-
-When making requests to the Data API, include your JWT in the `Authorization` header:
-
-```http
-GET https://ep-example.apirest.us-east-1.aws.neon.tech/neondb/rest/v1/todos
-Authorization: Bearer <your-jwt-token>
-```
-
-The Data API validates the token and makes the user identity available via `auth.user_id()` for your RLS policies.
+<Admonition type="warning" title="Known issue with SECURITY DEFINER functions">
+On a new database connection, a first call to an `auth.*` function inside a `SECURITY DEFINER` function can clear the request's claims, so RLS policies match no rows. See [Known issue while both are in use](/docs/data-api/migrate-auth-functions#known-issue-while-both-are-in-use).
+</Admonition>
 
 ## Usage with custom setups
 
@@ -155,6 +105,7 @@ When using the fallback mode without JWK validation, `request.jwt.claims` is a r
 ## References
 
 - [pg_session_jwt on GitHub](https://github.com/neondatabase/pg_session_jwt)
+- [Migrate to the neon_auth functions](/docs/data-api/migrate-auth-functions)
 - [Neon Data API documentation](/docs/data-api/overview)
 - [Custom authentication providers](/docs/data-api/custom-authentication-providers)
 - [Row-Level Security guide](/docs/guides/row-level-security)

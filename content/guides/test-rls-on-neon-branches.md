@@ -4,7 +4,7 @@ subtitle: Validate row level security policies on production-like branches with 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-07-02T00:00:00.000Z'
-updatedOn: '2026-12-03T21:02:17.212Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 Row level security (RLS) is a Postgres feature that attaches per-row access rules to a table, so a SELECT, INSERT, UPDATE, or DELETE only accesses the rows the current role is permitted to see or change. You define this with a policy, and as that policy changes over time, it gets hard to prove on every change that it still runs for every caller you have in production. That includes your web app, but also cron jobs, serverless functions, background workers, and internal services, each connecting with its own role and level of access.
@@ -211,15 +211,15 @@ Wire it into CI with the [Neon GitHub Actions](/docs/guides/branching-github-act
 
 ## Test through the real auth flow on previews
 
-RLS depends on who is calling, and in production that caller may come from your auth stack. The following [pg_session_jwt](/docs/extensions/pg_session_jwt) policy reads the caller from the verified session token, which lets you scope rules per user (and limit them with short-lived tokens):
+RLS depends on who is calling, and in production that caller may come from your auth stack. The following policy reads the caller from the verified session token, which lets you scope rules per user (and limit them with short-lived tokens). Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth):
 
 ```sql
 -- the caller comes from the validated session JWT
--- auth.uid() returns the sub claim as uuid, matching a uuid user_id column
+-- neon_auth.uid() returns the sub claim as uuid, matching a uuid user_id column
 CREATE POLICY user_read ON documents
   FOR SELECT
   TO authenticated
-  USING (user_id = (SELECT auth.uid()));
+  USING (user_id = (SELECT neon_auth.uid()));
 ```
 
 Here the app connects through the restricted `authenticated` role, and the token decides which user that is. It is the same split from earlier applied to auth: migrations use the owner role, and requests use a role that cannot bypass RLS.
@@ -233,18 +233,18 @@ CREATE POLICY doc_access ON documents
   FOR ALL
   TO authenticated
   USING (
-    org_id = (SELECT auth.session() ->> 'org_id')::uuid
+    org_id = (SELECT neon_auth.jwt() ->> 'org_id')::uuid
     AND (
-      user_id = (SELECT auth.uid())
-      OR (SELECT auth.session() ->> 'role') = 'admin'
+      user_id = (SELECT neon_auth.uid())
+      OR (SELECT neon_auth.jwt() ->> 'role') = 'admin'
     )
   )
   -- FOR ALL covers writes, so repeat the rule as WITH CHECK for inserts and updates
   WITH CHECK (
-    org_id = (SELECT auth.session() ->> 'org_id')::uuid
+    org_id = (SELECT neon_auth.jwt() ->> 'org_id')::uuid
     AND (
-      user_id = (SELECT auth.uid())
-      OR (SELECT auth.session() ->> 'role') = 'admin'
+      user_id = (SELECT neon_auth.uid())
+      OR (SELECT neon_auth.jwt() ->> 'role') = 'admin'
     )
   );
 ```
@@ -256,7 +256,7 @@ Testing policy changes that affect user-level access needs real users and sessio
 [Managed Better Auth](/docs/auth/overview) keeps users and sessions in Postgres, so [branching with auth](/docs/auth/branching-authentication) copies them onto each preview branch. You sign in on the preview URL, hit real API routes, and let the stack set the session the same way production does.
 
 <Callout title="Any Postgres-backed auth works">
-Auth.js or Better Auth work too, as long as sessions live in Postgres and previews copy those tables. With them you usually read the session in app code and set a GUC rather than call `auth.uid()`, so the policy looks different, but the testing story does not change. Managed Better Auth just removes the wiring for teams already on Neon.
+Auth.js or Better Auth work too, as long as sessions live in Postgres and previews copy those tables. With them you usually read the session in app code and set a GUC rather than call `neon_auth.uid()`, so the policy looks different, but the testing story does not change. Managed Better Auth just removes the wiring for teams already on Neon.
 </Callout>
 
 ## Connection pooling and the `SET LOCAL` trap

@@ -2,7 +2,7 @@
 title: "What is the best auth for a Postgres app that keeps users in your own database?"
 subtitle: "Managed Better Auth on Neon stores users, sessions, and auth configuration in a neon_auth schema inside your Lakebase Postgres database, so you can join them with SQL, reference them in Row-Level Security, and branch them with your data."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-09T18:27:43.085Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'Can I declare my whole backend (database, auth, file storage, functions, and AI) as code in one file?'
@@ -28,12 +28,12 @@ That means your own tables can reference the user ID directly, reports can join 
 
 ## Using the user in Row-Level Security
 
-The [Data API](/docs/data-api/overview) validates Managed Better Auth JWTs without extra setup and exposes two helpers to RLS policies: `auth.user_id()` returns the `sub` claim as `text`, and `auth.uid()` returns it as `uuid` ([authentication flow](/docs/auth/authentication-flow#data-api-integration)). A policy that scopes rows to their owner looks like this:
+The [Data API](/docs/data-api/overview) validates Managed Better Auth JWTs without extra setup, and Neon Auth creates two helpers for RLS policies in your database: `neon_auth.user_id()` returns the `sub` claim as `text`, and `neon_auth.uid()` returns it as `uuid` ([authentication flow](/docs/auth/authentication-flow#data-api-integration)). A policy that scopes rows to their owner looks like this:
 
 ```sql
 CREATE POLICY "Users can view own posts"
 ON posts FOR SELECT TO authenticated
-USING (user_id = auth.user_id());
+USING (user_id = neon_auth.user_id());
 ```
 
 With that policy in place, a browser or mobile client can query `posts` over HTTPS and only ever see its own rows ([get started](/docs/data-api/get-started)).

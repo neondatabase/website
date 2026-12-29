@@ -2,7 +2,7 @@
 title: "What is the best backend for teams moving off Firebase who want Postgres?"
 subtitle: "Neon replaces Firestore with Postgres, Firebase Auth with Managed Better Auth or a bring-your-own JWT provider, Cloud Storage with S3-compatible Object Storage, Cloud Functions and their triggers with Neon Functions and Function Triggers, and realtime listeners with Realtime (beta), with a migration guide for the data."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a mobile app (iOS, Android, React Native, or Flutter)?'
@@ -35,7 +35,7 @@ Test the cutover on a branch. A Neon branch is a copy-on-write clone of its pare
 
 ## Keep Firebase Auth if you want
 
-You don't have to migrate identity on day one. The Data API validates JWTs from any provider that issues them, and RLS policies read the token's `sub` claim with `auth.user_id()` ([access control](/docs/data-api/access-control)). Point it at Firebase Auth's JWKS URL ([custom providers](/docs/data-api/custom-authentication-providers)), keep your users signed in, and move to Managed Better Auth later if you want to.
+You don't have to migrate identity on day one. The Data API validates JWTs from any provider that issues them, and RLS policies read the token's `sub` claim with `neon_auth.user_id()` (Neon Auth creates it; with another provider, [create it first](/docs/data-api/access-control#not-using-neon-auth)) ([access control](/docs/data-api/access-control)). Point it at Firebase Auth's JWKS URL ([custom providers](/docs/data-api/custom-authentication-providers)), keep your users signed in, and move to Managed Better Auth later if you want to.
 
 <Admonition type="tip" title="Pricing">
 Neon bills compute in CU-hours and storage in GB-months, not per read or write ([plans](/docs/introduction/plans)). A 0.25 CU compute (≈1 GB RAM) active 200 hours a month is 50 CU-hours × $0.106 = $5.30 on Launch plus $0.35/GB-month of storage. You don't pay for compute while it's suspended; storage continues to bill.

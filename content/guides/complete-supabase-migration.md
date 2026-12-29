@@ -4,7 +4,7 @@ subtitle: A guide to migrating your Postgres database, user accounts, and RLS po
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-09-03T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 This guide walks you through migrating your Postgres database, user accounts, and Row-Level Security (RLS) policies from Supabase to Neon. It covers the key differences between the two, including the reassignment of `user_id` values during the auth migration, and gives steps to remap IDs, restore data integrity, and update your application code.
@@ -240,10 +240,10 @@ This is a manual step. Open `supabase_dump.sql`, make the following changes, and
 
 #### 3.1. Update RLS policies
 
-Supabase and legacy Neon Auth use different functions to identify the current user. You must replace all instances of `auth.uid()` with `auth.user_id()`.
+Supabase and legacy Neon Auth use different functions to identify the current user. You must replace all instances of `auth.uid()` with `neon_auth.user_id()`. Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).
 
 - **Search for:** `auth.uid()`
-- **Replace with:** `auth.user_id()`
+- **Replace with:** `neon_auth.user_id()`
 
 **Example:**
 
@@ -252,7 +252,7 @@ Supabase and legacy Neon Auth use different functions to identify the current us
 CREATE POLICY "Users can access their own todos" ON public.todos FOR SELECT USING ((auth.uid() = user_id));
 
 -- AFTER (Neon-compatible Policy)
-CREATE POLICY "Users can access their own todos" ON public.todos FOR SELECT USING ((auth.user_id() = user_id));
+CREATE POLICY "Users can access their own todos" ON public.todos FOR SELECT USING ((neon_auth.user_id() = user_id));
 ```
 
 #### 3.2. Temporarily remove foreign key constraints

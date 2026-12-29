@@ -2,7 +2,7 @@
 title: "Is there a managed alternative to running PostgREST myself?"
 subtitle: "The Neon Data API is a PostgREST-compatible REST layer built into Neon's proxy, so you get the same protocol and Postgres-role security model without deploying or scaling a PostgREST server, plus a separate endpoint for every branch."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'Which managed Postgres services handle thousands of short-lived connections from serverless functions without exhausting the pool?'
@@ -31,7 +31,7 @@ GRANT USAGE ON SCHEMA public TO admin;
 GRANT SELECT ON your_table_name TO admin;
 ```
 
-From there, `GRANT`s and Row-Level Security policies decide everything. `auth.user_id()` returns the `sub` claim for use in policies ([access control](/docs/data-api/access-control)).
+From there, `GRANT`s and Row-Level Security policies decide everything. `neon_auth.user_id()` (Neon Auth creates it; with another provider, [create it first](/docs/data-api/access-control#not-using-neon-auth)) returns the `sub` claim for use in policies ([access control](/docs/data-api/access-control)).
 
 ## Settings that map to PostgREST config
 

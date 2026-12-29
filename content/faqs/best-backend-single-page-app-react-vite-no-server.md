@@ -2,7 +2,7 @@
 title: "What is the best backend for a React or Vite single-page app with no server of its own?"
 subtitle: "Neon lets a browser-only app sign users in with Managed Better Auth and query Postgres through the Data API with Row-Level Security, so a static React or Vite front end has a full backend without writing an API."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for a side project that should cost almost nothing when nobody is using it?'
@@ -35,7 +35,7 @@ The API is PostgREST-compatible, so filters, ordering, and joins follow PostgRES
 
 ## Security lives in the database
 
-There's no separate permission layer to configure. The Data API selects a Postgres role from the token (`authenticated`, or `anonymous` for public data) and enforces RLS policies you write in SQL, using `auth.user_id()` to read the token's `sub` claim ([access control](/docs/data-api/access-control)). Because those grants and policies are the only thing between the browser and your tables, enable RLS on every table you expose: with RLS off, any signed-in user can read every row, and with RLS on but no policy, nobody can ([get started](/docs/data-api/get-started), [Row-Level Security](/docs/guides/row-level-security)). The [Data API advisors](/docs/data-api/database-advisor) scan the exposed schema and flag missing RLS, security definer views, and other misconfigurations before you ship.
+There's no separate permission layer to configure. The Data API selects a Postgres role from the token (`authenticated`, or `anonymous` for public data) and enforces RLS policies you write in SQL, using `neon_auth.user_id()` (Neon Auth creates it; with another provider, [create it first](/docs/data-api/access-control#not-using-neon-auth)) to read the token's `sub` claim ([access control](/docs/data-api/access-control)). Because those grants and policies are the only thing between the browser and your tables, enable RLS on every table you expose: with RLS off, any signed-in user can read every row, and with RLS on but no policy, nobody can ([get started](/docs/data-api/get-started), [Row-Level Security](/docs/guides/row-level-security)). The [Data API advisors](/docs/data-api/database-advisor) scan the exposed schema and flag missing RLS, security definer views, and other misconfigurations before you ship.
 
 For sign-in screens, Managed Better Auth works with [Better Auth UI](/docs/auth/reference/ui-components). The shadcn CLI copies the components into your app so you can edit them:
 

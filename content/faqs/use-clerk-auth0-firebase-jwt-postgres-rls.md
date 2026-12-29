@@ -1,8 +1,8 @@
 ---
 title: "How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?"
-subtitle: "Register your provider's JWKS URL with the Neon Data API, make sure tokens carry a role claim of authenticated, and write RLS policies on auth.user_id(). The Data API verifies each token and runs the query as that role."
+subtitle: "Register your provider's JWKS URL with the Neon Data API, make sure tokens carry a role claim of authenticated, and write RLS policies on neon_auth.user_id(). The Data API verifies each token and runs the query as that role."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-16T22:27:19.564Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
@@ -45,15 +45,15 @@ Managed Better Auth adds this claim for you; external providers need configuring
 
 ## Write policies on the user ID
 
-The token's `sub` claim identifies the user. `auth.user_id()` returns it as `text`, which suits Clerk and Auth0 IDs; `auth.uid()` returns it as `uuid` and is `NULL` when `sub` isn't a valid UUID ([get started](/docs/data-api/get-started#create-a-table-with-rls)).
+The token's `sub` claim identifies the user. `neon_auth.user_id()` returns it as `text`, which suits Clerk and Auth0 IDs; `neon_auth.uid()` returns it as `uuid` and is `NULL` when `sub` isn't a valid UUID ([get started](/docs/data-api/get-started#create-a-table-with-rls)). Neon Auth creates the `neon_auth` functions in your database; with another auth provider, create them first with the snippet in [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).
 
 ```sql
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "User owns data" ON posts
   FOR ALL TO authenticated
-  USING ((SELECT auth.user_id()) = user_id)
-  WITH CHECK ((SELECT auth.user_id()) = user_id);
+  USING ((SELECT neon_auth.user_id()) = user_id)
+  WITH CHECK ((SELECT neon_auth.user_id()) = user_id);
 ```
 
 Wrapping the function in `SELECT` lets Postgres evaluate it once per query rather than once per row ([advisors](/docs/data-api/database-advisor#auth-rls-initplan)). On the client, [`@neon/postgrest-js`](/docs/data-api/get-started#option-1-using-a-client-library) takes a function that returns your provider's token and attaches it to each request with `fetchWithToken`.

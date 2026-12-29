@@ -11,7 +11,7 @@ summary: >-
   LEVEL SECURITY` to expose the leak, then shows how `crudPolicy` restores
   isolation without touching application code.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 redirectFrom:
   - /docs/guides/neon-rls-authorize-tutorial
   - /docs/guides/neon-authorize-tutorial
@@ -84,7 +84,7 @@ When each user creates a note, it's securely linked to their `ownerId` in the da
 }
 ```
 
-The `ownerId` column is populated directly from the authenticated `(auth.user_id())` in the JWT, ensuring that each note is tied to the correct user.
+The `ownerId` column is populated directly from the authenticated `(auth.user_id())` in the JWT, ensuring that each note is tied to the correct user. The sample app calls the `pg_session_jwt` extension's `auth.user_id()`, as does Drizzle's `authUid()` helper. In policies you write yourself, you can call `neon_auth.user_id()` instead, which returns the same user ID. See [Migrate to the neon_auth functions](/docs/data-api/migrate-auth-functions).
 
 ## Create notes
 

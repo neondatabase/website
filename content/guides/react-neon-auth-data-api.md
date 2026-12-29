@@ -4,7 +4,7 @@ subtitle: Build a Todo app using React, Managed Better Auth, and the Neon Data A
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-24T00:00:00.000Z'
-updatedOn: '2026-12-03T18:26:29.455Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 This guide walks you through building a Todo application using **React**, [Managed Better Auth](/docs/auth/overview), and the [Neon Data API](/docs/data-api/overview).
@@ -261,9 +261,9 @@ To use the Managed Better Auth tables in Drizzle, introspect the existing `neon_
       (table) => [
         crudPolicy({
           role: authenticatedRole,
-          // Type casting user_id to text for comparison with auth.user_id()
-          read: sql`(select auth.user_id() = ${table.user_id}::text)`,
-          modify: sql`(select auth.user_id() = ${table.user_id}::text)`,
+          // Type casting user_id to text for comparison with neon_auth.user_id()
+          read: sql`(select neon_auth.user_id() = ${table.user_id}::text)`,
+          modify: sql`(select neon_auth.user_id() = ${table.user_id}::text)`,
         }),
       ]
     );
@@ -279,13 +279,13 @@ To use the Managed Better Auth tables in Drizzle, introspect the existing `neon_
        This policy ensures that each user can only read and modify their own todos.
 
     3. **Authenticated user ID**  
-       The `auth.user_id()` function retrieves the ID of the currently authenticated user.
+       The `neon_auth.user_id()` function retrieves the ID of the currently authenticated user.
 
     4. **Access control enforcement**  
-       The `user_id` column in the `todos` table is compared against the value returned by `auth.user_id()` to enforce access control.
+       The `user_id` column in the `todos` table is compared against the value returned by `neon_auth.user_id()` to enforce access control.
 
     5. **Type casting**  
-       The `user_id` is cast to `text` to ensure compatibility between the UUID type in the table and the text type returned by `auth.user_id()`.
+       The `user_id` is cast to `text` to ensure compatibility between the UUID type in the table and the text type returned by `neon_auth.user_id()`.
 
 ### Generate and apply migrations
 

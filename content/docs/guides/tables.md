@@ -9,7 +9,7 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-24T01:23:34.147Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
@@ -226,7 +226,7 @@ The **Data type** field suggests common types and accepts types with a length, p
 
 Click **Add RLS policy** in the toolbar to define row-level security policies for the table. Start from a template, such as **Enable users to view their own data only**, or write your own `USING` and `WITH CHECK` expressions. Set the command, whether the policy is permissive or restrictive, and the roles it applies to.
 
-Templates that match rows to the current user use the `auth.user_id()` function, which is available after you enable the Data API on the branch. See [Data API access control](/docs/data-api/access-control).
+Templates that match rows to the current user use the `auth.user_id()` function, which is available after you enable the Data API on the branch. You can edit the expression to call `neon_auth.user_id()` instead, which returns the same user ID; see [Migrate to the neon_auth functions](/docs/data-api/migrate-auth-functions). See [Data API access control](/docs/data-api/access-control).
 
 If row-level security isn't enabled on the table yet, adding a policy enables it.
 

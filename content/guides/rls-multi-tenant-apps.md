@@ -4,7 +4,7 @@ subtitle: How to use row-level security for multi-tenant apps, where it helps an
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-05-02T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 If you are building a multi-tenant app on Postgres, [row level security (RLS)](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) sounds like a clean promise: define access rules once in the database, and every query becomes safe by default. The idea is appealing when you have many tables, many endpoints, and many ways to reach the same data. But RLS is not "turn it on and forget it". It changes how your application authenticates, how your queries are shaped, how you debug production issues, and how confident you can be that a new feature did not pass through your data boundary.
@@ -150,7 +150,7 @@ GRANT SELECT ON my_table TO app_user;
 
 Keep “owner” for migrations only and let the production queries run with the restricted role by default.
 
-Also, be cautious with RLS setups that rely on session variables or other values like [JWT claims](/docs/extensions/pg_session_jwt) or `SET LOCAL` because if they're missing, your policies might not work as expected. For example, if background jobs or queue workers connect without setting the right context, queries may run as admin or break entirely.
+Also, be cautious with RLS setups that rely on session variables or other values like [JWT claims](/docs/data-api/access-control#not-using-neon-auth) or `SET LOCAL` because if they're missing, your policies might not work as expected. For example, if background jobs or queue workers connect without setting the right context, queries may run as admin or break entirely.
 
 ```sql
 -- Intended request with tenant context

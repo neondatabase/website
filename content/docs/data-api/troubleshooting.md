@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
   found" errors.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:36:13.069Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 <InfoBlock>
@@ -33,6 +33,8 @@ unknown internal server error
 ### Why this happens
 
 The Data API depends on the `pg_session_jwt` extension, which isn't available on Postgres 19 yet.
+
+Your RLS policies don't need the extension: the [`neon_auth` functions](/docs/data-api/access-control#not-using-neon-auth) are plain SQL.
 
 ### Fix
 
@@ -174,7 +176,7 @@ In the Neon Console, go to **Postgres database** > **Data API**. If a table has 
    ```sql
    CREATE POLICY "Users see own data" ON your_table_name
      FOR ALL TO authenticated
-     USING (auth.user_id() = user_id);
+     USING (neon_auth.user_id() = user_id);
    ```
 
 For more details, see [Row-Level Security](/docs/data-api/access-control#layer-2-row-level-security-rls).
@@ -195,12 +197,12 @@ Create policies that define who can access what data. For example:
 -- Allow users to see their own rows
 CREATE POLICY "Users see own data" ON your_table_name
   FOR SELECT TO authenticated
-  USING (auth.user_id() = user_id);
+  USING (neon_auth.user_id() = user_id);
 
 -- Allow users to insert their own rows
 CREATE POLICY "Users insert own data" ON your_table_name
   FOR INSERT TO authenticated
-  WITH CHECK (auth.user_id() = user_id);
+  WITH CHECK (neon_auth.user_id() = user_id);
 ```
 
 See [Access control & security](/docs/data-api/access-control) for more examples.

@@ -2,7 +2,7 @@
 title: "Should I use Managed Better Auth or self-host Better Auth?"
 subtitle: "Use Managed Better Auth on Neon when you want Better Auth without running it: users and sessions live in your Lakebase Postgres database, auth branches with your data, and the Data API verifies its tokens out of the box. Self-host Better Auth when you need custom plugins, hooks, or full control over the auth code."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-21T16:25:19.720Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'Local or remote MCP server: which do I need?'
@@ -21,7 +21,7 @@ With self-hosted Better Auth, the auth server is part of your app. You run its m
 The managed service also adds things a library can't do by itself ([about](/docs/auth/about#when-to-use-managed-better-auth-vs-self-hosting-better-auth)):
 
 - **Branch-aware auth.** Every branch gets a copy of users, sessions, configuration, OAuth providers, JWKS keys, and organizations, plus its own Auth URL. Tokens from one branch aren't valid on another ([branching authentication](/docs/auth/branching-authentication)).
-- **Data API integration.** The [Data API](/docs/data-api/overview) validates Managed Better Auth JWTs without extra setup, so Row-Level Security policies can call `auth.user_id()` directly ([authentication flow](/docs/auth/authentication-flow#data-api-integration)).
+- **Data API integration.** The [Data API](/docs/data-api/overview) validates Managed Better Auth JWTs without extra setup, so Row-Level Security policies can call `neon_auth.user_id()` directly ([authentication flow](/docs/auth/authentication-flow#data-api-integration)).
 - **Shared Google OAuth credentials** for testing, so you can try social sign-in before registering your own app ([set up OAuth](/docs/auth/guides/setup-oauth)).
 
 ## What you give up

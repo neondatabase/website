@@ -6,11 +6,11 @@ summary: >-
   call to HTTP-only session cookie, JWT issuance, and writes to the neon_auth
   schema, covering email sign-in, sign-up, and OAuth providers such as Google
   and GitHub. Use this page to understand what happens under the hood during
-  login, debug session or token problems, or wire auth.uid() into Row-Level
+  login, debug session or token problems, or wire neon_auth.uid() into Row-Level
   Security policies via the Data API. All auth state lands directly in your
   Neon database with no sync delay, and each branch holds isolated auth data.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:22.802Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 ---
 
 This guide explains the authentication flow: how sign-in works from SDK call to session creation.
@@ -172,8 +172,8 @@ ORDER BY "createdAt" DESC;
 
 When you enable the [Data API](/docs/data-api/get-started), JWT tokens from Managed Better Auth are validated automatically. Two helper functions make the user ID available to RLS policies. Use the one that matches your column type:
 
-- `auth.user_id()`: returns `sub` as `text`
-- `auth.uid()`: returns `sub` as `uuid` (returns `NULL` if `sub` isn't a valid UUID)
+- `neon_auth.user_id()`: returns `sub` as `text`
+- `neon_auth.uid()`: returns `sub` as `uuid` (returns `NULL` if `sub` isn't a valid UUID)
 
 The Data API also works with [other authentication providers](/docs/data-api/custom-authentication-providers) that issue JWTs, such as Auth0, Clerk, and Firebase.
 
@@ -182,7 +182,7 @@ The Data API also works with [other authentication providers](/docs/data-api/cus
 ```sql
 CREATE POLICY "Users can view own posts"
 ON posts FOR SELECT TO authenticated
-USING (user_id = auth.user_id());
+USING (user_id = neon_auth.user_id());
 ```
 
 **Learn more about securing your data:**

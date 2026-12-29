@@ -2,7 +2,7 @@
 title: "What is the best backend for a mobile app (iOS, Android, React Native, or Flutter)?"
 subtitle: "Neon gives a mobile app Postgres over a PostgREST-compatible HTTP Data API with JWT auth and Row-Level Security, Managed Better Auth as a REST service, and Neon Functions for custom endpoints."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-29T19:53:56.645Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for hosting an MCP server?'
@@ -27,7 +27,7 @@ Every request is stateless, so the app doesn't need a connection pool or reconne
 
 ## Access control in the database
 
-Permissions live in Postgres. The Data API selects a Postgres role from the JWT (`authenticated`, `anonymous`, or a custom `role` claim) and Row-Level Security policies decide which rows that user sees, using `auth.user_id()` to read the token's `sub` claim ([access control](/docs/data-api/access-control)). The same policies apply whether the request comes from iOS, Android, or a web client.
+Permissions live in Postgres. The Data API selects a Postgres role from the JWT (`authenticated`, `anonymous`, or a custom `role` claim) and Row-Level Security policies decide which rows that user sees, using `neon_auth.user_id()` (Neon Auth creates it; with another provider, [create it first](/docs/data-api/access-control#not-using-neon-auth)) to read the token's `sub` claim ([access control](/docs/data-api/access-control)). The same policies apply whether the request comes from iOS, Android, or a web client.
 
 ## Sign-in as a REST service
 
