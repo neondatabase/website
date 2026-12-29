@@ -33,6 +33,8 @@ seo:
   image: null
 ---
 
+**[ADD diagram one log stream for every service in the Neon backend]**
+
 In August, we [made backend logs queryable outside the Console](https://neon.com/blog/query-neon-backend-logs): you could pull Functions and Object Storage logs from the CLI (`neon logs`), the MCP server or the Logs API. The same stream now also carries Managed Better Auth, Realtime and AI Gateway logs, and with this launch, [Postgres joins it too](https://neon.com/docs/introduction/postgres-logs) (in beta): Postgres and PgBouncer logs sit next to every other service, so one query covers your whole backend on a branch.
 
 This makes debugging much easier. When something breaks, you describe the error to your agent, and it follows the failure through every service involved, from the first request down to the database error behind it.
@@ -49,6 +51,10 @@ This makes debugging much easier. When something breaks, you describe the error 
 - [Realtime](https://neon.com/docs/realtime/overview) syncs browser state with your database (public beta)
 
 What ties these together is the [branch](https://neon.com/docs/concepts/branch-your-backend). If you haven't used Neon before, a branch is a full, isolated copy of your backend. Your live app runs on one branch, e.g. `production`. When you want to test, develop or preview, you create a new branch from it, and it's ready in seconds, with a perfect "copy" of your entire backend (the Neon services you have deployed in production + all your data in them).
+
+**[ADD clip creating a branch with a full copy of the backend]**
+
+**[ADD diagram production branch and a child branch with the same services and data]**
 
 The key is that this isn't a full copy. Neon storage is copy-on-write: the branch doesn't duplicate your data up front, and its compute scales to zero when it's not being used, so creating one costs almost nothing. Your test branches look exactly like prod, but changes you make on a branch stay there - they're completely isolated.
 
@@ -131,6 +137,8 @@ Behind each answer, the agent uses the same tools you could use yourself:
 
 [We built a small app to demo what this debugging experience looks like](https://github.com/carlotas19/backend-logs-demo).
 
+**[ADD clip the agent debugging the failed avatar upload]**
+
 ### The demo app
 
 The example app is called "Profiles". It is a team directory that allows you to drop a photo on someone's card. It runs on three Neon services:
@@ -138,6 +146,8 @@ The example app is called "Profiles". It is a team directory that allows you to 
 - Neon Object Storage: the app writes the photo to a `media` bucket under `uploads/`
 - Neon Functions: an [upload trigger](https://neon.com/docs/compute/functions/triggers/object-storage) runs the `onupload` Function, which resizes the photo to 256x256 and saves it under `avatars/`.
 - Lakebase Postgres: `onupload` saves the new avatar on the profile's row.
+
+**[ADD diagram Profiles demo app: upload to Object Storage, onupload Function, Postgres update]**
 
 Now, imagine there's a bug in this app. Users are reporting that the upload works, but the avatar sits on "processing" forever.
 
@@ -179,6 +189,8 @@ The agent reads these lines top to bottom, the same order the upload traveled th
 - The last step is saving the new avatar on the profile's row in Postgres. The last two lines are both errors, one from the Function and one from Postgres.
 
 Storage, the trigger and the resize all worked. The problem is in the one step that touches the database.
+
+**[ADD diagram the upload traced through storage, Functions and Postgres, failing at the database step]**
 
 ### The Function knows something failed, Postgres says why
 
@@ -235,6 +247,8 @@ And it measures again. The same avatar update now takes 19 ms, down from about 8
 To be sure, the agent then runs the real flow in the test branch. It deploys the whole app to the test branch, uploads the same photo, and queries the branch's logs. This time the run ends with `avatar ready for profile ada`, and Postgres has nothing to report.
 
 With the fix proven on the branch, the agent gives you the migration to apply to `production`.
+
+**[ADD diagram fix tested on the fix-avatar-timeout branch before applying it to production]**
 
 ## Debug your Neon backend from your agent
 
