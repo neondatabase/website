@@ -45,6 +45,16 @@ export const registrySourceUrl = (path) => new URL(path, REGISTRY_SOURCE_BASE).h
 
 export const registryTemplatePageHref = (id) => `/${REGISTRY_TEMPLATE_PAGE_BASE}/${id}`;
 
+/** The Neon CLI's own default: function names are 1 to 20 lowercase letters and digits. */
+const functionNameFor = (id) =>
+  id
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 20);
+
+export const registryInstallCommand = (id) =>
+  `neon functions add ${functionNameFor(id)} --template ${id}`;
+
 export const isInlineCodeSafe = (value) =>
   typeof value === 'string' && value !== '' && !/[`\r\n]/.test(value);
 

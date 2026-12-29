@@ -2,7 +2,7 @@ const templateUrl = '/functions/templates/software-factory';
 const templateSource =
   'https://github.com/neondatabase/examples/tree/main/registry/software-factory';
 const starterPromptUrl = '/docs/ai/software-factory-starter-prompt';
-const scaffoldCommand = 'neon functions new software-factory';
+const scaffoldCommand = 'neon functions add softwarefactory --template software-factory';
 
 const softwareFactoryPageContent = {
   // Update this date when the page copy changes.
