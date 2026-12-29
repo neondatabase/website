@@ -5,7 +5,7 @@ const scaffoldCommand = 'neon functions new software-factory';
 
 const softwareFactoryPageContent = {
   // Update this date when the page copy changes.
-  updatedOn: '2026-12-19',
+  updatedOn: '2026-12-28',
   slug: 'software-factory',
   hero: {
     label: 'Software factory',
@@ -225,7 +225,8 @@ const softwareFactoryPageContent = {
         {
           type: 'GitHub repository',
           title: 'Software factory template source',
-          description: 'Browse the source code and README in the Neon examples repository.',
+          description:
+            'Browse the source code and README in the Neon Function Registry repository.',
           url: templateSource,
         },
         {
