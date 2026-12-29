@@ -105,7 +105,7 @@ export const renderTemplatesIndexMarkdown = (templates, installTotals = new Map(
     '# Templates for Neon Functions',
     'Open-source functions you add to a Neon project with one command.',
     [
-      'To add a template to your project, run this with the Neon CLI 8.11.0 or later:',
+      'To add a template to your project, run this with the latest Neon CLI:',
       '',
       '```bash',
       'neon functions new <id>',
