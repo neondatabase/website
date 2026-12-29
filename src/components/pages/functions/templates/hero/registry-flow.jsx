@@ -55,7 +55,6 @@ const classes = {
     'font-mono text-[.6875rem] leading-[1.125rem] tracking-[-.04em] [&>span]:opacity-0 max-[1200px]:text-[.625rem]',
   commandExecutable: 'text-[#151617]',
   commandArgument: 'text-[#151617]/60',
-  commandTemplate: 'text-[#2d8665]',
   app: 'absolute top-1/2 right-[6%] box-border h-[19.5rem] w-[36%] border border-[#4b4e50] bg-black-pure opacity-0 [transform:translateY(-50%)] [&_[data-build]]:opacity-0 [&_[data-build]]:[transform:translateY(4px)] max-[1101px]:static max-[1101px]:h-[18.375rem] max-[1101px]:w-[calc(100%-2rem)] max-[1101px]:max-w-[27.5rem] max-[1101px]:[transform:none]',
   browserChrome:
     'relative flex h-[1.625rem] items-center justify-center border-b border-[#3b3e40] bg-[#1d1f20] text-[.6875rem] leading-none text-[#a8abad]',
@@ -460,11 +459,7 @@ const RegistryFlow = () => {
                         key={word}
                         data-command-word={`${key}-${index}`}
                         className={
-                          index === 0
-                            ? classes.commandExecutable
-                            : index === 3
-                              ? classes.commandTemplate
-                              : classes.commandArgument
+                          index === 0 ? classes.commandExecutable : classes.commandArgument
                         }
                       >
                         {index > 0 ? ' ' : ''}

@@ -104,7 +104,6 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
           <CodeSnippet
             command={installCommand}
             trackingLabel={`Copy registry command - ${template.title}`}
-            truncate
           />
           <dl className="mt-5">
             <DetailRow label="Built by">

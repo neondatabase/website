@@ -1,5 +1,3 @@
-import { registryInstallCommand } from 'utils/function-registry';
-
 const TOOL_DURATION = 480;
 const COMMAND_DURATION = 960;
 // Each template has its own prompt, so the agent adds them as separate tasks.
@@ -103,7 +101,7 @@ export const FLOW_STEPS = TEMPLATE_STEPS.map(
       {
         step: 'scaffold',
         label: 'neon functions add',
-        command: registryInstallCommand(template),
+        command: 'neon functions add',
         duration: COMMAND_DURATION,
       },
       { step: 'configure', label: configure, duration: TOOL_DURATION },
