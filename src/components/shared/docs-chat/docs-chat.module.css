@@ -163,9 +163,6 @@
   width: 15px;
   height: 15px;
 }
-.down {
-  transform: rotate(180deg);
-}
 .composer {
   display: flex;
   align-items: center;

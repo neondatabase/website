@@ -12,13 +12,12 @@ import {
 } from '@headlessui/react';
 import PropTypes from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
-import { LuUserRound } from 'react-icons/lu';
+import { LuThumbsDown, LuThumbsUp, LuUserRound } from 'react-icons/lu';
 
 import LINKS from 'constants/links';
 import CopyIcon from 'icons/copy.inline.svg';
 import SendIcon from 'icons/send.inline.svg';
 import SparksIcon from 'icons/sparks.inline.svg';
-import ThumbIcon from 'icons/thumb.inline.svg';
 
 import Answer from './answer';
 import styles from './docs-chat.module.css';
@@ -163,14 +162,14 @@ export default function DocsChat({ settings, onClose, snapshotId }) {
                             aria-pressed={m.rating === 1}
                             onClick={() => vote(m, 1)}
                           >
-                            <ThumbIcon />
+                            <LuThumbsUp aria-hidden="true" />
                           </button>
                           <button
                             aria-label="Downvote Message"
                             aria-pressed={m.rating === -1}
                             onClick={() => vote(m, -1)}
                           >
-                            <ThumbIcon className={styles.down} />
+                            <LuThumbsDown aria-hidden="true" />
                           </button>
                         </div>
                       )}
