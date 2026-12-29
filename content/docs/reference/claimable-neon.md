@@ -10,7 +10,7 @@ redirectFrom:
   - /docs/reference/neon-launchpad
   - /docs/reference/instagres
   - /docs/reference/claimable-postgres
-updatedOn: '2026-12-10T20:55:17.571Z'
+updatedOn: '2026-12-29T19:05:46.182Z'
 ---
 
 If an agent needs a Neon account and the user is not around, it provisions a project now. A human claims it later if they want to keep it. The agent receives credentials scoped to one project, builds with standard Postgres tools, and hands over a claim link. Projects run Postgres 18. Unclaimed projects expire in 72 hours (`project.expires_at`) and are capped at 100 MB storage and 1 GB transfer. Claim codes expire in 15 minutes (`expires_in`). Those are two clocks.
@@ -25,7 +25,7 @@ Start in the browser at [neon.com/claimable-neon](/claimable-neon), or give an a
 
 If `neon claim` is not a command, or `neon claim --help` does not list `create`, use the Agent API tab.
 
-Create a project and write its credentials to `.env`:
+Create a project and write its credentials to `.env.local`, or to `.env` if one exists:
 
 ```bash
 neon claim create --env-pull
