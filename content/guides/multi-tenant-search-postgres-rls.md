@@ -4,12 +4,12 @@ subtitle: 'Combine keyword and vector search in a Vite app with Neon Functions, 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-27T00:00:00.000Z'
-updatedOn: '2026-12-28T16:49:46.452Z'
+updatedOn: '2026-12-29T10:14:29.767Z'
 ---
 
 Hybrid search combines keyword matching with vector similarity, but it ranks every row a query matches. If two workspaces store documents in the same `documents` table, a search for a shared term returns both workspaces' documents to every signed-in user. You need a filter that scopes rows to the caller's identity.
 
-Row-Level Security (RLS) does that filtering in Lakebase Postgres. When the [Neon Data API](/docs/data-api/overview) runs a query as the signed-in user from [Managed Better Auth](/docs/auth/overview), RLS policies can limit results to that user's workspace. The [Organization plugin](/docs/auth/guides/plugins/organization) in Managed Better Auth manages workspaces, memberships, and invitations for you. The signed-in user's JWT carries the active workspace ID in its claim, and the RLS policy compares that claim to the organization ID in the `documents` table.
+Row-Level Security (RLS) does that filtering in Lakebase Postgres. When the [Neon Data API](/docs/data-api/overview) runs a query as the signed-in user from [Managed Better Auth](/docs/auth/overview), RLS policies can limit results to that user's workspace. The [Organization plugin](/docs/auth/guides/plugins/organization) in Managed Better Auth manages workspaces, memberships, and invitations for you. The signed-in user's JWT carries the active workspace ID (the Organization plugin's organization ID) in its `o` claim, and the RLS policy compares that ID to the `organization_id` column in the `documents` table.
 
 In this guide, you'll build **TenantSearch**, an authenticated Vite + React search app that:
 
@@ -132,10 +132,19 @@ The configuration file specifies:
 - `auth: true`: Enables Managed Better Auth on the branch.
 - `dataApi: true`: Enables the Data API with Managed Better Auth as its identity provider.
 - `aiGateway: true`: Enables the AI Gateway for embedding requests.
-- `functions.embed`: Declares a Neon Function named **Embed query** with the permanent slug `embed` and the handler at `functions/embed.ts`. Neon injects the necessary Auth, JWKS, and AI Gateway variables into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
+- `functions.embed`: Declares a Neon Function named **Embed query** with the handler at `functions/embed.ts`. Neon injects the necessary Auth, JWKS, and AI Gateway variables into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
 - `branch`: Sets a 7-day TTL on new non-default branches while keeping the default branch persistent.
 
-Run `neon deploy` to provision the services and deploy the placeholder function on your default branch:
+Add `neon.ts` to the `include` array in `tsconfig.node.json` so TypeScript type-checks it with Node.js types. The Vite template's `tsconfig.node.json` only includes `vite.config.ts`, so without this change `neon.ts` reports `Cannot find name 'process'` for `process.env`:
+
+```json filename="tsconfig.node.json"
+{
+  // ...existing compilerOptions...
+  "include": ["vite.config.ts", "neon.ts"] // [!code ++]
+}
+```
+
+Run `neon deploy` to provision the branch with Managed Better Auth, the Data API, the AI Gateway, and the embed function:
 
 ```bash filename="Terminal"
 neon deploy
@@ -166,7 +175,7 @@ The app owns one table, `documents`, which stores each document, its workspace, 
 
 The Organization plugin owns the rest. Managed Better Auth creates and maintains `neon_auth.organization`, `neon_auth.member`, and `neon_auth.invitation` in the `neon_auth` schema.
 
-You will use Drizzle to define the `documents` table and its RLS policy. Two custom SQL migrations add the Lakebase extensions and grants, which Drizzle doesn't model directly. The app uses Drizzle only for database setup and seeding, and queries Postgres through the Data API.
+You will use Drizzle to define the `documents` table and its RLS policy, then generate and apply migrations to create the table and grant the `authenticated` role access to it.
 
 ### Configure Drizzle
 
@@ -242,9 +251,13 @@ export const documents = pgTable(
 ).enableRLS();
 ```
 
-The schema defines the `documents` table and turns on RLS with a `SELECT` policy for the `authenticated` role. Managed Better Auth creates that role, and the Data API sets it for every signed-in user, so `.existing()` tells Drizzle not to create it. Without RLS, every signed-in user could read every row in the table.
+The schema defines the `documents` table and turns on RLS with a `SELECT` policy for the `authenticated` role. Managed Better Auth creates that role, and the Data API sets it for every signed-in user, so `.existing()` tells Drizzle not to create it. Without RLS, every signed-in user could read every row in the table. Enable RLS on every table the Data API exposes, not only `documents`. Check the Data API page in the Neon Console or run the [Data API Advisors](/docs/data-api/database-advisor) before exposing data.
 
 The policy limits reads to rows where `organization_id` matches `auth.jwt() -> 'o' ->> 'id'`, the active workspace ID from the JWT's `o` claim. Wrapping the lookup in `(SELECT ...)` makes Postgres evaluate it once per query instead of once per row. When the claim is missing, the comparison is NULL and the user sees no rows, so the policy fails closed.
+
+The policy scopes rows to the session's active workspace, so a user who belongs to two workspaces sees one at a time and the `o` claim decides which. To show every workspace a user belongs to in one query, write the policy against the membership table the plugin manages instead. Compare `documents.organization_id` to `m."organizationId"::text` in `neon_auth.member` where `m."userId" = auth.uid()`. Make sure the `authenticated` role has `USAGE` on the `neon_auth` schema and `SELECT` on `neon_auth.member`. The [neon-auth-orgs example](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example) shows the managed table layout.
+
+A membership policy runs a subquery for every candidate row, so profile it under load. You can't alter managed `neon_auth` tables to add indexes. If that becomes a bottleneck, prefer the `o` claim comparison, which is a single equality that Postgres evaluates once per query.
 
 The `body_tsv` column is a stored generated column. Postgres builds it from `title` and `body` as a `tsvector` for BM25 keyword search, so the app never writes to it directly.
 
@@ -271,7 +284,7 @@ export const db = drizzle(pool, { schema });
 
 ### Generate and apply migrations
 
-You'll create three migrations: one for the Lakebase extensions, one for the table, index, RLS, and policy, and one for the grants. The migrations run in order by filename.
+You'll create four migrations: one for the Lakebase extensions, one for the table, index, RLS, and policy, one for the grants, and one for the search indexes.
 
 First, create a custom migration for the Lakebase extensions:
 
@@ -294,7 +307,7 @@ npx drizzle-kit generate --name=init
 
 Drizzle writes `drizzle/0001_init.sql`. The file creates the `documents` table, enables RLS, adds the workspace index, and creates the `SELECT` policy.
 
-Create a final custom migration for the grants:
+Create a custom migration for the grants:
 
 ```bash filename="Terminal"
 npx drizzle-kit generate --custom --name=grants
@@ -307,21 +320,36 @@ GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT SELECT ON documents TO authenticated;
 ```
 
-Apply all three migrations:
+Create a custom migration for the Lakebase search indexes:
+
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=search_indexes
+```
+
+Open `drizzle/0003_search_indexes.sql` and add:
+
+```sql filename="drizzle/0003_search_indexes.sql" showLineNumbers
+CREATE INDEX documents_embedding_idx ON documents
+USING lakebase_ann (embedding vector_cosine_ops);
+
+CREATE INDEX documents_bm25_idx ON documents
+USING lakebase_bm25 (body_tsv tsvector_bm25_ops)
+WITH (default_limit = 40, prefilter = true);
+```
+
+The BM25 index sets `prefilter = true` so Postgres evaluates the workspace filter before BM25 scoring ([prefilter](/docs/extensions/lakebase-text#prefilter)).
+
+Apply all four migrations:
 
 ```bash filename="Terminal"
 npx drizzle-kit migrate
 ```
 
-<Admonition type="warning">
-Use `generate` and `migrate` rather than `drizzle-kit push` when changing RLS policies. `push` doesn't reliably apply policy changes.
-</Admonition>
-
-The grants are separate because RLS policies filter rows but don't grant table privileges. Drizzle's migrations don't create grants, so without these statements the Data API returns `permission denied` errors. The policy needs no grant on `neon_auth` tables because it reads the workspace ID from the JWT, not from a membership table.
+The command runs the migrations in order, creating the Lakebase extensions, the `documents` table with its RLS policy and workspace index, the grants for the `authenticated` role, and the vector and BM25 search indexes.
 
 ## Build the app
 
-The app has seven parts: a Neon client, a query-embedding helper, a Neon Function, an auth form, a workspace form, a workspace setup page, and a search panel. The Neon client handles auth and Data API calls. The Neon Function verifies the JWT and embeds the query through AI Gateway. The search panel holds the workspace switcher and search, and it never sends a workspace filter.
+You will now build the frontend and the embed function. The Neon client handles auth and Data API calls, the function verifies the JWT and embeds the query through AI Gateway, and the search panel holds the workspace switcher and search without sending a workspace filter.
 
 ### Configure Vite and Tailwind
 
@@ -334,7 +362,6 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Expose only public Neon URLs and function URL parts, never secrets such as tokens
   envPrefix: [
     'VITE_',
     'NEON_AUTH_BASE_URL',
@@ -351,7 +378,7 @@ Replace the generated `src/index.css` with the Tailwind import:
 @import 'tailwindcss';
 ```
 
-The `envPrefix` tells Vite to expose the Auth and Data API URLs, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX` to the browser by name. Listing those names instead of the `NEON_` prefix keeps `NEON_AI_GATEWAY_TOKEN`, `DATABASE_URL`, and any other Neon variable out of the bundle. The branch ID and host suffix are public identifiers that make up the embed function URL, so they're safe to ship in the browser bundle.
+The `envPrefix` configuration tells Vite which environment variables to expose to the browser: the Auth and Data API URLs, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX`. This enables selective exposure of client-side configuration while keeping sensitive values, such as `NEON_AI_GATEWAY_TOKEN` and `DATABASE_URL`, private. Never add `NEON_AI_GATEWAY_TOKEN` to `envPrefix` or a `VITE_` variable.
 
 ### Initialize the Neon client
 
@@ -372,13 +399,13 @@ interface ImportMeta {
 }
 ```
 
-Create `src/lib/neon.ts`. The client reads the Auth and Data API URLs from the Vite environment and attaches the signed-in user's JWT to every query automatically.
+Create `src/lib/client.ts`. The client reads the Auth and Data API URLs from the Vite environment and attaches the signed-in user's JWT to every query automatically.
 
-```typescript filename="src/lib/neon.ts" showLineNumbers
+```typescript filename="src/lib/client.ts" showLineNumbers
 import { createClient } from '@neon/neon-js';
 import { BetterAuthReactAdapter } from '@neon/neon-js/auth/react/adapters';
 
-export const neon = createClient({
+export const client = createClient({
   auth: {
     url: import.meta.env.NEON_AUTH_BASE_URL,
     adapter: BetterAuthReactAdapter(),
@@ -391,9 +418,9 @@ export const neon = createClient({
 
 ### Embed queries through a Neon Function
 
-Replace the generated `functions/embed.ts` with the following handler. The function verifies the user's JWT before calling AI Gateway. That keeps `NEON_AI_GATEWAY_TOKEN` on the server and limits gateway usage to signed-in users. Neon injects the Auth, JWKS, and AI Gateway variables into the function at runtime, so the code doesn't read them from `.env.local`.
+Replace the generated `functions/embed.ts` with the following handler. The function verifies the user's JWT before calling AI Gateway. That keeps `NEON_AI_GATEWAY_TOKEN` on the server and limits gateway usage to signed-in users. Neon injects the Auth, JWKS, and AI Gateway variables into the function at runtime, so you don't need to pass them in the configuration.
 
-```typescript filename="functions/embed.ts" showLineNumbers
+```typescript filename="functions/embed.ts" showLineNumbers collapse={17-24}
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
@@ -435,8 +462,14 @@ app.post('/', async (c) => {
     return c.json({ error: 'You must be signed in to search.' }, 401);
   }
 
-  const body = await c.req.json<{ query?: string }>().catch(() => ({}));
-  const query = body.query?.trim();
+  let body: { query?: unknown };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: 'Request body must be valid JSON.' }, 400);
+  }
+
+  const query = typeof body?.query === 'string' ? body.query.trim() : '';
   if (!query) {
     return c.json({ error: 'Enter a search query.' }, 400);
   }
@@ -502,8 +535,8 @@ Create `src/components/auth-form.tsx`. It handles both sign-up and sign-in with 
 <summary>View code: src/components/auth-form.tsx</summary>
 
 ```tsx filename="src/components/auth-form.tsx" showLineNumbers
-import { useState, type FormEvent } from 'react';
-import { neon } from '../lib/neon';
+import { useState, type SubmitEvent } from 'react';
+import { client } from '../lib/client';
 
 const inputClass =
   'mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
@@ -521,16 +554,16 @@ export function AuthForm({ mode, onModeChange }: AuthFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
       if (isSignUp) {
-        await neon.auth.signUp.email({ name, email, password });
+        await client.auth.signUp.email({ name, email, password });
       } else {
-        await neon.auth.signIn.email({ email, password });
+        await client.auth.signIn.email({ email, password });
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
@@ -660,11 +693,11 @@ export function AuthForm({ mode, onModeChange }: AuthFormProps) {
 
 ### Add the workspace forms
 
-Create `src/components/workspace-form.tsx`. It renders the name and slug fields and calls `organization.create()` from the Organization plugin with `keepCurrentActiveOrganization: true`. Creating a workspace adds the creator as its owner and leaves the current active workspace in place. The search panel selects the first workspace when the session has none.
+Create `src/components/workspace-form.tsx`. It renders the name and slug fields and calls `organization.create()` from the Organization plugin with `keepCurrentActiveOrganization: true`. Creating a workspace adds the creator as its owner and leaves the current active workspace in place.
 
 ```tsx filename="src/components/workspace-form.tsx" showLineNumbers collapse={34-92}
-import { useState, type FormEvent } from 'react';
-import { neon } from '../lib/neon';
+import { useState, type SubmitEvent } from 'react';
+import { client } from '../lib/client';
 
 const inputClass =
   'mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
@@ -675,13 +708,13 @@ export function WorkspaceForm({ onCreated }: { onCreated: () => void | Promise<v
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
-      await neon.auth.organization.create({
+      await client.auth.organization.create({
         name,
         slug,
         keepCurrentActiveOrganization: true,
@@ -736,7 +769,7 @@ export function WorkspaceForm({ onCreated }: { onCreated: () => void | Promise<v
           className={inputClass}
         />
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Lowercase letters, numbers, and hyphens. The seed script looks up workspaces by slug.
+          Lowercase letters, numbers, and hyphens.
         </p>
       </div>
 
@@ -790,12 +823,12 @@ export function WorkspaceSetup({ onCreated }: { onCreated: () => void | Promise<
 
 ### Add the search panel
 
-Create `src/components/search-panel.tsx`. It loads the user's workspaces and gets a fresh JWT from the current session. It then asks the Neon Function for the query embedding and calls the `hybrid_search` function through the Data API. The header has a workspace switcher, and the page has a "Create another workspace" form.
+Create `src/components/search-panel.tsx`. It renders the workspace switcher, search form, and results. The search form calls the embed function to get the query embedding, then calls `hybrid_search` through [`client.rpc()`](/docs/reference/javascript-sdk#rpc) with the embedding and query text. You'll create `hybrid_search` in [Create the hybrid search function](#create-the-hybrid-search-function); it returns the top 5 results for the active workspace.
 
-```tsx filename="src/components/search-panel.tsx" showLineNumbers collapse={164-293}
-import { useEffect, useState, type FormEvent } from 'react';
+```tsx filename="src/components/search-panel.tsx" showLineNumbers collapse={21-22, 44-71, 118-160, 162-291}
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { embedQuery } from '../lib/embed';
-import { neon } from '../lib/neon';
+import { client } from '../lib/client';
 import { WorkspaceForm } from './workspace-form';
 import { WorkspaceSetup } from './workspace-setup';
 
@@ -817,7 +850,7 @@ const inputClass =
   'block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
 
 export function SearchPanel({ email }: { email: string }) {
-  const { data: activeWorkspace } = neon.auth.useActiveOrganization();
+  const { data: activeWorkspace } = client.auth.useActiveOrganization();
   const [workspaces, setWorkspaces] = useState<Workspace[] | null>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -827,14 +860,11 @@ export function SearchPanel({ email }: { email: string }) {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   async function loadWorkspaces() {
-    const { data } = await neon.auth.organization.list();
+    const { data } = await client.auth.organization.list();
     const list = data ?? [];
-    const { data: current } = await neon.auth.getSession({
-      fetchOptions: { headers: { 'X-Force-Fetch': 'true' } },
-    });
-    const activeId = current?.session.activeOrganizationId;
-    if (list.length > 0 && !list.some((workspace) => workspace.id === activeId)) {
-      await neon.auth.organization.setActive({ organizationId: list[0].id });
+    const { data: active } = await client.auth.organization.getFullOrganization();
+    if (list.length > 0 && !list.some((workspace) => workspace.id === active?.id)) {
+      await client.auth.organization.setActive({ organizationId: list[0].id });
     }
     return list;
   }
@@ -868,7 +898,7 @@ export function SearchPanel({ email }: { email: string }) {
     }
   }
 
-  async function handleSearch(event: FormEvent<HTMLFormElement>) {
+  async function handleSearch(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!query.trim()) return;
 
@@ -876,18 +906,19 @@ export function SearchPanel({ email }: { email: string }) {
     setError(null);
 
     try {
-      const { data: current } = await neon.auth.getSession({
-        fetchOptions: { headers: { 'X-Force-Fetch': 'true' } },
-      });
-      const token = current?.session.token;
+      const { data: tokenData, error: tokenError } = await client.auth.token();
+      if (tokenError) throw tokenError;
+      const token = tokenData?.token;
       if (!token) throw new Error('You must be signed in to search.');
 
       const embedding = await embedQuery(query, token);
-      const { data, error } = await neon.rpc('hybrid_search', {
-        query_text: query,
-        query_embedding: JSON.stringify(embedding),
-        match_limit: 5,
-      });
+      const { data, error } = await client
+        .rpc('hybrid_search', {
+          query_text: query,
+          query_embedding: JSON.stringify(embedding),
+          match_limit: 5,
+        })
+        .setHeader('Authorization', `Bearer ${token}`);
       if (error) throw error;
 
       setResults((data ?? []) as SearchResult[]);
@@ -904,7 +935,7 @@ export function SearchPanel({ email }: { email: string }) {
 
     setError(null);
     try {
-      await neon.auth.organization.setActive({ organizationId });
+      await client.auth.organization.setActive({ organizationId });
       setResults([]);
       setSearched(false);
     } catch (err) {
@@ -921,7 +952,7 @@ export function SearchPanel({ email }: { email: string }) {
 
   async function handleSignOut() {
     try {
-      await neon.auth.signOut();
+      await client.auth.signOut();
       setResults([]);
       setSearched(false);
     } catch (err) {
@@ -1089,26 +1120,24 @@ export function SearchPanel({ email }: { email: string }) {
 }
 ```
 
-A few details about how the panel uses the Organization plugin:
+The panel never sends a workspace filter. It sends the user's JWT to the embed function and to the Data API, so the RLS policy scopes every query to the active workspace.
 
-- **The switcher calls `organization.setActive()`.** Switching updates the server-side session's active workspace. Because `getSession()` is cached, the next forced-fetch `getSession()` returns a JWT whose `o` claim points at the new workspace. Results follow the switch with no change to the query.
-- **The session needs an active workspace.** Signing in creates a fresh session with no active workspace, and a token with no `o` claim matches no rows. `loadWorkspaces()` checks the session's `activeOrganizationId` and selects the first workspace when the session has none, so search works right after sign-in.
-- **Search forces a fresh session token.** `@neon/neon-js` returns a cached session from `getSession()` by default, and a cached JWT still carries the previous active workspace. The `X-Force-Fetch` header bypasses the cache, so the Neon Function and the Data API call use a token for the current active workspace, and the RLS policy follows it. `X-Force-Fetch` is an internal `@neon/neon-js` header, so pin the SDK version if you rely on it.
-- **Creating a workspace keeps the current active workspace.** `organization.create()` switches the active organization by default. Passing `keepCurrentActiveOrganization: true` keeps the current workspace, and `loadWorkspaces()` selects the first workspace only when the session has none.
-- **The search never sends a workspace filter.** The Data API attaches the user's JWT to `neon.rpc()`, and the RLS policy compares `documents.organization_id` to the active workspace in the JWT's `o` claim.
+The session needs an active workspace to match rows. Signing in starts a session with no active workspace, so `loadWorkspaces()` checks the active workspace with `organization.getFullOrganization()` and selects the first one when none is set.
+
+Switching workspaces calls `organization.setActive()`, which updates the server-side session. `getSession()` returns a cached session, so its `session.token` can still carry the old workspace. The panel calls `client.auth.token()` before each search to request a fresh JWT whose `o` claim reflects the active workspace. `client.rpc()` normally attaches the cached session token, so the panel overrides the `Authorization` header with `.setHeader()` to make the Data API use the fresh token as well.
 
 ### Add the app entry point
 
-Replace `src/App.tsx` with the following component. It renders the auth form for signed-out visitors and the search panel for signed-in users. The search panel shows the workspace setup form until the user creates a workspace. `src/main.tsx` already renders `App` and imports `src/index.css`, so you don't need to change it:
+Replace `src/App.tsx` with the following component. It renders the auth form for signed-out visitors and the search panel for signed-in users. The search panel shows the workspace setup form until the user creates a workspace.
 
 ```tsx filename="src/App.tsx" showLineNumbers
 import { useState } from 'react';
 import { AuthForm } from './components/auth-form';
 import { SearchPanel } from './components/search-panel';
-import { neon } from './lib/neon';
+import { client } from './lib/client';
 
 export default function Home() {
-  const { data: session, isPending } = neon.auth.useSession();
+  const { data: session, isPending } = client.auth.useSession();
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
 
   if (isPending) {
@@ -1149,11 +1178,11 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173) and set up the test users and their workspaces:
 
-1. Sign up `alice@example.com` with password `AbC123dEf`.
+1. Sign up `alice@example.com` with any password.
 2. The app shows the workspace setup form. Create a workspace named **Acme Support** with slug **acme-support**. Creating it makes Acme Support the active workspace for Alice's session.
-3. Sign out, then sign up `bob@example.com` with password `AbC123dEf`.
+3. Sign out, then sign up `bob@example.com` with any password.
 4. Create a workspace named **Globex Support** with slug **globex-support**.
-5. Expand **Create another workspace** and create **Globex Labs** with slug **globex-labs**. Creating a second workspace adds it to the switcher and keeps Globex Support as Bob's active workspace because the form passes `keepCurrentActiveOrganization: true`.
+5. Expand **Create another workspace** and create **Globex Labs** with slug **globex-labs**. Creating a second workspace adds it to the switcher without changing Bob's active workspace.
 
 Use a private browser window or sign out between accounts so each user gets a separate session. The seed script looks up all three workspaces by slug in `neon_auth.organization`, so create them with these exact slugs before running it.
 
@@ -1163,9 +1192,9 @@ Use a private browser window or sign out between accounts so each user gets a se
 
 ## Seed documents
 
-Create `scripts/seed.ts`. The script finds all three workspaces by slug, embeds five documents through AI Gateway, inserts them with Drizzle, and builds the vector and BM25 indexes. Workspaces and memberships come from the Organization plugin, so the script seeds documents only.
+Create `scripts/seed.ts`. The script finds all three workspaces by slug, embeds five documents through AI Gateway, inserts them with Drizzle, and rebuilds the vector and BM25 indexes. The script uses the `qwen3-embedding-0-6b` model for embeddings:
 
-```typescript filename="scripts/seed.ts" showLineNumbers
+```typescript filename="scripts/seed.ts" showLineNumbers collapse={13-39}
 import OpenAI from 'openai';
 import { sql } from 'drizzle-orm';
 import { db, pool } from '../src/lib/db';
@@ -1219,8 +1248,6 @@ async function seed() {
     }
   }
 
-  await db.execute(sql`DROP INDEX IF EXISTS documents_embedding_idx`);
-  await db.execute(sql`DROP INDEX IF EXISTS documents_bm25_idx`);
   await db.execute(sql`TRUNCATE documents RESTART IDENTITY`);
 
   for (const doc of docs) {
@@ -1238,15 +1265,8 @@ async function seed() {
     });
   }
 
-  await db.execute(sql`
-    CREATE INDEX documents_embedding_idx ON documents
-    USING lakebase_ann (embedding vector_cosine_ops)
-  `);
-  await db.execute(sql`
-    CREATE INDEX documents_bm25_idx ON documents
-    USING lakebase_bm25 (body_tsv tsvector_bm25_ops)
-    WITH (default_limit = 40, prefilter = true)
-  `);
+  await db.execute(sql`REINDEX INDEX documents_embedding_idx`);
+  await db.execute(sql`REINDEX INDEX documents_bm25_idx`);
 
   console.log('Seeded documents.');
 }
@@ -1267,19 +1287,19 @@ Run the script with `.env.local` loaded:
 npx tsx --env-file=.env.local scripts/seed.ts
 ```
 
-The script builds both search indexes after inserting the rows. `lakebase_bm25` computes corpus-wide statistics at index build time, and `lakebase_ann` partitions vectors from the data it sees ([keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate)). The BM25 index also sets `prefilter = true`, which evaluates filter conditions before BM25 scoring when a filter removes most rows ([prefilter](/docs/extensions/lakebase-text#prefilter)). That helps when a workspace or policy filter is strict and cheap to evaluate.
-
-Re-running the seed script drops and recreates `documents_bm25_idx`. Because `to_bm25query` resolves the index name when the function is created, re-run `scripts/hybrid-search.sql` after re-seeding.
-
-<Admonition type="note" title="Vector recall under a strict RLS filter">
-`lakebase_ann.prefilter` is off by default, so the vector branch applies the RLS policy after the index returns its candidates. With five documents, every row is a candidate and recall is unaffected. On a large table where one workspace is a small share of the rows, the candidates can include many rows the policy removes. The branch then returns fewer of that workspace's best matches than expected. If recall drops, enable `lakebase_ann.prefilter` or raise `lakebase_ann.probes` ([vector prefilter](/docs/extensions/lakebase-vector#prefilter)).
-</Admonition>
+The migrations create both search indexes, and the seed script rebuilds them with `REINDEX` after inserting the rows so `lakebase_bm25` computes corpus-wide statistics from the seeded data and `lakebase_ann` indexes it ([keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate)).
 
 ## Create the hybrid search function
 
-Create `scripts/hybrid-search.sql` with the RRF query from [Hybrid search in Postgres](/guides/hybrid-search-postgres-bm25-vector-rrf). Create the function after the seed script builds `documents_bm25_idx`, because `to_bm25query` resolves the index name when the function is created.
+Create a custom migration for the function with the RRF query from [Hybrid search in Postgres](/guides/hybrid-search-postgres-bm25-vector-rrf).
 
-```sql filename="scripts/hybrid-search.sql" showLineNumbers
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=hybrid_search
+```
+
+Open `drizzle/0004_hybrid_search.sql` and add:
+
+```sql filename="drizzle/0004_hybrid_search.sql" showLineNumbers
 CREATE OR REPLACE FUNCTION hybrid_search(
   query_text text,
   query_embedding text,
@@ -1336,18 +1356,17 @@ REVOKE ALL ON FUNCTION hybrid_search(text, text, int) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION hybrid_search(text, text, int) TO authenticated;
 ```
 
-Run the SQL file on your branch:
+Apply the migration:
 
 ```bash filename="Terminal"
-neon psql main -- -f scripts/hybrid-search.sql
+npx drizzle-kit migrate
 ```
 
-Four details about this function:
+`SECURITY INVOKER` runs the function as the `authenticated` role, so the RLS policy on `documents` applies inside both CTEs. A `SECURITY DEFINER` function would run as its owner and bypass RLS unless you added checks yourself. RLS also runs before `RANK()` and `LIMIT`, so rows from another workspace never reach the ranking CTEs.
 
-- **`SECURITY INVOKER` keeps the caller's role.** The Data API calls the function as `authenticated`, so the RLS policy on `documents` runs inside both CTEs. A `SECURITY DEFINER` function would run as its owner and bypass RLS unless you added checks yourself.
-- **RLS filters before `RANK()` and `LIMIT`.** Each branch scans `documents` under the same policy, so rows from another workspace don't reach the ranking CTEs. With `lakebase_ann.prefilter` off, the vector index selects candidates before the RLS filter, so other workspaces' rows can still take candidate slots; see the vector recall note under [Seed documents](#seed-documents).
-- **`query_embedding` is text.** The Data API passes JSON parameters to Postgres, and accepting the vector as text avoids PostgREST needing to map the `vector` type. The function casts it to `vector(1024)` inside the query.
-- **The function is capped.** `LEAST(match_limit, 50)` limits how many rows a caller can request.
+RLS filters every `documents` scan, including both CTEs. If you also filter by tenant, owner, or status in SQL, apply the condition in both `vector_ranked` and `keyword_ranked` before each branch caps its candidates. Filtering after fusion lets excluded rows take candidate slots. With `lakebase_ann.prefilter` off, the vector index chooses candidates before the RLS policy runs, so a strict policy on a large table can reduce recall: the candidates may include rows the policy removes. If recall drops, enable `lakebase_ann.prefilter` or raise `lakebase_ann.probes` ([vector prefilter](/docs/extensions/lakebase-vector#prefilter)).
+
+The `query_embedding` parameter is `text` so the Data API can send it as a JSON string. The function casts it to `vector(1024)` for the vector distance operator `<=>`. The embedding is 1024 floats, so the cast fails if the JSON array has a different length.
 
 Refresh the Data API schema cache so it sees the new function:
 
@@ -1355,7 +1374,7 @@ Refresh the Data API schema cache so it sees the new function:
 neon data-api refresh-schema --database neondb
 ```
 
-You can also go to **Postgres database** > **Data API** in the Neon Console and click **Refresh schema cache** ([refresh schema cache](/docs/data-api/get-started#refresh-schema-cache)). Run this step after you add or change tables or functions that the Data API exposes.
+Learn more about [refresh schema cache](/docs/data-api/get-started#refresh-schema-cache).
 
 ## Test workspace isolation
 
@@ -1373,9 +1392,7 @@ Alice gets only documents from **Acme Support**, and Bob gets only documents fro
 
 ![TenantSearch results for bob@example.com showing only Globex Support documents](/docs/guides/tenantsearch-bob-results.png)
 
-All three workspaces have a refund policy containing `E1042`, so a search without RLS would return every policy to every user. Here, the policy filters each query to the caller's active workspace before the vector and keyword branches rank rows.
-
-The vector branch returns other documents from the same workspace as well. That's why each user sees a second result from their own workspace, and neither user sees a document from another workspace.
+All three workspaces have a document with the same error code `E1042`, but the RLS policy filters out rows from other workspaces. The same query returns different results for each user because the database enforces the boundary.
 
 ## Switch the active workspace
 
@@ -1384,7 +1401,7 @@ Bob belongs to two workspaces. Watch the results follow the active one:
 1. As Bob, select **Globex Labs** in the workspace switcher and search for `E1042 refund` again.
 2. Select **Globex Support** in the switcher and search again.
 
-In Globex Labs, Bob gets only the **Globex Labs refund policy**. Back in Globex Support, the same query returns the **Globex refund policy** and **Globex two-factor authentication** again. Each switch calls `organization.setActive()`, so the next search ran with a JWT whose `o` claim points at the new workspace, and the policy followed it. One user, two workspaces, and the database enforces the boundary.
+In Globex Labs, Bob gets only the **Globex Labs refund policy**. Back in Globex Support, the same query returns the **Globex refund policy** and **Globex two-factor authentication** again. Each switch calls `organization.setActive()`, so the next search requests a fresh JWT whose `o` claim points at the new workspace and sends it to both the embed function and the Data API, and the policy follows the active workspace.
 
 ![TenantSearch results for bob@example.com after switching to Globex Labs, showing only the Globex Labs document](/docs/guides/tenantsearch-switch-workspace.png)
 
@@ -1416,19 +1433,18 @@ You can also inspect the seeded rows from your terminal:
 neon psql main -- -c "SELECT o.name, count(d.id) AS documents FROM neon_auth.organization o LEFT JOIN documents d ON d.organization_id = o.id::text GROUP BY o.name ORDER BY o.name;"
 ```
 
-The `neon psql` connection uses the table owner, so it can inspect every workspace. It shows two documents for Acme Support, two for Globex Support, and one for Globex Labs. The cast to text matches the `organization_id` column type.
+The `neon psql` connection uses the table owner, so it can inspect every workspace. It shows two documents for Acme Support, two for Globex Support, and one for Globex Labs.
 
 </Steps>
 
 ## Deploy to production
 
-The Vite build is a static site, and the Neon Function runs on your branch. Upload `dist/` to any static host such as Vercel, Netlify, or Cloudflare Pages. The browser talks to Managed Better Auth, the Data API, and the embed function directly.
-
-Before going live:
+You can deploy the app to any host that supports Vite. The app needs to call the embed function and the Data API, so configure the production environment with the following steps.
 
 1. **Allow your production origin to call the embed function:** Add it to `ALLOWED_ORIGINS` in `.env.local` and redeploy. Include localhost origins only for local testing.
 
    ```env filename=".env.local"
+   # other existing variables...
    ALLOWED_ORIGINS="http://localhost:5173,http://localhost:4173,https://app.example.com"
    ```
 
@@ -1436,48 +1452,21 @@ Before going live:
    neon deploy --env .env.local
    ```
 
-2. **Build the frontend with production variables:** Set `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AUTH_BASE_URL`, and `NEON_DATA_API_URL` in your host's build settings, or create `.env.production` before building. Vite inlines these values at build time, so rebuild when the branch's URLs change.
-
-   ```env filename=".env.production"
-   NEON_BRANCH_ID="br-cool-darkness-a1b2c3d4"
-   NEON_FUNCTION_HOST_SUFFIX=".compute.c-10.us-east-2.aws.neon.tech"
-   NEON_AUTH_BASE_URL="https://ep-cool-darkness-123456.neonauth.us-east-1.aws.neon.tech/neondb/auth"
-   NEON_DATA_API_URL="https://ep-cool-darkness-123456.apirest.us-east-1.aws.neon.tech/neondb/rest/v1"
-   ```
-
-   ```bash filename="Terminal"
-   npm run build
-   ```
-
-3. **Register your production origin and review auth settings:** Add it as a trusted domain so Managed Better Auth accepts production sign-up and sign-in requests, then review the [Auth production checklist](/docs/auth/production-checklist) for custom SMTP and email verification:
+2. **Register your production origin and review auth settings:** Add your production origin as a trusted domain so Managed Better Auth accepts production sign-up and sign-in requests, then review the [Auth production checklist](/docs/auth/production-checklist) for custom SMTP and email verification:
 
    ```bash filename="Terminal"
    neon neon-auth domain add https://app.example.com --branch main
    ```
 
-For staging or preview environments, run `neon checkout staging --create && neon deploy`. Each branch has its own Auth, Data API, and function URLs, so update the build variables and rebuild the frontend after checkout. See [Branching authentication](/docs/auth/branching-authentication).
+You can use [Neon Branching](/docs/introduction/branching) to create a staging or preview environment. Run `neon checkout staging --create && neon deploy`. Each branch has its own Auth, Data API, and function URLs, so update the build variables and rebuild the corresponding frontend for each branch.
 
-## Production considerations
+## Source code
 
-Before shipping to real users, add the safeguards below.
+The complete source code for this example is available on GitHub.
 
-### Keep RLS on every exposed table
-
-RLS disabled means no filtering for any authenticated user. RLS enabled with no policy blocks all rows. Enable RLS on every table the Data API exposes. Check the Data API page in the Neon Console or run the [Data API Advisors](/docs/data-api/database-advisor) before exposing data.
-
-### Decide between active workspace and full membership
-
-The policy in this guide scopes rows to the session's active workspace. A user who belongs to two workspaces sees one at a time, and the `o` claim decides which. If users should see every workspace they belong to in one query, write the policy against the membership table the plugin manages instead. Compare `documents.organization_id` to `m."organizationId"::text` in `neon_auth.member` where `m."userId" = auth.uid()`. Make sure the `authenticated` role has `USAGE` on the `neon_auth` schema and `SELECT` on `neon_auth.member`. The [neon-auth-orgs example](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example) shows the managed table layout, and the [Data API Advisors](/docs/data-api/database-advisor) flag common policy mistakes.
-
-A membership policy runs a subquery for every candidate row, so profile the policy under load. You can't alter managed `neon_auth` tables to add indexes. If that becomes a bottleneck, prefer the `o` claim comparison, which is a single equality that Postgres evaluates once per query.
-
-### Keep filters inside both search branches
-
-RLS filters every `documents` scan, including both CTEs. If you also filter by tenant, owner, or status in SQL, apply the condition in both `vector_ranked` and `keyword_ranked` before each branch caps its candidates. Filtering after fusion lets excluded rows take candidate slots. With `lakebase_ann.prefilter` off, the vector index can still choose candidates before the SQL filter ([vector prefilter](/docs/extensions/lakebase-vector#prefilter)).
-
-### Keep the AI Gateway token on the server
-
-Only `functions/embed.ts` and `scripts/seed.ts` read `NEON_AI_GATEWAY_TOKEN`. The function verifies the user's JWT before calling AI Gateway, so signed-out visitors can't spend your credits. The browser only receives `NEON_AUTH_BASE_URL`, `NEON_DATA_API_URL`, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX`. Never add the token or `NEON_AI_GATEWAY_TOKEN` to `envPrefix` or a `VITE_` variable.
+<DetailIconCards>
+<a href="https://github.com/dhanushreddy291/multi-tenant-search-postgres-rls" description="Complete source code for the TenantSearch example built with Managed Better Auth organizations, RLS, Neon Functions, and the Neon Data API." icon="github">TenantSearch example</a>
+</DetailIconCards>
 
 ## Resources
 
@@ -1486,6 +1475,5 @@ Only `functions/embed.ts` and `scripts/seed.ts` read `NEON_AI_GATEWAY_TOKEN`. Th
 - [Managed Better Auth Organization plugin](/docs/auth/guides/plugins/organization)
 - [Neon Data API](/docs/data-api/overview)
 - [Neon Functions overview](/docs/compute/functions/overview)
-- [Multi-tenant example app with the Organization plugin](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example)
 
 <NeedHelp/>
