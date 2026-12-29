@@ -12,7 +12,6 @@ In this guide, you will learn how to add a feature to a Next.js app that allows 
 ## Steps
 
 - [Create a Neon project](#create-a-neon-project)
-- [Store your Neon credentials](#store-your-neon-credentials)
 - [Create an Amazon S3 bucket](#create-an-amazon-s3-bucket)
 - [Create access keys for IAM users (in AWS)](#create-access-keys-for-iam-users-in-aws)
 - [Create a new Next.js application](#create-a-new-nextjs-application)

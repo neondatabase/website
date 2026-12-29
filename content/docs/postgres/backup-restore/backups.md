@@ -128,7 +128,7 @@ You can recover a deleted project within the 7-day [deletion recovery period](/d
 </FaqItem>
 
 <FaqItem question="Are my backups and change history encrypted?">
-Yes. Neon encrypts customer data at rest with AES-256 and uses TLS 1.2 or 1.3 for data in transit. Neon stores backups in Amazon S3 and Azure Blob Storage with server-side encryption, and AWS KMS and Azure Key Vault manage the keys. See [Security overview](/docs/security/security-overview#data-at-rest-encryption).
+Yes. Neon encrypts customer data at rest with AES-256 and uses TLS 1.2 or 1.3 for data in transit. Neon stores backups in Amazon S3 and Azure Blob Storage with server-side encryption, and AWS KMS and Azure Key Vault manage the keys. See [Data-at-rest encryption](/docs/security/compliance#data-at-rest-encryption).
 </FaqItem>
 
 </Faq>

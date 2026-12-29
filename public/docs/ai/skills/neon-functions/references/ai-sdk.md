@@ -25,7 +25,7 @@ export default defineConfig({
 
 ## 2. The handler: stream a tool-calling agent
 
-The function's default export is a web-standard request handler. The `@neon/ai-sdk-provider` reads the injected gateway credentials automatically, so `neon("<model>")` is all the model config you need — it routes each model to the right dialect (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). Return `result.toUIMessageStreamResponse()` so the AI SDK's `useChat` hooks can consume the stream:
+The function's default export is a web-standard request handler. The `@neon/ai-sdk-provider` reads the injected gateway credentials automatically, so `neon("<model-id>")` is all the model config you need — it routes each model to the right dialect (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). Return `result.toUIMessageStreamResponse()` so the AI SDK's `useChat` hooks can consume the stream:
 
 ```typescript
 // src/index.ts
@@ -48,7 +48,7 @@ export default async function handler(request: Request) {
   const { messages } = (await request.json()) as { messages: ModelMessage[] };
 
   const result = streamText({
-    model: neon("claude-sonnet-4-6"), // swap to gpt-5-mini, gemini-3-flash, …
+    model: neon("<model-id>"), // look it up: "Choose a Model" in the neon-ai-gateway skill
     system: "You are a concise assistant with access to the user's todos.",
     messages,
     tools: {
@@ -77,7 +77,7 @@ export default async function handler(request: Request) {
 
 ## 3. Generate images and persist them
 
-The gateway exposes the OpenAI Responses **`image_generation`** built-in tool (GPT-5 models only; the image comes back inline as base64). Persist generated assets to Object Storage and index them in Postgres so they branch together — the **recommended** storage client is the Files SDK `neon` adapter (see the `neon-object-storage` skill):
+The gateway exposes the OpenAI Responses **`image_generation`** built-in tool (models with `features.image_generation` in `GET /v1/models`; the image comes back inline as base64). Persist generated assets to Object Storage and index them in Postgres so they branch together — the **recommended** storage client is the Files SDK `neon` adapter (see the `neon-object-storage` skill):
 
 ```typescript
 import { neon } from "@neon/ai-sdk-provider";
@@ -89,13 +89,12 @@ import { randomUUID } from "node:crypto";
 const files = new Files({ adapter: neonFiles({ bucket: "images" }) });
 
 const result = streamText({
-  model: neon("gpt-5-mini"),
+  model: neon("<model-id>"),
   system:
     "Use image_generation when the user asks for a picture, then describe it.",
   messages,
   tools: {
     image_generation: neon.tools.imageGeneration({
-      model: "gpt-image-2", // or gpt-image-1.5, gpt-image-1-mini
       outputFormat: "jpeg",
       size: "1024x1024",
     }),

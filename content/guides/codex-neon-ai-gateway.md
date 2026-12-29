@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T11:46:13.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) can log in with a ChatGPT plan or an OpenAI API key. [Neon AI Gateway](/docs/ai-gateway/overview) provides an [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), the API that Codex talks to, for each branch of your project. You can use it as a model provider for Codex with a Neon credential instead.
@@ -24,7 +24,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Session** shows Codex on GPT-6.1 Sol writing `primes.mjs` with a patch, running it with `node`, and reporting the output. Each step is a tool call that the model streamed through the gateway and Codex ran on your machine.
 
-![Codex creating and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/codex-neon-ai-gateway-session.png)
+![Codex creating and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Status** shows `/status` with `neon` as the model provider.
 
-![Codex /status showing the neon model provider and GPT-6.1 Sol](/docs/guides/codex-neon-ai-gateway-status.png)
+![Codex /status showing the neon model provider and GPT-6.1 Sol](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-status.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 **Models** shows the `/model` picker, which lists only models that the gateway serves after you add the model catalog in this guide.
 
-![Codex /model picker listing GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 models](/docs/guides/codex-neon-ai-gateway-model.png)
+![Codex /model picker listing GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 models](/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-model.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Codex CLI 0.175.0 running through the gateway:
 
 Codex sends all model requests to the gateway with `stream: true`. When the model requests a tool, such as a shell command or file patch, Codex runs it on your machine, in its sandbox, and sends the output back in the next request. The gateway only sees model requests. It never runs your commands:
 
-<InlineSvg src="/docs/guides/codex-neon-ai-gateway-flow.svg" title="Codex reads a Neon AI Gateway token from your keychain or a token file with its auth command. Codex on your machine sends each model request with its tools to the Neon AI Gateway OpenAI Responses endpoint, which sends it to the GPT model and streams the events back. When the response ends in a tool call, such as a shell command or a file patch, Codex runs it in its sandbox on your machine and sends the output to the gateway in the next request." />
+<InlineSvg src="/docs/guides/codex-neon-ai-gateway/codex-neon-ai-gateway-flow.svg" title="Codex reads a Neon AI Gateway token from your keychain or a token file with its auth command. Codex on your machine sends each model request with its tools to the Neon AI Gateway OpenAI Responses endpoint, which sends it to the GPT model and streams the events back. When the response ends in a tool call, such as a shell command or a file patch, Codex runs it in its sandbox on your machine and sends the output to the gateway in the next request." />
 
 ## Prerequisites
 
@@ -64,7 +64,7 @@ Codex sends all model requests to the gateway with `stream: true`. When the mode
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir codex-neon && cd codex-neon
 neon link --project-name codex --region-id aws-us-east-2
@@ -80,7 +80,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name codex -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -91,7 +91,7 @@ The token is stored in your login keychain as the `neon-ai-gateway` item.
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name codex -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -108,7 +108,7 @@ The credential can't access Object Storage or Neon Functions, and it's separate 
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -119,7 +119,7 @@ Branch            main (br-summer-frost-bew702d4)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -162,7 +162,7 @@ The script also removes the `ultra` reasoning level from Codex's catalog. The ga
 
 Run it with the catalog from your installed Codex version:
 
-```bash
+```bash filename="Terminal"
 codex debug models --bundled | node ~/.codex/neon-models.mjs > ~/.codex/neon-models.json
 ```
 
@@ -227,7 +227,7 @@ The provider has to be in your user config. Codex ignores `model_provider` in a 
 
 The interactive `codex` command starts a background server that persists when you exit, with the config it started with. If you've used Codex before, or whenever you change `config.toml`, restart it so that new sessions use the new config:
 
-```bash
+```bash filename="Terminal"
 codex app-server daemon restart
 ```
 
@@ -275,7 +275,7 @@ The endpoint only serves OpenAI models. Running `codex -m claude-sonnet-5-5` ret
 
 Rotating replaces the token and keeps the same token ID. Find the `codex` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -285,7 +285,7 @@ The list also shows revoked credentials. If more than one is named `codex`, run 
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -294,7 +294,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -307,7 +307,7 @@ Running sessions continue to work. Their next request uses the old token and rec
 
 To stop Codex from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -319,7 +319,7 @@ Later prompts fail with `unexpected status 401 Unauthorized: invalid or missing 
 
 On a machine without a keychain, such as a CI runner, write a config that reads the token from an environment variable. Create a separate credential for each runner, store its token as a CI secret named `NEON_AI_GATEWAY_TOKEN`, and run `codex exec`:
 
-```bash
+```bash filename="Terminal"
 mkdir -p ~/.codex
 cat > ~/.codex/config.toml <<'EOF'
 model = "gpt-6-1-sol"

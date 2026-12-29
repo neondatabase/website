@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T15:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Grok Build TUI](https://docs.x.ai/build/overview) is xAI's terminal coding agent. You start it with the `grok` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Session** shows Grok on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Grok Build TUI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/grok-build-neon-ai-gateway-session.png)
+![Grok Build TUI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Models** shows the `/model` picker. It lists the models from the `[model.<id>]` entries in `config.toml`, and marks the active model as current.
 
-![Grok Build TUI /model picker listing Claude Sonnet 5.5 as current, followed by Claude Haiku 5.5, Claude Opus 5.5, GPT-5.5, and other models from config.toml](/docs/guides/grok-build-neon-ai-gateway-models.png)
+![Grok Build TUI /model picker listing Claude Sonnet 5.5 as current, followed by Claude Haiku 5.5, Claude Opus 5.5, GPT-5.5, and other models from config.toml](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Grok opens in Ask mode before it runs a shell command. You can allow the command once, always allow it, or turn on always-approve mode.
 
-![Grok Build TUI approval prompt asking to run node --version, with options to allow once, always allow, never allow, or turn on always-approve mode](/docs/guides/grok-build-neon-ai-gateway-approvals.png)
+![Grok Build TUI approval prompt asking to run node --version, with options to allow once, always allow, never allow, or turn on always-approve mode](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 Grok reads the token from the environment variable that each model names in `env_key`. A shell function sets those variables from your keychain or a token file each time you run `grok`. Grok sends each model request with its tool definitions to the endpoint set for that model. When the model asks for a tool, such as a shell command or a file edit, Grok runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/grok-build-neon-ai-gateway-flow.svg" title="Grok Build TUI on your machine reads its models from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as environment variables. Grok sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Grok Build TUI runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-flow.svg" title="Grok Build TUI on your machine reads its models from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as environment variables. Grok sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Grok Build TUI runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -66,7 +66,7 @@ Grok reads the token from the environment variable that each model names in `env
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir grok-build-neon && cd grok-build-neon
 neon link --project-name grok-build --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name grok-build -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name grok-build -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for Grok Build TUI lets you rotate or revoke it without af
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-bitter-tree-bnritaq8)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -259,7 +259,7 @@ To add a model, add a `[model.<id>]` table with its ID from the catalog as `mode
 
 Rotating replaces the token and keeps the same token ID. Find the `grok-build` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -269,7 +269,7 @@ The list also shows revoked credentials, so if more than one has the name `grok-
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -278,7 +278,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -291,7 +291,7 @@ A `grok` session that's already open keeps the old token. Its next request fails
 
 To stop Grok from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -332,7 +332,7 @@ To set the starting mode, add a `[ui]` table to `~/.grok/config.toml`, where the
 
 `grok -p` runs one prompt, prints the result, and exits. Pass the model with `-m`, and set the permission rules with `--permission-mode` and `--allow`. This example allows file writes and `node` commands, and denies everything else without a prompt:
 
-```bash
+```bash filename="Terminal"
 grok --no-auto-update -m claude-sonnet-5-5 --permission-mode dontAsk \
   --allow 'Write' --allow 'Bash(node *)' --max-turns 10 \
   -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." \

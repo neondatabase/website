@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-09T09:44:48.772Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -48,24 +48,27 @@ The Data API uses JWTs for access control. Configure a provider now or later fro
 
 ### 3. Configure schema access (optional)
 
-The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema.
+The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema and call its functions.
 
 <details>
 <summary>View the GRANT statements applied</summary>
 
 ```sql
--- Schema usage
-GRANT USAGE ON SCHEMA public TO authenticated;
-
--- For existing tables
+-- Existing tables, sequences, and functions
 GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
 
--- For future tables
+-- Future tables, sequences, and functions
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT, UPDATE, INSERT, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT EXECUTE ON FUNCTIONS TO authenticated;
 
--- For sequences (for identity columns)
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+-- Schema usage
+GRANT USAGE ON SCHEMA public TO authenticated;
 ```
 
 </details>

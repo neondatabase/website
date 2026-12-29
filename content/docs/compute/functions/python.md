@@ -6,14 +6,10 @@ summary: >-
   Function. Declare it in neon.ts with runtime python314, and the Neon CLI packages your
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
-updatedOn: '2026-12-22T09:25:41.072Z'
+updatedOn: '2026-12-24T01:23:41.705Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
-
-<Admonition type="note" title="Availability">
-Python functions are available to accounts they're enabled for. A deploy from an account without access fails with `Python functions are not enabled for this account`.
-</Admonition>
 
 ## Requirements
 

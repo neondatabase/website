@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T01:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is Nous Research's open-source agent that runs in the terminal. You start it with the `hermes` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Session.** Hermes writes `primes.mjs` with Claude Sonnet 5.5, runs it with Node, and reports the output.
 
-![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](/docs/guides/hermes-agent-neon-ai-gateway-session.png)
+![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Models.** The `/model` picker lists the providers from `config.yaml`.
 
-![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](/docs/guides/hermes-agent-neon-ai-gateway-models.png)
+![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Approvals.** With `approvals.mode: manual`, Hermes asks before it runs a command that it flags as dangerous.
 
-![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](/docs/guides/hermes-agent-neon-ai-gateway-approval.png)
+![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The default approval mode is `smart`. In that mode, Hermes can run a command suc
 
 Hermes reads each provider's key from the environment variable named in `key_env`. A shell function sets that variable from your keychain or a token file each time you start `hermes`. Hermes sends each model request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request. The gateway only receives model requests.
 
-<InlineSvg src="/docs/guides/hermes-agent-neon-ai-gateway-flow.svg" title="Hermes Agent on your machine reads its providers from config.yaml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Hermes sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request."/>
+<InlineSvg src="/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-flow.svg" title="Hermes Agent on your machine reads its providers from config.yaml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Hermes sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request."/>
 
 ## Prerequisites
 
@@ -72,7 +72,7 @@ Hermes reads each provider's key from the environment variable named in `key_env
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir hermes-agent-neon && cd hermes-agent-neon
 neon link --project-name hermes-agent --region-id aws-us-east-2
@@ -88,7 +88,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name hermes-agent -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -99,7 +99,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name hermes-agent -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -116,7 +116,7 @@ A separate credential for Hermes lets you rotate or revoke it without affecting 
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -127,7 +127,7 @@ Branch            main (br-divine-cake-bo89gz7r)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -253,7 +253,7 @@ To add a model, copy its ID from the model catalog and add an entry under the `m
 
 Rotating replaces the secret and keeps the token ID. Find the `hermes-agent` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -263,7 +263,7 @@ The list also shows revoked credentials, so if more than one has the name `herme
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -272,7 +272,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -285,7 +285,7 @@ After a rotation, the old token stops working. A `hermes` session that's already
 
 To stop Hermes from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -333,7 +333,7 @@ Hermes answers each request, and the `session/prompt` response ends with `stopRe
 
 `hermes -z` runs one prompt, prints the final reply, and exits. Pass the provider and model with `--provider` and `-m`:
 
-```bash
+```bash filename="Terminal"
 hermes -z "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." --provider neon-anthropic -m claude-sonnet-5-5
 ```
 

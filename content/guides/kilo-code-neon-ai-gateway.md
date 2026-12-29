@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T06:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Kilo Code](https://kilo.ai) is an open-source coding agent with a terminal CLI and a VS Code extension. The Kilo CLI is a fork of [OpenCode](https://opencode.ai), and both surfaces read the same `kilo.jsonc` or `kilo.json` file.
@@ -26,7 +26,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **CLI Session** shows Kilo on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Kilo CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kilo-code-neon-ai-gateway-session.png)
+![Kilo CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **Models** shows the model picker, opened with `ctrl+x m` and filtered to Sonnet 5.5, with Claude Sonnet 5.5 under the **Neon** group.
 
-![Kilo CLI model picker listing Claude Sonnet 5.5 under the Neon group](/docs/guides/kilo-code-neon-ai-gateway-models.png)
+![Kilo CLI model picker listing Claude Sonnet 5.5 under the Neon group](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **Extension** shows the Kilo Code extension in VS Code after the primes task on Claude Sonnet 5.5 from the `neon` provider, with `primes.mjs` open in the editor.
 
-![Kilo Code extension in the VS Code side bar showing the primes output from Claude Sonnet 5.5 through Neon AI Gateway, with primes.mjs open in the editor](/docs/guides/kilo-code-neon-ai-gateway-extension.png)
+![Kilo Code extension in the VS Code side bar showing the primes output from Claude Sonnet 5.5 through Neon AI Gateway, with primes.mjs open in the editor](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 When Kilo starts, it reads the Neon token from your token file or from `NEON_AI_GATEWAY_TOKEN`, which your shell sets from the keychain on macOS. For each model request, it sends the request and its tool definitions to the endpoint for that model. When the model asks for a tool, like a shell command or a file edit, Kilo runs it on your machine and sends the result in the next request. Your commands never reach the gateway, which only receives model requests:
 
-<InlineSvg src="/docs/guides/kilo-code-neon-ai-gateway-flow.svg" title="Kilo on your machine reads a Neon AI Gateway token from a key file or your keychain, through the neon provider in kilo.json, when it starts. The CLI and the VS Code extension send each model request with its tools to your branch's gateway host. GPT and Grok models go to /openai/v1/responses, and Claude, Gemini, Kimi, and other models go to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Kilo runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-flow.svg" title="Kilo on your machine reads a Neon AI Gateway token from a key file or your keychain, through the neon provider in kilo.json, when it starts. The CLI and the VS Code extension send each model request with its tools to your branch's gateway host. GPT and Grok models go to /openai/v1/responses, and Claude, Gemini, Kimi, and other models go to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Kilo runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ When Kilo starts, it reads the Neon token from your token file or from `NEON_AI_
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir kilo-code-neon && cd kilo-code-neon
 neon link --project-name kilo-code --region-id aws-us-east-2
@@ -83,7 +83,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name kilo-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -94,7 +94,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name kilo-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -111,7 +111,7 @@ Rotating or revoking this credential doesn't change your other credentials.
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -122,7 +122,7 @@ Branch            main (br-twilight-scene-boyciodl)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -233,7 +233,7 @@ You can also store the key with Kilo. Run `kilo auth login --provider neon` in a
 
 Start Kilo in the project directory:
 
-```bash
+```bash filename="Terminal"
 kilo
 ```
 
@@ -278,7 +278,7 @@ Rotating replaces the token and keeps the same token ID. Find the `kilo-code` cr
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -287,7 +287,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -300,7 +300,7 @@ The `[ -n "$TOKEN" ]` check keeps your saved token if the rotation fails, for ex
 
 To stop Kilo from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -314,13 +314,13 @@ The Kilo Code extension reads the same `~/.config/kilo/kilo.json` file that the 
 
 Open the Kilo Code view in the activity bar. On first launch, the extension asks how you want to work: **Review first** or **High autonomy**. Choosing **Review first** adds display settings, such as `reasoning_display`, to `~/.config/kilo/kilo.json`. The composer starts on the `model` from that file, Claude Sonnet 5.5. To use another model, open the model picker and choose a model labeled **Neon**. Models labeled **Kilo Gateway**, such as **Auto Free**, go through Kilo's own gateway, not Neon.
 
-![Kilo Code model picker in VS Code filtered to Sonnet 5.5, listing each model from Kilo Gateway and from Neon, with Claude Sonnet 5.5 from Neon highlighted](/docs/guides/kilo-code-neon-ai-gateway-extension-models.png)
+![Kilo Code model picker in VS Code filtered to Sonnet 5.5, listing each model from Kilo Gateway and from Neon, with Claude Sonnet 5.5 from Neon highlighted](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-models.png)
 
 Send the primes task from [Check the connection](#check-the-connection) to run it in the extension, as in the [Extension](#demo) tab.
 
 Approvals in the extension follow the `permission` rules in `~/.config/kilo/kilo.json`. The `code` agent writes `primes.mjs` without asking. With the `"bash": "ask"` rule from [Configure Kilo](#configure-kilo), the extension asks before it runs `node primes.mjs`, so choose **Allow once**:
 
-![Kilo Code in VS Code asking for permission to run node primes.mjs after it wrote primes.mjs, with Allow once and Deny buttons](/docs/guides/kilo-code-neon-ai-gateway-extension-approval.png)
+![Kilo Code in VS Code asking for permission to run node primes.mjs after it wrote primes.mjs, with Allow once and Deny buttons](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-approval.png)
 
 If the file has `"bash": "allow"` instead, the extension runs the command without asking and shows `Auto-approved by your global config matched bash rule *`.
 

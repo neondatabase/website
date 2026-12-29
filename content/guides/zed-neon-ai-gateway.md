@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T13:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Zed](https://zed.dev/) is a code editor with an Agent Panel, where an AI agent reads your project, edits files, and runs terminal commands. The Zed Agent reads its models from the `language_models` section of `settings.json`.
@@ -26,7 +26,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Session** shows the Agent Panel creating `primes.mjs`, running it with `node` after you approve the command, and printing the output.
 
-![Zed Agent Panel creating primes.mjs, running it with node, and printing the first 10 primes](/docs/guides/zed-neon-ai-gateway-session.png)
+![Zed Agent Panel creating primes.mjs, running it with node, and printing the first 10 primes](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Models** shows the model picker with the Kimi K3 and Gemini 3.8 Flash models from the `neon-ai-gateway` provider.
 
-![Zed model picker listing Kimi K3 and Gemini 3.8 Flash under the neon-ai-gateway provider](/docs/guides/zed-neon-ai-gateway-models.png)
+![Zed model picker listing Kimi K3 and Gemini 3.8 Flash under the neon-ai-gateway provider](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Approval** shows the confirmation card that Zed opens before it runs a terminal command, with **Allow**, **Deny**, and **Only this time**.
 
-![Zed confirmation card asking to allow the node primes.mjs command, with Allow, Deny, and Only this time options](/docs/guides/zed-neon-ai-gateway-approval.png)
+![Zed confirmation card asking to allow the node primes.mjs command, with Allow, Deny, and Only this time options](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 When Zed starts, it reads each provider's key from the environment variable that the provider names. Your shell sets those variables from your keychain or a token file. For each model request, Zed sends the request and its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/zed-neon-ai-gateway-flow.svg" title="Zed on your machine reads the Neon AI Gateway key from an environment variable, which your shell sets from your keychain or a token file, and its settings.json names each provider. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-flow.svg" title="Zed on your machine reads the Neon AI Gateway key from an environment variable, which your shell sets from your keychain or a token file, and its settings.json names each provider. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -66,7 +66,7 @@ When Zed starts, it reads each provider's key from the environment variable that
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir zed-neon && cd zed-neon
 neon link --project-name zed --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name zed -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name zed -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for Zed lets you rotate or revoke it without affecting the
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-empty-waterfall-bnxjnx00)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -274,7 +274,7 @@ Rotating replaces the token and keeps the same token ID. Find the `zed` credenti
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -283,7 +283,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -305,7 +305,7 @@ Zed reads the variables when it starts, so quit Zed and start it again after you
 
 To stop Zed from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 

@@ -9,12 +9,12 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-21T23:19:27.844Z'
+updatedOn: '2026-12-24T01:23:34.147Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
 
-To open it, select **Postgres database** > **Tables** in the sidebar. The page opens on the branch you have selected. To go back to the previous editor, turn off the **New editor** switch next to the **Tables** heading. The switch is temporary and will be removed once the new editor fully replaces the previous one.
+To open it, select **Postgres database** > **Tables** in the sidebar. The page opens on the branch you have selected.
 
 ![Tables page in the Neon Console](/docs/guides/tables-overview.png)
 

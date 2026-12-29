@@ -101,7 +101,7 @@ Here is how to use Time Travel from the **SQL Editor**, from **Backup & Restore*
 <TabItem>
 
 1. In the Neon Console, select your branch, then open **Postgres database** > **Backup & Restore** and go to **Restore from history**.
-1. Select the branch you want to query against, then select a timestamp, the same as you would to [Restore a branch](#restore-a-branch-to-an-earlier-state).
+1. Select the branch you want to query against, then select a timestamp, the same as you would to [Restore a branch](/docs/postgres/backup-restore/branch-restore).
 
    ![time travel selection](/docs/guides/time_travel_restore_select.png)
 

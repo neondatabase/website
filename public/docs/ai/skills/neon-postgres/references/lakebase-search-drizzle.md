@@ -129,11 +129,9 @@ import "dotenv/config";
 import { neon } from "@neon/ai-sdk-provider";
 import { embed, embedMany } from "ai";
 
-const embeddingModel = neon.embeddingModel("qwen3-embedding-0-6b");
-const providerOptions = { neon: { dimensions: 1024 } };
-// Qwen3 query prompt adapted for Neon documentation search; documents stay unprefixed.
-const queryPrompt =
-  "Instruct: Given a question about Neon, retrieve documentation passages that answer the question\nQuery: ";
+const embeddingModel = neon.embeddingModel("<embedding-model-id>");
+const providerOptions = { neon: { dimensions: 1024 } }; // matches the column
+const queryPrompt = ""; // the query instruction from the model card, if it has one
 ```
 
 Generate a document vector, then insert it with Drizzle:
@@ -225,7 +223,7 @@ const rows = await db.execute(sql`
 
 Filter `score < 0` before the candidate cutoff: scalar BM25 scoring returns zero for non-matches, which must not become keyword hits. Partial query-term matches remain eligible.
 
-Run either [hybrid search](hybrid-search.md) SQL query the same way: raw SQL through `db.execute`. For reranking with AI Gateway decision models, retrieve the deduplicated union of vector and full-text search candidates, including document bodies, and pass those rows directly to `rerankWithJev` before the final result cutoff. Use the RRF query as the alternative that needs no additional model call; RRF is optional before model-based reranking.
+Run either [hybrid search](hybrid-search.md) SQL query the same way: raw SQL through `db.execute`. For reranking with AI Gateway decision models, retrieve the deduplicated union of vector and full-text search candidates, including document bodies, and pass those rows directly to `rerankWithDecisionModel` before the final result cutoff. Use the RRF query as the alternative that needs no additional model call; RRF is optional before model-based reranking.
 
 ## Tune Per Query
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T21:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) is a terminal coding agent from Moonshot AI that you start with the `kimi` command. According to its README, it replaces the archived Python Kimi CLI.
@@ -26,7 +26,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Session** shows Kimi K3 writing `primes.mjs`, running it with `node` after you approve each step, and reporting the output.
 
-![Kimi Code creating and running primes.mjs on Kimi K3 through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway-session.png)
+![Kimi Code creating and running primes.mjs on Kimi K3 through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Models** shows the `/model` picker with the providers from `config.toml`, and the **Thinking** switch below the list.
 
-![Kimi Code /model picker listing Kimi K3, Claude Sonnet 5.5, GPT-5.5, and GLM 5.3 under the Neon providers](/docs/guides/kimi-code-neon-ai-gateway-models.png)
+![Kimi Code /model picker listing Kimi K3, Claude Sonnet 5.5, GPT-5.5, and GLM 5.3 under the Neon providers](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Switch** shows Kimi K3 writing and running `primes.mjs`, then `/model` switching the same session to Claude Sonnet 5.5, which answers a question about the output.
 
-![Kimi Code session that switches from Kimi K3 to Claude Sonnet 5.5 and answers a follow-up question through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway-switch.png)
+![Kimi Code session that switches from Kimi K3 to Claude Sonnet 5.5 and answers a follow-up question through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-switch.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 Before each model request, Kimi Code reads the provider's `api_key_env` setting and takes the token from that environment variable. A shell function sets the variable from your keychain or a token file for each `kimi` command. Kimi Code sends each request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, like a shell command or a file edit, Kimi Code runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/kimi-code-neon-ai-gateway-flow.svg" title="Kimi Code on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Kimi Code sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi K3, GLM, and other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Kimi Code runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-flow.svg" title="Kimi Code on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Kimi Code sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi K3, GLM, and other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Kimi Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -66,7 +66,7 @@ Before each model request, Kimi Code reads the provider's `api_key_env` setting 
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir kimi-code-neon && cd kimi-code-neon
 neon link --project-name kimi-code --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name kimi-code -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name kimi-code -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ New projects also have a `Default AI gateway credential`, and a separate credent
 
 Each branch has its own gateway host, so first run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-flat-dawn-bozv61bf)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -279,7 +279,7 @@ Kimi Code's `/login` command lists only Kimi platforms, so this guide sets up th
 
 Rotating replaces the token and keeps the same token ID. Find the `kimi-code` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -289,7 +289,7 @@ The list also shows revoked credentials, so if more than one has the name `kimi-
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -298,7 +298,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; echo "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -317,7 +317,7 @@ Exit that session, then run `kimi -c` in the same directory to continue the conv
 
 To stop Kimi Code from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -329,7 +329,7 @@ Revoking the credential produces the same `provider.auth_error` message. To conn
 
 Print mode runs one prompt, prints the reply, and exits. Pass the prompt with `-p`:
 
-```bash
+```bash filename="Terminal"
 kimi -m kimi-k3 -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
 

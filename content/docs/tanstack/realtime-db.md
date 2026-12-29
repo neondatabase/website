@@ -9,7 +9,7 @@ summary: >-
   common mistakes.
 enableTableOfContents: true
 noindex: true
-updatedOn: '2026-12-02T14:20:03.499Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 <FeatureBetaProps feature_name="Realtime" />
@@ -121,7 +121,7 @@ export const loadTodos = createServerFn({ method: 'POST' })
   .handler(async ({ context }) => {
     const [{ rows }, query] = await Promise.all([
       pool.query<Todo>(TODOS_SQL, [context.user.id]),
-      realtime.seal({ query: todosQuery(context.user.id) }),
+      realtime.query(todosQuery(context.user.id)).seal(),
     ]);
     return { rows, query };
   });
@@ -129,7 +129,7 @@ export const loadTodos = createServerFn({ method: 'POST' })
 // Re-seals the same query before the current one expires.
 export const refreshTodosQuery = createServerFn({ method: 'POST' })
   .middleware([requirePageUser])
-  .handler(({ context }) => realtime.seal({ query: todosQuery(context.user.id) }));
+  .handler(({ context }) => realtime.query(todosQuery(context.user.id)).seal());
 ```
 
 - The user ID comes from the session, never from the browser. The `WHERE` clause is the authorization boundary.

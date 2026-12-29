@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T20:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Mistral Vibe](https://github.com/mistralai/mistral-vibe) is Mistral AI's open-source coding agent that runs in the terminal. You start it with the `vibe` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Session** shows Vibe on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/mistral-vibe-neon-ai-gateway-session.png)
+![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the Neon models from `config.toml`, followed by Mistral Large 4, which Vibe includes by default.
 
-![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](/docs/guides/mistral-vibe-neon-ai-gateway-models.png)
+![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Vibe opens before it runs a shell command.
 
-![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](/docs/guides/mistral-vibe-neon-ai-gateway-approvals.png)
+![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 Vibe reads the token from the environment variable that each provider names in `api_key_env_var`. A shell function sets that variable from your keychain or a token file each time you run `vibe`. Vibe sends each model request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/mistral-vibe-neon-ai-gateway-flow.svg" title="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Kimi, GLM, and other chat models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-flow.svg" title="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Kimi, GLM, and other chat models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -66,7 +66,7 @@ Vibe reads the token from the environment variable that each provider names in `
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir mistral-vibe-neon && cd mistral-vibe-neon
 neon link --project-name mistral-vibe --region-id aws-us-east-2
@@ -82,7 +82,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name mistral-vibe -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -93,7 +93,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name mistral-vibe -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -110,7 +110,7 @@ A separate credential for Vibe lets you rotate or revoke it without affecting th
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -121,7 +121,7 @@ Branch            main (br-falling-glitter-bn5feoxj)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -257,7 +257,7 @@ Vibe's `/model` picker also lists Mistral Large 4, which Vibe includes by defaul
 
 Rotating replaces the token and keeps the same token ID. Find the `mistral-vibe` credential's token ID (`nak_live_...`) in the output of `neon credentials list`:
 
-```bash
+```bash filename="Terminal"
 neon credentials list
 ```
 
@@ -267,7 +267,7 @@ The list also shows revoked credentials, so if more than one has the name `mistr
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -276,7 +276,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -295,7 +295,7 @@ Exit that session, then run `vibe -c` in the same folder to continue the convers
 
 To stop Vibe from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 
@@ -307,7 +307,7 @@ A revoked credential returns the same `Invalid API key` error. To connect again,
 
 `vibe -p` runs one prompt, prints the reply, and exits. Pass the prompt after `-p`, and add `--auto-approve` so shell commands and file edits run without a prompt:
 
-```bash
+```bash filename="Terminal"
 vibe -p "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output." --model claude-sonnet-5-5 --auto-approve
 ```
 

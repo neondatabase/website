@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T14:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek AI's open-source agent harness. It runs a Web UI and a headless mode from one command, and it builds its model layer on the pi-ai library.
@@ -26,7 +26,7 @@ The tabs below show DeepSeek Harness 0.3.0-rc.3 in the Web UI, running in a Linu
 
 **Session** shows Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![DeepSeek Harness Web UI on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/deepseek-harness-neon-ai-gateway-session.png)
+![DeepSeek Harness Web UI on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/deepseek-harness-neon-ai-gateway/deepseek-harness-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show DeepSeek Harness 0.3.0-rc.3 in the Web UI, running in a Linu
 
 **Models** shows the model picker, with the models grouped under each provider's display name.
 
-![DeepSeek Harness model picker listing Claude, GPT, and other models under Neon AI Gateway provider groups](/docs/guides/deepseek-harness-neon-ai-gateway-models.png)
+![DeepSeek Harness model picker listing Claude, GPT, and other models under Neon AI Gateway provider groups](/docs/guides/deepseek-harness-neon-ai-gateway/deepseek-harness-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show DeepSeek Harness 0.3.0-rc.3 in the Web UI, running in a Linu
 
 **Effort** shows the **Effort** menu for Claude Sonnet 5.5. The menu appears for models that declare reasoning levels in the config.
 
-![DeepSeek Harness Effort menu for Claude Sonnet 5.5 with Default, Low, Medium, High, Xhigh, and Max](/docs/guides/deepseek-harness-neon-ai-gateway-effort.png)
+![DeepSeek Harness Effort menu for Claude Sonnet 5.5 with Default, Low, Medium, High, Xhigh, and Max](/docs/guides/deepseek-harness-neon-ai-gateway/deepseek-harness-neon-ai-gateway-effort.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show DeepSeek Harness 0.3.0-rc.3 in the Web UI, running in a Linu
 
 **Approval** shows the approval card. The agent asked for full file access to write outside the workspace, and dsh waits for **Allow once** or **Reject**.
 
-![DeepSeek Harness approval card asking to allow a write outside the workspace, with Reject and Allow once buttons](/docs/guides/deepseek-harness-neon-ai-gateway-approval.png)
+![DeepSeek Harness approval card asking to allow a write outside the workspace, with Reject and Allow once buttons](/docs/guides/deepseek-harness-neon-ai-gateway/deepseek-harness-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show DeepSeek Harness 0.3.0-rc.3 in the Web UI, running in a Linu
 
 When dsh starts, it reads the token from the `NEON_AI_GATEWAY_TOKEN` environment variable. The shell function in the steps below sets that variable from your keychain or a token file. For each model request, dsh sends the messages and tool definitions to the endpoint of the provider that owns the model. When the model asks for a tool, such as a shell command or a file edit, dsh runs it on your machine and sends the result in the next request. The gateway receives only the model requests:
 
-<InlineSvg src="/docs/guides/deepseek-harness-neon-ai-gateway-flow.svg" title="DeepSeek Harness on your machine reads a Neon AI Gateway token from the NEON_AI_GATEWAY_TOKEN environment variable, which a shell function sets from your keychain or a token file, and its providers in cordis.patch.yml. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and the other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, dsh runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/deepseek-harness-neon-ai-gateway/deepseek-harness-neon-ai-gateway-flow.svg" title="DeepSeek Harness on your machine reads a Neon AI Gateway token from the NEON_AI_GATEWAY_TOKEN environment variable, which a shell function sets from your keychain or a token file, and its providers in cordis.patch.yml. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and the other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, dsh runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

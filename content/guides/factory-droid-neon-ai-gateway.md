@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T07:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Factory Droid](https://factory.ai/) is Factory's coding agent for the terminal. You start it with the `droid` command, and it reads your code, edits files, and runs commands. Its headless command, `droid exec`, runs one prompt and exits.
@@ -28,7 +28,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Session** shows `droid exec` on Claude Sonnet 5.5 creating `primes.mjs`, running it with `node` at `--auto low`, and printing the output.
 
-![Factory Droid exec creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/factory-droid-neon-ai-gateway-session.png)
+![Factory Droid exec creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Output** shows a `droid exec` run with `-o json`, filtered with `jq`, and the exit code of the run.
 
-![Factory Droid exec JSON output on GPT-5.5 through Neon AI Gateway, with the result field set to hello and exit code 0](/docs/guides/factory-droid-neon-ai-gateway-output.png)
+![Factory Droid exec JSON output on GPT-5.5 through Neon AI Gateway, with the result field set to hello and exit code 0](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-output.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Models** shows the custom model IDs that `droid exec --help` lists under Custom Models, one for each entry in `customModels`.
 
-![Output of droid exec --help listing the custom model IDs under Custom Models](/docs/guides/factory-droid-neon-ai-gateway-models.png)
+![Output of droid exec --help listing the custom model IDs under Custom Models](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -54,7 +54,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 Each custom model's `apiKey` names an environment variable, `${NEON_AI_GATEWAY_TOKEN}`, and Droid reads its value when a run starts. Droid sends each model request with its tools to the endpoint of that model's `provider`. When the model asks for a tool, such as a shell command or a file edit, Droid runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/factory-droid-neon-ai-gateway-flow.svg" title="Factory Droid on your machine reads custom models from settings.json. Each entry takes its key from the NEON_AI_GATEWAY_TOKEN environment variable, which a shell or CI job sets from a token file or secret. Droid sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and the other families to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Droid runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-flow.svg" title="Factory Droid on your machine reads custom models from settings.json. Each entry takes its key from the NEON_AI_GATEWAY_TOKEN environment variable, which a shell or CI job sets from a token file or secret. Droid sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and the other families to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Droid runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -68,7 +68,7 @@ Each custom model's `apiKey` names an environment variable, `${NEON_AI_GATEWAY_T
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir factory-droid-neon && cd factory-droid-neon
 neon link --project-name factory-droid --region-id aws-us-east-2
@@ -84,7 +84,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name factory-droid -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -95,7 +95,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name factory-droid -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -112,7 +112,7 @@ A separate credential for Droid lets you rotate or revoke it without affecting t
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -123,7 +123,7 @@ Branch            main (br-rapid-sound-bna0l39c)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -220,7 +220,7 @@ Open a new shell so the function loads.
 
 Run `droid exec` with one of the model IDs, prefixed with `custom:`. This command uses `--auto low`, so Droid can create files and run `node`:
 
-```bash
+```bash filename="Terminal"
 droid exec -m custom:claude-sonnet-5-5 --auto low \
   "Create primes.mjs that prints the first 10 prime numbers, run it with node, and tell me the output."
 ```
@@ -260,7 +260,7 @@ Rotating replaces the token and keeps the same token ID. Find the `factory-droid
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -269,7 +269,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -282,7 +282,7 @@ The shell function reads the token for each run, so runs that start after the ro
 
 To stop Droid from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 

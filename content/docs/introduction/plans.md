@@ -29,7 +29,7 @@ redirectFrom:
   - /docs/introduction/technical-preview-free-tier
   - /docs/introduction/usage-limits
   - /docs/reference/limits
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-23T16:43:33.209Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -59,6 +59,7 @@ For AI agent platforms that provision thousands of databases, Neon offers an **A
 | [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
 | [Monitoring](#monitoring)                             | 1 day                                                              | 3 days                                     | 14 days                                                                                           |
 | [Metrics/logs export](#metricslogs-export)            | Not available                                                      | Not available                              | ✅                                                                                                |
+| [Logs](#logs)                                         | Free during beta                                                   | Free during beta                           | Free during beta                                                                                  |
 | [Spending notifications](#spending-notifications)     | Not available                                                      | ✅                                         | ✅                                                                                                |
 | [Instant restore](#instant-restore)                   | No charge, up to 6 hours                                           | $0.20/GB-month                             | $0.20/GB-month                                                                                    |
 | [History window](#history-window)                     | 6 hours, up to 1 GB of changes                                     | Up to 7 days                               | Up to 30 days                                                                                     |
@@ -252,7 +253,7 @@ Even though child branch storage is capped at your logical data size, it's still
 
 #### Unlimited storage
 
-**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your storage grows with your usage.** The Free plan is limited to 1 GB of Postgres storage per project, and to 20 GB in total across all your projects. These two limits are enforced independently: the total Postgres storage across all your Free projects can't exceed 20 GB, even though each project is also individually capped at 1 GB. This limit applies to Postgres storage and is separate from [Object Storage](#object-storage), which has its own Free allowance.
+**Storage is unlimited on paid plans (Launch and Scale): there's no hard per-branch size limit, and your storage grows with your usage.** The Free plan includes 1 GB of Postgres storage per project, up to 20 GB total across all your projects. The 1 GB limit is enforced on each branch: once the databases on a branch reach 1 GB, writes that need more space fail on that branch. Other branches aren't affected. The **Limit reached** banner in the Console and storage limit emails are based on a project total: your root branch's data size plus the data written on each child branch, including branches deleted during the current billing period. You can see these warnings while your branches still accept writes. This limit applies to Postgres storage and is separate from [Object Storage](#object-storage), which has its own Free allowance. If you reach the limit, see [Reduce your storage](/docs/introduction/reduce-storage) to free space.
 
 ### Public network transfer
 
@@ -286,6 +287,10 @@ See [Monitoring dashboard](/docs/introduction/monitoring-page) for details.
 
 Export metrics and Postgres logs to [Datadog](/docs/guides/datadog) or any [OTel-compatible platform](/docs/guides/opentelemetry).  
 Available only on the **Scale** plan.
+
+### Logs
+
+The [Logs page](/docs/introduction/monitor-logs) and the telemetry data behind it, including [Postgres logs](/docs/introduction/postgres-logs), are free during the beta on every plan. Neon plans to charge for telemetry data after the beta and will announce pricing before charges start. Neon keeps the last 30 days of logs.
 
 ### Spending notifications
 
@@ -635,7 +640,7 @@ The Free plan costs $0/month and includes 100 projects, 10 branches per project,
 </FaqItem>
 
 <FaqItem question="What happens if I exceed my Free plan limits?">
-On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade: its compute is suspended and HTTP requests return `HTTP 402`. Your other projects aren't affected. Exceeding the 1 GB per-project storage cap, or the 20 GB total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
+On the Free plan, limits apply to each project separately. When a project runs out of its 100 CU-hours, that project's compute is suspended until the next billing period or until you upgrade. Each project also has its own 5 GB of public network transfer per month, shared by Postgres, Object Storage, and Neon Functions in that project. When the project uses it up, all three are restricted in that project until the next billing period or until you upgrade: its compute is suspended and HTTP requests return `HTTP 402`. Your other projects aren't affected. When a project reaches the 1 GB per-project storage cap, or your projects reach the 20 GB total cap, operations that need more space, such as inserts, updates, and index builds, fail until you free space or upgrade. Deletes, `TRUNCATE`, and dropping tables still work, so you can free space. See [Reduce your storage](/docs/introduction/reduce-storage). Branch creation fails once you reach 10 branches per project. None of these limits delete your data.
 </FaqItem>
 
 <FaqItem question="How do I restore or export a Free plan project that hit its limits?">

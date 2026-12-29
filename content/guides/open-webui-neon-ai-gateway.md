@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T17:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Open WebUI](https://github.com/open-webui/open-webui) is a self-hosted chat interface for models. You run it in Docker and open it in your browser, and it keeps your chats, files, and tools on your server.
@@ -26,7 +26,7 @@ The tabs below show Open WebUI 0.14.3 running through the gateway on Linux.
 
 **Session** shows Claude Sonnet 5.5 replying to a chat prompt with the first 10 prime numbers.
 
-![Open WebUI chat showing Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/open-webui-neon-ai-gateway-session.png)
+![Open WebUI chat showing Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/open-webui-neon-ai-gateway/open-webui-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Open WebUI 0.14.3 running through the gateway on Linux.
 
 **Models** shows the model selector filtered to `5-5`, with `gpt-5-5` from the Responses connection and the Claude models from the Chat Completions connection.
 
-![Open WebUI model selector filtered to 5-5, listing gpt-5-5, claude-opus-5-5, claude-haiku-5-5, and claude-sonnet-5-5 from Neon AI Gateway](/docs/guides/open-webui-neon-ai-gateway-models.png)
+![Open WebUI model selector filtered to 5-5, listing gpt-5-5, claude-opus-5-5, claude-haiku-5-5, and claude-sonnet-5-5 from Neon AI Gateway](/docs/guides/open-webui-neon-ai-gateway/open-webui-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Open WebUI 0.14.3 running through the gateway on Linux.
 
 **Tools** shows Claude Sonnet 5.5 calling a Prime Check tool with native function calling. The chat shows the tool result before the reply.
 
-![Open WebUI chat with a View Result from is_prime block above Claude Sonnet 5.5's answer about whether 91 is prime](/docs/guides/open-webui-neon-ai-gateway-tools.png)
+![Open WebUI chat with a View Result from is_prime block above Claude Sonnet 5.5's answer about whether 91 is prime](/docs/guides/open-webui-neon-ai-gateway/open-webui-neon-ai-gateway-tools.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Open WebUI 0.14.3 running through the gateway on Linux.
 
 **Search** shows a chat with a sample file attached. Open WebUI embeds the file with `qwen3-embedding-0-6b` through the gateway, and the answer uses the file's text.
 
-![Open WebUI chat with rag-sample.txt attached, a Searched chat files step, and the answer BLUE-HERON-7](/docs/guides/open-webui-neon-ai-gateway-rag.png)
+![Open WebUI chat with rag-sample.txt attached, a Searched chat files step, and the answer BLUE-HERON-7](/docs/guides/open-webui-neon-ai-gateway/open-webui-neon-ai-gateway-rag.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Open WebUI 0.14.3 running through the gateway on Linux.
 
 Open WebUI keeps the Neon token from the `OPENAI_API_KEYS` environment variable in its saved connection settings. For each chat, it sends the request and its tool definitions to the endpoint of the connection that the model belongs to. When the model asks for a tool, Open WebUI runs it inside the container and sends the result in the next request. Uploaded files are embedded through the gateway's embeddings endpoint:
 
-<InlineSvg src="/docs/guides/open-webui-neon-ai-gateway-flow.svg" title="Open WebUI runs in a Docker container. Its OpenAI connection reads the Neon AI Gateway token from an environment variable set at first start. Open WebUI sends chat requests, with its tools, to your branch's gateway host: Claude, Gemini, Kimi, and other chat models to /v1/chat/completions, GPT models to /openai/v1/responses, and RAG embeddings to /v1/embeddings. The gateway streams the reply back. When the reply is a tool call, Open WebUI runs the tool in its own process and sends the result in the next request." />
+<InlineSvg src="/docs/guides/open-webui-neon-ai-gateway/open-webui-neon-ai-gateway-flow.svg" title="Open WebUI runs in a Docker container. Its OpenAI connection reads the Neon AI Gateway token from an environment variable set at first start. Open WebUI sends chat requests, with its tools, to your branch's gateway host: Claude, Gemini, Kimi, and other chat models to /v1/chat/completions, GPT models to /openai/v1/responses, and RAG embeddings to /v1/embeddings. The gateway streams the reply back. When the reply is a tool call, Open WebUI runs the tool in its own process and sends the result in the next request." />
 
 ## Prerequisites
 
@@ -74,7 +74,7 @@ Open WebUI keeps the Neon token from the `OPENAI_API_KEYS` environment variable 
 
 Log in to the Neon CLI, then create a project in a [region that supports AI Gateway](/docs/ai-gateway/overview) and link a new directory to it:
 
-```bash
+```bash filename="Terminal"
 neon login
 mkdir open-webui-neon && cd open-webui-neon
 neon link --project-name open-webui --region-id aws-us-east-2
@@ -90,7 +90,7 @@ A Neon AI Gateway credential is a bearer token (`nt_live_...`) with the `ai_gate
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 security add-generic-password -U -a "$USER" -s neon-ai-gateway \
   -w "$(neon credentials create --scope ai_gateway:invoke --name open-webui -o yaml | awk '/^api_token:/ {print $2}')"
 ```
@@ -101,7 +101,7 @@ The command saves the token in your login keychain as the `neon-ai-gateway` item
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 (umask 077; neon credentials create --scope ai_gateway:invoke --name open-webui -o yaml \
   | awk '/^api_token:/ {print $2}' > ~/.neon-ai-gateway-token)
 ```
@@ -118,7 +118,7 @@ A separate credential for Open WebUI lets you rotate or revoke it without affect
 
 Each branch has its own gateway host. Run `neon status` to get the project ID and branch ID, shown in parentheses:
 
-```bash
+```bash filename="Terminal"
 neon status
 ```
 
@@ -129,7 +129,7 @@ Branch            main (br-summer-block-boo83epl)
 
 Then look up the branch's gateway URL with `neon api`:
 
-```bash
+```bash filename="Terminal"
 neon api /projects/<project-id>/branches/<branch-id>/ai_gateway
 ```
 
@@ -310,7 +310,7 @@ Rotating replaces the token and keeps the same token ID. Find the `open-webui` c
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && security add-generic-password -U -a "$USER" -s neon-ai-gateway -w "$TOKEN"
 ```
@@ -319,7 +319,7 @@ TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $
 
 <TabItem>
 
-```bash
+```bash filename="Terminal"
 TOKEN=$(neon credentials rotate <token-id> -o yaml | awk '/^api_token:/ {print $2}')
 [ -n "$TOKEN" ] && (umask 077; printf '%s' "$TOKEN" > ~/.neon-ai-gateway-token)
 ```
@@ -338,7 +338,7 @@ invalid or missing credential. Use an active AI Gateway credential in the Author
 
 To stop Open WebUI from calling models, revoke the credential:
 
-```bash
+```bash filename="Terminal"
 neon credentials revoke <token-id>
 ```
 

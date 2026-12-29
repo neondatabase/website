@@ -6,7 +6,7 @@ summary: >-
   AI Gateway. Required for codex model variants, which do not work with the
   chat completions endpoint.
 enableTableOfContents: true
-updatedOn: '2026-12-21T09:46:11.056Z'
+updatedOn: '2026-12-28T19:59:44.332Z'
 ---
 
 The OpenAI Responses endpoint exposes the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses) through Neon AI Gateway. Use it with the OpenAI SDK's `responses.create()` method by changing only the `baseURL`.
@@ -32,28 +32,34 @@ NEON_AI_GATEWAY_BASE_URL=https://br-winter-pond-aptw82ef-api.ai.c-2.us-east-2.aw
 
 ## Supported models
 
-This endpoint accepts OpenAI models only:
+This endpoint accepts the OpenAI, xAI, and Amazon models below:
 
-| Model ID        | Notes                  |
-| --------------- | ---------------------- |
-| `gpt-6-astra`   |                        |
-| `gpt-6-1-terra` |                        |
-| `gpt-6-1-sol`   |                        |
-| `gpt-6-sol`     |                        |
-| `gpt-6-luna`    |                        |
-| `gpt-5-6-sol`   |                        |
-| `gpt-5-6-terra` |                        |
-| `gpt-5-6-luna`  |                        |
-| `gpt-5-5`       |                        |
-| `gpt-5-5-pro`   | Requires this endpoint |
-| `gpt-5-4`       |                        |
-| `gpt-5-4-mini`  |                        |
-| `gpt-5-4-nano`  |                        |
-| `gpt-5-3-codex` | Requires this endpoint |
-| `gpt-5-2`       |                        |
-| `gpt-5-1`       |                        |
+| Model ID          | Notes                             |
+| ----------------- | --------------------------------- |
+| `gpt-6-3-astra`   |                                   |
+| `gpt-6-2-astra`   |                                   |
+| `gpt-6-2-sol`     |                                   |
+| `gpt-6-astra`     |                                   |
+| `gpt-6-1-terra`   |                                   |
+| `gpt-6-1-sol`     |                                   |
+| `gpt-6-sol`       |                                   |
+| `gpt-6-luna`      |                                   |
+| `gpt-5-6-sol`     |                                   |
+| `gpt-5-6-terra`   |                                   |
+| `gpt-5-6-luna`    |                                   |
+| `gpt-5-5`         |                                   |
+| `gpt-5-5-pro`     | Requires this endpoint            |
+| `gpt-5-4`         |                                   |
+| `gpt-5-4-mini`    |                                   |
+| `gpt-5-4-nano`    |                                   |
+| `gpt-5-3-codex`   | Requires this endpoint            |
+| `gpt-5-2`         |                                   |
+| `gpt-5-1`         |                                   |
+| `grok-4-7`        | No web search or image generation |
+| `grok-4-6`        | No web search or image generation |
+| `amazon-ergo-1-0` | No web search or image generation |
 
-Sending a non-OpenAI model ID returns `400 model "<model-id>" is not available on the openai_responses endpoint`.
+Sending a catalog model that isn't served here returns `400 model "<model-id>" is not available on the openai_responses endpoint`.
 
 ## Basic request
 
@@ -171,7 +177,7 @@ const result = streamText({
 return result.toUIMessageStreamResponse();
 ```
 
-AI SDK `generateImage()` is not supported by AI Gateway. For OpenAI image models, use this Responses tool. The Google image models, `gemini-3-pro-image`, `gemini-3-1-flash-image`, and `gemini-nano-banana-2-1`, generate images on [chat completions](/docs/ai-gateway/chat-completions) and the [Gemini endpoint](/docs/ai-gateway/gemini) instead.
+AI SDK `generateImage()` is not supported by AI Gateway. For OpenAI image models, use this Responses tool. The Google image models, `gemini-3-pro-image`, `gemini-3-1-flash-image`, `gemini-nano-banana-2-1`, and `gemini-nano-banana-3`, generate images on [chat completions](/docs/ai-gateway/chat-completions) and the [Gemini endpoint](/docs/ai-gateway/gemini) instead.
 
 ## Web search
 
@@ -179,10 +185,10 @@ The Responses endpoint supports OpenAI's `web_search` tool. Add `{ type: 'web_se
 
 ## Error handling
 
-| Status            | Message                                                                | Cause                                  |
-| ----------------- | ---------------------------------------------------------------------- | -------------------------------------- |
-| `400 Bad Request` | `unknown model "<model-id>"`                                           | Model ID not in the catalog            |
-| `400 Bad Request` | `model "<model-id>" is not available on the openai_responses endpoint` | Non-OpenAI model sent to this endpoint |
+| Status            | Message                                                                | Cause                             |
+| ----------------- | ---------------------------------------------------------------------- | --------------------------------- |
+| `400 Bad Request` | `unknown model "<model-id>"`                                           | Model ID not in the catalog       |
+| `400 Bad Request` | `model "<model-id>" is not available on the openai_responses endpoint` | Model not served on this endpoint |
 
 For authentication, quota, and upstream errors, see [Troubleshooting](/docs/ai-gateway/troubleshooting).
 

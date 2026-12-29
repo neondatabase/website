@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-22T14:20:05.953Z'
+updatedOn: '2026-12-23T16:32:58.108Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -25,9 +25,9 @@ neon deploy
 | `--env-pull`        | `true`                    | Pull the branch's env vars into a local `.env` after a successful apply (`--no-env-pull` to skip)    |
 | `--branch`          | linked branch             | Target branch ID or name                                                                             |
 | `--project-id`      | linked project            | Project ID                                                                                           |
-| `--update-existing` | `false`                   | Override branch settings that differ from `neon.ts` without asking                                   |
+| `--update-existing` | `false`                   | Override branch settings without asking and resend declared Auth secrets that Neon masks             |
 | `--allow-protected` | `false`                   | Apply to a branch marked protected on Neon without asking                                            |
-| `--yes`, `-y`       | `false`                   | Answer yes to both confirmations: `--update-existing` and `--allow-protected`                        |
+| `--yes`, `-y`       | `false`                   | Approve overrides and protected branch changes without forcing a resend of masked Auth secrets       |
 
 In a terminal, `neon deploy` asks before it overrides branch settings or applies to a protected branch. In CI, or anywhere without a terminal, it stops and names the flag to pass instead. `neon deploy` waits for each function's build to finish before it returns; pass `--no-wait` to return once each deployment is accepted. `neon deploy` is an alias for `neon config apply`. To preview what a deploy would change without applying it, run `neon config plan`.
 

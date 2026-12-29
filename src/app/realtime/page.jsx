@@ -8,45 +8,22 @@ import {
   ReactiveApp,
   InsidePostgres,
 } from 'components/pages/realtime/sections';
-import Collections from 'components/pages/software-factory/collections';
+import Collections from 'components/shared/collections';
 import Faq from 'components/shared/faq';
 import JsonLd from 'components/shared/json-ld';
 import LINKS from 'constants/links';
 import { realtimePageContent as content } from 'constants/realtime-page-content';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
-import getWebPageJsonLd from 'utils/get-web-page-json-ld';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 export const metadata = getMetadata(SEO_DATA.realtime);
 
-const htmlToText = (html) =>
-  html
-    .replace(/<\/(p|li)>/g, '$& ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&#x27;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-
-const { '@context': context, ...webPage } = getWebPageJsonLd({
-  ...SEO_DATA.realtime,
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.realtime,
   updatedOn: content.updatedOn,
+  faqItems: content.faqItems,
 });
-
-const jsonLd = {
-  '@context': context,
-  '@graph': [
-    webPage,
-    {
-      '@type': 'FAQPage',
-      '@id': `${webPage.url}#faq`,
-      mainEntity: content.faqItems.map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: htmlToText(answer) },
-      })),
-    },
-  ],
-};
 
 const RealtimePage = () => (
   <BackendPlatformPage ctaContent={content.cta}>
