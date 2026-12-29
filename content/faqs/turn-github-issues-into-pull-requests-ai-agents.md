@@ -2,7 +2,7 @@
 title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
 subtitle: 'Deploy the Neon software factory template. A scheduled Neon Function picks up open GitHub issues from people with push access, runs a coding agent in a sandbox for each one, and opens a pull request for you to review.'
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T21:49:09.341Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 isDraft: false
 previousLink:
   title: 'How do I track model costs per request in a software factory?'
@@ -29,7 +29,7 @@ The same factory also reviews pull requests with three agents and fixes [Sentry 
 With the Neon CLI, scaffold the template into your project:
 
 ```bash
-neon functions new software-factory
+neon functions add softwarefactory --template software-factory
 ```
 
 Then follow the [setup steps](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) to add the repository name, a fine-grained GitHub token for that repository, a Freestyle API key, a token for the MCP server, and your Sentry details, and deploy. The function won't load with a variable missing, so if you don't use Sentry, remove the Sentry signal and its variables as the README describes ([make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own)). The project must be in a region with both [Functions](/docs/compute/functions/overview) and AI Gateway, and AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan.

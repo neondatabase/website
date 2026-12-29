@@ -7,10 +7,10 @@ summary: >-
   template picker, the `--default` quick start, and post-scaffold setup steps
   (dependency install, git init, agent tooling, and project linking).
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:57:27.192Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
-The `bootstrap` command scaffolds a new application from a Neon starter template. By default it runs interactively: it prompts you to pick a template, scaffolds it into the target directory, then offers the usual setup steps (install dependencies, initialize git, install agent tooling, and link the directory to a Neon project). To add a single function to an existing project from a template, use a [Function Registry template](/functions/templates) and [`neon functions new`](/docs/cli/functions#new) instead.
+The `bootstrap` command scaffolds a new application from a Neon starter template. By default it runs interactively: it prompts you to pick a template, scaffolds it into the target directory, then offers the usual setup steps (install dependencies, initialize git, install agent tooling, and link the directory to a Neon project). To add a single function to an existing project from a template, use a [Function Registry template](/functions/templates) and [`neon functions add`](/docs/cli/functions#add) instead.
 
 ## Usage
 

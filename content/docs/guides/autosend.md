@@ -9,7 +9,7 @@ summary: >-
   and unsubscribe webhooks in Lakebase Postgres on Neon, and answer inbound
   email with an AI agent.
 enableTableOfContents: true
-updatedOn: '2026-11-29T11:02:09.358Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 [AutoSend](https://autosend.com) is an email platform for transactional and marketing email. You design emails as [templates](https://docs.autosend.com/transactional-emails/email-templates), send them through the AutoSend API or SMTP, and start [automations](https://docs.autosend.com/automations): email sequences that run when a contact is added or an event arrives.
@@ -98,7 +98,7 @@ The `autosend-email` [Function template](/functions/templates/autosend-email) is
 From a directory [linked](/docs/cli/link) to your Neon project, add the template:
 
 ```bash
-neon functions new autosend-email
+neon functions add autosendemail --template autosend-email
 ```
 
 The CLI writes the function to `functions/autosendemail/`, declares it in [`neon.ts`](/docs/reference/neon-ts), and lists its environment variables in `.env.example`.

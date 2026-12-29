@@ -11,7 +11,7 @@ summary: >-
   controller and a Micronaut Data repository. Covers JDK 25 with Gradle, plus
   deployment, troubleshooting, and Neon's other backend services.
 enableTableOfContents: true
-updatedOn: '2026-11-18T16:41:34.386Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 <PromptBlock src="/prompts/micronaut-kotlin-prompt.md" labels={["Set up your agent and follow this guide", "Look up Micronaut's docs", "Connect your Micronaut app"]} />
@@ -342,7 +342,7 @@ AI Gateway
 
 Neon Functions
 : Long-running Node.js compute next to your database.
-: Create one from a template with [`neon functions new basic --slug jobs --no-install --no-add-to-config`](/docs/cli/functions#new), which writes its handler to `functions/jobs/` without adding npm packages or a `neon.ts` to your project, and deploy it with `neon functions deploy jobs --src functions/jobs/index.ts`. Use a function for work that outlasts a request on your Micronaut host, such as agents and webhooks, and call it over HTTP; run it on a schedule with a [function trigger](/docs/cli/triggers). See [Neon Functions](/docs/compute/functions/overview).
+: Create one from a template with [`neon functions add jobs --template basic --no-install --no-add-to-config`](/docs/cli/functions#add), which writes its handler to `functions/jobs/` without adding npm packages or a `neon.ts` to your project, and deploy it with `neon functions deploy jobs --src functions/jobs/index.ts`. Use a function for work that outlasts a request on your Micronaut host, such as agents and webhooks, and call it over HTTP; run it on a schedule with a [function trigger](/docs/cli/triggers). See [Neon Functions](/docs/compute/functions/overview).
 
 </DefinitionList>
 

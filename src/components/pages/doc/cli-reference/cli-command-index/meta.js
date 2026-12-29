@@ -132,7 +132,10 @@ const META = {
   },
   functions: {
     desc: 'Create, deploy, and manage Neon Functions on a branch.',
-    examples: ['neon functions new basic', 'neon functions deploy api --src ./api.ts'],
+    examples: [
+      'neon functions add hello --template basic',
+      'neon functions deploy api --src ./api.ts',
+    ],
   },
   triggers: {
     desc: 'Invoke a Neon Function on a cron schedule or when an object is created.',

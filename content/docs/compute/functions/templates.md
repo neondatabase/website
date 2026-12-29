@@ -4,11 +4,11 @@ subtitle: Add a ready-made Neon Function to your project with one command, then 
 summary: >-
   How to find and use Neon Function Registry templates: browse the catalog at
   neon.com/functions/templates or with neon functions templates list, add a
-  template with neon functions new, enable the services it needs, run it
+  template with neon functions add, enable the services it needs, run it
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for [software factories](/software-factory), REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -39,11 +39,11 @@ image-generation   AI image generation API                              Neon    
 ...
 ```
 
-The `ID` column is what you pass to `neon functions new`.
+The `ID` column is what you pass to `neon functions add` as `--template`.
 
 ## Before you start
 
-Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
+The commands on this page need the [Neon CLI](/docs/cli/install) 10.0.0 or later. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
 
 Read the template's README before you install it. Open **Template source** on the template's page, or browse [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
 
@@ -51,15 +51,15 @@ Read the template's README before you install it. Open **Template source** on th
 
 ## Add the template
 
-From your project directory, run `neon functions new` with the template ID:
+From your project directory, run `neon functions add` with a name for the function and the template ID:
 
 ```bash
-neon functions new image-generation
+neon functions add imagegeneration --template image-generation
 ```
 
-The command copies the template into `functions/<slug>/` and declares the function in [`neon.ts`](/docs/reference/neon-ts), creating the file if needed. The slug is the template ID with hyphens removed, so this example creates `functions/imagegeneration/`. Pass `--slug` to choose a different one.
+The command copies the template into `functions/<name>/`, here `functions/imagegeneration/`, and declares the function in [`neon.ts`](/docs/reference/neon-ts), creating the file if needed. A name is 1 to 20 lowercase letters and digits.
 
-Leave out the ID to pick a template interactively. If a template has several operations, the command asks which ones to include. Pass `-y` to take the recommended ones and install dependencies without prompting. See [`neon functions new`](/docs/cli/functions#new) for all options.
+Leave out `--template` to pick one in the terminal. If a template has several operations, the command asks which ones to include. Pass `-y` to take the recommended ones and install dependencies without prompting. See [`neon functions add`](/docs/cli/functions#add) for all options.
 
 The command ends with a `Next:` list of the exact commands for that template:
 
@@ -75,7 +75,7 @@ Run the `npm install` lines. Dependencies are pinned to the versions Neon review
 
 ## Enable the services the template uses
 
-With Neon CLI 9.14.0 or later, `neon functions new` declares the services the template uses in `neon.ts` for you, such as [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) buckets, and [Managed Better Auth](/docs/auth/overview), along with any Function Triggers. For `image-generation`, that's AI Gateway and a private bucket named `images`. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares.
+`neon functions add` declares the services the template uses in `neon.ts` for you, such as [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) buckets, and [Managed Better Auth](/docs/auth/overview), along with any Function Triggers. For `image-generation`, that's AI Gateway and a private bucket named `images`. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares.
 
 On an older CLI, declare the services yourself. The template's README says which ones it needs. For `image-generation`:
 
@@ -86,7 +86,7 @@ neon config add bucket images
 
 See [`neon config add`](/docs/cli/config#add) for the other services you can add.
 
-If the template reads its own environment variables, such as an API key for a third-party service, `neon functions new` declares them in `neon.ts` and adds their names to `.env.example`. Set the values in `.env.local`.
+If the template reads its own environment variables, such as an API key for a third-party service, `neon functions add` declares them in `neon.ts` and adds their names to `.env.example`. Set the values in `.env.local`.
 
 ## Deploy to provision services
 
@@ -141,7 +141,7 @@ Neon has two kinds of templates:
 |              | Function templates                                   | Starter apps                                                                                                 |
 | ------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | What you get | One function, added to your existing project         | A complete app in a new directory                                                                            |
-| Command      | `neon functions new <id>`                            | [`neon bootstrap --template <id>`](/docs/cli/bootstrap)                                                      |
+| Command      | `neon functions add <name> --template <id>`          | [`neon bootstrap --template <id>`](/docs/cli/bootstrap)                                                      |
 | Browse       | [neon.com/functions/templates](/functions/templates) | [Starter templates](/docs/compute/functions/overview#starter-templates) or `neon bootstrap --list-templates` |
 
 Use a function template to add a capability to a project you already have. Use a starter app when you're starting from an empty directory.

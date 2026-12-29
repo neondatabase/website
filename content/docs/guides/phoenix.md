@@ -11,7 +11,7 @@ summary: >-
   production, a release for deployment, troubleshooting, and Neon's other
   backend services from Phoenix.
 enableTableOfContents: true
-updatedOn: '2026-11-19T01:51:37.167Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 <PromptBlock src="/prompts/phoenix-prompt.md" labels={["Set up your agent and follow this guide", "Look up Phoenix's docs", "Connect your Phoenix app"]} />
@@ -354,7 +354,7 @@ AI Gateway
 
 Neon Functions
 : Long-running Node.js compute next to your database, for work that outlasts a request, such as agents and webhooks.
-: Create and deploy a function with `neon functions new` and `neon functions deploy`. Function code is Node.js, so keep it apart from this Elixir app, and call a deployed function over HTTP. See [Neon Functions](/docs/compute/functions/overview).
+: Create and deploy a function with `neon functions add` and `neon functions deploy`. Function code is Node.js, so keep it apart from this Elixir app, and call a deployed function over HTTP. See [Neon Functions](/docs/compute/functions/overview).
 
 Realtime (beta)
 : Live SQL query subscriptions.

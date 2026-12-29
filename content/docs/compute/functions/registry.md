@@ -1,15 +1,15 @@
 ---
 title: Contribute a function template
-subtitle: Share a reusable Neon Function that anyone can add to their project with neon functions new.
+subtitle: Share a reusable Neon Function that anyone can add to their project with neon functions add.
 summary: >-
   How to contribute a template to the Neon Function Registry: module format,
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-14T17:19:13.072Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
-The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
+The Function Registry is the public catalog behind [`neon functions add`](/docs/cli/functions#add). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
 
 Merged files get copied straight into people's projects, so every template goes through review before it lands. To use a template rather than publish one, see [Use function templates](/docs/compute/functions/templates).
 
@@ -220,22 +220,22 @@ export NEON_FUNCTION_REGISTRY_DIR=/path/to/examples/registry
 neon functions templates list
 
 # Loads template.json and every module it references, then scaffolds into a scratch directory.
-neon functions new <id> -y --dir /tmp/<id> --no-add-to-config --no-install
+neon functions add --template <id> -y --dir /tmp/<id> --no-add-to-config --no-install
 ```
 
 The last command prints a `neon dev --source …` line for each function it created. Run each one with [`neon dev`](/docs/cli/dev) and call every route or function once.
 
-<p className="mt-2! text-[13px] leading-snug text-gray-new-50 dark:text-gray-new-60">Registry commands need Neon CLI 8.11.0 or later.</p>
+<p className="mt-2! text-[13px] leading-snug text-gray-new-50 dark:text-gray-new-60">`neon functions add --template` needs Neon CLI 10.0.0 or later.</p>
 
 ## Review checklist
 
-- The template is listed, and `neon functions new <id> -y` succeeds against a local checkout.
+- The template is listed, and `neon functions add --template <id> -y` succeeds against a local checkout.
 - Every operation was run once with `neon dev`.
 - Dependencies are pinned and come from the provider's official SDK.
 - Every `process.env` read is declared in `environment`, and no secret or default key is hard-coded.
 - There are no network calls at import time and no telemetry the user didn't ask for.
 - The recommended operations are the ones most users want on day one.
-- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions new` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.
+- `README.md` explains how to use the template: the Neon services to enable (for example, `neon config add ai-gateway`), environment variables to set, whether to deploy before running `neon dev`, and an example request. With Neon CLI 9.14.0 or later, `neon functions add` also declares the services listed in a `neon.ts` that the template ships next to a function module (`<module>.neon.ts`). Users on an older CLI rely on the README for those services.
 
 ## Where the catalog is served
 
@@ -249,7 +249,7 @@ The CLI reads the catalog from neon.com, which proxies `registry/` on the `main`
 | Template metadata | `https://neon.com/functions/registry/<path>`, for example [upload-alt-text/template.json](https://neon.com/functions/registry/upload-alt-text/template.json)     |
 | Template README   | `https://neon.com/functions/registry/<folder>/README.md`, for example [upload-alt-text/README.md](https://neon.com/functions/registry/upload-alt-text/README.md) |
 
-Each template in the index is also served next to the index: its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there. `neon functions new` still downloads template files from GitHub.
+Each template in the index is also served next to the index: its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there. `neon functions add` still downloads template files from GitHub.
 
 The CLI's parser and these schemas define the format together. If your template needs a field the parser doesn't know yet, see "Changing the schema" in [CONTRIBUTING.md](https://github.com/neondatabase/examples/blob/main/registry/CONTRIBUTING.md) before you use it.
 

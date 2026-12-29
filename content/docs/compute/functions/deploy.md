@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-23T16:32:58.108Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -168,10 +168,10 @@ const { data: deployment } = await neon.functions.deploy({
 
 ## Deploy a function from a template
 
-A function template adds a ready-made function to your project. Browse the catalog at [neon.com/functions/templates](/functions/templates), then add one with [`neon functions new`](/docs/cli/functions#new):
+A function template adds a ready-made function to your project. Browse the catalog at [neon.com/functions/templates](/functions/templates), then add one with [`neon functions add`](/docs/cli/functions#add):
 
 ```bash
-neon functions new basic   # writes functions/basic/ and declares it in neon.ts
+neon functions add hello --template basic   # writes functions/hello/ and declares it in neon.ts
 ```
 
 From there, it deploys like any other function. Some templates also need services such as AI Gateway or Object Storage enabled first. For the full workflow, see [Use function templates](/docs/compute/functions/templates).

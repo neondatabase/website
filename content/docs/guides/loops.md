@@ -10,7 +10,7 @@ summary: >-
   Includes a quick start with the loops-email Function template and explains
   why Managed Better Auth custom SMTP doesn't work with Loops.
 enableTableOfContents: true
-updatedOn: '2026-12-23T12:49:30.541Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 [Loops](https://loops.so) is an email platform for SaaS products. It sends transactional emails, marketing campaigns, and [workflows](https://loops.so/docs/workflows): email sequences that start when a contact is added or an event arrives. You design emails in the Loops editor and send them through the Loops API.
@@ -50,7 +50,7 @@ You only need emails for the sign-in methods you turned on. Copy each email's **
 From a directory [linked](/docs/cli/link) to your Neon project, add the template and declare Managed Better Auth in `neon.ts`:
 
 ```bash
-neon functions new loops-email
+neon functions add loopsemail --template loops-email
 neon config add auth
 ```
 
@@ -70,7 +70,7 @@ LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID=your-transactional-id
 LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID=your-transactional-id
 ```
 
-`neon functions new` declares each variable in `neon.ts` as `process.env.<NAME>!`, and `neon deploy` fails while any of them is unset. For each ID you leave out, change its declaration in `neon.ts` to an optional one:
+`neon functions add` declares each variable in `neon.ts` as `process.env.<NAME>!`, and `neon deploy` fails while any of them is unset. For each ID you leave out, change its declaration in `neon.ts` to an optional one:
 
 ```ts filename="neon.ts"
 LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID: { value: process.env.LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID, required: false },
