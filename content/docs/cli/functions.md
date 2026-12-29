@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-29T22:00:56.601Z'
+updatedOn: '2026-12-29T22:03:23.812Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -42,11 +42,11 @@ neon functions add hello --yes
 ```
 
 ```text filename="Output"
-Adding an empty handler called hello. If you wanted a template, remove hello from neon.ts, then run: neon functions add hello --template <id>
 Created functions/hello.ts.
 Created neon.ts: added functions.hello.
 Installing @neon/config, @neon/env with npm…
 Next: `neon dev` to run it locally, `neon config apply` to deploy.
+hello has no template. If you wanted one, remove hello from neon.ts, then run: neon functions add hello --template <id>
 ```
 
 ### Add a function from a template (#add-template)
