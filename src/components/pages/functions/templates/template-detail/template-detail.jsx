@@ -20,6 +20,7 @@ import {
   hasRegistryEnvironmentRequirements,
   isInlineCodeSafe,
   registryCategoryLabel,
+  registryInstallCommand,
   registryProviderLabel,
   registryTemplateCategories,
   registryTemplateFeatures,
@@ -57,7 +58,7 @@ DetailRow.propTypes = {
 };
 
 const TemplateDetail = async ({ template, templates, readme = null, installs = [] }) => {
-  const installCommand = `neon functions new ${template.id}`;
+  const installCommand = registryInstallCommand(template.id);
   const operations = template.operations ?? [];
   const environment = (template.environment ?? []).filter((item) => isInlineCodeSafe(item.name));
   const categories = registryTemplateCategories(template);
@@ -103,7 +104,6 @@ const TemplateDetail = async ({ template, templates, readme = null, installs = [
           <CodeSnippet
             command={installCommand}
             trackingLabel={`Copy registry command - ${template.title}`}
-            truncate
           />
           <dl className="mt-5">
             <DetailRow label="Built by">

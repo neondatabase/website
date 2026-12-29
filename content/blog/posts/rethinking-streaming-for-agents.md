@@ -239,7 +239,7 @@ Repo: [https://github.com/samwillis/neon-durable-chat-demo](https://github.com/s
 The fastest way to start is the [Function template](/functions/templates/durable-streams):
 
 ```bash
-neon functions new durable-streams
+neon functions add durablestreams --template durable-streams
 ```
 
 You'll need a Neon project with:

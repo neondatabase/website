@@ -183,7 +183,7 @@ npx neon@latest bootstrap my-app --template realtime-nextjs
 | `stripe-webhooks` | A Stripe webhook handler on Functions that stores events idempotently in Postgres                          |
 | `cron-job`        | A Hono API with a cron trigger that writes to Postgres on a schedule                                       |
 
-Run `npx neon@latest bootstrap --list-templates` for the full catalog. For a single function in an existing app, browse the [Function Registry](/functions/templates) and add one with `neon functions new`. More complete apps live at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/) and in the [neondatabase/examples](https://github.com/neondatabase/examples) repository.
+Run `npx neon@latest bootstrap --list-templates` for the full catalog. For a single function in an existing app, browse the [Function Registry](/functions/templates) and add one with `neon functions add`. More complete apps live at [build-on-neon.vercel.app](https://build-on-neon.vercel.app/) and in the [neondatabase/examples](https://github.com/neondatabase/examples) repository.
 
 ### Follow a guide
 

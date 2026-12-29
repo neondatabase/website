@@ -34,7 +34,7 @@ This post walks through the template. For the starter prompt, more factories Neo
 
 Until recently, I worked on the Neon MCP server, CLI and SDKs by chatting with a coding agent. Now I chat with agents to build the Neon Developer Experience (DX) factory and the factory takes care of the boring stuff for me, like triaging errors and categorizing GitHub issues.
 
-Factories are apps themselves and need their own runtime, so we released a [software factory template](https://neon.com/functions/templates/software-factory) for [Neon Functions](https://neon.com/docs/compute/functions/overview). `neon functions new software-factory` scaffolds one Neon Function that fixes Sentry errors, implements GitHub issues and reviews pull requests on your repository.
+Factories are apps themselves and need their own runtime, so we released a [software factory template](https://neon.com/functions/templates/software-factory) for [Neon Functions](https://neon.com/docs/compute/functions/overview). `neon functions add softwarefactory --template software-factory` scaffolds one Neon Function that fixes Sentry errors, implements GitHub issues and reviews pull requests on your repository.
 
 ## From building the car to building the factory
 
@@ -129,7 +129,7 @@ In a new folder, link a Neon project and add the template:
 ```bash
 npm install -g neon@latest
 neon link
-neon functions new software-factory
+neon functions add softwarefactory --template software-factory
 ```
 
 The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Gateway and the every-minute trigger to [`neon.ts`](https://neon.com/docs/reference/neon-ts). Fill in `.env.local` (the repository, a GitHub token, your Sentry project, a Freestyle key and a token for the MCP server) and deploy:

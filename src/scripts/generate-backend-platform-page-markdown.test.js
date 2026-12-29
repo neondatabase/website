@@ -256,7 +256,9 @@ describe('backend platform page Markdown', () => {
     expect(introduction).toContain('](https://neon.com/docs/ai/software-factory-starter-prompt)');
     expect(markdown).not.toContain('<a href=');
     expect(markdown).toContain('](https://neon.com/examples/github-issues-to-prs)');
-    expect(markdown).toContain('```bash\nneon functions new software-factory\n```');
+    expect(markdown).toContain(
+      '```bash\nneon functions add softwarefactory --template software-factory\n```'
+    );
     expect(markdown).toContain('](https://neon.com/faqs/what-is-a-software-factory)');
     expect(markdown).toContain('| --- | --- | --- | --- |');
   });

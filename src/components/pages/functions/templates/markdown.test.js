@@ -252,7 +252,9 @@ describe('registry-backed template content', () => {
     });
     expect(markdown).toContain('Chat (recommended)');
     expect(markdown).toContain('`/chat`');
-    expect(markdown).toContain('`neon functions new future-template --operation chat`');
+    expect(markdown).toContain(
+      '`neon functions add futuretemplate --template future-template --operation chat`'
+    );
     expect(markdown).toContain('`EXAMPLE_TOKEN`');
     expect(markdown).toContain(template.environment[0].description);
     expect(markdown).toContain('| Variable | Description | Required |');

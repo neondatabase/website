@@ -9,7 +9,7 @@ summary: >-
   Resend webhook ingester, answer inbound email with an AI agent, and send
   scheduled digests with Function Triggers and Batch Sending.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:47:33.627Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 ---
 
 [Resend](https://resend.com) is a developer-focused email API and delivery platform. You can send email with its API, SDKs, or SMTP, and design emails with [React Email](https://react.email) or [Templates](https://resend.com/docs/dashboard/templates/introduction). Resend can also receive email on your own domain or a Resend address, and it sends a [webhook](https://resend.com/docs/webhooks/introduction) for each delivery, bounce, and received email.
@@ -79,7 +79,7 @@ The `resend-email` [Function template](/functions/templates/resend-email) is a [
 From a directory [linked](/docs/cli/link) to your Neon project, add the template and install its dependencies:
 
 ```bash
-neon functions new resend-email
+neon functions add resendemail --template resend-email
 npm install @neon/config @neon/env
 npm install resend
 ```

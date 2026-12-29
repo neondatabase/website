@@ -100,8 +100,8 @@ export const FLOW_STEPS = TEMPLATE_STEPS.map(
       { step: 'read', label: 'Reading template', duration: TOOL_DURATION },
       {
         step: 'scaffold',
-        label: 'neon functions new',
-        command: `neon functions new ${template}`,
+        label: 'neon functions add',
+        command: 'neon functions add',
         duration: COMMAND_DURATION,
       },
       { step: 'configure', label: configure, duration: TOOL_DURATION },

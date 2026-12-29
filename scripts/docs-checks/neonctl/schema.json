@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.23.0",
+  "neonctlVersion": "9.26.0",
   "binaries": [
     "neonctl",
     "neon"
@@ -909,7 +909,7 @@
       "options": {
         "create": {
           "type": "boolean",
-          "describe": "Create the named branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. An existing branch is checked out unchanged.",
+          "describe": "Create the named branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. neon.ts is applied to a new branch, including its Functions. While none of the variables they require is set, and without --env, they are left out with a warning. An existing branch is checked out unchanged.",
           "default": false
         },
         "env": {
@@ -1268,11 +1268,11 @@
                   "description": "Declares an existing handler"
                 },
                 {
-                  "command": "$0 functions add api --source ./api",
+                  "command": "$0 config add function api --source ./api",
                   "description": "Declares the Python project in ./api, asking to confirm its app and build"
                 },
                 {
-                  "command": "$0 functions add site --source ./site -y",
+                  "command": "$0 config add function site --source ./site -y",
                   "description": "Takes what the CLI finds (for Django: mysite.asgi:application and collectstatic)"
                 }
               ]
@@ -1284,7 +1284,7 @@
               "options": {
                 "allowed-origin": {
                   "type": "array",
-                  "describe": "Allowed browser origin (repeatable). \"*\" allows every origin"
+                  "describe": "Allowed browser origin (repeatable), for every branch. \"*\" allows every origin"
                 }
               },
               "commands": {},
@@ -2192,14 +2192,25 @@
       "commands": {
         "add": {
           "name": "add",
-          "aliases": [],
+          "aliases": [
+            "new"
+          ],
           "positionals": [
             {
-              "name": "slug",
-              "required": true
+              "name": "function",
+              "describe": "Name of the function: 1-20 lowercase letters and digits. A terminal asks for it when omitted. With --template it defaults to the template ID without hyphens. A template that sets the names of its functions uses it for the directory only",
+              "type": "string"
             }
           ],
           "options": {
+            "add-to-config": {
+              "type": "boolean",
+              "describe": "With --template: declare the function in neon.ts, creating it when missing. On by default; use --no-add-to-config to skip."
+            },
+            "all-operations": {
+              "type": "boolean",
+              "describe": "With --template: include every operation. Conflicts with --operation."
+            },
             "branch": {
               "type": "string",
               "hidden": true,
@@ -2209,17 +2220,37 @@
               "type": "string",
               "describe": "Python: a shell command run before each deploy, written to neon.ts. --no-build writes none"
             },
+            "config": {
+              "type": "string",
+              "describe": "Path to an existing neon.ts to edit (defaults to the neon.ts next to .neon, or in cwd without one; created there when missing)"
+            },
+            "dir": {
+              "type": "string",
+              "describe": "With --template: destination directory (defaults to functions/<function> next to neon.ts)"
+            },
             "entrypoint": {
               "type": "string",
               "describe": "Python: the ASGI app as module:attr. Without it the CLI looks for the app and a terminal asks to confirm"
+            },
+            "force": {
+              "type": "boolean",
+              "describe": "With --template: overwrite differing files and keep an existing neon.ts declaration"
             },
             "framework": {
               "type": "string",
               "describe": "Python: the app's framework, which proposes the build command (django: collectstatic). Without it the CLI recognises it and a terminal asks to confirm"
             },
+            "install": {
+              "type": "boolean",
+              "describe": "Install the template's dependencies, plus @neon/config and @neon/env when neon.ts is created. A terminal asks. Default: yes; --no-install prints the command. A failed install exits with 1."
+            },
             "name": {
               "type": "string",
               "describe": "Display name. Defaults to the slug"
+            },
+            "operation": {
+              "type": "array",
+              "describe": "With --template: operation to include (repeatable). A terminal asks when omitted. Default: the recommended ones"
             },
             "project-id": {
               "type": "string",
@@ -2238,6 +2269,10 @@
               "type": "string",
               "describe": "Handler file or source directory, relative to neon.ts. A file defaults to functions/<slug>.ts and is created when missing. A directory is a Node project (with index.ts, index.js or index.mjs) or a Python uv project (with pyproject.toml)"
             },
+            "template": {
+              "type": "string",
+              "describe": "ID of the Function Registry template to install"
+            },
             "yes": {
               "type": "boolean",
               "describe": "Don't ask: take what the CLI finds, or fail naming the flag to pass",
@@ -2248,7 +2283,25 @@
             }
           },
           "commands": {},
-          "describe": "Add a function to neon.ts from a handler file or an existing Node or Python project (the same as `config add function`)"
+          "describe": "Add a function and declare it in neon.ts: an empty handler, a template, or your own code. `add` and `new` are the same command",
+          "examples": [
+            {
+              "command": "$0 functions add hello",
+              "description": "A terminal asks: an empty handler, or a template"
+            },
+            {
+              "command": "$0 functions add hello --yes",
+              "description": "Creates the empty handler functions/hello.ts"
+            },
+            {
+              "command": "$0 functions add hello --template basic",
+              "description": "Installs the template basic as the function hello"
+            },
+            {
+              "command": "$0 functions add api --source ./api",
+              "description": "Declares your own file or project"
+            }
+          ]
         },
         "delete": {
           "name": "delete",
@@ -2421,71 +2474,6 @@
           "options": {},
           "commands": {},
           "describe": "List functions on the branch"
-        },
-        "new": {
-          "name": "new",
-          "aliases": [],
-          "positionals": [
-            {
-              "name": "template",
-              "describe": "Template ID. Omit it in a terminal to pick one; `neon functions templates list` shows them all.",
-              "type": "string"
-            }
-          ],
-          "options": {
-            "add-to-config": {
-              "type": "boolean",
-              "describe": "Declare the function in neon.ts, creating it when missing. On by default; use --no-add-to-config to skip."
-            },
-            "all-operations": {
-              "type": "boolean",
-              "describe": "Include every operation. Conflicts with --operation."
-            },
-            "branch": {
-              "type": "string",
-              "hidden": true,
-              "describe": "Branch ID or name"
-            },
-            "config": {
-              "type": "string",
-              "describe": "Path to the neon.ts to edit (defaults to the neon.ts next to .neon, or in cwd without one; created there when missing)"
-            },
-            "dir": {
-              "type": "string",
-              "describe": "Destination directory (defaults to functions/<slug> next to neon.ts)"
-            },
-            "force": {
-              "type": "boolean",
-              "describe": "Overwrite differing files and keep an existing neon.ts declaration"
-            },
-            "install": {
-              "type": "boolean",
-              "describe": "Install the template's dependencies, plus @neon/config and @neon/env when neon.ts is created. A TTY asks when omitted, --yes installs, and anything else leaves the install command in Next."
-            },
-            "operation": {
-              "type": "array",
-              "describe": "Operation to include (repeatable). Without it, a TTY asks and anything else uses the recommended operations."
-            },
-            "project-id": {
-              "type": "string",
-              "hidden": true,
-              "describe": "Project ID (default: .neon, else NEON_PROJECT_ID)"
-            },
-            "slug": {
-              "type": "string",
-              "describe": "Function slug, also used as the directory name. A separate template keeps its own slugs and uses this only for the directory. Defaults to the template ID"
-            },
-            "yes": {
-              "type": "boolean",
-              "describe": "Skip prompts: use the recommended operations and install dependencies",
-              "alias": [
-                "y",
-                "default"
-              ]
-            }
-          },
-          "commands": {},
-          "describe": "Create a function from a Function Registry template"
         },
         "templates": {
           "name": "templates",
@@ -3002,6 +2990,11 @@
           "describe": "Offer to create neon.ts after interactive linking. Use --no-config to skip the offer",
           "default": true
         },
+        "create": {
+          "type": "boolean",
+          "describe": "Create the branch named by --branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. An existing branch is checked out unchanged. Works with an existing project and with --project-name.",
+          "default": false
+        },
         "env-pull": {
           "type": "boolean",
           "describe": "Pull the linked branch's Neon env vars (DATABASE_URL, ...) into a local .env after linking. On by default; use --no-env-pull to skip, for example when injecting env at runtime with `neon-env run` (from `@neon/env`) or `neon dev`.",
@@ -3049,6 +3042,10 @@
         {
           "command": "$0 link --branch-id br-…",
           "description": "Pin a branch in the already-linked project"
+        },
+        {
+          "command": "$0 link --org-id org-… --project-name my-app --region-id aws-us-east-2 --branch dev --create",
+          "description": "Same, with a new branch dev checked out instead of the default branch"
         },
         {
           "command": "$0 link --org-id org-… --project-name my-app --region-id aws-us-east-2",
@@ -5356,7 +5353,7 @@
             },
             "region-id": {
               "type": "string",
-              "describe": "The region ID. Possible values: aws-us-west-2, aws-ap-southeast-1, aws-ap-southeast-2, aws-eu-central-1, aws-us-east-2, aws-us-east-1, azure-eastus2"
+              "describe": "The region ID, such as aws-us-east-2. Available regions: https://neon.com/docs/introduction/regions"
             },
             "role": {
               "type": "string",
@@ -6382,7 +6379,7 @@
             },
             "region-id": {
               "type": "string",
-              "describe": "The region ID. Possible values: aws-us-west-2, aws-ap-southeast-1, aws-ap-southeast-2, aws-eu-central-1, aws-us-east-2, aws-us-east-1, azure-eastus2",
+              "describe": "The region ID, such as aws-us-east-2. Available regions: https://neon.com/docs/introduction/regions",
               "required": true
             }
           },

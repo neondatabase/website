@@ -8,6 +8,7 @@ import {
   isNeonRegistryTemplate,
   isRegistryLogoUrl,
   registryCategoryLabel,
+  registryInstallCommand,
   registryProviderLabel,
   registryTemplateSource,
   REGISTRY_COMMUNITY_CATEGORY,
@@ -205,7 +206,7 @@ export async function GET(request, { params }) {
             }}
           >
             <span style={{ color: '#797D86', marginRight: 14 }}>$</span>
-            {`neon functions new ${template.id}`}
+            {registryInstallCommand(template.id)}
           </div>
         </div>
       </div>,

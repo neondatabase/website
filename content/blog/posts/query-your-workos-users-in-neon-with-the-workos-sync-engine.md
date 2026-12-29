@@ -38,14 +38,14 @@ updatedOn: '2026-11-19T04:02:27.347Z'
 
 If your auth data lives in WorkOS but your product data lives in Postgres, answering questions like "which enterprise customers have admins who never set up SSO" meant paging through the WorkOS API and stitching the results together in application code. To fix this, WorkOS has built [WorkOS Sync Engine](https://github.com/workos/sync-engine), which mirrors that data into a workos schema in your own database and keeps it current.
 
-You can use it right away if you're using Neon + WorkOS. You don't even need a separate server to run the sync - WorkOS built a [Neon Functions template](https://neon.com/functions/templates/workos-sync) that runs the engine on your branch, next to your database, on a schedule set by Function Triggers. To get it going, run `neon functions new workos-sync`, add your WorkOS keys and the schedule triggers to `neon.ts`, and deploy.
+You can use it right away if you're using Neon + WorkOS. You don't even need a separate server to run the sync - WorkOS built a [Neon Functions template](https://neon.com/functions/templates/workos-sync) that runs the engine on your branch, next to your database, on a schedule set by Function Triggers. To get it going, run `neon functions add workossync --template workos-sync`, add your WorkOS keys and the schedule triggers to `neon.ts`, and deploy.
 
 ```
 # Prompt your agent
 
 Set up the WorkOS Sync Engine on my Neon project using the workos-sync Function template. Follow the template README: https://github.com/neondatabase/examples/tree/main/registry/workos-sync
 
-1. Install the latest Neon CLI (npm install -g neon@latest), then run neon login, neon link, and neon functions new workos-sync --slug workossync.
+1. Install the latest Neon CLI (npm install -g neon@latest), then run neon login, neon link, and neon functions add workossync --template workos-sync.
 2. Add these to .env.local, keeping the Neon values already there: WORKOS_API_KEY (remind me to add WORKOS_API_KEY to .env.local myself from the WorkOS Dashboard), WORKOS_WEBHOOK_SECRET=placeholder, and WORKOS_SYNC_STATUS_TOKEN set to the output of openssl rand -hex 32.
 3. Add the four schedule triggers from the README (workos-tick, workos-backfill, workos-reconcile, workos-reconcile-fresh) to neon.ts, next to functions.
 4. Test locally with neon dev, then deploy with neon deploy --env .env.local.
@@ -156,7 +156,7 @@ Setting it up takes four steps:
 1. Scaffold the function from the Function Registry:
 
 ```sh
-neon functions new workos-sync --slug workossync
+neon functions add workossync --template workos-sync
 ```
 
 2. Add `WORKOS_API_KEY`, `WORKOS_WEBHOOK_SECRET`, and `WORKOS_SYNC_STATUS_TOKEN` to `.env.local`. The webhook secret can be a placeholder until the endpoint exists. The status token is any long random string; it protects `GET /status`, because function URLs are public. `DATABASE_URL` is injected automatically.
@@ -188,6 +188,6 @@ If you'd rather run the engine as a library, a CLI, or a container on infrastruc
 
 ## Get started
 
-Run `neon functions new workos-sync` in a linked Neon project, or open the [template](https://neon.com/functions/templates/workos-sync) in the Function Registry. The [Sync Engine docs](https://workos.com/docs/events/data-syncing/database) cover the schema, the consistency model, and operations, and the [repo](https://github.com/workos/sync-engine) is open source.
+Run `neon functions add workossync --template workos-sync` in a linked Neon project, or open the [template](https://neon.com/functions/templates/workos-sync) in the Function Registry. The [Sync Engine docs](https://workos.com/docs/events/data-syncing/database) cover the schema, the consistency model, and operations, and the [repo](https://github.com/workos/sync-engine) is open source.
 
 Thanks to the WorkOS team for building the template. If you have questions, find us on [Discord](https://neon.com/discord).

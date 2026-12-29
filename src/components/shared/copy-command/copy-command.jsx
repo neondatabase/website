@@ -1,6 +1,7 @@
 'use client';
 
 import PropTypes from 'prop-types';
+import { Fragment } from 'react';
 
 import useCopyToClipboard from 'hooks/use-copy-to-clipboard';
 import CopiedIcon from 'icons/home/copied.inline.svg';
@@ -35,7 +36,14 @@ const CopyCommand = ({ command, className = '', trackingLabel = null }) => {
       <span className="text-gray-new-60" aria-hidden>
         $
       </span>
-      <span className="flex-1 truncate">{command}</span>
+      <span className="flex-1 truncate">
+        {command.split(' ').map((word, index) => (
+          <Fragment key={index}>
+            {index > 0 && ' '}
+            <span className="whitespace-nowrap">{word}</span>
+          </Fragment>
+        ))}
+      </span>
       <span
         className={cn(
           'flex shrink-0 items-center text-gray-new-60 transition-colors duration-150',

@@ -48,7 +48,7 @@ const Build = ({ label, title, highlightedTitle, items }) => (
                 <div className="mt-6 lg:mt-5 md:mt-4">
                   {command ? (
                     <CopyCommand
-                      className="w-full md:text-sm sm:px-3 sm:text-xs"
+                      className="h-auto min-h-11 py-3 leading-snug md:text-sm sm:px-3 sm:text-xs [&>span:nth-child(2)]:break-words [&>span:nth-child(2)]:whitespace-normal"
                       command={command}
                       trackingLabel={`Software factory build: ${itemTitle}`}
                     />

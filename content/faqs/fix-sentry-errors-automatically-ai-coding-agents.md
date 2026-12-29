@@ -2,7 +2,7 @@
 title: 'How do I automatically fix Sentry errors with AI coding agents?'
 subtitle: 'Deploy the Neon software factory template to turn each unresolved Sentry issue into a fix pull request. A scheduled Neon Function polls Sentry, runs a coding agent in a sandbox, and records every job in Postgres.'
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T21:49:09.341Z'
+updatedOn: '2026-12-29T21:55:49.448Z'
 isDraft: false
 previousLink:
   title: 'Where can I find the pooled connection string in my Neon dashboard?'
@@ -25,7 +25,7 @@ The same factory also turns [GitHub issues into pull requests](/faqs/turn-github
 With the Neon CLI, scaffold the template into your project:
 
 ```bash
-neon functions new software-factory
+neon functions add softwarefactory --template software-factory
 ```
 
 Then add a GitHub token for the repository, a Sentry token with `event:read` and `event:write` so the factory can resolve the issues it fixes, a Freestyle API key, and a token for the factory's MCP server, and deploy ([setup](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it)). The project must be in a region with both Functions and AI Gateway, and AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan.

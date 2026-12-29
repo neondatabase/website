@@ -56,8 +56,8 @@ Because those services live in the same project as the function, you don't need 
 A template hands an agent pre-built code it would otherwise have to write itself, in a form it can install without stopping to ask you questions:
 
 - `neon functions templates list` returns every available template's ID, so the agent can pick one without browsing the website.
-- `neon functions new <id> -y` installs the recommended setup and the pinned dependency versions without any prompts.
-- `neon functions new` doesn't need a linked project or a signed-in CLI, so an agent can add a template before anyone has logged in.
+- `neon functions add <name> --template <id> -y` installs the recommended setup and the pinned dependency versions without any prompts.
+- `neon functions add` doesn't need a linked project or a signed-in CLI, so an agent can add a template before anyone has logged in.
 
 Each template comes with a README that lists the services it needs and how to make an example request, so the agent knows how to call the function once it's running.
 
@@ -67,7 +67,7 @@ This section walks through adding a template, from the first command to a deploy
 
 ```bash
 neon functions templates list
-neon functions new chat-sdk
+neon functions add chatsdk --template chat-sdk
 ```
 
 After that, a template usually needs a few more steps:
