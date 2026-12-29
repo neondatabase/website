@@ -4,7 +4,7 @@ subtitle: 'Use Google Jules and the Neon MCP server to create isolated database 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-02-26T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 AI coding agents can implement multi-step changes across an application, but full-stack features often also require database schema changes. Without an isolated environment, agents may rely on assumptions about the schema, require manual local setup, or apply migrations directly to shared environments. These approaches slow development and increase risk.
@@ -58,7 +58,7 @@ Google Jules runs autonomously in the cloud. To let it interact with Neon, you n
 
 1. Navigate to **Settings -> MCP** in the Jules dashboard.
 2. Locate **Neon** in the list of available MCP integrations and click **Connect**.
-   ![Jules MCP Integrations](/docs/guides/jules-mcp-integrations.png)
+   ![Jules MCP Integrations](https://cdn.neonapi.io/public/guides/jules-mcp-integrations.png)
 3. Paste your Neon API key into the configuration field and click **Connect**.
 
 Jules is now connected to the Neon MCP server. When you ask Jules to perform database operations, it uses the MCP server to create branches, run migrations, and manage database state without manual setup on your part.
@@ -74,7 +74,7 @@ You can then test Jules' work in a browser, across the full stack from UI to dat
 3. **Enable preview branching:** When you connect the database to your Vercel project, open **Advanced Options** > **Deployments Configuration** and enable **Preview**.
 
    See [Neon Vercel integration](/docs/guides/vercel-managed-integration) for detailed instructions on configuring the integration.
-   ![Vercel deployment configuration](/docs/guides/vercel_native_deployments_configuration.png)
+   ![Vercel deployment configuration](https://cdn.neonapi.io/public/guides/vercel_native_deployments_configuration.png)
 
 ### Workflow overview
 
@@ -114,7 +114,7 @@ Add a "Share Snippet" feature to the app. Each snippet should have a share butto
 Use the Neon project named `code-snippets`. Create and use a separate database branch specifically for this feature.
 ```
 
-![Jules Feature Prompt](/docs/guides/jules-feature-prompt.png)
+![Jules Feature Prompt](https://cdn.neonapi.io/public/guides/jules-feature-prompt.png)
 
 Click the Send icon to assign the task to Jules.
 
@@ -126,7 +126,7 @@ Based on this input, Jules determines the required application and database chan
 
 Once dispatched, Jules works in the background. If you open the Jules execution logs, you can see the tool calls and actions it takes in real time. These are the key steps Jules takes to implement the feature:
 
-![Google Jules execution logs](/docs/guides/jules-execution-logs.png)
+![Google Jules execution logs](https://cdn.neonapi.io/public/guides/jules-execution-logs.png)
 
 1. **Branch creation**  
    Jules creates a new branch in the Neon database for the `code-snippets` project using the MCP server. This branch is a copy of production that is isolated from it, so Jules' changes don't affect production.
@@ -146,12 +146,12 @@ Once dispatched, Jules works in the background. If you open the Jules execution 
 6. **Open PR**
    Once implementation and testing are complete, Jules commits the changes and opens a pull request in the GitHub repository with a description of the changes made.
 
-   ![PR opened by Jules](/docs/guides/jules-opened-pr.png)
+   ![PR opened by Jules](https://cdn.neonapi.io/public/guides/jules-opened-pr.png)
 
 7. **Preview deployment**
    If you have Vercel configured, a preview deployment is automatically created for the PR. The Neon Vercel integration creates a new database branch for the preview and sets the environment variables so the deployment uses it.
 
-   ![Preview deployment in Vercel](/docs/guides/jules-vercel-preview.png)
+   ![Preview deployment in Vercel](https://cdn.neonapi.io/public/guides/jules-vercel-preview.png)
 
 ## Review the PR and preview the changes
 

@@ -4,7 +4,7 @@ subtitle: Learn how to scale Laravel applications with Lakebase Postgres read re
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-10-20T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 ## Introduction
@@ -266,7 +266,7 @@ php artisan serve
 
 Visit `http://localhost:8000` to test the URL shortener app.
 
-![Laravel URL Shortener](/docs/guides/laravel_url_shortener.png)
+![Laravel URL Shortener](https://cdn.neonapi.io/public/guides/laravel_url_shortener.png)
 
 ### Part 2: Use a read replica for read-only operations
 
@@ -288,7 +288,7 @@ Your read replica compute is provisioned and appears on the **Computes** tab und
 
 To get the read replica connection string, click **Connect** in the Console nav, select the branch where you created the replica, and under **Compute**, select **Replica**:
 
-![Read replica connection string](/docs/guides/read_replica_connection_string.png)
+![Read replica connection string](https://cdn.neonapi.io/public/guides/read_replica_connection_string.png)
 
 #### Update the database configuration
 

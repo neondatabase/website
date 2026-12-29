@@ -9,7 +9,7 @@ summary: >-
   wal_level to logical for all databases in the Neon project.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-02T15:32:39.175Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations. In this guide, you will learn how to define your Lakebase Postgres database as a data source in Airbyte so that you can stream data to Snowflake.
@@ -185,7 +185,7 @@ The Airbyte UI currently allows selecting any table for Change Data Capture (CDC
    - **Username**: replication_user
    - **Password**: AbC123dEf
 
-   ![Airbyte Create a source](/docs/guides/airbyte_create_source.png)
+   ![Airbyte Create a source](https://cdn.neonapi.io/public/guides/airbyte_create_source.png)
 
 3. Under **Optional fields**, list the schemas you want to sync. Schema names are case-sensitive, and multiple schemas may be specified. By default, `public` is the only selected schema.
 4. Select an SSL mode. You will most frequently choose `require` or `verify-ca`. Both of these options always require encryption. The `verify-ca` mode requires a certificate. Refer to [Connect securely](/docs/connect/connect-securely) for information about the location of certificate files you can use with Neon.
@@ -193,7 +193,7 @@ The Airbyte UI currently allows selecting any table for Change Data Capture (CDC
    - Select **Read Changes using Change Data Capture (CDC)** from available replication methods.
    - In the **Replication Slot** field, enter the name of the replication slot you created previously: `airbyte_slot`.
    - In the **Publication** field, enter the name of the publication you created previously: `airbyte_publication`.
-     ![Airbyte advanced fields](/docs/guides/airbyte_cdc_advanced_fields.png)
+     ![Airbyte advanced fields](https://cdn.neonapi.io/public/guides/airbyte_cdc_advanced_fields.png)
 
 ### Allow inbound traffic
 
@@ -313,7 +313,7 @@ To set up a new destination:
 
 When you're finished filling in the required fields, click **Set up destination**.
 
-![Airbyte Snowflake destination](/docs/guides/airbyte_snowflake_destination.png)
+![Airbyte Snowflake destination](https://cdn.neonapi.io/public/guides/airbyte_snowflake_destination.png)
 
 ## Set up a connection
 
@@ -336,7 +336,7 @@ Your first sync may take a few moments.
 
 After the sync operation is complete, you can verify the replication by navigating to Snowflake, opening your Snowflake project, navigating to a worksheet, and querying your database to view the replicated data. For example, if you've replicated the `playing_with_neon` example table, you can run a `SELECT * FROM PLAYING_WITH_NEON;` query to view the replicated data.
 
-![Airbyte Snowflake verify replication](/docs/guides/airbyte_snowflake_verify.png)
+![Airbyte Snowflake verify replication](https://cdn.neonapi.io/public/guides/airbyte_snowflake_verify.png)
 
 ## References
 

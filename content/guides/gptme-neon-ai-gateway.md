@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T00:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [gptme](https://gptme.org) is an open-source terminal agent that runs shell commands, edits files, and works on your code. You start it with the `gptme` command, and it reads its providers and models from `config.toml`.
@@ -26,7 +26,7 @@ The tabs below show gptme 0.39.0 running through the gateway on Linux.
 
 **Session** shows gptme on GPT-5.5 at the approval prompt before it saves `primes.mjs`. The tool asks before each file write and shell command.
 
-![gptme on GPT-5.5 through Neon AI Gateway, showing the save approval prompt with the generated primes.mjs code](/docs/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-session.png)
+![gptme on GPT-5.5 through Neon AI Gateway, showing the save approval prompt with the generated primes.mjs code](https://cdn.neonapi.io/public/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show gptme 0.39.0 running through the gateway on Linux.
 
 **Models** shows `/model neon/kimi-k3` switching the session to Kimi K3, and `/model` printing the current model.
 
-![gptme session with /model neon/kimi-k3 followed by /model, which reports Current model: neon/kimi-k3](/docs/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-models.png)
+![gptme session with /model neon/kimi-k3 followed by /model, which reports Current model: neon/kimi-k3](https://cdn.neonapi.io/public/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show gptme 0.39.0 running through the gateway on Linux.
 
 **Resume** shows a conversation reopened with `gptme -r --name`, with the earlier messages above the prompt.
 
-![gptme resumed conversation showing earlier messages and an empty prompt](/docs/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-resume.png)
+![gptme resumed conversation showing earlier messages and an empty prompt](https://cdn.neonapi.io/public/guides/gptme-neon-ai-gateway/gptme-neon-ai-gateway-resume.png)
 
 </TabItem>
 

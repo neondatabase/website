@@ -15,7 +15,7 @@ redirectFrom:
   - /docs/guides/vercel-native-integration
   - /docs/guides/vercel-native-integration-previews
 enableTableOfContents: true
-updatedOn: '2026-12-23T17:22:08.647Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -141,7 +141,7 @@ Once enabled, the flow looks like this:
 3.  Environment variables for the branch connection are injected via webhook at deployment time, overriding preview environment variables for this deployment only (cannot be accessed or viewed in your Vercel project's environment variable settings). The connection uses the `neondb_owner` role on the preview branch. If the branch has no `neondb_owner` role, the integration uses the first role the Neon API lists for the branch, and you can't predict which one that is. To control which role your previews use, keep the `neondb_owner` role on the branch your preview branches are created from.
 4.  (Optional) Run migrations in build step so schema matches code.
 
-    ![Vercel build commands](/docs/guides/vercel_build_command.png)
+    ![Vercel build commands](https://cdn.neonapi.io/public/guides/vercel_build_command.png)
 
         To apply schema changes automatically, add migration commands to your Vercel build configuration:
 

@@ -10,7 +10,7 @@ summary: >-
   branch, deployment, troubleshooting, and Neon's other backend services from
   Reflex.
 enableTableOfContents: true
-updatedOn: '2026-11-23T20:06:38.718Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <PromptBlock src="/prompts/reflex-prompt.md" labels={["Set up your agent and follow this guide", "Look up Reflex's docs", "Connect your Reflex app"]} />
@@ -600,7 +600,7 @@ On Windows, use `.\.venv\Scripts\reflex` in place of `.venv/bin/reflex` for the 
 
 Open [localhost:3000](http://localhost:3000). The page shows the Postgres version at the top, and you can add, view, and delete customers.
 
-![Reflex Customer Data App](/docs/guides/reflex_customer_data_app.png)
+![Reflex Customer Data App](https://cdn.neonapi.io/public/guides/reflex_customer_data_app.png)
 
 </Steps>
 

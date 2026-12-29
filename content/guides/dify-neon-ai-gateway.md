@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:50:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Dify](https://dify.ai) is an open-source platform for building chatbots, agents, workflows, and knowledge bases. You can self-host it with Docker. Its model providers accept a custom base URL. [Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of a Neon project model endpoints, so Dify can send its requests there.
@@ -24,7 +24,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Model providers.** The OpenAI-API-compatible, Anthropic, and OpenAI plugins, each with its own credential.
 
-![Dify model provider settings with the OpenAI, Anthropic, and OpenAI-API-compatible providers](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-providers.png)
+![Dify model provider settings with the OpenAI, Anthropic, and OpenAI-API-compatible providers](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-providers.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Chatbot.** A chatbot app on kimi-k3 through the OpenAI-API-compatible provider.
 
-![Dify chatbot preview answering the primes question with kimi-k3](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-chat.png)
+![Dify chatbot preview answering the primes question with kimi-k3](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Agent.** An agent app on kimi-k3 that uses the Code Interpreter tool for the primes task.
 
-![Dify agent preview showing the Code Interpreter tool call and the primes answer](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-agent.png)
+![Dify agent preview showing the Code Interpreter tool call and the primes answer](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-agent.png)
 
 </TabItem>
 
@@ -48,7 +48,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Workflow.** A workflow with a Start node, an LLM node on kimi-k3, and an End node, run with a count of 10.
 
-![Dify workflow test run result listing the first 10 prime numbers](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-workflow.png)
+![Dify workflow test run result listing the first 10 prime numbers](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-workflow.png)
 
 </TabItem>
 
@@ -56,7 +56,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Knowledge.** A knowledge base for the sample document, indexed through the gateway's embeddings endpoint.
 
-![Dify knowledge base page showing the sample document with embedding completed](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-knowledge.png)
+![Dify knowledge base page showing the sample document with embedding completed](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-knowledge.png)
 
 </TabItem>
 
@@ -64,7 +64,7 @@ The tabs below show Dify 1.21.1 running in Docker, with each app type calling th
 
 **Retrieval.** The chatbot answers from the sample document in the knowledge base.
 
-![Dify chatbot answering where the Primes club meets from the knowledge base](/docs/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-knowledge-chat.png)
+![Dify chatbot answering where the Primes club meets from the knowledge base](https://cdn.neonapi.io/public/guides/dify-neon-ai-gateway/dify-neon-ai-gateway-knowledge-chat.png)
 
 </TabItem>
 

@@ -14,7 +14,7 @@ summary: >-
   the JWT template, the RLS policies, and the code that sends the access token
   to the Data API.
 enableTableOfContents: true
-updatedOn: '2026-12-24T08:09:52.136Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide walks you through scoping data to each user and organization with [WorkOS AuthKit](https://workos.com/docs/authkit) and the [Neon Data API](/docs/data-api/overview). AuthKit signs users in to an [organization](https://workos.com/docs/authkit/users-organizations) and issues an access token with the user's ID, the organization's ID, and the user's organization roles. The Data API accepts that token over HTTP, checks it against WorkOS, and runs each query as the signed-in user, so [row-level security](/docs/guides/row-level-security) (RLS) policies in Lakebase Postgres decide which rows each user can read and change.
@@ -78,7 +78,7 @@ Generate the cookie password with `openssl rand -base64 32`. AuthKit uses it to 
 
 In the WorkOS Dashboard, open your application under **Applications** and go to the **Redirects** tab. Add `http://localhost:3000/callback` as a [redirect URI](https://workos.com/docs/authkit/nextjs#configure-a-redirect-uri) and `http://localhost:3000` as a [sign-out URI](https://workos.com/docs/authkit/sessions#sign-out-uris).
 
-![The Redirects tab of a WorkOS application, with the Redirect URIs and Sign-out URIs rows](/docs/guides/auth-workos-redirects.png)
+![The Redirects tab of a WorkOS application, with the Redirect URIs and Sign-out URIs rows](https://cdn.neonapi.io/public/guides/auth-workos-redirects.png)
 
 ### Add pg_role to the JWT template
 

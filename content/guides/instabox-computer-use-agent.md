@@ -4,7 +4,7 @@ subtitle: Run a vision-model agent on an InstaBox desktop, reach the model throu
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 In EY's [agentic AI survey](https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator) of senior leaders at companies that use AI agents, only 26% can monitor most or all of their agents live and produce an audit log of each agent's actions. A computer-use agent makes this harder, because it works the way a person does: it looks at a screen, decides what to do, and clicks or types. To run one safely, you need a desktop that isn't your own computer, and a record of each screenshot and action on every run.
@@ -142,7 +142,7 @@ Deleted machine m_agrebuhsvnvaysqqa3vf7kcqni
 
 The agent clicked the Wikipedia search box, typed `PostgreSQL`, opened the article, and read the release date from the infobox. Here's the screenshot from step 4:
 
-![The InstaBox desktop at step 4: the PostgreSQL article on Wikipedia in Chromium, with the release date in the infobox](/docs/guides/instabox-computer-use-agent-desktop.png)
+![The InstaBox desktop at step 4: the PostgreSQL article on Wikipedia in Chromium, with the release date in the infobox](https://cdn.neonapi.io/public/guides/instabox-computer-use-agent-desktop.png)
 
 ## Open the replay page
 
@@ -150,7 +150,7 @@ Open the replay URL that the script printed, `https://<function-host>/runs/<run-
 
 For each step, the page shows the screenshot that the model saw, the action it chose, and its full reply:
 
-![The replay page of the run: the task, the model and the answer, then step 1 with its screenshot and the click action](/docs/guides/instabox-computer-use-agent-replay.png)
+![The replay page of the run: the task, the model and the answer, then step 1 with its screenshot and the click action](https://cdn.neonapi.io/public/guides/instabox-computer-use-agent-replay.png)
 
 The same steps are in Postgres, so you can query them like any other table:
 

@@ -4,7 +4,7 @@ subtitle: 'Make schema changes with natural language using Zed and the Neon MCP 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-04-10T00:00:00.000Z'
-updatedOn: '2026-11-22T09:08:00.969Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to use [Zed](https://zed.dev) with the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) to manage your Neon databases.
@@ -41,9 +41,9 @@ By default, the remote MCP Server connects to your personal Neon account. To con
 
 1.  Open Zed.
 2.  Click the Assistant (✨) icon in the bottom right corner of Zed.
-    ![Zed Assistant icon](/docs/guides/zed/assistant-icon.png)
+    ![Zed Assistant icon](https://cdn.neonapi.io/public/guides/zed/assistant-icon.png)
 3.  Click **Add custom server** in the top right panel of the Assistant.
-    ![Zed add custom server](/docs/guides/zed/add-custom-server.png)
+    ![Zed add custom server](https://cdn.neonapi.io/public/guides/zed/add-custom-server.png)
 4.  Enter the following configuration for the Neon MCP server in the JSON input field.
     ```json
     {
@@ -54,13 +54,13 @@ By default, the remote MCP Server connects to your personal Neon account. To con
       }
     }
     ```
-    ![Zed add Neon Remote MCP server](/docs/guides/zed/add-neon-remote-mcp-server.png)
+    ![Zed add Neon Remote MCP server](https://cdn.neonapi.io/public/guides/zed/add-neon-remote-mcp-server.png)
 5.  Click **Add Server**.
 6.  An OAuth window will open. Follow the prompts to authorize Zed to access your Neon account.
-    ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+    ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 
 7.  Check the **Model Context Protocol (MCP) Servers** section in Zed **Settings** to confirm the connection. Neon should be listed as an MCP server.
-    ![Zed with Neon MCP](/docs/guides/zed/with-neon-mcp.png)
+    ![Zed with Neon MCP](https://cdn.neonapi.io/public/guides/zed/with-neon-mcp.png)
 
 ### Option 2: API key authentication
 
@@ -68,9 +68,9 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 
 1.  Open Zed.
 2.  Click the Assistant (✨) icon in the bottom right corner of Zed.
-    ![Zed Assistant icon](/docs/guides/zed/assistant-icon.png)
+    ![Zed Assistant icon](https://cdn.neonapi.io/public/guides/zed/assistant-icon.png)
 3.  Click **Add custom server** in the top right panel of the Assistant.
-    ![Zed add custom server](/docs/guides/zed/add-custom-server.png)
+    ![Zed add custom server](https://cdn.neonapi.io/public/guides/zed/add-custom-server.png)
 4.  Enter the following configuration for the Neon MCP server in the JSON input field. Replace `<YOUR_NEON_API_KEY>` with your [Neon API key](/docs/manage/api-keys):
     ```json
     {
@@ -86,7 +86,7 @@ This method uses the hosted Neon MCP Server with a Neon API key.
     ```
 5.  Click **Add Server**.
 6.  Check the **Model Context Protocol (MCP) Servers** section in Zed **Settings** to confirm the connection. Neon should be listed as an MCP server.
-    ![Zed with Neon MCP](/docs/guides/zed/with-neon-mcp.png)
+    ![Zed with Neon MCP](https://cdn.neonapi.io/public/guides/zed/with-neon-mcp.png)
 
 ### Verification
 
@@ -95,13 +95,13 @@ Verify the connection:
 1.  Open Zed Assistant.
 
 2.  Type `List my Neon projects` in the Assistant text field.
-    ![Zed list neon projects](/docs/guides/zed/list_neon_projects.png)
+    ![Zed list neon projects](https://cdn.neonapi.io/public/guides/zed/list_neon_projects.png)
 
 3.  When prompted, click **Allow** to authorize the tool to access your Neon project.
-    ![Zed allow tool access](/docs/guides/zed/allow_tool_access.png)
+    ![Zed allow tool access](https://cdn.neonapi.io/public/guides/zed/allow_tool_access.png)
 
 4.  Zed will use the `list_projects` MCP tool to retrieve and display your Neon projects, including project ID, name, and other details.
-    ![Zed list projects](/docs/guides/zed/list_projects.png)
+    ![Zed list projects](https://cdn.neonapi.io/public/guides/zed/list_projects.png)
 
 ### Troubleshooting
 
@@ -145,7 +145,7 @@ For a full list of available tools, see [available tools](/docs/ai/neon-mcp-serv
 
 Here's an example interaction adding a `created_at` column to a table:
 
-![Zed listing projects](/docs/guides/zed/mcp-neon-adding-column-1.png)
+![Zed listing projects](https://cdn.neonapi.io/public/guides/zed/mcp-neon-adding-column-1.png)
 
 ```text shouldWrap
 User: List my neon projects
@@ -174,7 +174,7 @@ Zed: I'll use the `get_database_tables` tool to list the tables in your project.
 Would you like to see the data in this table or perform any operations on it?
 ```
 
-![Zed showing table schema](/docs/guides/zed/mcp-neon-adding-column-2.png)
+![Zed showing table schema](https://cdn.neonapi.io/public/guides/zed/mcp-neon-adding-column-2.png)
 
 ```text
 User: Can you show me first 5 rows in it?
@@ -201,11 +201,11 @@ Zed: I'll complete the migration using the provided migration ID:
 > The migration has been successfully completed. The `created_at` column has been added to the `playing_with_neon` table in the production branch, and the temporary branch has been deleted.
 ```
 
-![Zed completing migration](/docs/guides/zed/mcp-neon-adding-column-3.png)
+![Zed completing migration](https://cdn.neonapi.io/public/guides/zed/mcp-neon-adding-column-3.png)
 
 You can verify the changes in your Neon Console or by querying the database directly.
 
-![Neon Console with added column](/docs/guides/neon-cursor-mcp-added-column.png)
+![Neon Console with added column](https://cdn.neonapi.io/public/guides/neon-cursor-mcp-added-column.png)
 
 <Admonition type="note">
 The Neon MCP Server covers project, branch, and schema management as well as queries. If you only need to run SQL, you can also use a [generic Postgres MCP server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres) to connect to Neon.

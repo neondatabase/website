@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T08:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Letta Code](https://github.com/letta-ai/letta-code) is a terminal coding agent from Letta. Its agents keep memory across sessions, and you start it with the `letta` command. The local backend stores agents and their memory on your machine, so you don't need a Letta Cloud account.
@@ -26,7 +26,7 @@ The tabs below show Letta Code 0.34.105 running through the gateway on Linux.
 
 **Session** shows Letta Code on Claude Haiku 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Letta Code session on Claude Haiku 5.5 creating and running primes.mjs through Neon AI Gateway](/docs/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-session.png)
+![Letta Code session on Claude Haiku 5.5 creating and running primes.mjs through Neon AI Gateway](https://cdn.neonapi.io/public/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Letta Code 0.34.105 running through the gateway on Linux.
 
 **GPT** shows a session on GPT-5.5 through the OpenAI Responses endpoint, writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Letta Code session on GPT-5.5 creating and running primes.mjs through Neon AI Gateway, with the header showing gpt-5-5](/docs/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-gpt.png)
+![Letta Code session on GPT-5.5 creating and running primes.mjs through Neon AI Gateway, with the header showing gpt-5-5](https://cdn.neonapi.io/public/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-gpt.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Letta Code 0.34.105 running through the gateway on Linux.
 
 **Memory** shows a second session on the same agent, which resumes the conversation and answers from the memory that the first session saved.
 
-![Letta Code resumed session on Claude Haiku 5.5 answering Teal to the question about the favorite color saved in an earlier session](/docs/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-memory.png)
+![Letta Code resumed session on Claude Haiku 5.5 answering Teal to the question about the favorite color saved in an earlier session](https://cdn.neonapi.io/public/guides/letta-code-neon-ai-gateway/letta-code-neon-ai-gateway-memory.png)
 
 </TabItem>
 

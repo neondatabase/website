@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T04:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL.
@@ -26,7 +26,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Session** shows `cn` on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Continue CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-session.png)
+![Continue CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Models** shows the `/model` picker with Claude, GPT, Gemini, and Kimi models added to `config.yaml`.
 
-![Continue CLI model picker listing Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.5, GPT-6 Sol, Gemini 3.1 Pro, and Kimi K3](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-models.png)
+![Continue CLI model picker listing Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.5, GPT-6 Sol, Gemini 3.1 Pro, and Kimi K3](https://cdn.neonapi.io/public/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Model switch** shows the same session after a switch to GPT-6 Sol, which edits `primes.mjs` to print 20 primes and runs it.
 
-![Continue CLI on GPT-6 Sol editing primes.mjs after a model switch](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-switch.png)
+![Continue CLI on GPT-6 Sol editing primes.mjs after a model switch](https://cdn.neonapi.io/public/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-switch.png)
 
 </TabItem>
 

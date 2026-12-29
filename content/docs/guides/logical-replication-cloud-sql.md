@@ -11,7 +11,7 @@ summary: >-
   schema preparation, subscription verification, and application cutover.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T19:00:07.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide describes how to replicate data from Cloud SQL Postgres using native Postgres logical replication, as described in [Set up native PostgreSQL logical replication](https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication), in the Google Cloud SQL documentation.
@@ -51,11 +51,11 @@ To enable this flag:
 
 The change requires restarting the instance:
 
-![Cloud SQL instance restart](/docs/guides/cloud_sql_restart.png)
+![Cloud SQL instance restart](https://cdn.neonapi.io/public/guides/cloud_sql_restart.png)
 
 Afterward, you can verify that logical replication is enabled by running `SHOW wal_level;` from **Cloud SQL Studio** or your terminal.
 
-![show wal_level](/docs/guides/cloud_sql_show_wal_level.png)
+![show wal_level](https://cdn.neonapi.io/public/guides/cloud_sql_show_wal_level.png)
 
 ### Allow connections from Neon
 
@@ -76,7 +76,7 @@ You need to allow connections to your Cloud SQL Postgres instance from Neon. To 
 
    In the example shown below, you can see that three addresses were added, named `Neon1`, `Neon2`, and `Neon3`. You can name them whatever you like. The addresses were added in CIDR format by adding `/32`.
 
-   ![Cloud SQL network configuration](/docs/guides/cloud_sql_network_config.png)
+   ![Cloud SQL network configuration](https://cdn.neonapi.io/public/guides/cloud_sql_network_config.png)
 
 1. Click **Done** after adding a Network entry.
 1. Click **Save** when you are finished adding Network entries for all of your Neon project's NAT Gateway IP addresses.
@@ -93,7 +93,7 @@ Record the public IP address of your Cloud SQL Postgres instance. You'll need th
 If you do not use a public IP address, you'll need to configure access via a private IP. Refer to the [Cloud SQL documentation](https://cloud.google.com/sql/docs/postgres/private-ip).
 </Admonition>
 
-![Cloud SQL public IP address](/docs/guides/cloud_sql_public_ip.png)
+![Cloud SQL public IP address](https://cdn.neonapi.io/public/guides/cloud_sql_public_ip.png)
 
 ### Create a Postgres role for replication
 

@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/time-travel-assist
-updatedOn: '2026-08-24T14:50:50.826Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To help review your data's history, Time Travel lets you connect to any selected point in time still covered by your project's **history window** (the retention configured for **instant restore**) and then run queries against that connection. Time Travel is part of Neon's **instant restore** feature, which maintains a history of changes through Write-Ahead Log (WAL) records.
@@ -53,7 +53,7 @@ To learn how to configure the history window and see plan limits, see [History w
 
 Time Travel only allows non-destructive read-only queries. You cannot alter historical data in any way. If you try to run any query that could alter historical data, you will get an error message like the following:
 
-![time travel error message](/docs/guides/time_travel_error.png)
+![time travel error message](https://cdn.neonapi.io/public/guides/time_travel_error.png)
 
 ### Time Travel with the SQL Editor
 
@@ -68,7 +68,7 @@ You can use this feature to help with scenarios like:
 
 Here's an example of a completed Time Travel query.
 
-![time travel from sql editor](/docs/guides/time_travel_sql.png)
+![time travel from sql editor](https://cdn.neonapi.io/public/guides/time_travel_sql.png)
 
 ### Time Travel Assist with instant restore
 
@@ -78,7 +78,7 @@ An SQL editor is built into the **Restore** page for this purpose. When you make
 
 Here is an example of a completed query:
 
-![Time travel assist](/docs/guides/time_travel_assist.png)
+![Time travel assist](https://cdn.neonapi.io/public/guides/time_travel_assist.png)
 
 ## How to use Time Travel
 
@@ -103,21 +103,21 @@ Here is how to use Time Travel from the **SQL Editor**, from **Backup & Restore*
 1. In the Neon Console, select your branch, then open **Postgres database** > **Backup & Restore** and go to **Restore from history**.
 1. Select the branch you want to query against, then select a timestamp, the same as you would to [Restore a branch](/docs/postgres/backup-restore/branch-restore).
 
-   ![time travel selection](/docs/guides/time_travel_restore_select.png)
+   ![time travel selection](https://cdn.neonapi.io/public/guides/time_travel_restore_select.png)
 
    This makes the selection for Time Travel Assist. Notice the updated fields above the SQL Editor show the **branch** and **timestamp** you just selected.
 
-   ![Time travel assist](/docs/guides/time_travel_show_selected.png)
+   ![Time travel assist](https://cdn.neonapi.io/public/guides/time_travel_show_selected.png)
 
 1. Check that you have the right database selected to run your query against. Use the database selector under the SQL Editor to switch to a different database for querying against.
 
-   ![time travel select db](/docs/guides/time_travel_db_select.png)
+   ![time travel select db](https://cdn.neonapi.io/public/guides/time_travel_db_select.png)
 
 1. Write your read-only query in the editor, then click **Query at timestamp** to run the query. You don't have to include time parameters in the query; the query is automatically targeted to your selected timestamp.
 
    If your query is successful, you will see a table of results under the editor.
 
-   ![time travel results](/docs/guides/time_travel_results.png)
+   ![time travel results](https://cdn.neonapi.io/public/guides/time_travel_results.png)
 
 </TabItem>
 

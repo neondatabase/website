@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:10:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) is an open-source, self-hosted AI app builder. You describe an app in a chat, and bolt.diy writes its files and runs them in a preview in your browser.
@@ -26,7 +26,7 @@ The tabs below show bolt.diy 1.0.4 running through the gateway on Linux in Docke
 
 **Build** shows the tool steps in the chat. bolt.diy lists the project, then creates `package.json`, `index.html`, `src/main.js`, and `src/style.css` as the model writes them.
 
-![bolt.diy building a prime number page through Neon AI Gateway, with the project files listed in the chat](/docs/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-build.png)
+![bolt.diy building a prime number page through Neon AI Gateway, with the project files listed in the chat](https://cdn.neonapi.io/public/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-build.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show bolt.diy 1.0.4 running through the gateway on Linux in Docke
 
 **Preview** shows the page that the build started in the preview pane. The page computes the first 30 prime numbers in the browser.
 
-![bolt.diy preview of a grid of the first 30 prime numbers](/docs/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-preview.png)
+![bolt.diy preview of a grid of the first 30 prime numbers](https://cdn.neonapi.io/public/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-preview.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show bolt.diy 1.0.4 running through the gateway on Linux in Docke
 
 **Models** shows the composer with the OpenAI-like provider selected and `kimi-k3` picked from the model list. The list comes from the gateway's `/v1/models` endpoint.
 
-![bolt.diy composer with the OpenAI-like provider and the kimi-k3 model selected](/docs/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-models.png)
+![bolt.diy composer with the OpenAI-like provider and the kimi-k3 model selected](https://cdn.neonapi.io/public/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show bolt.diy 1.0.4 running through the gateway on Linux in Docke
 
 **Provider** shows the Anthropic provider, with `claude-sonnet-4-6` selected.
 
-![bolt.diy composer with the Anthropic provider, Claude Sonnet 4.6, and an API key set through an environment variable](/docs/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-provider.png)
+![bolt.diy composer with the Anthropic provider, Claude Sonnet 4.6, and an API key set through an environment variable](https://cdn.neonapi.io/public/guides/bolt-diy-neon-ai-gateway/bolt-diy-neon-ai-gateway-provider.png)
 
 </TabItem>
 

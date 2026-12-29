@@ -10,7 +10,7 @@ summary: >-
   Postgres. Includes JavaScript (Hono) and Python (Flask) backend examples
   covering the /generate-signature and /save-metadata endpoints.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:07:08.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Cloudinary](https://cloudinary.com/) is a cloud-based platform for image and video management, offering upload, storage, real-time manipulation, optimization, and delivery via CDN.
@@ -42,7 +42,7 @@ This guide demonstrates how to integrate Cloudinary with Neon. You'll learn how 
     - **API Secret**
 
     Create a new **API Key** if you do not have one. This key is used to authenticate your application with Cloudinary.
-    ![Cloudinary API Key](/docs/guides/cloudinary-api-key.png)
+    ![Cloudinary API Key](https://cdn.neonapi.io/public/guides/cloudinary-api-key.png)
 
 ## Create a table in Neon for file metadata
 

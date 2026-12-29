@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-19T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To give each proxy key, user, and team its own budget on [Neon AI Gateway](/docs/ai-gateway/overview), add the spend limits module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. You keep the budgets in Neon Postgres, on top of your account's [usage limits](/docs/ai-gateway/models#rate-limits). Before the proxy forwards a request, it sets aside the most that request could cost, much like a card pre-authorization. If a budget can't cover it, the caller gets a `402` and the request never reaches the gateway.
@@ -22,7 +22,7 @@ Here's the module running on a deployed proxy. The first tab uses Claude Code 2.
 
 **Claude Code** stops mid-session with the proxy's `402` once the developer's daily budget runs out.
 
-![Claude Code edits primes.mjs, then shows API Error 402 with the daily budget for key dana-claude used up](/docs/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-claude-code.png)
+![Claude Code edits primes.mjs, then shows API Error 402 with the daily budget for key dana-claude used up](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-claude-code.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's the module running on a deployed proxy. The first tab uses Claude Code 2.
 
 **Parallel requests** sends ten requests at once against a $0.02 daily budget. Only the ones whose holds fit get through, and the key's spend afterward is far below what they held.
 
-![Ten parallel curl requests print 402 or 200 with x-budget-remaining, then the budget status shows the spend after settlement](/docs/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-parallel.png)
+![Ten parallel curl requests print 402 or 200 with x-budget-remaining, then the budget status shows the spend after settlement](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-parallel.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's the module running on a deployed proxy. The first tab uses Claude Code 2.
 
 **Spend report** shows spend by key and by model, read from the `spend_ledger` table with `neon psql`.
 
-![neon psql output of spend by key with requests, blocked requests, and spend, and spend by model and day](/docs/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-report.png)
+![neon psql output of spend by key with requests, blocked requests, and spend, and spend by model and day](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-report.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's the module running on a deployed proxy. The first tab uses Claude Code 2.
 
 **Alerts** shows a soft team budget crossing 50, 80, and 100 percent, with the status of each webhook delivery.
 
-![neon psql output of budget_alerts rows at 50, 80, and 100 percent with webhook_status 200](/docs/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-alerts.png)
+![neon psql output of budget_alerts rows at 50, 80, and 100 percent with webhook_status 200](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-spend-limits/ai-gateway-proxy-spend-limits-alerts.png)
 
 </TabItem>
 

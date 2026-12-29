@@ -4,7 +4,7 @@ subtitle: 'Power your n8n Assistant with models served through the Neon AI Gatew
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-01T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon is a complete set of cloud backend primitives built around Lakebase Postgres. [Neon Object Storage](/docs/storage/overview) gives you S3-compatible file storage that branches with your database. The [Neon AI Gateway](/docs/ai-gateway/overview) serves embedding and chat models through one credential and an OpenAI-compatible endpoint, and [Lakebase Postgres](/docs/postgres/overview) with [`pgvector`](/docs/extensions/pgvector) handles vector storage and similarity search. They all run alongside your database in the same project.
@@ -271,7 +271,7 @@ You'll need a Neon credential with **Storage** and **AI Gateway** scopes so the 
 3. Under **Storage**, check `storage:read` and `storage:write` so n8n can read from and write to your buckets.
 4. Under **AI Gateway**, check `ai_gateway:invoke` so the AI nodes can call models through the gateway.
 5. Click **Create credential**.
-   ![Creating a scoped Neon credential with Storage and AI Gateway scopes](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-neon-credential.png)
+   ![Creating a scoped Neon credential with Storage and AI Gateway scopes](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-neon-credential.png)
 6. Download or copy the credentials. Save the S3 values (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`) and the AI Gateway token. You'll need them later when configuring the n8n nodes.
 
 ## Get your AI Gateway base URL
@@ -297,7 +297,7 @@ The Assistant is the part of n8n that builds and edits workflows through convers
 
 In the n8n sidebar, open **n8n Assistant** and click **Get started**.
 
-![The n8n Assistant welcome screen](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-welcome.png)
+![The n8n Assistant welcome screen](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-welcome.png)
 
 ### Point it at the AI Gateway
 
@@ -308,13 +308,13 @@ The setup dialog asks for a model provider. Choose the OpenAI-compatible option 
 - **API key**: The token from the credential you created in [Create a Neon credential](#create-a-neon-credential)
 - **Model**: Choose any model available for your project. For example, `glm-5-3-flash`. See the [AI Gateway models](/docs/ai-gateway/models) page for a list of available models and their capabilities.
 
-![Connecting the n8n Assistant to the Neon AI Gateway](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-connect-model.png)
+![Connecting the n8n Assistant to the Neon AI Gateway](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-connect-model.png)
 
 ### Finish setup
 
 After you click **Continue**, the Assistant displays a summary of the model it will use, along with the code sandbox (`n8n-sandbox` via `sandbox-api`) and web search (SearXNG) configuration from your Compose `.env` file. Click **Finish setup**.
 
-![Assistant setup summary showing the connected model](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-setup-summary.png)
+![Assistant setup summary showing the connected model](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-setup-summary.png)
 
 The Assistant is now ready, with its model served through the Neon AI Gateway. You can reuse the same credential on the AI nodes in the workflows it creates.
 
@@ -357,17 +357,17 @@ Refer to the following documentation:
 - https://neon.com/docs/storage/overview
 ```
 
-![The prompt given to the n8n Assistant](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-prompt.png)
+![The prompt given to the n8n Assistant](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-prompt.png)
 
 The Assistant reads the prompt, plans the build, and asks for permission to access the Neon documentation. Click **Approve** to let it build the workflows.
 
-![Approving the Assistant's access to the Neon documentation](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-doc-access.png)
+![Approving the Assistant's access to the Neon documentation](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-doc-access.png)
 
 <Admonition type="note" title="Your workflows may differ">
 The Assistant builds the workflow from your prompt, so the output varies with the model you choose and how it interprets your requirements. What you get may look different from the examples here while still meeting the same functional requirements.
 </Admonition>
 
-![The two workflows the Assistant built, with the guided setup panel open](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-built-workflows.png)
+![The two workflows the Assistant built, with the guided setup panel open](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-assistant-built-workflows.png)
 
 When it finishes, you'll have the workflow or workflows your request needs. In this example, it built two separate workflows for indexing PDFs and chatting with them. It also opens a guided setup panel where you enter your Neon credentials and the other required values.
 
@@ -394,9 +394,9 @@ The guided setup walks through one card per node that still needs a value. You'l
 
 The first two cards configure `List PDFs` and `Download PDF`. Pick your S3 credential and enter the bucket name (`n8n` here).
 
-![Setup card for the List PDFs node](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-setup-list-pdfs.png)
+![Setup card for the List PDFs node](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-setup-list-pdfs.png)
 
-![Setup card for the Download PDF node](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-setup-download-pdf.png)
+![Setup card for the Download PDF node](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-setup-download-pdf.png)
 
 Fill in the following fields with your S3 credentials:
 
@@ -406,7 +406,7 @@ Fill in the following fields with your S3 credentials:
 - **Secret Access Key**: Enter your `AWS_SECRET_ACCESS_KEY`.
 - **Force Path Style**: Turn this **on**. Neon Object Storage requires path-style addressing.
 
-![The S3 credential filled with Neon Object Storage values](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-s3-credential.png)
+![The S3 credential filled with Neon Object Storage values](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-s3-credential.png)
 
 ### Postgres credential
 
@@ -422,7 +422,7 @@ Fill in the following fields with your Lakebase Postgres credentials. To find th
 - **Password**: Your database password (`PGPASSWORD` in the Neon Console).
 - **SSL**: Set this to **Require**.
 
-![The Postgres credential filled with Neon database details](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-postgres-credential.png)
+![The Postgres credential filled with Neon database details](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-postgres-credential.png)
 
 ### AI Gateway credential
 
@@ -432,13 +432,13 @@ The AI nodes use a standard **OpenAI** credential with the base URL overridden t
 - **Organization ID**: Leave blank
 - **Base URL**: `NEON_AI_GATEWAY_BASE_URL` with `/v1` appended, for example `https://br-example-branch-123456-api.ai.c-6.us-east-2.aws.neon.tech/v1`
 
-![The OpenAI credential pointed at the Neon AI Gateway](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-openai-credential.png)
+![The OpenAI credential pointed at the Neon AI Gateway](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-openai-credential.png)
 
 ### Embeddings node
 
 The embeddings node uses the same OpenAI credential as the chat model:
 
-![Setup card for the Neon AI Gateway Embeddings node](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-setup-embeddings.png)
+![Setup card for the Neon AI Gateway Embeddings node](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-setup-embeddings.png)
 
 <Admonition type="important" title="Keep the embedding model consistent">
 The model on the embeddings node must match the model used for retrieval in the chat workflow, because each model has its own dimensionality and vector space. Mixing two models produces vectors that can't be compared.
@@ -456,17 +456,17 @@ Before the workflows can run, enable `pgvector` and upload a few PDFs. The Assis
 
 2. Open the **Object storage** tab in the Neon Console and upload a few PDFs to the bucket you created earlier (`n8n` in this example).
 
-![The remaining setup steps called out by the Assistant](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-pending-steps.png)
+![The remaining setup steps called out by the Assistant](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-pending-steps.png)
 
 ## Run a live test
 
 With the workflows built and the credentials filled in, you can ask your Assistant to run a live test. It will index the PDFs you uploaded and then ask the chat workflow a question over that data.
 
-![Approving a live run of the indexing workflow](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-run-indexing-approval.png)
+![Approving a live run of the indexing workflow](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-run-indexing-approval.png)
 
 In the run below, the indexing workflow turned 3 PDFs into **174 chunks** in the `pdf_chunks` table, each row tagged with `source_file` metadata so answers can cite their source. The Assistant then asked the chat workflow a question over that same data. It retrieved the matching chunks and answered with specific numbers from the papers, citing the source PDF for each claim.
 
-![The live test results, with the indexing workflow on the canvas](/docs/guides/n8n-ai-gateway/n8n-ai-gateway-live-test-results.png)
+![The live test results, with the indexing workflow on the canvas](https://cdn.neonapi.io/public/guides/n8n-ai-gateway/n8n-ai-gateway-live-test-results.png)
 
 Open the chat workflow in the editor and click **Open chat** to try it yourself. You can also continue asking the Assistant to modify the workflows to fit your needs.
 

@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-12-23T13:36:18.169Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
@@ -26,7 +26,7 @@ In a standard setup, the client application connects to a Lakebase Postgres data
 
 With **Neon Private Networking**, you can connect to your database via AWS PrivateLink instead of the open internet. In this setup, the client application connects through an [AWS endpoint service](https://docs.aws.amazon.com/vpc/latest/privatelink/configure-endpoint-service.html) (provided by Neon) to a Neon proxy instance that is not accessible from the public internet. This endpoint service is available only within the same AWS region as your client application. With **Neon Private Networking**, all traffic between the client application and the database stays within AWS's private network, rather than crossing the public internet.
 
-![Neon Private Networking diagram](/docs/guides/neon_private_access.jpg)
+![Neon Private Networking diagram](https://cdn.neonapi.io/public/guides/neon_private_access.jpg)
 
 ## Prerequisites
 
@@ -53,12 +53,12 @@ To configure Neon Private Networking, perform the following steps:
 
     1. Go to the AWS **VPC > Endpoints** dashboard and select **Create endpoint**. Make sure you create the endpoint in the same VPC as your client application.
 
-       ![VPC Dashboard](/docs/guides/pl_vpc_dashboard.png)
+       ![VPC Dashboard](https://cdn.neonapi.io/public/guides/pl_vpc_dashboard.png)
 
     1. Optionally, enter a **Name tag** for the endpoint (for example, `My Neon Private Networking`).
     1. For **Type**, select the **Endpoint services that use NLBs and GWLBs** category.
 
-       ![VPC Create endpoint](/docs/guides/pl_vpc_create_endpoint.png)
+       ![VPC Create endpoint](https://cdn.neonapi.io/public/guides/pl_vpc_create_endpoint.png)
 
     1. Under **Service settings**, specify the **Service name**. Service names vary by region. Select your region below and copy one service name. You repeat these steps for each remaining name later.
 
@@ -193,7 +193,7 @@ To configure Neon Private Networking, perform the following steps:
 
     1. Click **Verify service**. If successful, you should see a `Service name verified` message.
 
-        ![VPC Create endpoint](/docs/guides/pl_vpc_service_name_verified.png)
+        ![VPC Create endpoint](https://cdn.neonapi.io/public/guides/pl_vpc_service_name_verified.png)
 
         If not successful, ensure that your service name matches the region where you're creating the VPC endpoint.
 
@@ -201,12 +201,12 @@ To configure Neon Private Networking, perform the following steps:
     1. Add the availability zones and associated subnets you want to support.
     1. Click **Create endpoint** to complete the setup of the endpoint service.
 
-        ![VPC Create endpoint](/docs/guides/pl_vpc_network_settings.png)
+        ![VPC Create endpoint](https://cdn.neonapi.io/public/guides/pl_vpc_network_settings.png)
 
     1. Note your **VPC Endpoint ID**. You need it when you add the endpoint to your Neon organization.
     1. Repeat these steps for each remaining service name in your region, noting each **VPC Endpoint ID**.
 
-        ![VPC Create endpoint](/docs/guides/pl_vpc_endpoint_id.png)
+        ![VPC Create endpoint](https://cdn.neonapi.io/public/guides/pl_vpc_endpoint_id.png)
 
 ## Add your VPC endpoint ID to your Neon organization
 
@@ -258,7 +258,7 @@ To configure Neon Private Networking, perform the following steps:
     1. Choose **Modify private DNS name**.
     1. Select **Enable for this endpoint**.
     1. Save your changes.
-       ![Enable private DNS](/docs/guides/pl_enable_private_dns.png)
+       ![Enable private DNS](https://cdn.neonapi.io/public/guides/pl_enable_private_dns.png)
 
 ## Check your database connection string
 

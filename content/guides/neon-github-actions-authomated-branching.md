@@ -4,7 +4,7 @@ subtitle: Automate database branching for your application with Neon and GitHub 
 enableTableOfContents: true
 author: dhanush-reddy
 createdAt: '2024-11-29T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Database changes can be one of the trickiest parts of application development. When multiple developers work on features that require database modifications, they run into problems like conflicting schema changes, difficulty in testing migrations, and the risk of breaking the production database.
@@ -115,7 +115,7 @@ The [Neon GitHub integration](/docs/guides/neon-github-integration) connects you
 
 1. In the Neon Console, navigate to the **Integrations** page in your Neon project.
 2. Locate the **GitHub** card and click **Add**.
-   ![GitHub App card](/docs/guides/github_card.png)
+   ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3. On the **GitHub** drawer, click **Install GitHub App**.
 4. If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5. Select the GitHub repository to connect to your Neon project, and click **Connect**.
@@ -337,7 +337,7 @@ The workflow will:
 - Create a new database branch for your PR
 - Apply the schema migration
 - Post a schema diff comment on the PR
-  ![Schema Diff Comment](/docs/guides/github_schema_diff_example_comment.png)
+  ![Schema Diff Comment](https://cdn.neonapi.io/public/guides/github_schema_diff_example_comment.png)
 - After merging, apply the changes to production
 
 ## Source code

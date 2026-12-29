@@ -10,7 +10,7 @@ summary: >-
   server and a Python Flask server, both writing to an uploadcare_files table
   with optional Row Level Security.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:08:05.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Uploadcare](https://uploadcare.com/) provides a cloud platform designed to simplify file uploading, processing, storage, and delivery via a fast CDN. It offers tools that manage and optimize media like images, videos, and documents for your applications.
@@ -38,7 +38,7 @@ This guide demonstrates how to integrate Uploadcare with Lakebase Postgres by st
 2.  Create a new project within your Uploadcare dashboard.
 3.  Navigate to your project's **API Keys** section.
 4.  Note your **Public Key** and **Secret Key**. They are needed to interact with the Uploadcare API and widgets.
-    ![Uploadcare API Keys](/docs/guides/uploadcare-api-keys.png)
+    ![Uploadcare API Keys](https://cdn.neonapi.io/public/guides/uploadcare-api-keys.png)
 
 ## Create a table for file metadata
 

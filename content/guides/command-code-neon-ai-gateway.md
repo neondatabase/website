@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T06:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Command Code](https://commandcode.ai) is a coding agent for your terminal that you start with `cmd`. Besides the models in its own plans, it can send requests to any provider you add to `~/.commandcode/providers.json`, which it calls BYOK (bring your own key) providers.
@@ -26,7 +26,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Session** shows Command Code on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve each step, and reporting the output.
 
-![Command Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-session.png)
+![Command Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Models** shows the `/model` picker with the models from `providers.json` under **Neon AI Gateway (byok)**.
 
-![Command Code /model picker listing Claude, GPT, Gemini, Kimi, and GLM models under Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-models.png)
+![Command Code /model picker listing Claude, GPT, Gemini, Kimi, and GLM models under Neon AI Gateway](https://cdn.neonapi.io/public/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Command Code 1.100.1 running through the gateway. The steps 
 
 **Implement** shows Kimi K3 making a change that Claude Opus 5.5 planned, with `implementing: neon/kimi-k3` in the status row. See [Plan with one model and implement with another](#plan-with-one-model-and-implement-with-another).
 
-![Command Code implementing an approved plan on Kimi K3 through Neon AI Gateway](/docs/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-implement.png)
+![Command Code implementing an approved plan on Kimi K3 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/command-code-neon-ai-gateway/command-code-neon-ai-gateway-implement.png)
 
 </TabItem>
 

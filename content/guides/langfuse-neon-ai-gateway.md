@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T05:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Langfuse](https://langfuse.com/docs) is an open-source platform for tracing LLM applications. Your code wraps the OpenAI or Anthropic client, and Langfuse records each model call as a generation. A generation shows its input, output, tool calls, token usage, and cost, nested under the run that made it.
@@ -26,7 +26,7 @@ The tabs below show Langfuse 4.106.0, with the langfuse 5.3.0 Python SDK, record
 
 **Run** shows `agent_chat.py` printing the first 10 prime numbers after the model calls the `first_primes` tool.
 
-![Terminal output of agent_chat.py listing the first 10 prime numbers through Neon AI Gateway](/docs/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-session.png)
+![Terminal output of agent_chat.py listing the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Langfuse 4.106.0, with the langfuse 5.3.0 Python SDK, record
 
 **Trace** shows the `primes-task` trace in Langfuse. The tree has two OpenAI generations, with the `first_primes` span between them.
 
-![Langfuse trace detail for primes-task with two OpenAI generations and a first_primes span between them](/docs/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-trace.png)
+![Langfuse trace detail for primes-task with two OpenAI generations and a first_primes span between them](https://cdn.neonapi.io/public/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-trace.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Langfuse 4.106.0, with the langfuse 5.3.0 Python SDK, record
 
 **Generation** opens the first generation. It shows the `kimi-k3` model, the cost, the token counts, and the `first_primes` tool call that the model made.
 
-![Langfuse generation detail for kimi-k3 with cost, token usage, and a first_primes tool call](/docs/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-generation.png)
+![Langfuse generation detail for kimi-k3 with cost, token usage, and a first_primes tool call](https://cdn.neonapi.io/public/guides/langfuse-neon-ai-gateway/langfuse-neon-ai-gateway-generation.png)
 
 </TabItem>
 

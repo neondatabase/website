@@ -4,7 +4,7 @@ subtitle: Manage your Postgres database on Neon with DbVisualizer
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-09-26T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 DbVisualizer is a universal SQL client and database management tool for connecting to, querying, visualizing, and managing data across more than 50 databases, including Postgres, Oracle, SQL Server, MySQL, and others. This guide walks you through setting up and using DbVisualizer with Lakebase Postgres.
@@ -47,11 +47,11 @@ Save the connection details as you will need them in the next steps.
 2. **Create a new database connection**:
    - Click on the "+" icon in the top left corner to create a new database connection.
    - Search for "PostgreSQL" in the database type selection and select it.
-     ![Select PostgreSQL in DbVisualizer](/docs/guides/select-postgresql-dbvisualizer.png)
+     ![Select PostgreSQL in DbVisualizer](https://cdn.neonapi.io/public/guides/select-postgresql-dbvisualizer.png)
 
 3. **Enter connection details**:
 
-   ![Enter Connection Details in DbVisualizer](/docs/guides/dbvisualizer-connection-details.png)
+   ![Enter Connection Details in DbVisualizer](https://cdn.neonapi.io/public/guides/dbvisualizer-connection-details.png)
 
    Fill in the required fields based on your Neon connection string:
    - **Database Server**: The endpoint of your hosted Postgres database. Enter the value of `PGHOST` you saved earlier from Neon.
@@ -62,12 +62,12 @@ Save the connection details as you will need them in the next steps.
 
 4. **Test the connection**:
    - Click the "Test Connection" button to verify the connection details.
-     ![Test Connection in DbVisualizer](/docs/guides/dbvisualizer-test-connection.png)
+     ![Test Connection in DbVisualizer](https://cdn.neonapi.io/public/guides/dbvisualizer-test-connection.png)
    - Close the Test Connection dialog if the connection is successful and click **Connect** to establish the connection.
 
 The sidebar will now display your connected Lakebase Postgres database. You can expand the database to view its schemas, tables, views, and other objects.
 
-![Connected Lakebase Postgres Database in DbVisualizer](/docs/guides/dbvisualizer-connected-database.png)
+![Connected Lakebase Postgres Database in DbVisualizer](https://cdn.neonapi.io/public/guides/dbvisualizer-connected-database.png)
 
 ## Basic operations in DbVisualizer
 
@@ -85,7 +85,7 @@ The sidebar will now display your connected Lakebase Postgres database. You can 
 - **View results**  
   The query output appears in the results pane beneath the editor.
 
-  ![Running SQL Queries in DbVisualizer](/docs/guides/dbvisualizer-sql-commander.png)
+  ![Running SQL Queries in DbVisualizer](https://cdn.neonapi.io/public/guides/dbvisualizer-sql-commander.png)
 
 - **Save a query**  
   Click the **Save** icon, give the query a name, and confirm by clicking **Save**.

@@ -4,7 +4,7 @@ subtitle: Use OpenTofu to provision and manage your Neon projects, branches, end
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-26T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [OpenTofu](https://opentofu.org) is an open-source infrastructure as code (IaC) tool, forked from Terraform, that lets you define and provision cloud resources in a declarative configuration language. Codifying infrastructure makes deployments repeatable and automatable, with fewer manual errors. OpenTofu is community-driven and governed by the Linux Foundation.
@@ -573,7 +573,7 @@ All other configurable attributes will be populated into OpenTofu's state file f
     You can retrieve the branch ID via Neon Console/CLI/API. Learn more: [Manage branches](/docs/manage/branches)
 
     The following image shows the branch ID in the Neon Console:
-    ![Neon Console Branch ID](/docs/guides/neon-console-branch-id.png)
+    ![Neon Console Branch ID](https://cdn.neonapi.io/public/guides/neon-console-branch-id.png)
 
     Example output:
 
@@ -602,7 +602,7 @@ All other configurable attributes will be populated into OpenTofu's state file f
     You can retrieve the endpoint ID via Neon Console/CLI/API. Learn more: [Manage computes](/docs/manage/computes).
 
     The following image shows the endpoint ID in the Neon Console:
-    ![Neon Console Compute Endpoint ID](/docs/guides/neon-console-compute-endpoint-id.png)
+    ![Neon Console Compute Endpoint ID](https://cdn.neonapi.io/public/guides/neon-console-compute-endpoint-id.png)
 
     Example output:
 

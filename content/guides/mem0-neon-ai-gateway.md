@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:45:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Mem0](https://mem0.ai/) is an open-source memory layer for LLM apps and agents. When you give it a conversation, it uses a model to pull out user facts, stores them, and returns the relevant ones on later searches. The Python package `mem0ai` has a `Memory` class that does the work in your own process.
@@ -26,7 +26,7 @@ The tabs below show Mem0 2.2.1 running through the gateway on Linux.
 
 **Memory API** runs `add`, `search`, `get`, `get_all`, `update`, `history`, and `delete` on one user.
 
-![Mem0 Memory API calls printing added, searched, updated, and deleted memories through Neon AI Gateway](/docs/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-memory.png)
+![Mem0 Memory API calls printing added, searched, updated, and deleted memories through Neon AI Gateway](https://cdn.neonapi.io/public/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-memory.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Mem0 2.2.1 running through the gateway on Linux.
 
 **Agent** shows a run of the primes task. The agent reads a saved preference before the tool call, which asks for lists in rows of five, and it writes the new exchange to memory after the answer.
 
-![Mem0 agent run reading a saved preference, calling first_primes, and writing the answer to memory through Neon AI Gateway](/docs/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-agent.png)
+![Mem0 agent run reading a saved preference, calling first_primes, and writing the answer to memory through Neon AI Gateway](https://cdn.neonapi.io/public/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-agent.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Mem0 2.2.1 running through the gateway on Linux.
 
 **Rows** shows a read-only query on the pgvector table on Lakebase Postgres. Each row holds the memory text in `payload`, and the vector column holds the embedding.
 
-![Read-only query output listing Mem0 memory rows in a pgvector table on Lakebase Postgres](/docs/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-rows.png)
+![Read-only query output listing Mem0 memory rows in a pgvector table on Lakebase Postgres](https://cdn.neonapi.io/public/guides/mem0-neon-ai-gateway/mem0-neon-ai-gateway-rows.png)
 
 </TabItem>
 

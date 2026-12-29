@@ -4,10 +4,10 @@ subtitle: 'Build full-stack cloud agents using Cloudflare Sandboxes for ephemera
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-16T00:00:00.000Z'
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
-![Cloudflare Sandbox and Neon Branching architecture](/docs/guides/cloudflare_sandbox_neon_branching.jpg)
+![Cloudflare Sandbox and Neon Branching architecture](https://cdn.neonapi.io/public/guides/cloudflare_sandbox_neon_branching.jpg)
 
 AI coding assistants are rapidly transitioning to the cloud. Platforms like [Cursor Cloud Agents](https://cursor.com/blog/cloud-agents) and [Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web) let developers offload programming tasks to AI agents running on remote servers. This eliminates the need for local setup and lets multiple agents run in parallel.
 
@@ -401,7 +401,7 @@ You can send any repository URL that you have write access to. The agent will cl
 
 Here is an example request and response:
 
-![Example request and response](/docs/guides/cloudflare_sandbox_neon_branching_response.png)
+![Example request and response](https://cdn.neonapi.io/public/guides/cloudflare_sandbox_neon_branching_response.png)
 
 The JSON response provides the newly provisioned Neon branch URL and a direct link to the resulting pull request. The `agentOutput` and `agentErrors` fields contain the raw logs from the agent's run, which help with debugging or auditing its behavior.
 

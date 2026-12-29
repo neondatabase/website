@@ -4,7 +4,7 @@ subtitle: Learn how to use GitHub Actions to create isolated database branches f
 enableTableOfContents: true
 author: dhanush-reddy
 createdAt: '2025-10-17T00:00:00.000Z'
-updatedOn: '2026-09-24T18:22:11.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Running end-to-end (E2E) tests gets harder when the database schema changes frequently. Tests that rely on a specific schema can fail or produce inconsistent results when they run against a shared database, and the team ends up waiting on each other.
@@ -79,19 +79,19 @@ We'll start with a pre-configured example repository that includes a simple Todo
 
     This command opens the Cypress Test Runner. Select **E2E Testing**, choose a browser, and click the `todos.cy.ts` file to execute the test suite.
 
-    ![Cypress Test Runner](/docs/guides/cypress_test_runner.png)
+    ![Cypress Test Runner](https://cdn.neonapi.io/public/guides/cypress_test_runner.png)
 
     > Select **E2E Testing**
 
-    ![Cypress Select Browser](/docs/guides/cypress_select_browser.png)
+    ![Cypress Select Browser](https://cdn.neonapi.io/public/guides/cypress_select_browser.png)
 
     > Choose a browser: (e.g., Chrome)
 
-    ![Cypress E2E specs](/docs/guides/cypress_e2e_specs.png)
+    ![Cypress E2E specs](https://cdn.neonapi.io/public/guides/cypress_e2e_specs.png)
 
     > Click the `todos.cy.ts` file to run the tests.
 
-    ![Cypress Test Results](/docs/guides/cypress_test_results.png)
+    ![Cypress Test Results](https://cdn.neonapi.io/public/guides/cypress_test_results.png)
 
     > All tests should pass successfully.
 
@@ -117,7 +117,7 @@ The [Neon GitHub integration](/docs/guides/neon-github-integration) connects you
 
 1.  In the Neon Console, navigate to the **Integrations** page for your project.
 2.  Locate the **GitHub** card and click **Add**.
-    ![GitHub App card](/docs/guides/github_card.png)
+    ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3.  On the **GitHub** drawer, click **Install GitHub App**.
 4.  If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5.  Select the GitHub repository to connect to your Neon project, and click **Connect**.
@@ -358,11 +358,11 @@ To see the pipeline in action, you can introduce a schema change, update the app
 When the pull request is opened, the GitHub Action will start automatically. You can monitor its progress in the "Actions" tab. The workflow will create a database branch, run tests, and post a schema diff. Once merged, it will update your production database and clean up the temporary resources.
 
 The pull request should now show a comment summarizing the schema changes:
-![Schema Diff Comment](/docs/guides/e2e-tests-schema-diff-comment-github-actions.png)
+![Schema Diff Comment](https://cdn.neonapi.io/public/guides/e2e-tests-schema-diff-comment-github-actions.png)
 
 GitHub Actions also uploads Cypress test artifacts. Videos are recorded for every test run, while screenshots are uploaded only if tests fail. You can download these from the Actions tab to help diagnose issues.
 
-![Cypress Artifacts](/docs/guides/cypress_test_artifacts_github_actions.png)
+![Cypress Artifacts](https://cdn.neonapi.io/public/guides/cypress_test_artifacts_github_actions.png)
 
 ## Source code
 

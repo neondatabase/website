@@ -4,7 +4,7 @@ subtitle: 'Learn how to orchestrate reliable, long-running workflows with Innges
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-07-25T00:00:00.000Z'
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Some work shouldn't or can't happen inside a single HTTP request-response cycle: multi-step AI enrichment pipelines, customer onboarding sequences, background uploads, and third-party webhooks. Production backends need a way to run it in the background.
@@ -407,10 +407,10 @@ Register your deployed Neon Function with Inngest Cloud to enable production eve
 
 1. Log in to your [Inngest Cloud dashboard](https://app.inngest.com).
 2. Go to **Apps** > **Sync New App**.
-   ![Inngest Cloud Sync App](/docs/guides/inngest-cloud-sync-app.png)
+   ![Inngest Cloud Sync App](https://cdn.neonapi.io/public/guides/inngest-cloud-sync-app.png)
 3. Enter your deployed Neon Function Inngest URL (`https://<your-function-url>/api/inngest`) and sync the app.
 4. Your `process-lead-workflow` function appears in the Inngest dashboard, along with its trigger event (`app/lead.created`).
-   ![Inngest Cloud Function Dashboard](/docs/guides/inngest-cloud-function-dashboard.png)
+   ![Inngest Cloud Function Dashboard](https://cdn.neonapi.io/public/guides/inngest-cloud-function-dashboard.png)
 
 You can now send events to your deployed Neon Function, and Inngest will orchestrate the workflow in production.
 

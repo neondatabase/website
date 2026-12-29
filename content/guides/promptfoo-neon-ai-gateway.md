@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T12:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Promptfoo](https://www.promptfoo.dev/) is an open source command line tool for testing prompts and models. You list the prompts, the models, and the checks in one config file, and Promptfoo runs each prompt against each model and grades the answers. Its OpenAI provider takes an `apiBaseUrl` and an `apiKeyEnvar`. One config can send Chat Completions requests to `/v1`, Responses requests to `/openai/v1`, and embedding requests to `/v1/embeddings`. Its Anthropic provider takes a base URL too, and sends Anthropic Messages requests to `/anthropic`.
@@ -24,7 +24,7 @@ The tabs below show Promptfoo 0.128.0 running through the gateway on Linux.
 
 **Viewer** shows the results page that `promptfoo view` opens. Each column is one model, and each row is one test case with its pass count and grades.
 
-![Promptfoo viewer comparing Neon AI Gateway models on one prompt set](/docs/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-viewer.png)
+![Promptfoo viewer comparing Neon AI Gateway models on one prompt set](https://cdn.neonapi.io/public/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-viewer.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Promptfoo 0.128.0 running through the gateway on Linux.
 
 **Tool calls** shows one prompt sent to three endpoints. Each model calls the `list_primes` tool with a count of 10, and the assertions pass.
 
-![Promptfoo tool call run through Neon AI Gateway on three endpoints](/docs/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-tool-calls.png)
+![Promptfoo tool call run through Neon AI Gateway on three endpoints](https://cdn.neonapi.io/public/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-tool-calls.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Promptfoo 0.128.0 running through the gateway on Linux.
 
 **CI run** shows the eval script with only the two gateway variables set. Promptfoo prints the summary and exits with code 0.
 
-![Promptfoo CI script passing through Neon AI Gateway](/docs/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-ci.png)
+![Promptfoo CI script passing through Neon AI Gateway](https://cdn.neonapi.io/public/guides/promptfoo-neon-ai-gateway/promptfoo-neon-ai-gateway-ci.png)
 
 </TabItem>
 

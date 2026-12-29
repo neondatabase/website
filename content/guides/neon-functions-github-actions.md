@@ -4,7 +4,7 @@ subtitle: 'Set up CI/CD for Neon Functions: deploy to production on merge and cr
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-08-06T00:00:00.000Z'
-updatedOn: '2026-11-06T20:35:55.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Neon Functions](/docs/compute/functions/overview) are long-running serverless functions you deploy onto a Neon branch, so your backend runs right next to your Postgres database. Each branch runs its own function at its own URL against its own database state, with `DATABASE_URL` injected automatically. That fits a workflow where every environment gets its own isolated function.
@@ -226,7 +226,7 @@ The [Neon GitHub integration](/docs/guides/neon-github-integration) connects you
 
 1. In the [Neon Console](https://console.neon.tech), navigate to the **Integrations** page in your Neon project.
 2. Locate the **GitHub** card and click **Add**.
-   ![GitHub App card](/docs/guides/github_card.png)
+   ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3. On the **GitHub** drawer, click **Install GitHub App**.
 4. If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5. Select the GitHub repository to connect to your Neon project, and click **Connect**.
@@ -471,7 +471,7 @@ To see the full cycle, make a change on a feature branch:
 
 The workflow creates the preview branch, deploys the function to it, and comments on the PR with the preview URL.
 
-![PR comment with preview URL](/docs/guides/neon-functions-github-actions-pr-comment.png)
+![PR comment with preview URL](https://cdn.neonapi.io/public/guides/neon-functions-github-actions-pr-comment.png)
 
 Call the new route on the preview function:
 
@@ -483,7 +483,7 @@ Merge the PR, and the production deploy job runs. Check the workflow run's summa
 
 The same workflow extends to any number of functions. Add a new function to `neon.ts`, deploy it, and the workflow automatically picks it up and comments all the preview URLs on the PR:
 
-![PR comment with multiple preview URLs](/docs/guides/neon-functions-github-actions-pr-comment-multiple.png)
+![PR comment with multiple preview URLs](https://cdn.neonapi.io/public/guides/neon-functions-github-actions-pr-comment-multiple.png)
 
 ## Adapting to other CI/CD platforms
 

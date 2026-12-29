@@ -10,7 +10,7 @@ summary: >-
   working backend examples in JavaScript (Hono, AWS SDK v3) and Python (Flask,
   boto3) with an s3_files schema and presign/save-metadata endpoints.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:14:24.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Amazon Simple Storage Service (AWS S3)](https://aws.amazon.com/s3/) is an object storage service widely used for storing and retrieving large amounts of data, such as images, videos, backups, and application assets.
@@ -37,9 +37,9 @@ This guide demonstrates how to integrate AWS S3 with Lakebase Postgres by storin
 1.  Sign up for or log in to your [AWS Account](https://aws.amazon.com/).
 2.  Navigate to the **S3** service in the AWS Management Console.
 3.  Click **Create bucket**. Provide a unique bucket name (for example, `my-neon-app-s3-uploads`), select an AWS Region (for example, `us-east-1`), and configure initial settings.
-    ![Create S3 Bucket](/docs/guides/aws-s3-create-bucket.png)
+    ![Create S3 Bucket](https://cdn.neonapi.io/public/guides/aws-s3-create-bucket.png)
 4.  **Public Access (for this example):** For simplicity in accessing uploaded files via URL in this guide, we'll configure the bucket to allow public read access _for objects uploaded with specific permissions_. Under **Block Public Access settings for this bucket**, _uncheck_ "Block all public access". Acknowledge the warning.
-    ![Public Access Settings](/docs/guides/aws-s3-public-access.png)
+    ![Public Access Settings](https://cdn.neonapi.io/public/guides/aws-s3-public-access.png)
 
     <Admonition type="note" title="Public buckets">
      Making buckets or objects publicly readable carries security risks. For production applications, it's strongly recommended to:
@@ -72,10 +72,10 @@ This guide demonstrates how to integrate AWS S3 with Lakebase Postgres by storin
     - Go to **Users** and click **Add users**.
     - Enter a username (for example, `neon-app-s3-user`). Select **Access key - Programmatic access** as the credential type. Click **Next: Permissions**.
     - Choose **Attach policies directly**. Search for and select `AmazonS3FullAccess`.
-      ![Attach S3 Policy](/docs/guides/aws-s3-attach-policy.png)
+      ![Attach S3 Policy](https://cdn.neonapi.io/public/guides/aws-s3-attach-policy.png)
     - Click **Next**, then **Create user**.
     - Click on **Create access key**.
-      ![Create Access Key](/docs/guides/aws-s3-create-access-key.png)
+      ![Create Access Key](https://cdn.neonapi.io/public/guides/aws-s3-create-access-key.png)
     - Click **Other** > **Create access key**. Copy the **Access key ID** and **Secret access key**. These will be used in your application to authenticate with AWS S3.
 
 ## Configure CORS for client-side uploads

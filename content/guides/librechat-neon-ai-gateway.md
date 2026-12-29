@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T05:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LibreChat](https://github.com/danny-avila/LibreChat) is a self-hosted chat app with support for many model providers, agents, MCP tools, and file search. You run it with Docker Compose, which starts the app, MongoDB, Meilisearch, and a RAG API for file search.
@@ -26,7 +26,7 @@ The tabs below show LibreChat v0.8.9 running in Docker through the gateway.
 
 **Session** shows Claude Sonnet 5.5 replying to a chat prompt with the first 10 prime numbers through the Claude endpoint.
 
-![LibreChat chat showing Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-session.png)
+![LibreChat chat showing Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LibreChat v0.8.9 running in Docker through the gateway.
 
 **Models** shows the model selector with the Neon endpoints listed: OpenAI, Anthropic, Neon, Neon Claude, and Neon GPT.
 
-![LibreChat model selector listing the Neon, Neon Claude, and Neon GPT endpoints next to the built-in OpenAI and Anthropic endpoints](/docs/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-models.png)
+![LibreChat model selector listing the Neon, Neon Claude, and Neon GPT endpoints next to the built-in OpenAI and Anthropic endpoints](https://cdn.neonapi.io/public/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show LibreChat v0.8.9 running in Docker through the gateway.
 
 **Agents** shows the Prime checker agent calling a `prime_check` tool from an MCP server, then answering from the tool result.
 
-![LibreChat agent chat with a Ran prime_check step and the answer 91 is not prime](/docs/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-agent.png)
+![LibreChat agent chat with a Ran prime_check step and the answer 91 is not prime](https://cdn.neonapi.io/public/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-agent.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show LibreChat v0.8.9 running in Docker through the gateway.
 
 **Search** shows a chat with a large text file attached. LibreChat embeds the file with `qwen3-embedding-0-6b` through the gateway, and the answer comes from the file.
 
-![LibreChat agent chat with rag-large.txt attached, a Searched your files step, and the answer CEDAR-KITE-42](/docs/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-search.png)
+![LibreChat agent chat with rag-large.txt attached, a Searched your files step, and the answer CEDAR-KITE-42](https://cdn.neonapi.io/public/guides/librechat-neon-ai-gateway/librechat-neon-ai-gateway-search.png)
 
 </TabItem>
 

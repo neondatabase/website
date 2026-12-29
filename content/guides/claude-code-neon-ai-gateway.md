@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -24,7 +24,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Session** shows Claude Code writing and running a script on Opus 5.5. The header says `API Usage Billing` because the requests are billed per token, here from your Neon balance, and not from a Claude subscription.
 
-![Claude Code creating and running primes.mjs on Opus 5.5 through Neon AI Gateway](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-session.png)
+![Claude Code creating and running primes.mjs on Opus 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Status** shows the credential source, `apiKeyHelper`, and the gateway's Anthropic base URL for the branch.
 
-![Claude Code /status showing apiKeyHelper and the Neon AI Gateway base URL](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-status.png)
+![Claude Code /status showing apiKeyHelper and the Neon AI Gateway base URL](https://cdn.neonapi.io/public/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-status.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Models** shows the `/model` picker with Claude Code's default model roles.
 
-![Claude Code /model picker listing Opus 5.5, Fable 5.2, Sonnet 5.5, and Haiku 5.5](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model.png)
+![Claude Code /model picker listing Opus 5.5, Fable 5.2, Sonnet 5.5, and Haiku 5.5](https://cdn.neonapi.io/public/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model.png)
 
 </TabItem>
 
@@ -48,7 +48,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **More models** shows the same picker with gateway model discovery turned on. Claude Code adds the gateway's other Claude models, such as Opus 4.8, labeled `From gateway`.
 
-![Claude Code /model picker with models labeled From gateway](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model-discovery.png)
+![Claude Code /model picker with models labeled From gateway](https://cdn.neonapi.io/public/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model-discovery.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T21:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) is a terminal coding agent from Moonshot AI that you start with the `kimi` command. According to its README, it replaces the archived Python Kimi CLI.
@@ -26,7 +26,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Session** shows Kimi K3 writing `primes.mjs`, running it with `node` after you approve each step, and reporting the output.
 
-![Kimi Code creating and running primes.mjs on Kimi K3 through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-session.png)
+![Kimi Code creating and running primes.mjs on Kimi K3 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Models** shows the `/model` picker with the providers from `config.toml`, and the **Thinking** switch below the list.
 
-![Kimi Code /model picker listing Kimi K3, Claude Sonnet 5.5, GPT-5.5, and GLM 5.3 under the Neon providers](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-models.png)
+![Kimi Code /model picker listing Kimi K3, Claude Sonnet 5.5, GPT-5.5, and GLM 5.3 under the Neon providers](https://cdn.neonapi.io/public/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kimi Code CLI 2.10.1 running through the gateway on Linux:
 
 **Switch** shows Kimi K3 writing and running `primes.mjs`, then `/model` switching the same session to Claude Sonnet 5.5, which answers a question about the output.
 
-![Kimi Code session that switches from Kimi K3 to Claude Sonnet 5.5 and answers a follow-up question through Neon AI Gateway](/docs/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-switch.png)
+![Kimi Code session that switches from Kimi K3 to Claude Sonnet 5.5 and answers a follow-up question through Neon AI Gateway](https://cdn.neonapi.io/public/guides/kimi-code-neon-ai-gateway/kimi-code-neon-ai-gateway-switch.png)
 
 </TabItem>
 

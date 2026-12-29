@@ -10,14 +10,14 @@ summary: >-
   installing the Inngest client, writing TypeScript Inngest functions, and
   syncing with the Inngest platform across all three serverless runtimes.
 enableTableOfContents: true
-updatedOn: '2026-11-17T17:34:13.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Combining your serverless Neon database with [Inngest](https://www.inngest.com/?utm_source=neon&utm_medium=trigger-serverless-functions-guide) enables you to **trigger serverless functions** running on Vercel, AWS, and Cloudflare Workers **based on database changes.**
 
 By enabling your serverless functions to react to database changes, you open the door to many use cases. From onboarding to ETL and AI workflows, the possibilities are endless.
 
-![trigger serverless functions with inngest](/docs/guides/inngest.jpg)
+![trigger serverless functions with inngest](https://cdn.neonapi.io/public/guides/inngest.jpg)
 
 This guide describes setting up a Neon database, configuring the Inngest integration, and connecting your Serverless functions to your Neon database with Inngest. It covers:
 
@@ -67,7 +67,7 @@ The Inngest Integration relies on Neon’s Logical Replication feature to get no
 
 Navigate to your Neon Project using the Neon Console and open the **Settings** > **Postgres** page. From here, follow the instructions to enable Logical Replication:
 
-![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 <Admonition type="warning">
 Enabling logical replication restarts all computes in your Neon project, so active connections drop briefly and reconnect. It also changes the Postgres `wal_level` setting from `replica` to `logical`, which can't be reverted.
@@ -79,11 +79,11 @@ Your Neon database is now ready to work with Inngest.
 
 To configure the Inngest Neon Integration, navigate to the Inngest Platform, open the [Integrations page](https://app.inngest.com/settings/integrations?utm_source=neon&utm_medium=trigger-serverless-functions-guide), and follow the instructions of the [Neon Integration installation wizard](https://app.inngest.com/settings/integrations/neon/connect?utm_source=neon&utm_medium=trigger-serverless-functions-guide):
 
-![Neon integration card inside the Inngest integrations page](/docs/guides/inngest-integrations-page.png)
+![Neon integration card inside the Inngest integrations page](https://cdn.neonapi.io/public/guides/inngest-integrations-page.png)
 
 The Inngest Integration requires Postgres admin credentials to complete its setup. _These credentials are not stored and are only used during the installation process_.
 
-![Neon authorization step inside the Inngest integrations page](/docs/guides/inngest-integration-neon-authorize-step.png)
+![Neon authorization step inside the Inngest integrations page](https://cdn.neonapi.io/public/guides/inngest-integration-neon-authorize-step.png)
 
 You can find the connection string for your database by clicking the **Connect** button in the Console nav.
 
@@ -251,11 +251,11 @@ We are now all set!
 
 Go to the **Tables** page in the Neon Console and add a new record to the `users` table:
 
-![You can add a new record to the users table directly from the Neon console](/docs/guides/inngest-integration-neon-console-users-table-add-new-record.png)
+![You can add a new record to the users table directly from the Neon console](https://cdn.neonapi.io/public/guides/inngest-integration-neon-console-users-table-add-new-record.png)
 
 You should see a new run of the `new-user` function appear on the [Inngest Platform](https://app.inngest.com/?utm_source=neon&utm_medium=trigger-serverless-functions-guide):
 
-![The Inngest Platform lists all the runs](/docs/guides/inngest-integrations-inngest-platform-new-runs.png)
+![The Inngest Platform lists all the runs](https://cdn.neonapi.io/public/guides/inngest-integrations-inngest-platform-new-runs.png)
 
 ## Going further
 

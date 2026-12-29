@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To fail over from [Neon AI Gateway](/docs/ai-gateway/overview) to your own OpenAI, Anthropic, or Google account, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with the `byok` module. The module keeps your provider keys as [function secrets](/docs/compute/functions/environment-variables#secrets-and-config-variables), reads routing rules from Postgres, and records which upstream served each request.
@@ -22,7 +22,7 @@ Here's the module running. The tabs show the provider keys as function secrets, 
 
 **Secrets** lists the provider keys on the proxy function. Neon stores them as secrets, so the listing shows their names and leaves out the values.
 
-![neon functions get listing OPENAI_API_KEY, ANTHROPIC_API_KEY, ANTHROPIC_API_KEY_RESEARCH, and GEMINI_API_KEY as secrets with no values](/docs/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-secrets.png)
+![neon functions get listing OPENAI_API_KEY, ANTHROPIC_API_KEY, ANTHROPIC_API_KEY_RESEARCH, and GEMINI_API_KEY as secrets with no values](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-secrets.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's the module running. The tabs show the provider keys as function secrets, 
 
 **Routes** shows two rows in `byok_routes`. The first sends the `research` team to its own Anthropic account first, with the gateway as fallback. The second sends one proxy key to its provider, with `fallback` off.
 
-![The byok_routes table with a provider-first row for team research and a provider-only row for one proxy key](/docs/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-routes.png)
+![The byok_routes table with a provider-first row for team research and a provider-only row for one proxy key](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-routes.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's the module running. The tabs show the provider keys as function secrets, 
 
 **Request** shows a Chat Completions request that the gateway served. The `x-proxy-upstream: neon` header sits next to the gateway's own response headers.
 
-![curl output with HTTP/2 200, x-proxy-upstream: neon, the gateway rate limit headers, and the reply](/docs/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-request.png)
+![curl output with HTTP/2 200, x-proxy-upstream: neon, the gateway rate limit headers, and the reply](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-request.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's the module running. The tabs show the provider keys as function secrets, 
 
 **Failover** shows the same request on a preview branch. There, the `x-byok-fault` header makes the gateway leg return `503`. OpenAI served the request instead, so the response carries `x-proxy-upstream: openai` and `x-proxy-failover: neon 503`.
 
-![curl output with HTTP/2 200, x-proxy-failover: neon 503, x-proxy-upstream: openai, OpenAI response headers, and the reply](/docs/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-failover.png)
+![curl output with HTTP/2 200, x-proxy-failover: neon 503, x-proxy-upstream: openai, OpenAI response headers, and the reply](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-byok-failover/ai-gateway-proxy-byok-failover-failover.png)
 
 </TabItem>
 

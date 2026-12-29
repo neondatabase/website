@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:15:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [marimo](https://marimo.io) is an open-source Python notebook that keeps each notebook in a plain `.py` file. When you edit a cell, marimo reruns the cells that depend on it. It also has built-in AI features: a chat panel, cell generation and edits, and inline code completion.
@@ -26,7 +26,7 @@ The tabs below show marimo 0.26.1 running through the gateway on Linux.
 
 **Settings** shows the AI features in user settings. The chat model and the edit model are both Claude Sonnet 5.5, which is routed through the Anthropic Messages endpoint.
 
-![marimo user settings showing the AI features tab with Claude Sonnet 5.5 as the chat model and the edit model](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-settings.png)
+![marimo user settings showing the AI features tab with Claude Sonnet 5.5 as the chat model and the edit model](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-settings.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show marimo 0.26.1 running through the gateway on Linux.
 
 **Chat** shows the chat panel answering a short question on Claude Sonnet 5.5.
 
-![marimo chat panel with Claude Sonnet 5.5 replying through Neon AI Gateway](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-chat.png)
+![marimo chat panel with Claude Sonnet 5.5 replying through Neon AI Gateway](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show marimo 0.26.1 running through the gateway on Linux.
 
 **Generate** shows a new cell generated from a prompt. marimo shows the generated code as a change that you keep or revert.
 
-![marimo cell generated from the prompt Write code that prints the first 10 prime numbers, with Keep change and Revert change buttons](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-generate.png)
+![marimo cell generated from the prompt Write code that prints the first 10 prime numbers, with Keep change and Revert change buttons](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-generate.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show marimo 0.26.1 running through the gateway on Linux.
 
 **SQL** shows a SQL cell that queries a `sales` table in Postgres on Neon. The result appears as a table you can search and export.
 
-![marimo SQL cell querying the sales table in Postgres on Neon and showing the rows in a table](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-sql.png)
+![marimo SQL cell querying the sales table in Postgres on Neon and showing the rows in a table](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-sql.png)
 
 </TabItem>
 
@@ -208,7 +208,7 @@ The shortcut uses the `edit_model` setting, so the endpoint depends on that mode
 
 With `copilot = "custom"` and an `autocomplete_model` set, marimo shows a grey suggestion as you type in a cell.
 
-![marimo cell with a grey inline suggestion for an is_prime function, generated through Neon AI Gateway](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-complete.png)
+![marimo cell with a grey inline suggestion for an is_prime function, generated through Neon AI Gateway](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-complete.png)
 
 marimo sends the text before and after the cursor as a chat message, with fill-in-the-middle markers in it. The request uses the normal chat endpoint for the model, so the gateway needs no separate completions endpoint for this feature. This guide checks inline completion with Claude Sonnet 5.5.
 
@@ -302,7 +302,7 @@ The gateway also returns `429` when your prepaid balance drops below $2. To add 
 
 The chat panel shows `status_code: 401` and this message after you rotate or revoke the credential, or when the token in `.env` is wrong. Write the current token to `.env`, restart marimo, and send the message again.
 
-![marimo chat panel showing a 401 error with the message about an invalid or missing credential, and a Retry button](/docs/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-rotate-error.png)
+![marimo chat panel showing a 401 error with the message about an invalid or missing credential, and a Retry button](https://cdn.neonapi.io/public/guides/marimo-neon-ai-gateway/marimo-neon-ai-gateway-rotate-error.png)
 
 </details>
 

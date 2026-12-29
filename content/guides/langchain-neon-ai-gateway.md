@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T17:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LangChain](https://www.langchain.com/langchain) is a framework for building apps and agents with language models, in Python and TypeScript. It gives you model classes, tools, and an agent loop that runs on [LangGraph](https://www.langchain.com/langgraph). Each model class sends its requests to a base URL that you set.
@@ -26,7 +26,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **Python** shows `agent.py` calling a tool to get the first 10 prime numbers and printing the reply.
 
-![LangChain agent.py running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-python.png)
+![LangChain agent.py running through Neon AI Gateway in a terminal](https://cdn.neonapi.io/public/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-python.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **TypeScript** shows `agent.ts` with the same tool and prompt, run with `tsx`.
 
-![LangChain agent.ts running through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-typescript.png)
+![LangChain agent.ts running through Neon AI Gateway in a terminal](https://cdn.neonapi.io/public/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-typescript.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show the LangChain agent scripts running through the gateway on L
 
 **Streaming** shows `stream.py` printing the reply as the model sends it.
 
-![LangChain stream.py printing a streamed reply through Neon AI Gateway in a terminal](/docs/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-streaming.png)
+![LangChain stream.py printing a streamed reply through Neon AI Gateway in a terminal](https://cdn.neonapi.io/public/guides/langchain-neon-ai-gateway/langchain-neon-ai-gateway-streaming.png)
 
 </TabItem>
 

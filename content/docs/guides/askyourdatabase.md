@@ -11,7 +11,7 @@ summary: >-
 redirectFrom:
   - /docs/connect/connect-ai
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:43:37.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 AskYourDatabase lets you work with SQL databases using natural language. You can use it for data management, business intelligence, schema design and migration, data visualization, and more. To learn more, see [AskYourDatabase](https://www.askyourdatabase.com/).
@@ -32,15 +32,15 @@ This guide shows how to connect from AskYourDatabase to Lakebase Postgres.
    ```
 
 2. Go to AskYourDatabase and click **Connect to your database**:
-   ![Connect to new db](/docs/guides/askyourdatabase_connect_neon_1.png)
+   ![Connect to new db](https://cdn.neonapi.io/public/guides/askyourdatabase_connect_neon_1.png)
 
 3. Select PostgreSQL as your database type, and paste your connection string:
 
-   ![Paste connection string](/docs/guides/askyourdatabase_connect_neon_2.png)
+   ![Paste connection string](https://cdn.neonapi.io/public/guides/askyourdatabase_connect_neon_2.png)
 
 4. A new chat session opens if the connection is successful:
 
-   ![New chat session](/docs/guides/askyourdatabase_connect_neon_3.png)
+   ![New chat session](https://cdn.neonapi.io/public/guides/askyourdatabase_connect_neon_3.png)
 
 ## Chat with your data
 
@@ -50,7 +50,7 @@ For example, suppose you have a `user` table with a column named `dbType` that i
 
 If you want to know what the four most popular databases are and visualize the distribution in a pie chart, you can do so with a natural language question, as shown below:
 
-![Chat with Neon](/docs/guides/askyourdatabase_ask_neon.png)
+![Chat with Neon](https://cdn.neonapi.io/public/guides/askyourdatabase_ask_neon.png)
 
 ## What's more
 

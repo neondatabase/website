@@ -12,7 +12,7 @@ summary: >-
   datasets.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T18:57:19.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide describes how to replicate data from Supabase to Neon using native Postgres logical replication with Lakebase Postgres. The steps in this guide follow those described in [Replicate to another Postgres database using Logical Replication](https://supabase.com/docs/guides/database/postgres/setup-replication-external), in the _Supabase documentation_.
@@ -66,7 +66,7 @@ You need to allow inbound connections to your Supabase Postgres database from th
    - Navigate to **Project Settings** > **Database** > **Network restrictions**.
    - Ensure you have **Owner** or **Admin** permissions for the Supabase project to configure network restrictions.
    - Add inbound rules to allow connections from the Neon NAT Gateway IP addresses you obtained in the previous step. Add each IP address individually.
-     ![Supabase Network Restrictions](/docs/guides/supabase_network_restrictions.png)
+     ![Supabase Network Restrictions](https://cdn.neonapi.io/public/guides/supabase_network_restrictions.png)
 
 ### Obtain a direct connection string
 
@@ -74,11 +74,11 @@ Logical replication requires a direct connection string, not a pooled connection
 
 1. **Enable IPv4 Add-on**: In your Supabase project dashboard, navigate to **Project Settings** > **Add-ons**. Enable the **IPv4** add-on. This add-on is required to obtain a direct IPv4 connection string. Note that this add-on might incur extra costs.
 
-   ![Supabase IPv4 Add-on](/docs/guides/supabase_ipv4_addon_image.png)
+   ![Supabase IPv4 Add-on](https://cdn.neonapi.io/public/guides/supabase_ipv4_addon_image.png)
 
 2. **Get the Direct Connection String**: After enabling the IPv4 add-on, copy the direct connection string from the **Connect** button in the Navigation bar of your Supabase dashboard. This connection string is required to create a subscription in Neon.
 
-   ![Supabase Direct Connection String](/docs/guides/supabase_direct_connection_string.png)
+   ![Supabase Direct Connection String](https://cdn.neonapi.io/public/guides/supabase_direct_connection_string.png)
 
     <Admonition type="warning">
     Avoid using pooled connection strings (Transaction and session poolers) for logical replication. Use the direct connection string obtained after enabling the IPv4 add-on.

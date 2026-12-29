@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T00:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code/overview) is LangChain's terminal coding agent, built on the Deep Agents SDK. You start it with `dcode`, and LangChain first called it Deep Agents CLI.
@@ -26,7 +26,7 @@ The tabs below show Deep Agents Code 0.2.27 running through the gateway on Linux
 
 **Session** shows Deep Agents Code on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve each step, and reporting the output.
 
-![Deep Agents Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-session.png)
+![Deep Agents Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Deep Agents Code 0.2.27 running through the gateway on Linux
 
 **Models** shows the `/model` switcher filtered to `neon`. Each provider's `display_name` is its group heading, and the models from `config.toml` are listed under it.
 
-![Deep Agents Code model switcher filtered to the Neon AI Gateway providers, listing Chat Completions, Responses, and Anthropic Messages models](/docs/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-models.png)
+![Deep Agents Code model switcher filtered to the Neon AI Gateway providers, listing Chat Completions, Responses, and Anthropic Messages models](https://cdn.neonapi.io/public/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Deep Agents Code 0.2.27 running through the gateway on Linux
 
 **Subagents** shows Claude Sonnet 5.5 asking to start the `word-counter` subagent. The subagent runs on GPT-OSS 120B through the Chat Completions endpoint, and the approval prompt appears because subagents can run shell commands. See [Use subagents, memory, and skills](#use-subagents-memory-and-skills).
 
-![Deep Agents Code approval prompt for the word-counter subagent on Claude Sonnet 5.5](/docs/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-subagent.png)
+![Deep Agents Code approval prompt for the word-counter subagent on Claude Sonnet 5.5](https://cdn.neonapi.io/public/guides/deep-agents-cli-neon-ai-gateway/deep-agents-cli-neon-ai-gateway-subagent.png)
 
 </TabItem>
 

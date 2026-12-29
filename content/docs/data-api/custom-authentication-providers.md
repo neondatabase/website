@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:45.507Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
@@ -145,7 +145,7 @@ To find your domain:
 2. Copy your **Domain** value
 3. Use it to form your JWKS URL
 
-![Find your Auth0 domain for JWKS URL](/docs/guides/auth0_neon_jwt.png)
+![Find your Auth0 domain for JWKS URL](https://cdn.neonapi.io/public/guides/auth0_neon_jwt.png)
 
 For example, if your domain is `dev-abc123.us.auth0.com`, your JWKS URL would be:
 
@@ -185,7 +185,7 @@ To find your JWKS URL:
 3. Select your user pool
 4. Find the **Token signing key URL** (this is your JWKS URL)
 
-![Find your AWS Cognito JWKS URL](/docs/guides/aws_cognito_user_pool.png)
+![Find your AWS Cognito JWKS URL](https://cdn.neonapi.io/public/guides/aws_cognito_user_pool.png)
 
 For example, if your region is `us-east-1` and your user pool ID is `us-east-1_XXXXXXXXX`, your JWKS URL would be:
 
@@ -227,7 +227,7 @@ To find your Project ID:
 2. Navigate to **Project Settings**
 3. Copy your **Project ID**
 
-![Find your Descope Project ID](/docs/guides/descope_project_id.png)
+![Find your Descope Project ID](https://cdn.neonapi.io/public/guides/descope_project_id.png)
 
 For example, if your Project ID is `P1234`, your JWKS URL would be:
 
@@ -251,7 +251,7 @@ To find your Project ID:
 2. Navigate to **Settings** > **General**
 3. Copy your **Project ID**
 
-![Firebase Project ID](/docs/guides/firebase_project_id.png)
+![Firebase Project ID](https://cdn.neonapi.io/public/guides/firebase_project_id.png)
 
 Enter your Project ID in the **JWT Audience** field when configuring the Data API.
 
@@ -300,7 +300,7 @@ To find your PropelAuth URL:
 2. Navigate to **Backend Integration** in your project settings
 3. Copy your Auth URL
 
-![PropelAuth Auth URL](/docs/guides/propelauth_backend_integration_page.png)
+![PropelAuth Auth URL](https://cdn.neonapi.io/public/guides/propelauth_backend_integration_page.png)
 
 For example, if your PropelAuth URL is `https://3211758.propelauthtest.com`, your JWKS URL would be:
 
@@ -358,7 +358,7 @@ To find your Core connection URI:
 2. Navigate to **Core Management**
 3. Copy your Core connection URI
 
-![SuperTokens Dashboard](/docs/guides/supertokens_dashboard.png)
+![SuperTokens Dashboard](https://cdn.neonapi.io/public/guides/supertokens_dashboard.png)
 
 For example, if your connection URI is `https://try.supertokens.io`, your JWKS URL would be:
 
@@ -380,7 +380,7 @@ To find your Client ID:
 2. Navigate to the **Overview** page
 3. Copy your **Client ID**
 
-![WorkOS Overview Page](/docs/guides/workos_overview_page.png)
+![WorkOS Overview Page](https://cdn.neonapi.io/public/guides/workos_overview_page.png)
 
 For example, if your Client ID is `client_12345`, your JWKS URL would be:
 

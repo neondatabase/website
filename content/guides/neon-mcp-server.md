@@ -4,7 +4,7 @@ subtitle: 'Connect Claude Desktop to Neon to manage projects, run queries, and m
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-06T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to connect Claude Desktop to the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) so you can manage your Neon databases.
@@ -40,7 +40,7 @@ The Neon MCP Server is an official Claude connector, so you don't need to enter 
 2. Select **Connectors** (sometimes shown under **Customize** > **Connectors**).
 3. Click **Browse connectors**, find **Neon**, and add it.
 4. An OAuth window opens in your browser. Follow the prompts to authorize Claude to access your Neon account.
-   ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+   ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 5. After authorization, you can start using the Neon MCP Server with Claude.
 
 </TabItem>
@@ -67,7 +67,7 @@ The Neon MCP Server is an official Claude connector, so you don't need to enter 
 
 5. Save the configuration file and **restart** Claude Desktop.
 6. An OAuth window opens in your browser. Follow the prompts to authorize Claude to access your Neon account.
-   ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+   ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 7. After authorization, you can start using the Neon MCP Server with Claude.
 
 </TabItem>

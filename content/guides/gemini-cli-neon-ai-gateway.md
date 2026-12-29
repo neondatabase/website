@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T02:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Gemini CLI](https://github.com/google-gemini/gemini-cli) is Google's open-source coding agent for the terminal. You start it with the `gemini` command, and it reads your code, edits files, and runs commands. It speaks only the Gemini API, so this guide covers Gemini models only.
@@ -26,7 +26,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Session** shows Gemini CLI writing `primes.mjs`, running it with `node` after you approve each action, and reporting the output.
 
-![Gemini CLI creating and running primes.mjs on Gemini 3.8 Flash through Neon AI Gateway](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-session.png)
+![Gemini CLI creating and running primes.mjs on Gemini 3.8 Flash through Neon AI Gateway](https://cdn.neonapi.io/public/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Models** shows the startup screen for a session started with `-m gemini-3-8-flash`. The footer names the model that the session uses.
 
-![Gemini CLI startup screen with the footer showing gemini-3-8-flash and the Authenticated with gateway banner](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-models.png)
+![Gemini CLI startup screen with the footer showing gemini-3-8-flash and the Authenticated with gateway banner](https://cdn.neonapi.io/public/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Gemini CLI opens before it writes a file in the default approval mode.
 
-![Gemini CLI asking to apply a WriteFile change to primes.mjs, with options to allow once, allow for this session, or suggest changes](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-approvals.png)
+![Gemini CLI asking to apply a WriteFile change to primes.mjs, with options to allow once, allow for this session, or suggest changes](https://cdn.neonapi.io/public/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

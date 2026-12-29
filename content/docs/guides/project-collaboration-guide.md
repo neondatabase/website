@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/project-sharing-guide
-updatedOn: '2026-11-09T20:07:15.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 You can invite other users to collaborate with you on a Neon project. Project collaboration lets other users access and contribute to your project from all supported Neon interfaces, including the Neon Console, Neon API, and Neon CLI. Follow this guide to learn how.
@@ -49,7 +49,7 @@ The steps below apply to organizations on the legacy permissions model. If your 
 2. Select the project you want to invite collaborators to.
 3. In the Neon **Settings**, choose **Collaborators** from the sidebar.
 
-   ![Invite collaborators](/docs/guides/sharing_grant_access.png)
+   ![Invite collaborators](https://cdn.neonapi.io/public/guides/sharing_grant_access.png)
 
 4. Click **Invite**. In the modal that pops up, enter the email address of the person you'd like to invite. You can enter multiple emails separated by commas.
 5. Click **Invite** in the modal to confirm; the specified email(s) will be added to the list of **Collaborators**.

@@ -4,7 +4,7 @@ subtitle: Learn how to scale .NET applications with Entity Framework's DbContext
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-10-13T00:00:00.000Z'
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Neon read replicas](/docs/introduction/read-replicas) are independent read-only computes that perform read operations on the same data as your primary read-write compute. Replicas read from the same storage as the primary compute, so adding one doesn't duplicate your data or add storage costs.
@@ -241,7 +241,7 @@ dotnet run
 
 Visit the Swagger UI at [`http://localhost:5001/swagger`](http://localhost:5001/swagger) to test the API.
 
-![Swagger UI](/docs/guides/dotnet_ef_todo_swagger_demo.png)
+![Swagger UI](https://cdn.neonapi.io/public/guides/dotnet_ef_todo_swagger_demo.png)
 
 ### Part 2: Use a read replica for read-only operations
 
@@ -263,7 +263,7 @@ Your read replica compute is provisioned and appears on the **Computes** tab und
 
 To get the read replica connection string, click the **Connect** button in the Console nav. On the **Connect to your branch** modal, select the branch where you created the replica, and under **Compute**, select the **Replica**:
 
-![Read replica connection string](/docs/guides/read_replica_connection_string.png)
+![Read replica connection string](https://cdn.neonapi.io/public/guides/read_replica_connection_string.png)
 
 #### Update the TodoDbContext
 

@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to integrating Electric with Lakebase Postgres
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-28T00:00:00.000Z'
-updatedOn: '2026-11-07T02:02:12.717Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="important" title="Superseded by Neon Realtime">
@@ -43,7 +43,7 @@ Electric requires a Postgres database with logical replication enabled. You'll c
     - Select **Postgres**, then **Logical replication**.
     - Click **Enable**.
 
-      ![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+      ![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 3.  **Retrieve connection string:**
     - Navigate to the **Dashboard** of your Neon project.
@@ -54,7 +54,7 @@ Electric requires a Postgres database with logical replication enabled. You'll c
       Make sure to turn off connection pooling in the connection string modal. Electric needs a direct connection to use logical replication.
       </Admonition>
 
-      ![Neon direct connection string modal](/docs/guides/neon-console-direct-connection-string.png)
+      ![Neon direct connection string modal](https://cdn.neonapi.io/public/guides/neon-console-direct-connection-string.png)
 
 ## Set up Electric
 
@@ -216,7 +216,7 @@ Your React application is now connected to Electric, which receives changes from
 
     - The value for Alice should update in the React app to `6.28`.
 
-      ![React app displaying real-time data from Lakebase Postgres](/docs/guides/electric-sql-react-app.gif)
+      ![React app displaying real-time data from Lakebase Postgres](https://cdn.neonapi.io/public/guides/electric-sql-react-app.gif)
 
 3.  **Handle writes:**
     Electric handles the read-path synchronization (data from Postgres to client). To write data back to your Neon database (e.g., from user input in the React app), you would typically:

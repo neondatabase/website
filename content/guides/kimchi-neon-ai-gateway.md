@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T15:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Kimchi](https://kimchi.dev) is a terminal coding agent. You start it with the `kimchi` command, and it reads your code, edits files, and runs commands. Kimchi reads custom model providers from a `models.json` file, so you can point it at a gateway that speaks one of its API styles.
@@ -26,7 +26,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Session** shows Kimchi writing `primes.mjs` on Claude Sonnet 5.5, running it with `node`, and reporting the output.
 
-![Kimchi finishing the primes task on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-session.png)
+![Kimchi finishing the primes task on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the models from the `models.json` providers. Each row names the provider that serves it.
 
-![Kimchi model picker listing Neon AI Gateway models with their provider names](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-models.png)
+![Kimchi model picker listing Neon AI Gateway models with their provider names](https://cdn.neonapi.io/public/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Kimchi opens before it writes a file in the default permission mode.
 
-![Kimchi asking to allow a write to primes.mjs, with options to allow the call once, allow for the session, or tell the assistant what to do differently](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-approvals.png)
+![Kimchi asking to allow a write to primes.mjs, with options to allow the call once, allow for the session, or tell the assistant what to do differently](https://cdn.neonapi.io/public/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Subagents** shows the agents menu. Two custom agents each list the model they run on, and the built-in agents inherit the session model.
 
-![Kimchi agent types menu with two custom agents that show claude-opus-5-5 and gemini-3-8-flash](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-agents.png)
+![Kimchi agent types menu with two custom agents that show claude-opus-5-5 and gemini-3-8-flash](https://cdn.neonapi.io/public/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-agents.png)
 
 </TabItem>
 

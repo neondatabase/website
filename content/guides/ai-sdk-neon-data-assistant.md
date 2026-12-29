@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a Slack bot that can safely query your production 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-31T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 In many organizations, critical business data lives in a production Postgres database. Product, sales, and marketing teams rely on this information, but direct access is usually restricted to developers and data engineers with SQL expertise. As a result, non-technical teams often face delays: they must request queries, while engineers spend valuable time answering routine data questions.
@@ -69,7 +69,7 @@ You will use this forwarding URL as the `request_url` in the Slack App manifest 
 You will need to create a Slack App to interact with the Slack API and receive events when users mention the bot or post messages in channels.
 
 1. Navigate to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App** > **From a manifest**.
-   ![Create Slack App](/docs/guides/create_slack_app_from_manifest.png)
+   ![Create Slack App](https://cdn.neonapi.io/public/guides/create_slack_app_from_manifest.png)
 2. Select your target workspace and paste the following YAML manifest:
 
    ```yaml
@@ -125,10 +125,10 @@ You will need to create a Slack App to interact with the Slack API and receive e
 
 3. Click **Next** and then **Create** to create your Slack App with the specified configuration.
 
-   ![Slack App Manifest](/docs/guides/slack_app_manifest.png)
+   ![Slack App Manifest](https://cdn.neonapi.io/public/guides/slack_app_manifest.png)
 
 4. Navigate to **OAuth & Permissions** in the left sidebar, click **Install to Workspace** under **OAuth Tokens**, and copy the **Bot User OAuth Token** (it will start with `xoxb-`).
-   ![Bot User OAuth Token](/docs/guides/slack_bot_token.png)
+   ![Bot User OAuth Token](https://cdn.neonapi.io/public/guides/slack_bot_token.png)
 5. Navigate to **Basic Information** > **App Credentials** and copy your **Signing Secret**.
 
 ## Initialize a new Hono app
@@ -429,7 +429,7 @@ You can now test your bot locally. With your ngrok tunnel running and your Hono 
    - Follow up in the thread with: _"@Neon Analytics Bot Can you generate a bar chart visualizing it?"_
    - The bot will reply with a generated chart image based on the query results.
 
-     ![Example slack bot interaction](/docs/guides/slack_bot_interaction_example.png)
+     ![Example slack bot interaction](https://cdn.neonapi.io/public/guides/slack_bot_interaction_example.png)
 
 You have built an AI-powered Slack assistant that can safely run analytical queries against your production data using a Neon read replica and the Vercel AI SDK.
 

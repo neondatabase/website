@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T14:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LobeHub](https://github.com/lobehub/lobehub) is a self-hosted chat workspace for models, agents, and MCP tools. You run it with Docker and open it in your browser, and it stores your chats, agents, and settings in a Postgres database.
@@ -26,7 +26,7 @@ The tabs below show LobeHub 2.3.11 running through the gateway on Linux, with Do
 
 **Session** shows Kimi K3 replying to a chat prompt with the first 10 prime numbers.
 
-![LobeHub chat showing Kimi K3 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-session.png)
+![LobeHub chat showing Kimi K3 replying with the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LobeHub 2.3.11 running through the gateway on Linux, with Do
 
 **Models** shows the model picker searched for `gpt-5-5`, with the model from the custom OpenAI-format provider listed.
 
-![LobeHub model picker filtered to gpt-5-5, listing gpt-5-5 and gpt-5-5-pro from the custom Neon AI Gateway provider](/docs/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-models.png)
+![LobeHub model picker filtered to gpt-5-5, listing gpt-5-5 and gpt-5-5-pro from the custom Neon AI Gateway provider](https://cdn.neonapi.io/public/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show LobeHub 2.3.11 running through the gateway on Linux, with Do
 
 **Tools** shows Claude Sonnet 5.5 calling the Calculator tool and replying with the product of 1234 and 5678.
 
-![LobeHub agent chat with Claude Sonnet 5.5 replying 7006652 after using the calculator tool to multiply 1234 by 5678](/docs/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-tools.png)
+![LobeHub agent chat with Claude Sonnet 5.5 replying 7006652 after using the calculator tool to multiply 1234 by 5678](https://cdn.neonapi.io/public/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-tools.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show LobeHub 2.3.11 running through the gateway on Linux, with Do
 
 **Provider** shows the Neon AI Gateway provider settings. The API key is masked, and the API proxy URL is the branch's gateway base URL.
 
-![LobeHub Neon AI Gateway provider settings with the API key masked and the API proxy URL set to the branch gateway host](/docs/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-provider.png)
+![LobeHub Neon AI Gateway provider settings with the API key masked and the API proxy URL set to the branch gateway host](https://cdn.neonapi.io/public/guides/lobehub-neon-ai-gateway/lobehub-neon-ai-gateway-provider.png)
 
 </TabItem>
 

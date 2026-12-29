@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to integrating Zero with Lakebase Postgres
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-01T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to integrate [Zero](https://zero.rocicorp.dev/) by [Rocicorp](https://rocicorp.dev/) with Lakebase Postgres. With Zero, you build reactive, real-time applications by writing queries in your client code against your backend database schema. Zero syncs query results to a client-side cache, so the UI updates instantly and feels local-first.
@@ -40,7 +40,7 @@ Zero requires a Postgres database (version 15+) with logical replication enabled
     - On the **Project Dashboard**, select **Settings**.
     - Select **Postgres**, then **Logical replication**.
     - Click **Enable** to enable logical replication.
-      ![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+      ![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 3.  **Retrieve the connection string:**
     - Navigate to the **Dashboard** of your Neon project.
@@ -49,7 +49,7 @@ Zero requires a Postgres database (version 15+) with logical replication enabled
       <Admonition type="important">
       Turn off connection pooling in the **Connect to your branch** modal. `zero-cache` needs a direct connection because logical replication isn't supported through the PgBouncer pooler.
       </Admonition>
-      ![Neon direct connection string modal](/docs/guides/neon-console-direct-connection-string.png)
+      ![Neon direct connection string modal](https://cdn.neonapi.io/public/guides/neon-console-direct-connection-string.png)
 
 ## Setting up the `hello-zero` example application
 
@@ -123,11 +123,11 @@ You should now have the `hello-zero` application running in your browser. It con
     - Open the app in a second browser tab or window. Changes made in one window should appear nearly instantaneously in the other.
     - Click **Login**. You'll be logged in as a random user.
     - Try **Remove Messages**. This should work now that you are logged in.
-      ![Demo of the hello-zero app](/docs/guides/hello-zero-demo.gif)
+      ![Demo of the hello-zero app](https://cdn.neonapi.io/public/guides/hello-zero-demo.gif)
     - Try editing a message (pencil icon). You should only be able to edit messages created by the user you are logged in as.
     - Use the **From** or **Contains** filters.
 3.  **Verify data in Neon (optional):** In the Neon Console, navigate to **Tables** and select the `message` table. You should see the messages you added in the application. This confirms that data is syncing between the application, `zero-cache`, and Neon.
-    ![Neon messages table](/docs/guides/zero-message-table.png)
+    ![Neon messages table](https://cdn.neonapi.io/public/guides/zero-message-table.png)
 
 You have set up Rocicorp Zero with Lakebase Postgres using the `hello-zero` example application. Check out [Canvas](https://github.com/neondatabase/canvas), a collaborative drawing app built with Zero and Neon, for a more complex example of Zero in action.
 

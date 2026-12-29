@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-15T09:56:55.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 OpenCode is an open-source coding agent that works with many model providers. This guide covers both release lines: [OpenCode V2](https://opencode.ai/v2/docs/), the latest version, and [OpenCode V1](https://opencode.ai/v1/docs/), the 1.x line.
@@ -29,7 +29,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Session** shows the Build agent on Claude Sonnet 5.5 writing `primes.mjs`. It runs the file with `node` and reports the output. The footer shows the session's tokens and cost, which OpenCode calculates from the catalog prices.
 
-![OpenCode V2 creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-session.png)
+![OpenCode V2 creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-session.png)
 
 </TabItem>
 
@@ -37,7 +37,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Models** shows the `/models` picker with models from the `neon` provider.
 
-![OpenCode V2 /models picker listing Neon models such as Claude Sonnet 5.5, GPT-6.1 Sol, and Grok 4.7](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-models.png)
+![OpenCode V2 /models picker listing Neon models such as Claude Sonnet 5.5, GPT-6.1 Sol, and Grok 4.7](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-models.png)
 
 </TabItem>
 
@@ -45,7 +45,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Agents** shows a session that starts with the Plan agent on Claude Opus 5.5. It then switches to the Build agent, which changes the model to Claude Sonnet 5.5. Build starts an Explore subagent to search for code, and then edits the file.
 
-![OpenCode V2 switching from the Plan agent on Claude Opus 5.5 to the Build agent on Claude Sonnet 5.5](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-agents.png)
+![OpenCode V2 switching from the Plan agent on Claude Opus 5.5 to the Build agent on Claude Sonnet 5.5](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-agents.png)
 
 </TabItem>
 
@@ -53,7 +53,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Subagent** shows the session for the Explore subagent, which ran on Claude Haiku 5.5.
 
-![OpenCode V2 Explore subagent searching the code on Claude Haiku 5.5](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-subagent.png)
+![OpenCode V2 Explore subagent searching the code on Claude Haiku 5.5](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v2-subagent.png)
 
 </TabItem>
 
@@ -70,7 +70,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Session** shows the Build agent on Claude Sonnet 5.5 creating `primes.mjs`. It runs the file with `node` and reports the result. The footer shows the session's tokens and cost.
 
-![OpenCode V1 creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-session.png)
+![OpenCode V1 creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-session.png)
 
 </TabItem>
 
@@ -78,7 +78,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Models** shows the `/models` picker in OpenCode V1, with the same models from the `neon` provider.
 
-![OpenCode V1 /models picker listing Neon models such as Claude Sonnet 5.5, GPT-6.1 Sol, and Grok 4.7](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-models.png)
+![OpenCode V1 /models picker listing Neon models such as Claude Sonnet 5.5, GPT-6.1 Sol, and Grok 4.7](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-models.png)
 
 </TabItem>
 
@@ -86,7 +86,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Agents** shows a session that starts with the Plan agent on GPT-6.1 Sol. It then switches to the Build agent on Claude Sonnet 5.5. Build starts an Explore subagent and edits the file.
 
-![OpenCode V1 switching from the Plan agent on GPT-6.1 Sol to the Build agent on Claude Sonnet 5.5](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-agents.png)
+![OpenCode V1 switching from the Plan agent on GPT-6.1 Sol to the Build agent on Claude Sonnet 5.5](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-agents.png)
 
 </TabItem>
 
@@ -94,7 +94,7 @@ The demos below show the same tasks in OpenCode 2.5.1 and 1.19.6, running throug
 
 **Subagent** shows the Explore subagent's session in OpenCode V1, which also ran on Claude Haiku 5.5.
 
-![OpenCode V1 Explore subagent searching the code on Claude Haiku 5.5](/docs/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-subagent.png)
+![OpenCode V1 Explore subagent searching the code on Claude Haiku 5.5](https://cdn.neonapi.io/public/guides/opencode-neon-ai-gateway/opencode-neon-ai-gateway-v1-subagent.png)
 
 </TabItem>
 

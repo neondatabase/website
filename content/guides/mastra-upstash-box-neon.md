@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a Slack bot that runs a Mastra agent on Neon Funct
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-09-14T00:00:00.000Z'
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Mastra](https://mastra.ai) is a TypeScript framework for building AI agents in production. It provides the primitives you need to define an agent, its tools, and the reasoning loop that decides which tool to call next. With Mastra, you can build agents that explore databases, run Python scripts, generate charts, and write Markdown reports.
@@ -799,7 +799,7 @@ You'll need a Slack app to receive @mentions and post replies. The app needs a b
      token_rotation_enabled: false
    ```
 
-   ![Slack manifest screenshot](/docs/guides/mastra-data-analyst-slack-manifest.png)
+   ![Slack manifest screenshot](https://cdn.neonapi.io/public/guides/mastra-data-analyst-slack-manifest.png)
 
    The manifest scopes include: `users:read` to read user information, `app_mentions:read` to receive @mentions, `chat:write` to reply, and `files:write` to upload the chart. The bot reacts to mentions only, so it needs no history scopes.
 
@@ -856,7 +856,7 @@ Slack retries events when your endpoint doesn't return a `2xx` response. The ada
 
 If successful, the session runner provisions a branch and a box, the agent runs in the box, and the bot posts the answer back to Slack. The branch and box are deleted when the session ends, so the agent never touches your production data.
 
-![Mastra data analyst responding in Slack](/docs/guides/mastra-data-analyst-slack-response.png)
+![Mastra data analyst responding in Slack](https://cdn.neonapi.io/public/guides/mastra-data-analyst-slack-response.png)
 
 Test another question:
 
@@ -864,7 +864,7 @@ Test another question:
 @Data analyst Which region had the lowest and highest revenue last month, and how did it trend week over week?
 ```
 
-![Mastra data analyst responding in Slack](/docs/guides/mastra-data-analyst-slack-response-2.png)
+![Mastra data analyst responding in Slack](https://cdn.neonapi.io/public/guides/mastra-data-analyst-slack-response-2.png)
 
 </Steps>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:25:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [avante.nvim](https://github.com/yetone/avante.nvim) brings an AI assistant into Neovim. It opens a chat sidebar, reads the files you point it to, and runs tools such as file reads, file edits, and shell commands in your project. Each provider in its config has its own URL, key, and model.
@@ -24,7 +24,7 @@ The tabs below show avante.nvim (main, cb3b84f) in Neovim v0.13.0 through the ga
 
 **Session** shows the sidebar running `node primes.mjs` for a short prompt and the output that the reply reports.
 
-![avante.nvim sidebar with Claude Sonnet 5.5 running primes.mjs with node and reporting the first 10 primes](/docs/guides/avante-nvim-neon-ai-gateway/avante-nvim-neon-ai-gateway-session.png)
+![avante.nvim sidebar with Claude Sonnet 5.5 running primes.mjs with node and reporting the first 10 primes](https://cdn.neonapi.io/public/guides/avante-nvim-neon-ai-gateway/avante-nvim-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show avante.nvim (main, cb3b84f) in Neovim v0.13.0 through the ga
 
 **Inline edit** shows the diff that `:AvanteEdit` made to a function in `greet.mjs`. The change adds a default value to the name parameter and a comment above the function.
 
-![Git diff of greet.mjs after AvanteEdit, showing a comment added above the greet function and a default value for name](/docs/guides/avante-nvim-neon-ai-gateway/avante-nvim-neon-ai-gateway-diff.png)
+![Git diff of greet.mjs after AvanteEdit, showing a comment added above the greet function and a default value for name](https://cdn.neonapi.io/public/guides/avante-nvim-neon-ai-gateway/avante-nvim-neon-ai-gateway-diff.png)
 
 </TabItem>
 

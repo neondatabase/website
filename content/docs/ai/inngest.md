@@ -10,7 +10,7 @@ summary: >-
   unnecessary serverless compute costs during LLM calls. Starter apps for
   Next.js RAG, multi-tenant RAG, and auto-embeddings with OpenAI are included.
 enableTableOfContents: true
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Inngest is a popular framework for building AI RAG and Agentic workflows. [Inngest](https://www.inngest.com/?utm_source=neon&utm_medium=inngest-ai-integration) provides automatic retries, caching along with concurrency and throttling management and AI requests offloading.
@@ -21,7 +21,7 @@ Inngest also integrates with the database to trigger workflows based on database
 
 Inngest provides a `step.run()` API that allows you to compose your workflows into cacheable, retryable, and concurrency-safe steps:
 
-![A RAG workflow built with Inngest. A failing step is retried while the previous steps results are cached.](/docs/guides/inngest-rag-workflow.png)
+![A RAG workflow built with Inngest. A failing step is retried while the previous steps results are cached.](https://cdn.neonapi.io/public/guides/inngest-rag-workflow.png)
 
 In the above workflow, a network issue prevented the AI workflow to connect to the vector store. Fortunately, Inngest retries the failed step and uses the cached results from the previous steps, avoiding an unnecessary additional OpenAI call.
 
@@ -61,9 +61,9 @@ Learn more about using Inngest for RAG in the following article: [Multi-Tenant R
 Inngest also provides a `step.ai.infer()` API that offloads AI requests.
 By using `step.ai.infer()` your AI workflows will pause while waiting for the slow LLM response, avoiding unnecessary compute use on Serverless environments:
 
-![An AI workflow built with Inngest. The AI request is offloaded to the LLM provider.](/docs/guides/inngest-with-step-ai-infer.png)
+![An AI workflow built with Inngest. The AI request is offloaded to the LLM provider.](https://cdn.neonapi.io/public/guides/inngest-with-step-ai-infer.png)
 
-![An AI workflow built with Inngest. The AI request is offloaded to the LLM provider.](/docs/guides/inngest-without-step-ai-infer.png)
+![An AI workflow built with Inngest. The AI request is offloaded to the LLM provider.](https://cdn.neonapi.io/public/guides/inngest-without-step-ai-infer.png)
 
 The previous RAG workflow can be rewritten to use [`step.ai.infer()`](https://www.inngest.com/docs/features/inngest-functions/steps-workflows/step-ai-orchestration?utm_source=neon&utm_medium=inngest-ai-integration#step-ai-infer) to offload the AI request to the LLM provider:
 
@@ -98,7 +98,7 @@ Learn more about using `step.ai.infer()` in the following article: [step.ai: Bui
 
 Inngest also integrates with Lakebase Postgres to trigger AI workflows based on database changes:
 
-![Inngest integrates with Lakebase Postgres to trigger AI workflows based on database changes](/docs/guides/inngest.jpg)
+![Inngest integrates with Lakebase Postgres to trigger AI workflows based on database changes](https://cdn.neonapi.io/public/guides/inngest.jpg)
 
 This integration allows you to trigger AI workflows based on database changes, such as generating embeddings as soon as a new row is inserted into a table (see example below).
 

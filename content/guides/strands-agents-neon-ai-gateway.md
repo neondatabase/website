@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T03:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Strands Agents](https://strandsagents.com/docs/user-guide/sdk/model-providers/) is an open-source Python SDK from AWS for building agents. You write a short program that creates an `Agent`, gives it a model and some tools, and calls it with a prompt. When it runs, the SDK sends each model request, along with the tool definitions, to the provider behind the model object.
@@ -28,7 +28,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Session** shows `check_connection.py` calling the `first_primes` tool on Claude Sonnet 5.5 and listing the result.
 
-![Strands Agents calling first_primes on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-session.png)
+![Strands Agents calling first_primes on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Streaming** shows `stream_reply.py` printing a reply as the model writes it, on GPT 5.5 through the OpenAI Responses endpoint.
 
-![Strands Agents streaming a haiku from GPT 5.5 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-stream.png)
+![Strands Agents streaming a haiku from GPT 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Structured output** shows `structured_output.py` filling a Pydantic model from a tool call.
 
-![Strands Agents returning a structured prime report from Grok 4.7 through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-structured.png)
+![Strands Agents returning a structured prime report from Grok 4.7 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-structured.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Strands Agents 1.71.0 running through the gateway on Linux.
 
 **Agents as tools** shows `agents_as_tools.py`, where Claude calls a prime specialist agent and adds up its result.
 
-![Strands Agents running a specialist agent as a tool through Neon AI Gateway](/docs/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-agents.png)
+![Strands Agents running a specialist agent as a tool through Neon AI Gateway](https://cdn.neonapi.io/public/guides/strands-agents-neon-ai-gateway/strands-agents-neon-ai-gateway-agents.png)
 
 </TabItem>
 

@@ -10,7 +10,7 @@ summary: >-
   Log transmission counts toward your plan's public network transfer
   allowance.
 enableTableOfContents: true
-updatedOn: '2026-11-06T01:37:15.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -103,7 +103,7 @@ Neon doesn't set the Datadog [unified service tags](https://docs.datadoghq.com/g
 
 As part of the integration, Neon provides a JSON configuration file that you can import into Datadog to start with a pre-built dashboard based on a subset of Neon metrics, plus a Postgres logs stream.
 
-![neon dashboard in datadog](/docs/guides/neon-dashboard-datadog.png)
+![neon dashboard in datadog](https://cdn.neonapi.io/public/guides/neon-dashboard-datadog.png)
 
 Here's how you can import the dashboard:
 
@@ -119,7 +119,7 @@ Here's how you can import the dashboard:
 
 If any of the computes in your project are active, you should start seeing data in the resulting charts right away. By default, the charts show metrics for all active endpoints in your project. You can filter results to one or more selected endpoints using the **endpoint_id** variable dropdown selector.
 
-![select endpoint variable in dashboard](/docs/guides/datadog_select_endpoint.png)
+![select endpoint variable in dashboard](https://cdn.neonapi.io/public/guides/datadog_select_endpoint.png)
 
 ### Dashboard JSON
 

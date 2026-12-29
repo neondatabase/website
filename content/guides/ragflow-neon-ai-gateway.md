@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:50:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [RAGFlow](https://ragflow.io) is an open-source RAG engine with a web UI. You upload documents into a knowledge base, and RAGFlow splits them into chunks, indexes them, and answers questions from the chunks in a chat assistant. Its model providers accept a custom base URL. [Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of a Neon project model endpoints, so RAGFlow can send its chat and embedding requests there.
@@ -24,7 +24,7 @@ The tabs below show RAGFlow v1.1.0 running in Docker on Linux, with the gateway 
 
 **Default models.** The LLM is kimi-k3 and the embedding model is qwen3-embedding-0-6b, both from the gateway provider instance.
 
-![RAGFlow Set default models page with kimi-k3 as the LLM and qwen3-embedding-0-6b as the embedding model, both from neon-ai-gateway](/docs/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-providers.png)
+![RAGFlow Set default models page with kimi-k3 as the LLM and qwen3-embedding-0-6b as the embedding model, both from neon-ai-gateway](https://cdn.neonapi.io/public/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-providers.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show RAGFlow v1.1.0 running in Docker on Linux, with the gateway 
 
 **Models.** The models that the gateway returns for your branch, as RAGFlow lists them after you select **List models**.
 
-![RAGFlow model list with the models that Neon AI Gateway returns for the branch](/docs/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-provider-models.png)
+![RAGFlow model list with the models that Neon AI Gateway returns for the branch](https://cdn.neonapi.io/public/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-provider-models.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show RAGFlow v1.1.0 running in Docker on Linux, with the gateway 
 
 **Knowledge.** The Retrieval tab returns the chunk that answers the question. The chunk comes from a document uploaded to the knowledge base and indexed with the gateway's embedding model.
 
-![RAGFlow Retrieval tab returning the Primes club document chunk for the question about the meeting place](/docs/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-knowledge.png)
+![RAGFlow Retrieval tab returning the Primes club document chunk for the question about the meeting place](https://cdn.neonapi.io/public/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-knowledge.png)
 
 </TabItem>
 
@@ -48,7 +48,7 @@ The tabs below show RAGFlow v1.1.0 running in Docker on Linux, with the gateway 
 
 **Chat.** A chat assistant on kimi-k3 answers from the knowledge base and marks the chunk it used with a citation number.
 
-![RAGFlow chat assistant answering where the Primes club meets, with citation markers next to the answer](/docs/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-chat.png)
+![RAGFlow chat assistant answering where the Primes club meets, with citation markers next to the answer](https://cdn.neonapi.io/public/guides/ragflow-neon-ai-gateway/ragflow-neon-ai-gateway-chat.png)
 
 </TabItem>
 

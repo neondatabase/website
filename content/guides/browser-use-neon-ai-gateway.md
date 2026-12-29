@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:15:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Browser Use](https://github.com/browser-use/browser-use) is a Python library for browser agents. The model writes short Python cells that control a Chromium browser, and you can register your own functions as tools next to those cells. Its `ChatOpenAI` class takes a `base_url`, so it can send Chat Completions requests to the gateway. `ChatAnthropic` and `ChatGoogle` take no base URL in version 1.0.12, so for Claude and Gemini you pass a Pydantic AI model whose provider has the gateway URL.
@@ -26,7 +26,7 @@ The tabs below show Browser Use 1.0.12 running through the gateway on Linux, in 
 
 **Session** shows the agent opening a Neon docs page, reading the first heading with a JavaScript call, and printing the answer.
 
-![Browser Use agent steps and final answer through Neon AI Gateway](/docs/guides/browser-use-neon-ai-gateway/browser-use-neon-ai-gateway-session.png)
+![Browser Use agent steps and final answer through Neon AI Gateway](https://cdn.neonapi.io/public/guides/browser-use-neon-ai-gateway/browser-use-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Browser Use 1.0.12 running through the gateway on Linux, in 
 
 **Browser view** shows the page as the browser rendered it. The agent took this screenshot with `screenshot()` during a run with vision on.
 
-![Neon docs page in the headless Chromium that Browser Use controls](/docs/guides/browser-use-neon-ai-gateway/browser-use-neon-ai-gateway-browser.jpg)
+![Neon docs page in the headless Chromium that Browser Use controls](https://cdn.neonapi.io/public/guides/browser-use-neon-ai-gateway/browser-use-neon-ai-gateway-browser.jpg)
 
 </TabItem>
 

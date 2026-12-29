@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Qoder CLI](https://docs.qoder.com/cli/overview) is the terminal coding agent from Qoder. You start it with the `qodercli` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Session** shows Qoder CLI on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Qoder CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-session.png)
+![Qoder CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Models** shows the Custom tab of `/model`, with the models that you added from the gateway.
 
-![Qoder CLI /model Custom tab listing claude-haiku-5-5 and claude-sonnet-5-5 as local endpoints](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-models.png)
+![Qoder CLI /model Custom tab listing claude-haiku-5-5 and claude-sonnet-5-5 as local endpoints](https://cdn.neonapi.io/public/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Qoder CLI opens before it writes a file. The prompt shows a diff and five options, including allow once and allow for this session.
 
-![Qoder CLI permission prompt asking to apply a change to primes.mjs, with options to allow once, allow for this session, modify with an external editor, reject and type something, or answer no](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-approvals.png)
+![Qoder CLI permission prompt asking to apply a change to primes.mjs, with options to allow once, allow for this session, modify with an external editor, reject and type something, or answer no](https://cdn.neonapi.io/public/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

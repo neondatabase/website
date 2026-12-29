@@ -4,7 +4,7 @@ subtitle: "Learn how to build a Slack-based database assistant with Eve that pro
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: "2026-06-23T00:00:00.000Z"
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Eve](https://eve.dev) by [Vercel](https://vercel.com) is a filesystem‑first framework for building durable backend agents. You define an agent as files (its instructions, tools, skills, channels, and schedules), and Eve takes care of the rest: stable HTTP routes, reconnectable session streams, durable state, and native human‑in‑the‑loop approvals. Agents built with Eve can run for days, pause for human review, and resume exactly where they left off.
@@ -434,7 +434,7 @@ npm run dev
 
 The TUI launches a local development session. When the session starts, the `session.started` hook fires and creates a Neon branch. You can verify this in your [Neon Console](https://console.neon.tech). A new branch named `eve-<session-id>` should appear under **Branches**.
 
-![Eve dev TUI showing a local session with the Neon branch provisioned](/docs/guides/eve_dev_tui.png)
+![Eve dev TUI showing a local session with the Neon branch provisioned](https://cdn.neonapi.io/public/guides/eve_dev_tui.png)
 
 Try these interactions to exercise the full tool surface:
 
@@ -453,7 +453,7 @@ Ask: _"Add an email column to the users table."_
 
 The agent calls `run_sql` with `ALTER TABLE users ADD COLUMN email TEXT`. The predicate sees `ALTER`. This is not a read-only statement, so Eve pauses the workflow and asks for approval. In the TUI, this renders as a `y/n` prompt:
 
-![Eve TUI showing the approval prompt for a migration](/docs/guides/eve_dev_approval_prompt.png)
+![Eve TUI showing the approval prompt for a migration](https://cdn.neonapi.io/public/guides/eve_dev_approval_prompt.png)
 
 Type `y` to approve. The migration executes on your isolated branch, and the agent confirms the column was added.
 
@@ -486,11 +486,11 @@ vercel connect create slack --name eve-db-agent --triggers
 
 You will be prompted to authorize the Slack app and select the workspace.
 
-![Slack: Vercel Connect installation prompt](/docs/guides/eve_slack_connect_install.png)
+![Slack: Vercel Connect installation prompt](https://cdn.neonapi.io/public/guides/eve_slack_connect_install.png)
 
 You will then be prompted to enter the app name and create the connector. Update the details as per your preference. The app will be installed in your Slack workspace, and you can invite it to any channel or DM.
 
-![Slack: Eve create connector](/docs/guides/eve_slack_connector.png)
+![Slack: Eve create connector](https://cdn.neonapi.io/public/guides/eve_slack_connector.png)
 
 With the Vercel Connect Slack app installed, you can now add the Slack channel to your Eve agent. This creates `agent/channels/slack.ts`, which configures how the agent handles Slack messages, thread context, and human-in-the-loop interactions. Run the following commands to add the Slack channel:
 
@@ -527,7 +527,7 @@ Type: _"@eve-db-agent Add a `last_login` timestamp column to the users table."_
 
 The agent calls `run_sql` with `ALTER TABLE users ADD COLUMN last_login TIMESTAMPTZ`. The predicate sees `ALTER`. This is not read-only, so Eve durably pauses the workflow. Slack renders a native Block Kit message with **Approve** and **Deny** buttons:
 
-![Slack thread: eve agent conversation](/docs/guides/eve_slack_thread.png)
+![Slack thread: eve agent conversation](https://cdn.neonapi.io/public/guides/eve_slack_thread.png)
 
 The agent holds here. No compute is consumed while waiting. Click **Approve**. The migration executes on the branch, and the agent confirms the updated schema.
 
@@ -535,7 +535,7 @@ The agent holds here. No compute is consumed while waiting. Click **Approve**. T
 
 Each Slack thread gets its own Neon branch. So if you ask the agent in a new message what tables exist, it will provision a new branch from production and return the schema (which does not yet have the `last_login` column). This isolation ensures that every thread can explore and test migrations without affecting other threads or production.
 
-![Slack thread: eve agent new thread](/docs/guides/eve_slack_new_thread.png)
+![Slack thread: eve agent new thread](https://cdn.neonapi.io/public/guides/eve_slack_new_thread.png)
 
 ### Extending the agent beyond the database
 

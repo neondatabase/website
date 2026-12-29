@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T15:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Grok Build TUI](https://docs.x.ai/build/overview) is xAI's terminal coding agent. You start it with the `grok` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Session** shows Grok on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Grok Build TUI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-session.png)
+![Grok Build TUI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Models** shows the `/model` picker. It lists the models from the `[model.<id>]` entries in `config.toml`, and marks the active model as current.
 
-![Grok Build TUI /model picker listing Claude Sonnet 5.5 as current, followed by Claude Haiku 5.5, Claude Opus 5.5, GPT-5.5, and other models from config.toml](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-models.png)
+![Grok Build TUI /model picker listing Claude Sonnet 5.5 as current, followed by Claude Haiku 5.5, Claude Opus 5.5, GPT-5.5, and other models from config.toml](https://cdn.neonapi.io/public/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Grok Build TUI 2.0.25 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Grok opens in Ask mode before it runs a shell command. You can allow the command once, always allow it, or turn on always-approve mode.
 
-![Grok Build TUI approval prompt asking to run node --version, with options to allow once, always allow, never allow, or turn on always-approve mode](/docs/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-approvals.png)
+![Grok Build TUI approval prompt asking to run node --version, with options to allow once, always allow, never allow, or turn on always-approve mode](https://cdn.neonapi.io/public/guides/grok-build-neon-ai-gateway/grok-build-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

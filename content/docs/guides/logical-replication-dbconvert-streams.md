@@ -13,7 +13,7 @@ summary: >-
   configuring the Postgres source.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-29T00:00:00.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -47,7 +47,7 @@ To enable logical replication in Neon:
 3. Select **Postgres**, then **Logical replication**.
 4. Click **Enable** to enable logical replication.
 
-![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 You can verify that logical replication is enabled by running the following query from the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor):
 
@@ -135,15 +135,15 @@ Granting `SELECT ON ALL TABLES IN SCHEMA` instead of naming the specific tables 
 1. In DBConvert Streams, create a new connection and select **PostgreSQL** as the database type.
 1. Enter the host, port `5432`, database, and the credentials of the replication role. Pasting the connection string into **Quick fill** populates these fields for you.
 
-   ![DBConvert Streams PostgreSQL connection configured for Neon](/docs/guides/dbconvert-streams-neon-connection.png)
+   ![DBConvert Streams PostgreSQL connection configured for Neon](https://cdn.neonapi.io/public/guides/dbconvert-streams-neon-connection.png)
 
 1. Open the **SSL** tab and set **SSL Mode** to `Require`. Neon does not accept unencrypted connections. No certificate files are needed.
 
-   ![SSL Mode set to Require in DBConvert Streams](/docs/guides/dbconvert-streams-neon-ssl.png)
+   ![SSL Mode set to Require in DBConvert Streams](https://cdn.neonapi.io/public/guides/dbconvert-streams-neon-ssl.png)
 
 1. Test the connection, then open the database in **Data Explorer**. The **CDC readiness** card reports `wal_level`, available replication slots, and WAL senders. It should show `logical`.
 
-   ![CDC readiness card in DBConvert Streams showing wal_level logical](/docs/guides/dbconvert-streams-cdc-readiness.png)
+   ![CDC readiness card in DBConvert Streams showing wal_level logical](https://cdn.neonapi.io/public/guides/dbconvert-streams-cdc-readiness.png)
 
 ## Allow inbound traffic
 
@@ -157,7 +157,7 @@ If you are using Neon's **IP Allow** feature to limit the IP addresses that can 
 1. Leave **Initial Load + CDC** selected to copy existing rows before change data capture begins. Clear it if the stream should carry only the changes made after it starts.
 1. Under **Write mode**, use **Upsert**, which matches rows by primary key so that replayed events do not duplicate data.
 
-   ![Stream configured for change data capture in DBConvert Streams](/docs/guides/dbconvert-streams-cdc-mode.png)
+   ![Stream configured for change data capture in DBConvert Streams](https://cdn.neonapi.io/public/guides/dbconvert-streams-cdc-mode.png)
 
 1. Select the target connection and start the stream.
 
@@ -167,7 +167,7 @@ On the first start, DBConvert Streams creates a publication for the tables you s
 
 The stream runs the initial snapshot, hands off at the recorded LSN, and then applies changes continuously:
 
-![A running DBConvert Streams CDC stream replicating from Neon to MySQL](/docs/guides/dbconvert-streams-cdc-running.png)
+![A running DBConvert Streams CDC stream replicating from Neon to MySQL](https://cdn.neonapi.io/public/guides/dbconvert-streams-cdc-running.png)
 
 ## References
 

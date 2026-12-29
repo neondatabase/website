@@ -12,7 +12,7 @@ summary: >-
   appends signal-specific paths (/v1/metrics, /v1/logs) and collects data from
   all computes in a project.
 enableTableOfContents: true
-updatedOn: '2026-12-11T11:10:29.225Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <FeatureBetaProps feature_name="OpenTelemetry integration" />
@@ -118,9 +118,9 @@ If you use New Relic, you'll need to sign up for an account and get your license
    1. Click on your user menu in the bottom left corner.
    2. Select **API Keys** from the menu.
 
-   ![New Relic profile menu showing API Keys option](/docs/guides/new_relic_api_keys.png) 3. Click **Create a key** and choose **Ingest - License**. Copy the key immediately (you can't view it again later).
+   ![New Relic profile menu showing API Keys option](https://cdn.neonapi.io/public/guides/new_relic_api_keys.png) 3. Click **Create a key** and choose **Ingest - License**. Copy the key immediately (you can't view it again later).
 
-   ![New Relic API Keys page showing license key types](/docs/guides/new_relic_copy_key.png)
+   ![New Relic API Keys page showing license key types](https://cdn.neonapi.io/public/guides/new_relic_copy_key.png)
 
    Your license key will look something like `eu01xxaa1234567890abcdef1234567890NRAL` (the format varies by region).
 
@@ -131,11 +131,11 @@ If you use New Relic, you'll need to sign up for an account and get your license
 1. In the Neon Console, navigate to the **Integrations** page in your Neon project.
 2. Locate the **OpenTelemetry** card and click **Add**.
 
-   ![open telemetry integration card](/docs/guides/open_telemetry_card.png)
+   ![open telemetry integration card](https://cdn.neonapi.io/public/guides/open_telemetry_card.png)
 
    The sidebar form opens for you to enter your platform's details.
 
-   ![OpenTelemetry integration configuration form](/docs/guides/opentelemetry_config_form.png)
+   ![OpenTelemetry integration configuration form](https://cdn.neonapi.io/public/guides/opentelemetry_config_form.png)
 
 ## Select data to export
 
@@ -261,13 +261,13 @@ FROM Log SELECT * SINCE 1 hour ago
 **Success looks similar to this:**
 
 _Metrics flowing into New Relic_
-![Neon metrics appearing in New Relic](/docs/guides/new_relic_metrics_success.png)
+![Neon metrics appearing in New Relic](https://cdn.neonapi.io/public/guides/new_relic_metrics_success.png)
 
 _Postgres logs flowing into New Relic_
-![Neon PostgreSQL logs appearing in New Relic](/docs/guides/new_relic_logs_success.png)
+![Neon PostgreSQL logs appearing in New Relic](https://cdn.neonapi.io/public/guides/new_relic_logs_success.png)
 
 **Find your data under APM & Services**
-![Multiple Neon services in New Relic APM & Services](/docs/guides/new_relic_services.png)
+![Multiple Neon services in New Relic APM & Services](https://cdn.neonapi.io/public/guides/new_relic_services.png)
 
 - **Logs**: Check your configured service name in APM & Services (for example, `neon-postgres-production`)
 - **Metrics**: Look for the auto-created `compute-host-metrics` and `sql-metrics` services. Metrics are not tagged with your configured `service.name`; see [Configure resource attributes](#configure-resource-attributes).

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T20:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Mistral Vibe](https://github.com/mistralai/mistral-vibe) is Mistral AI's open-source coding agent that runs in the terminal. You start it with the `vibe` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Session** shows Vibe on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-session.png)
+![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the Neon models from `config.toml`, followed by Mistral Large 4, which Vibe includes by default.
 
-![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-models.png)
+![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](https://cdn.neonapi.io/public/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Vibe opens before it runs a shell command.
 
-![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-approvals.png)
+![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](https://cdn.neonapi.io/public/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

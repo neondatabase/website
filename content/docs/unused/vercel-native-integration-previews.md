@@ -4,7 +4,7 @@ subtitle: Create a database branch for every preview deployment with Neon's nati
   Vercel integration
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-06-11T23:50:21.258Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -57,7 +57,7 @@ To connect your Vercel project to your Neon database:
 2. Navigate to the **Storage** tab and select your Database (or create a Database if you do not have one).
 3. Find the Database you want to connect to, and click **Connect**.
 
-   ![Connect a Vercel Project](/docs/guides/vercel_native_connect_project.png)
+   ![Connect a Vercel Project](https://cdn.neonapi.io/public/guides/vercel_native_connect_project.png)
 
 4. On the **Connect Project** dialog:
    1. Select the Vercel project you want to connect to.
@@ -67,7 +67,7 @@ To connect your Vercel project to your Neon database:
       - Enable the **Resource is required to be in an active state before deployment can start** option. This setting ensures that a database branch can be created.
       - Under **Choose actions to enable for this integration**, select the **Preview** option. This setting creates a database branch for **preview deployments** only. Leave the **Production** option unchecked — you don't need to create database branches for your Production environment.
 
-      ![Vercel deployment configuration](/docs/guides/vercel_native_deployments_configuration.png)
+      ![Vercel deployment configuration](https://cdn.neonapi.io/public/guides/vercel_native_deployments_configuration.png)
 
 5. Click **Connect** to finish the setup.
 
@@ -126,7 +126,7 @@ To add build commands to your Vercel project previews:
 
    As shown below:
 
-   ![Vercel build commands](/docs/guides/vercel_build_command.png)
+   ![Vercel build commands](https://cdn.neonapi.io/public/guides/vercel_build_command.png)
 
    This setup applies any schema changes in your commits to the database branch created for your preview deployment.
 

@@ -4,7 +4,7 @@ subtitle: 'Make schema changes with natural language using Cline and Neon MCP Se
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-22T00:00:00.000Z'
-updatedOn: '2026-11-22T09:08:00.969Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to use [Cline](https://cline.bot) with the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) to manage your Neon databases.
@@ -37,19 +37,19 @@ By default, the Remote MCP Server connects to your personal Neon account. To con
 
 1. Open Cline by clicking the **Cline** icon in the VS Code sidebar.
 2. In the Cline navigation bar, select the **MCP Servers** icon.
-   ![Cline MCP Servers Icon](/docs/guides/cline-mcp-servers-icon.png)
+   ![Cline MCP Servers Icon](https://cdn.neonapi.io/public/guides/cline-mcp-servers-icon.png)
 3. Click **Remote Servers** to add a new remote MCP server.
 4. Fill out the form with the following details:
    - **Name:** `Neon`
    - **URL:** `https://mcp.neon.tech/mcp`
    - **Transport Type:** Streamable HTTP
 
-   ![Cline Add Remote MCP Server](/docs/guides/cline-add-remote-mcp-server.png)
+   ![Cline Add Remote MCP Server](https://cdn.neonapi.io/public/guides/cline-add-remote-mcp-server.png)
 
 5. Click **Add Server** to register the Neon MCP server.
 6. Cline prompts you to authenticate with Neon via OAuth. Click **Authenticate**.
 7. A browser window will open asking you to sign in to your Neon account and authorize Cline to access your Neon projects.
-   ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+   ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 8. Once authentication is complete, Cline displays a confirmation message, and **Neon** appears under your list of available MCP servers.
 
 ### Option 2: API key authentication
@@ -58,9 +58,9 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 
 1. Open Cline by clicking the **Cline** icon in the VS Code sidebar.
 2. In the Cline navigation bar, select the **MCP Servers** icon.
-   ![Cline MCP Servers Icon](/docs/guides/cline-mcp-servers-icon.png)
+   ![Cline MCP Servers Icon](https://cdn.neonapi.io/public/guides/cline-mcp-servers-icon.png)
 3. Click **Configure** to open the MCP server settings.
-   ![Cline MCP Server Configure](/docs/guides/cline-mcp-server-configure.png)
+   ![Cline MCP Server Configure](https://cdn.neonapi.io/public/guides/cline-mcp-server-configure.png)
 4. This opens `cline_mcp_settings.json`.
 5. Paste the following JSON configuration into it. Replace `<YOUR_NEON_API_KEY>` with your Neon API key:
 
@@ -80,14 +80,14 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 
 6. **Save** the `cline_mcp_settings.json` file.
 7. You should see a notification in VS Code that says: "MCP servers updated".
-   ![Cline MCP Server Updated](/docs/guides/cline-mcp-config-update.png)
+   ![Cline MCP Server Updated](https://cdn.neonapi.io/public/guides/cline-mcp-config-update.png)
 8. Cline is now configured to use the hosted Neon MCP Server. You should see **neon** listed under available MCP servers.
 
 ### Verify the integration
 
 The Neon MCP Server appears in the **Installed** section of Cline's MCP Servers view.
 
-![Cline Available MCP Tools](/docs/guides/cline-available-mcp-tools.png)
+![Cline Available MCP Tools](https://cdn.neonapi.io/public/guides/cline-available-mcp-tools.png)
 
 For a full list of available tools, see [available tools](/docs/ai/neon-mcp-server#available-tools) in the Neon MCP Server overview.
 
@@ -133,7 +133,7 @@ Cline: I'll use the prepare_database_migration tool to add a created_at column t
 
 You can verify the changes in your Neon Console or by querying the database directly.
 
-![Neon Console with added column](/docs/guides/neon-cursor-mcp-added-column.png)
+![Neon Console with added column](https://cdn.neonapi.io/public/guides/neon-cursor-mcp-added-column.png)
 
 <Admonition type="note">
 The Neon MCP Server exposes Neon-specific tools such as branching and migrations, but you can also use a [generic Postgres MCP server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres) to connect to Neon.

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T03:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) is GitHub's coding agent for your terminal. Along with the models in a Copilot subscription, it can send requests to your own model providers, which GitHub calls bring your own key (BYOK).
@@ -26,7 +26,7 @@ The tabs below show GitHub Copilot CLI 1.0.129-0 running through the gateway on 
 
 **Session** shows Copilot CLI on Claude Sonnet 5.5 creating `primes.mjs`, running it with `node`, and reporting the output.
 
-![GitHub Copilot CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-session.png)
+![GitHub Copilot CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show GitHub Copilot CLI 1.0.129-0 running through the gateway on 
 
 **Models** shows the `/model` picker with the models from `providers.json` under **New models**, with the focus on GPT-6.1 Sol.
 
-![GitHub Copilot CLI /model picker listing Claude Sonnet 5.5, GPT-6.1 Sol, and Kimi K3 from providers.json, with GPT-6.1 Sol selected](/docs/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-models.png)
+![GitHub Copilot CLI /model picker listing Claude Sonnet 5.5, GPT-6.1 Sol, and Kimi K3 from providers.json, with GPT-6.1 Sol selected](https://cdn.neonapi.io/public/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show GitHub Copilot CLI 1.0.129-0 running through the gateway on 
 
 **Subagents** shows the Kimi reviewer custom agent running on `neon-chat/kimi-k3` in a headless run, with the model in the agent's header line. See [Use a different model for a custom agent](#use-a-different-model-for-a-custom-agent).
 
-![GitHub Copilot CLI headless output showing the Kimi reviewer custom agent running with the model neon-chat/kimi-k3](/docs/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-subagent.png)
+![GitHub Copilot CLI headless output showing the Kimi reviewer custom agent running with the model neon-chat/kimi-k3](https://cdn.neonapi.io/public/guides/github-copilot-cli-neon-ai-gateway/github-copilot-cli-neon-ai-gateway-subagent.png)
 
 </TabItem>
 

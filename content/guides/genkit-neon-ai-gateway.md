@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T10:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Genkit](https://genkit.dev) is Google's open source framework for AI apps and agents in TypeScript, Go, Python, and Dart. Genkit sends the model requests for the flows, tools, and prompts you write in code. The TypeScript setup in this guide uses two official plugins. The `@genkit-ai/compat-oai` plugin sends Chat Completions requests to any OpenAI-compatible base URL, and the `@genkit-ai/anthropic` plugin sends Anthropic Messages requests. Both plugins reach [Neon AI Gateway](/docs/ai-gateway/overview) through the matching endpoint of your branch.
@@ -26,7 +26,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Session** shows the connection check. Genkit calls the `firstPrimes` tool through Chat Completions, then prints the list that the tool returned.
 
-![Genkit printing the first 10 prime numbers through Neon AI Gateway](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-session.png)
+![Genkit printing the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Developer UI** shows the flows, the prompt, the models, the embedder, and the retriever that the app registers, along with the trace history.
 
-![Genkit Developer UI listing the flows, prompt, models, embedder, and retriever of the app](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-dev-ui.png)
+![Genkit Developer UI listing the flows, prompt, models, embedder, and retriever of the app](https://cdn.neonapi.io/public/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-dev-ui.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Genkit 1.45.0 and the Genkit CLI 1.46.0 running through the 
 
 **Trace** shows one run of the `askNotes` flow. The retriever embeds the question and reads the notes from Postgres, then the model answers from them.
 
-![Genkit trace of the askNotes flow with the retriever, embedder, and model spans](/docs/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-trace.png)
+![Genkit trace of the askNotes flow with the retriever, embedder, and model spans](https://cdn.neonapi.io/public/guides/genkit-neon-ai-gateway/genkit-neon-ai-gateway-trace.png)
 
 </TabItem>
 

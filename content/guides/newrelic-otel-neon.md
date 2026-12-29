@@ -4,7 +4,7 @@ subtitle: Send Neon metrics and Postgres logs to New Relic using the OpenTelemet
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-09-11T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [New Relic](https://newrelic.com/) is an observability platform that helps you visualize, analyze, and troubleshoot your entire software stack. [Neon's OpenTelemetry (OTEL) integration](/docs/guides/opentelemetry) sends your project's metrics and Postgres logs directly to New Relic, so you can see your database's performance and activity alongside the rest of your stack. The integration is currently in beta.
@@ -36,9 +36,9 @@ First, get the credentials Neon needs to send OpenTelemetry data to New Relic: a
       <Admonition type="tip">
       If you get stuck in New Relic's onboarding screens and don't see a way to proceed, try opening the Logs or Data Explorer pages in a new browser tab. This can sometimes let you access the main New Relic UI and continue with your setup.
       </Admonition>
-      ![New Relic API keys page](/docs/guides/new_relic_api_keys.png)
+      ![New Relic API keys page](https://cdn.neonapi.io/public/guides/new_relic_api_keys.png)
 3.  On the API keys page, create a key of the type `INGEST - LICENSE`. Save the key as you won't be able to view it again.
-    ![New Relic API Keys page showing license key types](/docs/guides/new_relic_copy_key.png)
+    ![New Relic API Keys page showing license key types](https://cdn.neonapi.io/public/guides/new_relic_copy_key.png)
 
 4.  Identify your OTLP endpoint URL. The URL depends on your region.
     - For US regions, use: `https://otlp.nr-data.net`
@@ -55,7 +55,7 @@ Now, you will use the credentials from New Relic to configure the integration in
 1.  Navigate to the [Neon Console](https://console.neon.tech) and select your project.
 2.  From the sidebar, go to the **Integrations** page.
 3.  Find the **OpenTelemetry** card and click **Add**.
-    ![Neon Integrations page with OpenTelemetry card](/docs/guides/neon-add-otel.png)
+    ![Neon Integrations page with OpenTelemetry card](https://cdn.neonapi.io/public/guides/neon-add-otel.png)
 4.  A sidebar form will open. Fill in the configuration details using the information you gathered from New Relic:
     - **Telemetry to export:** Check both **Metrics** and **Postgres logs** to send all available data.
     - **Connection:** Select **HTTP**.
@@ -69,7 +69,7 @@ Now, you will use the credentials from New Relic to configure the integration in
     The Neon OpenTelemetry integration sends data for all computes in your Neon project. For example, if you have multiple branches, each with an attached compute, metrics and logs will be collected and sent for each one.
     </Admonition>
 
-    ![Configuring the OpenTelemetry integration in Neon](/docs/guides/neon-add-newrelic-otel.png)
+    ![Configuring the OpenTelemetry integration in Neon](https://cdn.neonapi.io/public/guides/neon-add-newrelic-otel.png)
 
     > The integration is now active and will begin sending data from your Neon project's computes to New Relic.
 
@@ -85,7 +85,7 @@ To confirm that your integration is working:
     </Admonition>
 
     You should see Postgres logs from your Neon compute streaming into the New Relic Logs UI. This confirms that the integration is working.
-    ![New Relic Logs UI showing Postgres logs from Neon](/docs/guides/neon-logs-in-newrelic.png)
+    ![New Relic Logs UI showing Postgres logs from Neon](https://cdn.neonapi.io/public/guides/neon-logs-in-newrelic.png)
     <Admonition type="info" title="Compute activity">
     Neon computes only send logs and metrics when they are active. If you have [scale to zero](/docs/introduction/scale-to-zero) enabled and a compute is suspended due to inactivity, no telemetry data will be sent. If you notice gaps in your data, check your compute's status on the **Branches** page in the Neon Console.
     </Admonition>
@@ -116,7 +116,7 @@ You'll create a new dashboard from scratch to visualize your Neon metrics using 
 Add a chart to visualize a specific metric.
 
 1.  On your blank dashboard, hover over the empty space and click the **+ Add a new chart** button.
-    ![New Relic dashboard with Add a new chart button](/docs/guides/newrelic-create-new-chart.png)
+    ![New Relic dashboard with Add a new chart button](https://cdn.neonapi.io/public/guides/newrelic-create-new-chart.png)
 2.  Select **Add a chart**.
 3.  In the query builder, you will use NRQL to select and visualize your metric data.
 4.  To visualize the maximum number of active connections to your Neon database over time, enter the following NRQL query:
@@ -134,15 +134,15 @@ Add a chart to visualize a specific metric.
 6.  You can customize the chart's appearance (e.g., line chart, area chart) using the panel on the right. Choose the style that best represents your data.
 
     > For example, select the **Line** chart type for a clear view of connection trends over time as shown below.
-    > ![New Relic query builder with NRQL example](/docs/guides/newrelic-nrql-example.png)
+    > ![New Relic query builder with NRQL example](https://cdn.neonapi.io/public/guides/newrelic-nrql-example.png)
 
 7.  To view the metric on your dashboard, click **Add to dashboard** on the bottom right of the query builder.
 8.  Your chart will now appear on your dashboard. You can resize and rearrange it as needed.
 9.  To add a title, click the three-dot menu (...) in the chart's corner, select Edit, and enter a descriptive name like **Max Active Connections**. Click **Apply changes** to apply the new title. This menu also allows for other customizations, such as colors and thresholds.
-    ![New Relic chart with Edit option](/docs/guides/newrelic-edit-chart.png)
+    ![New Relic chart with Edit option](https://cdn.neonapi.io/public/guides/newrelic-edit-chart.png)
 
     Your final chart should look something like this:
-    ![New Relic dashboard with Max Active Connections chart](/docs/guides/newrelic-max-connections-chart.png)
+    ![New Relic dashboard with Max Active Connections chart](https://cdn.neonapi.io/public/guides/newrelic-max-connections-chart.png)
 
 10. Repeat the process to add more charts for other Neon metrics you want to monitor. Check out the next section for all the available metrics Neon exports.
 

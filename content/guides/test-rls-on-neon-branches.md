@@ -4,7 +4,7 @@ subtitle: Validate row level security policies on production-like branches with 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-07-02T00:00:00.000Z'
-updatedOn: '2026-12-03T21:02:17.212Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Row level security (RLS) is a Postgres feature that attaches per-row access rules to a table, so a SELECT, INSERT, UPDATE, or DELETE only accesses the rows the current role is permitted to see or change. You define this with a policy, and as that policy changes over time, it gets hard to prove on every change that it still runs for every caller you have in production. That includes your web app, but also cron jobs, serverless functions, background workers, and internal services, each connecting with its own role and level of access.
@@ -15,7 +15,7 @@ In this guide, you'll learn how the owner role bypasses RLS, how a production-sh
 
 ## What localhost cannot prove
 
-![In production, callers like the web app, cron jobs, serverless functions, and internal services each connect with their own role and pass through one RLS policy into Postgres, while localhost is a single connection as the owner that skips the policy](/docs/guides/rls-callers-vs-localhost.svg 'no-border')
+![In production, callers like the web app, cron jobs, serverless functions, and internal services each connect with their own role and pass through one RLS policy into Postgres, while localhost is a single connection as the owner that skips the policy](https://cdn.neonapi.io/public/guides/rls-callers-vs-localhost.svg 'no-border')
 
 There are a few things localhost cannot help you prove on its own:
 
@@ -95,7 +95,7 @@ Eventually you realize that a local run only tells you the policy is shaped righ
 
 ## The owner bypass
 
-![The same count query on the same table returns every org's rows when you connect as the owner because the policy is skipped, but only the caller's org when you connect as app_user because the policy is enforced](/docs/guides/rls-owner-bypass.svg 'no-border')
+![The same count query on the same table returns every org's rows when you connect as the owner because the policy is skipped, but only the caller's org when you connect as app_user because the policy is enforced](https://cdn.neonapi.io/public/guides/rls-owner-bypass.svg 'no-border')
 
 The most common mistake is connecting your app as a superuser or the table owner. Postgres applies RLS to normal roles, but owners and superusers skip it by default. Local `.env` files often use the owner URL from docker-compose, so the problem easily goes unnoticed locally.
 

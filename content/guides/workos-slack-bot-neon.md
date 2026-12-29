@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 isDraft: false
 createdAt: '2026-11-19T00:00:00.000Z'
-updatedOn: '2026-11-17T07:28:07.700Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 People ask a data agent in Slack far more than they ask a person: Ramp's agent got [1,476 questions in four weeks](https://builders.ramp.com/post/meet-ramp-research), while its human help channel got 66. Ramp's agent and Vercel's [d0](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) both answer by querying their own data with SQL. If your users, organizations, and sign-ins live in WorkOS, a SQL agent can't reach them yet.
@@ -60,7 +60,7 @@ The WorkOS Sync Engine docs are at https://workos.com/docs/events/data-syncing/d
 
 **Support** asks why a user can't sign in. The bot reads the sign-in history, finds three failed attempts with `invalid_credentials` from one IP address and no successful sign-in, rules out SSO because the customer has no SSO connection, and suggests a password reset.
 
-<img src="/docs/guides/workos-slack-bot-support.webp" alt="The bot noting in the thread that it sent the answer privately, then explaining why a Hooli user can't sign in, with the failed attempts in a table" width="360" height="1084" />
+<img src="https://cdn.neonapi.io/public/guides/workos-slack-bot-support.webp" alt="The bot noting in the thread that it sent the answer privately, then explaining why a Hooli user can't sign in, with the failed attempts in a table" width="360" height="1084" />
 
 </TabItem>
 
@@ -68,7 +68,7 @@ The WorkOS Sync Engine docs are at https://workos.com/docs/events/data-syncing/d
 
 **Sales** asks which customers are expansion candidates. The bot joins WorkOS memberships to billing and usage data, and finds one account over its seat limit and one free account whose usage grew 249%.
 
-<img src="/docs/guides/workos-slack-bot-sales.webp" alt="The bot listing two expansion candidates with seats purchased and plan" width="360" height="800" />
+<img src="https://cdn.neonapi.io/public/guides/workos-slack-bot-sales.webp" alt="The bot listing two expansion candidates with seats purchased and plan" width="360" height="800" />
 
 </TabItem>
 
@@ -76,7 +76,7 @@ The WorkOS Sync Engine docs are at https://workos.com/docs/events/data-syncing/d
 
 **Security** asks which admins have never signed in and whether any user belongs to more than one customer. The bot finds five admins who never signed in, and a contractor with admin rights at a second customer.
 
-<img src="/docs/guides/workos-slack-bot-security.webp" alt="The bot listing admins who have never signed in and a contractor with admin access at another customer" width="360" height="1062" />
+<img src="https://cdn.neonapi.io/public/guides/workos-slack-bot-security.webp" alt="The bot listing admins who have never signed in and a contractor with admin access at another customer" width="360" height="1062" />
 
 </TabItem>
 
@@ -154,7 +154,7 @@ curl -H "Authorization: Bearer <WORKOS_SYNC_STATUS_TOKEN>" \
 
 The failed sign-ins behind the support answer in the demo are `authentication.password_failed` events like this one, which the sync writes to `workos.auth_attempts`:
 
-![WorkOS Events page filtered to authentication.password_failed, showing a failed sign-in for Raj Patel with invalid_credentials and IP address 198.51.100.40](/docs/guides/workos-slack-bot-workos-events.webp)
+![WorkOS Events page filtered to authentication.password_failed, showing a failed sign-in for Raj Patel with invalid_credentials and IP address 198.51.100.40](https://cdn.neonapi.io/public/guides/workos-slack-bot-workos-events.webp)
 
 ## Link WorkOS organizations to your product data
 
@@ -430,7 +430,7 @@ neon deploy --env .env.local
 
 In the Neon Console, **Functions** lists both functions. Only the sync has schedule triggers, because Slack calls the bot directly:
 
-![Neon Console Functions page listing the slackbot function and the workossync function with its four schedule triggers](/docs/guides/workos-slack-bot-neon-functions.webp)
+![Neon Console Functions page listing the slackbot function and the workossync function with its four schedule triggers](https://cdn.neonapi.io/public/guides/workos-slack-bot-neon-functions.webp)
 
 In your Slack app's **Event Subscriptions**, click **Retry** next to the request URL if it shows as not verified. The bot answers Slack's verification challenge once the new deployment is serving, which can take up to a minute.
 

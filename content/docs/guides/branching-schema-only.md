@@ -11,7 +11,7 @@ summary: >-
   independent root branches with plan-specific storage limits; reset-from-parent
   is not available until the branch is restored.
 enableTableOfContents: true
-updatedOn: '2026-12-08T23:01:21.497Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <FeatureBeta />
@@ -31,7 +31,7 @@ To create a schema-only branch from the Neon Console:
 1. Select your project.
 2. Select **Branches** in the sidebar.
 3. Click **New branch** to open the branch creation dialog.
-   ![Create branch dialog](/docs/guides/create_schema_only_branch.png)
+   ![Create branch dialog](https://cdn.neonapi.io/public/guides/create_schema_only_branch.png)
 4. Select a **Parent branch**. The schema from this branch will be copied to your new schema-only branch. By default, your project's default branch is selected, but you can choose any existing branch in your project.
 5. Specify a branch name, or leave it blank to use the default generated name.
 6. Select the **Schema only** option.
@@ -123,15 +123,15 @@ To try out schema-only branches:
 
 2. Navigate to the **Tables** page in the Neon Console, and select your `production` branch from the bread-crumb menu at the top of the console. Your `employees` table will have both schema and data, as shown here:
 
-   ![production branch with schema and data](/docs/guides/schema-data-branch.png)
+   ![production branch with schema and data](https://cdn.neonapi.io/public/guides/schema-data-branch.png)
 
 3. Create a schema-only branch following the instructions above. See [Creating schema-only branches](#creating-schema-only-branches). In this example, we've named the branch `employees_schema_only`.
 
-   ![schema-only branch creation](/docs/guides/create_schema_only_branch.png)
+   ![schema-only branch creation](https://cdn.neonapi.io/public/guides/create_schema_only_branch.png)
 
 4. On the **Tables** page, select your newly created `employees_schema_only` branch from the bread-crumb menu at the top of the console. You can see that the schema-only branch contains the schema, but no data. The same will be true for any table in any database on the schema-only branch; only the schema will be present.
 
-   ![schema-only branch with only the schema](/docs/guides/schema-only-branch.png)
+   ![schema-only branch with only the schema](https://cdn.neonapi.io/public/guides/schema-only-branch.png)
 
 ## Connect to a schema-only branch
 
@@ -139,7 +139,7 @@ Connecting to a schema-only branch works the same way as connecting to any Neon 
 
 1. In the Neon Console, select a project.
 2. In the Neon Console, click **Connect**, and select your schema-only branch, the database, and the role you want to connect with.
-   ![Connection details modal](/docs/guides/schema_only_branch_connect.png)
+   ![Connection details modal](https://cdn.neonapi.io/public/guides/schema_only_branch_connect.png)
 3. Copy the connection string. A connection string includes your role name, the compute hostname, and the database name.
 
    ```bash shouldWrap
@@ -150,7 +150,7 @@ Connecting to a schema-only branch works the same way as connecting to any Neon 
 
 Unlike other branches, schema-only branches do not have a parent branch, as you can see below. Both the `production` branch of the project and the schema-only branch have no parent, indicated by the dash in the **Parent** column (`-`) on the **Branches** page in your Neon project.
 
-![schema-only branch](/docs/guides/schema_only_no_parent.png)
+![schema-only branch](https://cdn.neonapi.io/public/guides/schema_only_no_parent.png)
 
 Schema-only branches are independent [root branches](/docs/reference/glossary#root-branch), just like the `production` branch in your Neon project. When you create a schema-only branch, you're creating a new **root branch**.
 

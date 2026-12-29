@@ -11,7 +11,7 @@ summary: >-
   supports wal2json alongside the standard pgoutput plugin.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-10T13:06:50.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Logical Replication is a method of replicating data between databases or between your database and other data services or platforms. It differs from physical replication in that it replicates transactional changes rather than copying the entire database byte-for-byte. This approach allows for selective replication, where users can choose specific tables or rows for replication. It works by capturing DML operations in the source database and applying these changes to the target, which could be another Postgres database or data platform.
@@ -26,7 +26,7 @@ For step-by-step setup instructions, refer to our [logical replication guides](/
 
 The Postgres logical replication architecture is very simple. It uses a _publisher and subscriber_ model for data replication. The primary data source is the _publisher_, and the database or platform receiving the data is the _subscriber_. On the initial connection from a subscriber, all the data is copied from the publisher to the subscriber. After the initial copy operation, any changes made on the publisher are sent to the subscriber. You can read more about this model in the [PostgreSQL documentation](https://www.postgresql.org/docs/current/logical-replication.html).
 
-![Logical replication publisher subscriber architecture](/docs/guides/logical_replication_model.jpg)
+![Logical replication publisher subscriber architecture](https://cdn.neonapi.io/public/guides/logical_replication_model.jpg)
 
 ## Enabling logical replication
 

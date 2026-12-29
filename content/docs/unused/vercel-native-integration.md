@@ -4,7 +4,7 @@ subtitle: Add Neon Postgres storage to your Vercel project as a first-party nati
   integration
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -45,7 +45,7 @@ To install the **Neon Postgres Native Integration** from the Vercel Marketplace:
 2. Locate the **Neon** integration.
 3. Click **Install**.
 4. On the **Install Neon** modal, you are presented with two options. Select **Create New Neon Account**, and click **Continue**.
-   ![Select the native integration option](/docs/guides/vercel_select_native.png)
+   ![Select the native integration option](https://cdn.neonapi.io/public/guides/vercel_select_native.png)
 
 5. On the **Create New Neon Account** modal, accept the terms and conditions, and click **Create New Neon Account**.
 6. On the **Create Database** modal, select a region, choose a Neon plan, and click **Continue**.
@@ -188,11 +188,11 @@ When you install the Neon Postgres Native Integration from the Vercel Marketplac
 2. Select your Neon Database.
 3. Select **Settings** from the sidebar.
 
-   ![Vercel settings](/docs/guides/vercel_settings.png)
+   ![Vercel settings](https://cdn.neonapi.io/public/guides/vercel_settings.png)
 
 4. In the **Update configuration** section, select **Change Configuration**.
 
-   ![Vercel update configuration modal](/docs/guides/vercel_update_configuration.png)
+   ![Vercel update configuration modal](https://cdn.neonapi.io/public/guides/vercel_update_configuration.png)
 
 5. Select the desired **Installation plan**, and click **Save**.
 6. Follow the prompts to complete the plan change, providing your payment method if necessary.

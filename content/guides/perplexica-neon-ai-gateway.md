@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:35:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Vane](https://github.com/ItzCrazyKns/Vane), formerly Perplexica, is a self-hosted AI answering engine. It searches the web, reads the results, and writes a short answer with numbered sources. You run it in Docker, and the image bundles a [SearxNG](https://github.com/searxng/searxng) instance for the search. The Docker image keeps the `itzcrazykns1337/vane` name.
@@ -26,7 +26,7 @@ The tabs below show Vane 1.12.2 running in Docker on Linux, with the gateway as 
 
 **Search** shows an Academic search with `gpt-5-5` as the chat model and `gte-large-en` as the embedding model. The answer lists the sources it used, and the research steps stay collapsed.
 
-![Vane search page with sources from arXiv and GeeksforGeeks, a Research Progress panel, and an answer about retrieval-augmented generation](/docs/guides/perplexica-neon-ai-gateway/perplexica-neon-ai-gateway-search.png)
+![Vane search page with sources from arXiv and GeeksforGeeks, a Research Progress panel, and an answer about retrieval-augmented generation](https://cdn.neonapi.io/public/guides/perplexica-neon-ai-gateway/perplexica-neon-ai-gateway-search.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Vane 1.12.2 running in Docker on Linux, with the gateway as 
 
 **Models** shows the Models settings with the chat and embedding dropdowns set to `gpt-5-5` and `gte-large-en` from the Neon AI Gateway connection.
 
-![Vane Models settings with the chat model dropdown set to Neon AI Gateway gpt-5-5 and the embedding model dropdown set to Neon AI Gateway gte-large-en](/docs/guides/perplexica-neon-ai-gateway/perplexica-neon-ai-gateway-models.png)
+![Vane Models settings with the chat model dropdown set to Neon AI Gateway gpt-5-5 and the embedding model dropdown set to Neon AI Gateway gte-large-en](https://cdn.neonapi.io/public/guides/perplexica-neon-ai-gateway/perplexica-neon-ai-gateway-models.png)
 
 </TabItem>
 

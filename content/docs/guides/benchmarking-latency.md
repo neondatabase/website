@@ -12,7 +12,7 @@ summary: >-
   open-source regional latency dashboard for comparing connection methods across
   AWS regions.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:04:03.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Benchmarking database query latency is inherently complex, requiring careful consideration of numerous variables and testing methodologies. Neon's serverless Postgres environment adds additional layers to this complexity due to compute auto-suspension, connection protocol differences, and geographic distribution. This guide provides detailed methodologies for separating cold-start costs from operational latency, selecting optimal connection types, and designing tests that accurately reflect production conditions.
@@ -123,7 +123,7 @@ For examples of different connection patterns and their implementation, see [Con
 
 Neon provides a [Latency Benchmarks Dashboard](/demos/regional-latency) that measures latency between serverless functions and Neon databases across different regions.
 
-![Screenshot of Neon's latency benchmarks dashboard showing regional performance metrics](/docs/guides/latency_benchmark.png)
+![Screenshot of Neon's latency benchmarks dashboard showing regional performance metrics](https://cdn.neonapi.io/public/guides/latency_benchmark.png)
 
 The benchmark specifically tracks:
 

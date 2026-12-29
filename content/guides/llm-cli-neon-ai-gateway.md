@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [llm](https://llm.datasette.io) is a command-line tool for prompts, chat, tools, and embeddings, written by Simon Willison. It stores each prompt and response in a SQLite database, so you can read your history with `llm logs`.
@@ -24,7 +24,7 @@ The tabs below show llm 0.38 running through the gateway on Linux.
 
 **A tool call.** After the model calls the `primes` function with `limit` set to 30, it answers with the list that the function returned.
 
-![llm running a tool call through the gateway](/docs/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-session.png)
+![llm running a tool call through the gateway](https://cdn.neonapi.io/public/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show llm 0.38 running through the gateway on Linux.
 
 **The gateway models.** `llm models` lists each entry from `extra-openai-models.yaml` under its endpoint type, with the alias you set in the entry.
 
-![llm models list with the gateway entries](/docs/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-models.png)
+![llm models list with the gateway entries](https://cdn.neonapi.io/public/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show llm 0.38 running through the gateway on Linux.
 
 **The last prompt in the log.** `llm logs -n 1 -s` prints the model, the time, and the tool result from the last prompt.
 
-![llm logs output for the last prompt](/docs/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-logs.png)
+![llm logs output for the last prompt](https://cdn.neonapi.io/public/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-logs.png)
 
 </TabItem>
 
@@ -48,7 +48,7 @@ The tabs below show llm 0.38 running through the gateway on Linux.
 
 **A chat with a follow-up.** After `llm chat` answers the first question, the follow-up "Double that number." uses the earlier answer.
 
-![llm chat with a follow-up question that uses the earlier answer](/docs/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-chat.png)
+![llm chat with a follow-up question that uses the earlier answer](https://cdn.neonapi.io/public/guides/llm-cli-neon-ai-gateway/llm-cli-neon-ai-gateway-chat.png)
 
 </TabItem>
 

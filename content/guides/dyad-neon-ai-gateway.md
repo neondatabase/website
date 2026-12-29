@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:05:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Dyad](https://github.com/dyad-sh/dyad) is an open-source AI app builder that runs on your machine as a desktop app. You describe an app in a chat, and Dyad's agent writes the files, runs the commands, and shows the result in a preview. Dyad sends its model requests to the providers you configure, and [Neon AI Gateway](/docs/ai-gateway/overview) can be one of them.
@@ -26,7 +26,7 @@ The tabs below show Dyad 1.26.0 running through the gateway on Linux.
 
 **Build** shows an edit with GLM 5.3 through the gateway. The agent runs a search and replace on `src/pages/Index.tsx`, lists the modified file, and the preview shows the new label.
 
-![Dyad chat with a Search and Replace step on src/pages/Index.tsx, the modified files list, and the primes app preview](/docs/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-build.png)
+![Dyad chat with a Search and Replace step on src/pages/Index.tsx, the modified files list, and the primes app preview](https://cdn.neonapi.io/public/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-build.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Dyad 1.26.0 running through the gateway on Linux.
 
 **Preview** shows the primes app in Dyad's preview panel after the agent's edits, with the dark mode toggle in the header.
 
-![Dyad preview panel showing the Is it prime? page with the dark mode toggle](/docs/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-preview.png)
+![Dyad preview panel showing the Is it prime? page with the dark mode toggle](https://cdn.neonapi.io/public/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-preview.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Dyad 1.26.0 running through the gateway on Linux.
 
 **Models** shows the Import Models dialog for the Neon AI Gateway provider. Dyad lists the model IDs that the gateway's `/v1/models` endpoint returns, and you choose the ones to add.
 
-![Dyad Import Models dialog listing Claude model IDs from Neon AI Gateway](/docs/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-models.png)
+![Dyad Import Models dialog listing Claude model IDs from Neon AI Gateway](https://cdn.neonapi.io/public/guides/dyad-neon-ai-gateway/dyad-neon-ai-gateway-models.png)
 
 </TabItem>
 

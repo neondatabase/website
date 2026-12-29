@@ -4,7 +4,7 @@ subtitle: 'Learn how to safely offload complex schema migrations to AI agents us
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-04T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Refactoring a database schema, like splitting tables or dropping columns, is risky. Handing those operations to an AI coding agent raises the stakes: one wrong `DROP` statement or flawed migration in a shared environment can wipe out staging data and block your whole team.
@@ -86,13 +86,13 @@ See .neon for project details.
 After receiving the prompt, Codex uses its connected tools to complete the request:
 
 1. **Branch creation:** Codex uses the Neon MCP server to create a dedicated branch. Because Neon branches are copy-on-write, the branch is created instantly, and Codex can run destructive operations on it without touching production data or other developers' work.
-   ![Codex creates a Neon branch](/docs/guides/codex-creates-neon-branch.png)
+   ![Codex creates a Neon branch](https://cdn.neonapi.io/public/guides/codex-creates-neon-branch.png)
 
 2. **Drizzle migrations:** Codex analyzes your current schema, updates the codebase, and generates the necessary Drizzle migration files to create `user_addresses`, migrate the data, and drop the old columns from `users`.
-   ![Codex generates and applies Drizzle migrations](/docs/guides/codex-generates-drizzle-migrations.png)
+   ![Codex generates and applies Drizzle migrations](https://cdn.neonapi.io/public/guides/codex-generates-drizzle-migrations.png)
 
 3. **Applying changes & verification:** Codex automatically runs the migrations against the newly created Neon branch and modifies any Drizzle models or queries that relied on the old schema.
-   ![Codex updates queries and verifies the new schema](/docs/guides/codex-updates-queries-verifies-schema.png)
+   ![Codex updates queries and verifies the new schema](https://cdn.neonapi.io/public/guides/codex-updates-queries-verifies-schema.png)
 
 If the SQL has a syntax error or a constraint violation during execution, it will fail harmlessly on the isolated branch. Codex can read the error, fix the migrations, and try again.
 

@@ -4,7 +4,7 @@ subtitle: 'Stream files up to 10 GiB from the browser to Neon Object Storage usi
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-17T05:15:43.174Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Uploading large files through your Next.js server hits request body limits, ties up server memory and bandwidth, and times out on slow connections. With presigned URLs and [Neon Object Storage](/docs/storage/overview), your Next.js API handles only authentication and metadata while the browser streams file bytes straight to your bucket.
@@ -495,7 +495,7 @@ export default function SignUpPage() {
 
 Signed-out visitors are redirected to `/auth/sign-in`, where they can continue with Google or sign in with email and password:
 
-![Uploaddeck sign-in page with Google and email/password options](/docs/guides/uploaddeck-sign-in.png)
+![Uploaddeck sign-in page with Google and email/password options](https://cdn.neonapi.io/public/guides/uploaddeck-sign-in.png)
 
 ## Add the upload routes
 
@@ -1539,7 +1539,7 @@ Reading the session accesses cookies, so `UploadWorkspace` is rendered at reques
 
 When you select a large file, the uploader previews whether it will use a single presigned `PUT` or multipart upload. It streams parts directly to Object Storage with live progress and lets you cancel an in-flight upload:
 
-![Uploaddeck uploading a 110 MiB file in 11 multipart parts with a progress bar and Cancel button](/docs/guides/uploaddeck-multipart-upload.png)
+![Uploaddeck uploading a 110 MiB file in 11 multipart parts with a progress bar and Cancel button](https://cdn.neonapi.io/public/guides/uploaddeck-multipart-upload.png)
 
 ## Test locally
 
@@ -1579,7 +1579,7 @@ Verify authentication and both upload paths:
    - To test cancellation, start the upload again and click **Cancel** mid-transfer; the client sends `action: "abort"` so incomplete parts are discarded.
 5. **Verify download and storage state:** Click **Download** on either file to confirm the presigned `GET` URL saves it with its original filename. Both uploaded files appear in the **Uploaded files** list with their verified sizes and download buttons:
 
-   ![Uploaddeck showing the verified 110 MiB and 10 MiB uploads in the Uploaded files list](/docs/guides/uploaddeck-uploaded-files.png)
+   ![Uploaddeck showing the verified 110 MiB and 10 MiB uploads in the Uploaded files list](https://cdn.neonapi.io/public/guides/uploaddeck-uploaded-files.png)
 
    You can also inspect both the bucket objects and Postgres rows from your terminal:
 

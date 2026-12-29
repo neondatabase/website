@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T09:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Android Studio](https://developer.android.com/studio) is Google's IDE for Android and JVM development. Its AI assistant has a chat window and an Agent mode that edits files and runs commands. You can point it at a third-party model provider under **Tools > AI > Model Providers**.
@@ -26,7 +26,7 @@ The tabs below show Android Studio Rabbit 3 (2026.2.3 Patch 1) running through t
 
 **Session** shows the Agent panel on Kimi K3.1 Pro, which writes `primes.mjs`, runs it with `node`, and reports the output.
 
-![Android Studio Agent panel running primes.mjs on Kimi K3.1 Pro through Neon AI Gateway](/docs/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-session-kimi.png)
+![Android Studio Agent panel running primes.mjs on Kimi K3.1 Pro through Neon AI Gateway](https://cdn.neonapi.io/public/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-session-kimi.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Android Studio Rabbit 3 (2026.2.3 Patch 1) running through t
 
 **Models** shows the model picker under the input box, with the models from the Neon provider listed under **Neon AI Gateway**.
 
-![Android Studio model picker listing the Neon AI Gateway models, with kimi-k3-1-pro selected](/docs/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-models.png)
+![Android Studio model picker listing the Neon AI Gateway models, with kimi-k3-1-pro selected](https://cdn.neonapi.io/public/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Android Studio Rabbit 3 (2026.2.3 Patch 1) running through t
 
 **Settings** shows the Neon provider with **URL** set to the gateway endpoint and the models enabled in **Available models**.
 
-![Android Studio Model Providers settings with the Neon AI Gateway URL, OpenAI-compatible schema, and enabled models](/docs/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-settings.png)
+![Android Studio Model Providers settings with the Neon AI Gateway URL, OpenAI-compatible schema, and enabled models](https://cdn.neonapi.io/public/guides/android-studio-neon-ai-gateway/android-studio-neon-ai-gateway-settings.png)
 
 </TabItem>
 

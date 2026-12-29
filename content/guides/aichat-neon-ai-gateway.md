@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:40:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [aichat](https://github.com/sigoden/aichat) is an all-in-one LLM command-line tool. It has a chat REPL, one-shot prompts, roles, sessions, RAG over local files, shell command generation, function calling, agents, and a local server with a web playground.
@@ -24,7 +24,7 @@ The tabs below show aichat 0.30.0 running through the gateway on Linux.
 
 **A tool call in the REPL.** aichat prints `Call primes` with the arguments when the model calls the tool. The answer below the call comes from the tool's output.
 
-![aichat REPL running a tool call through the gateway](/docs/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-repl-primes.png)
+![aichat REPL running a tool call through the gateway](https://cdn.neonapi.io/public/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-repl-primes.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show aichat 0.30.0 running through the gateway on Linux.
 
 **An answer from a local file.** The `harbor` RAG indexes one Markdown file. The answer gives the code from the file.
 
-![aichat REPL answering a question from a RAG document](/docs/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-repl-rag.png)
+![aichat REPL answering a question from a RAG document](https://cdn.neonapi.io/public/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-repl-rag.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show aichat 0.30.0 running through the gateway on Linux.
 
 **The local playground.** `aichat --serve` runs a web page on your machine. The prompt and reply shown here went through the gateway.
 
-![aichat playground with a prompt and its reply](/docs/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-playground.png)
+![aichat playground with a prompt and its reply](https://cdn.neonapi.io/public/guides/aichat-neon-ai-gateway/aichat-neon-ai-gateway-playground.png)
 
 </TabItem>
 

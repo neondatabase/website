@@ -11,7 +11,7 @@ summary: >-
   setup, CORS configuration, metadata schema, and backend endpoints in
   JavaScript (Hono, @aws-sdk/client-s3) and Python (Flask, boto3, psycopg2).
 enableTableOfContents: true
-updatedOn: '2026-12-02T15:32:53.197Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Cloudflare R2](https://www.cloudflare.com/en-in/developer-platform/products/r2/) is S3-compatible object storage offering zero egress fees, designed for storing and serving large amounts of unstructured data like images, videos, and documents globally.
@@ -38,7 +38,7 @@ This guide demonstrates how to integrate Cloudflare R2 with Neon by storing file
 1.  Sign up for or log in to your [Cloudflare account](https://dash.cloudflare.com/sign-up/r2).
 2.  Navigate to **R2** in the Cloudflare dashboard sidebar.
 3.  Click **Create bucket**, provide a unique bucket name (for example, `my-neon-app-files`), and click **Create bucket**.
-    ![Create R2 Bucket](/docs/guides/cloudflare-r2-create-bucket.png)
+    ![Create R2 Bucket](https://cdn.neonapi.io/public/guides/cloudflare-r2-create-bucket.png)
 4.  Generate R2 API credentials (**Access Key ID** and **Secret Access Key**) by following [Create an R2 API Token](https://developers.cloudflare.com/r2/api/tokens/). Select **Object Read & Write** permissions. Copy these credentials securely.
 5.  Obtain your Cloudflare **Account ID** by following [Find your Account ID](https://developers.cloudflare.com/fundamentals/setup/find-account-and-zone-ids/#find-your-account-id).
 6.  For this example, enable public access to your bucket URL by following [Allow public access to your bucket](https://developers.cloudflare.com/r2/buckets/public-buckets/#enable-managed-public-access). Note your bucket's public URL (for example, `https://pub-xxxxxxxx.r2.dev`).

@@ -4,7 +4,7 @@ subtitle: 'Test uploads, replacements, and deletions on a Neon branch, verify th
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-13T00:00:00.000Z'
-updatedOn: '2026-10-15T12:19:24.138Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 If you're building an app with file uploads (product photos, avatars, invoices, or PDF exports), you eventually have to change files that are already live. Maybe you're replacing a product image, moving objects to a new key prefix, or cleaning up attachments for accounts that were deleted. Unlike the rest of your deploys, file changes have no undo. You can roll back code, but you can't roll back a file deletion or an overwrite. If you make a mistake, your users see it immediately.
@@ -45,7 +45,7 @@ Create a new project in the Neon Console with Object Storage enabled. The galler
 4. Under **Services**, enable **Object storage**, set the **Bucket name** to `media`, and set **Visibility** to **Public**.
 5. Click **Create project**.
 
-![Create project dialog with Object storage enabled, a media bucket, and Public visibility](/docs/guides/safe-file-changes-create-project.png)
+![Create project dialog with Object storage enabled, a media bucket, and Public visibility](https://cdn.neonapi.io/public/guides/safe-file-changes-create-project.png)
 
 Neon provisions the project and its default branch (`production`), along with the `media` bucket on that branch.
 
@@ -398,7 +398,7 @@ npm run dev
 
 The gallery displays the four seeded files, and the upload, replace, and delete forms are ready to use. The app is currently connected to the production branch, so any changes will affect the live bucket. To safely test file operations, create a separate test branch and point the app to it before making changes.
 
-![Media gallery running locally with the seeded files](/docs/guides/safe-file-changes-gallery-seeded.png)
+![Media gallery running locally with the seeded files](https://cdn.neonapi.io/public/guides/safe-file-changes-gallery-seeded.png)
 
 ## Create a test branch in the Neon Console
 
@@ -413,7 +413,7 @@ Now create a branch in the Neon Console that inherits the `media` bucket and its
 7. Choose **Branch data and schema**. This creates the branch from the parent's latest state, so it inherits the `media` bucket and the objects it holds at branch creation.
 8. Click **Create**.
 
-![Create branch dialog in the Neon Console](/docs/guides/safe-file-changes-create-branch.png)
+![Create branch dialog in the Neon Console](https://cdn.neonapi.io/public/guides/safe-file-changes-create-branch.png)
 
 ## Point the app at the branch
 
@@ -461,7 +461,7 @@ With the app pointed at the branch, test all three file changes: the upload, the
 
 **Delete a file.** In the **Delete a file** form, select `products/oculus-wall-clock.svg` and submit. The tile disappears from the gallery.
 
-![Media gallery after the three changes](/docs/guides/safe-file-changes-gallery-changed.png)
+![Media gallery after the three changes](https://cdn.neonapi.io/public/guides/safe-file-changes-gallery-changed.png)
 
 The branch's file list now reflects all three changes. You can also confirm the state from the terminal:
 

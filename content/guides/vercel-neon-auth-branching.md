@@ -4,7 +4,7 @@ subtitle: 'Use Vercel preview deployments and Neon branching to test sensitive a
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-01-15T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Authentication and user management are among the hardest parts of an application to test. For example, how do you validate a moderation feature without risking real user data? Or make sure that role-based access control changes work correctly across your entire user base?
@@ -70,17 +70,17 @@ You will need to create a Neon project and connect it to Vercel using the Neon V
 2. In the **Install Neon** modal, choose one of the following options depending on whether you already have a Neon account:
    - **Create New Neon Account**
    - **Link Existing Neon Account**  
-     ![Create a New Neon Account](/docs/guides/vercel_install_neon_modal_new_account.png)
+     ![Create a New Neon Account](https://cdn.neonapi.io/public/guides/vercel_install_neon_modal_new_account.png)
 3. Accept the terms, then select a region and plan for your Neon project.
 4. Make sure **Auth** is checked, then click **Continue**.  
-   ![Vercel Neon Create Project Modal](/docs/guides/vercel_create_neon_project_with_auth.png)
+   ![Vercel Neon Create Project Modal](https://cdn.neonapi.io/public/guides/vercel_create_neon_project_with_auth.png)
 5. Enter a project name (for example, `vercel-neon-auth-branching`) and click **Create**.
 6. After creation, you should be redirected to a page showing the details of your newly created Neon project. Click **Connect Project**.
-   ![Vercel Neon Connect Project](/docs/guides/vercel_connect_project_button.png)
+   ![Vercel Neon Connect Project](https://cdn.neonapi.io/public/guides/vercel_connect_project_button.png)
 7. In the Connect Project modal:
    - Select the Vercel project you just created.
    - Enable **Create Database Branch for Deployment** for **Preview** deployments.
-     ![Vercel Neon Connect Project Modal](/docs/guides/vercel_neon_connect_project_modal.png)
+     ![Vercel Neon Connect Project Modal](https://cdn.neonapi.io/public/guides/vercel_neon_connect_project_modal.png)
 
 8. Click Connect to finalize the integration.
 
@@ -92,7 +92,7 @@ The Vercel integration is aware of Managed Better Auth. For the `production` bra
 
 Now that the integration is set up, trigger a new deployment by navigating to the **Deployments** tab and clicking **Redeploy** on the latest deployment. You should see a successful deployment this time.
 
-![Vercel redeploy button](/docs/guides/vercel_redeploy_button.png)
+![Vercel redeploy button](https://cdn.neonapi.io/public/guides/vercel_redeploy_button.png)
 
 ### Configure redirect URLs
 
@@ -116,7 +116,7 @@ Test the core functionality:
 3. Post a message and verify it appears on the board.
 4. Open another browser or incognito window, sign up as a different user, and verify that you can see messages posted by others.
 
-![Message board application screenshot](/docs/guides/message_board_application.png)
+![Message board application screenshot](https://cdn.neonapi.io/public/guides/message_board_application.png)
 
 Once you have verified that the base application is functioning correctly in production, you are ready to develop the moderation feature.
 
@@ -430,11 +430,11 @@ To test the admin functionality, you need to promote a user to `admin` role in t
 2.  Use the **BRANCH** selector to select the preview branch created for your PR (e.g., `preview/feat-moderation...`).
 3.  Navigate to **Auth → Users**.
 4.  Find a user and change their role to `admin` by clicking the three-dot menu and selecting **Make admin**.
-    ![Assign admin role in Neon Console](/docs/guides/neon_auth_make_admin_for_preview_branch.png)
+    ![Assign admin role in Neon Console](https://cdn.neonapi.io/public/guides/neon_auth_make_admin_for_preview_branch.png)
     Now you have an admin user in your preview environment.
 5.  Go back to the Vercel Preview URL and log in as the admin user.
 6.  **Verify:** You should see the **Moderation Queue**. Click **Approve** on the message. It should move to the main feed.
-    ![Approve message in Moderation Queue](/docs/guides/message_board_admin_view.png)
+    ![Approve message in Moderation Queue](https://cdn.neonapi.io/public/guides/message_board_admin_view.png)
 7.  Log out and log back in as the regular user.
 8.  **Verify:** The message "Can anyone see this?" now appears to everyone.
 

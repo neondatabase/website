@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T09:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) is an open-source chat app with document search and agents. You run it in Docker and open it in your browser, and it keeps your workspaces, documents, and chats on your machine.
@@ -26,7 +26,7 @@ The tabs below show AnythingLLM 1.21.0 running in Docker through the gateway.
 
 **Session** shows Claude Sonnet 5.5 replying to a chat prompt with the first 10 prime numbers.
 
-![AnythingLLM workspace with Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-session.png)
+![AnythingLLM workspace with Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show AnythingLLM 1.21.0 running in Docker through the gateway.
 
 **Models** shows the LLM settings with the Generic OpenAI provider, the gateway base URL, and the selected model.
 
-![AnythingLLM LLM preference page set to Generic OpenAI with a Neon AI Gateway base URL and claude-sonnet-5-5 selected](/docs/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-models.png)
+![AnythingLLM LLM preference page set to Generic OpenAI with a Neon AI Gateway base URL and claude-sonnet-5-5 selected](https://cdn.neonapi.io/public/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show AnythingLLM 1.21.0 running in Docker through the gateway.
 
 **Agent** shows an `@agent` message that adds an entity to an MCP memory graph. The agent calls the MCP tools and reports the graph contents.
 
-![AnythingLLM agent reply after adding a Neon entity to the memory graph through an MCP tool call](/docs/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-agent.png)
+![AnythingLLM agent reply after adding a Neon entity to the memory graph through an MCP tool call](https://cdn.neonapi.io/public/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-agent.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show AnythingLLM 1.21.0 running in Docker through the gateway.
 
 **Search** shows a workspace with a sample text file embedded through the gateway. The answer comes from the file's text.
 
-![AnythingLLM workspace answering BLUE-HERON-7 from an embedded text file](/docs/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-search.png)
+![AnythingLLM workspace answering BLUE-HERON-7 from an embedded text file](https://cdn.neonapi.io/public/guides/anythingllm-neon-ai-gateway/anythingllm-neon-ai-gateway-search.png)
 
 </TabItem>
 

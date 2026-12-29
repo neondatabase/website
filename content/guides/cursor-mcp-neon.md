@@ -4,7 +4,7 @@ subtitle: 'Make schema changes with natural language using Cursor and the Neon M
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-20T00:00:00.000Z'
-updatedOn: '2026-11-22T09:08:00.969Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to use [Cursor](https://cursor.com) with the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) to manage your Neon databases.
@@ -76,10 +76,10 @@ By default, the Remote MCP Server connects to your personal Neon account. To con
 4. **Restart Cursor** or reload the window (`Developer: Reload Window` from the Command Palette). If Cursor prompts you to enable the MCP server, click **Enable**.
 
 5. An OAuth window will open in your browser. Follow the prompts to authorize Cursor to access your Neon account.
-   ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+   ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 
 6. You can verify that the connection is successful by checking the **Tools & MCP** section in Cursor settings.
-   ![Cursor with Neon MCP Tools](/docs/guides/cursor-with-neon-mcp-tools.png)
+   ![Cursor with Neon MCP Tools](https://cdn.neonapi.io/public/guides/cursor-with-neon-mcp-tools.png)
 
 ### Option 2: API key authentication
 
@@ -111,7 +111,7 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 
 6. Check the **Tools & MCP** section in Cursor settings to verify the connection.
 
-   ![Cursor with Neon MCP Tools](/docs/guides/cursor-with-neon-mcp-tools.png)
+   ![Cursor with Neon MCP Tools](https://cdn.neonapi.io/public/guides/cursor-with-neon-mcp-tools.png)
 
 ### Verification
 
@@ -119,17 +119,17 @@ Verify the connection:
 
 1. Open a Cursor **Chat** using the keyboard shortcut **Command + I** (on Mac) or **Control + I** (on Windows) and select the **Agent** option from the drop-down menu.
 
-   ![Cursor Composer view](/docs/guides/cursor_chat_view.png)
+   ![Cursor Composer view](https://cdn.neonapi.io/public/guides/cursor_chat_view.png)
 
 2. Type `List your available MCP tools` in the Composer text field, select the **agent** option in the corner of the field, and click **Submit**.
 
    <Admonition type="tip">The agent option is small and easy to miss.</Admonition>
 
-   ![Cursor list available tools](/docs/guides/cursor_list_tools.png)
+   ![Cursor list available tools](https://cdn.neonapi.io/public/guides/cursor_list_tools.png)
 
 3. Try out a Neon MCP Server tool by typing `Tell me about my Neon project <project_id>`. **You'll need to provide your Neon project ID.**
 
-   ![Cursor list project details](/docs/guides/cursor_project_details.png)
+   ![Cursor list project details](https://cdn.neonapi.io/public/guides/cursor_project_details.png)
 
    Cursor uses the Neon MCP Server `describe_project` tool to retrieve your project's details.
 
@@ -201,7 +201,7 @@ Cursor: I'll complete the migration and apply the changes to the production bran
 
 You can verify the changes in your Neon Console or by querying the database directly.
 
-![Neon Console with added column](/docs/guides/neon-cursor-mcp-added-column.png)
+![Neon Console with added column](https://cdn.neonapi.io/public/guides/neon-cursor-mcp-added-column.png)
 
 <Admonition type="note">
 The Neon MCP server covers project, branch, and database management on Neon. If you only need to run queries, you can also use a [generic Postgres MCP server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres) to connect to Neon.

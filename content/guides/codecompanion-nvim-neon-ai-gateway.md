@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:30:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) is an AI assistant for Neovim. It opens a chat buffer, edits code inline, and runs tools such as file reads, file edits, and shell commands in your project. Each provider is an adapter with its own URL, key, and model list.
@@ -26,7 +26,7 @@ The tabs below show CodeCompanion.nvim v20.7.0 in Neovim v0.13.0 through the gat
 
 **Session** shows the chat running `primes.mjs` with `node` and the output of that run.
 
-![CodeCompanion running primes.mjs with node through Neon AI Gateway](/docs/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-session.png)
+![CodeCompanion running primes.mjs with node through Neon AI Gateway](https://cdn.neonapi.io/public/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show CodeCompanion.nvim v20.7.0 in Neovim v0.13.0 through the gat
 
 **Models** shows the adapter picker with the Neon adapters, then the model picker for Neon Claude.
 
-![CodeCompanion adapter picker listing neon_claude, neon_chat, neon_gemini, and neon_gpt, followed by a model picker listing Claude Sonnet 5.5, Haiku 5.5, and Opus 5.5](/docs/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-picker.png)
+![CodeCompanion adapter picker listing neon_claude, neon_chat, neon_gemini, and neon_gpt, followed by a model picker listing Claude Sonnet 5.5, Haiku 5.5, and Opus 5.5](https://cdn.neonapi.io/public/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-picker.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show CodeCompanion.nvim v20.7.0 in Neovim v0.13.0 through the gat
 
 **Inline edit** shows a `:CodeCompanion` request on `primes.mjs`. The green line is the proposed comment, and `ga` accepts the hunk.
 
-![CodeCompanion inline edit diff adding a comment above the first line of primes.mjs](/docs/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-inline.png)
+![CodeCompanion inline edit diff adding a comment above the first line of primes.mjs](https://cdn.neonapi.io/public/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-inline.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show CodeCompanion.nvim v20.7.0 in Neovim v0.13.0 through the gat
 
 **Approvals** shows the proposed changes to `primes.mjs` in a floating window. Press `g2` to accept them before the file is written.
 
-![CodeCompanion approval window showing proposed changes to primes.mjs with the options View, Always accept, Accept, Reject, and Cancel](/docs/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-approve.png)
+![CodeCompanion approval window showing proposed changes to primes.mjs with the options View, Always accept, Accept, Reject, and Cancel](https://cdn.neonapi.io/public/guides/codecompanion-nvim-neon-ai-gateway/codecompanion-nvim-neon-ai-gateway-approve.png)
 
 </TabItem>
 

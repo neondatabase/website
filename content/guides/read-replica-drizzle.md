@@ -4,7 +4,7 @@ subtitle: Learn how to scale Next.js applications with Drizzle ORM's withReplica
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-10-14T00:00:00.000Z'
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Neon read replicas](/docs/introduction/read-replicas) are independent read-only computes that read from the same storage as your primary compute. Sending read queries to replicas takes load off the primary compute, which helps read-heavy applications.
@@ -335,7 +335,7 @@ This component creates a user interface for the polling app. It includes:
 npm run dev
 ```
 
-![Polling app](/docs/guides/drizzle_polling_demo_app.png)
+![Polling app](https://cdn.neonapi.io/public/guides/drizzle_polling_demo_app.png)
 
 Visit [`http://localhost:3000`](http://localhost:3000) to test the polling app.
 
@@ -359,7 +359,7 @@ Your read replica compute is provisioned and appears on the **Computes** tab und
 
 To get the read replica connection string, click the **Connect** button in the Console nav. On the **Connect to your branch** modal, select the branch where you created the replica, and under **Compute**, select the **Replica**:
 
-![Read replica connection string](/docs/guides/read_replica_connection_string.png)
+![Read replica connection string](https://cdn.neonapi.io/public/guides/read_replica_connection_string.png)
 
 #### Update the Drizzle client
 

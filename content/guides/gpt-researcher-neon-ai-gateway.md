@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:40:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [GPT Researcher](https://github.com/assafelovic/gpt-researcher) is an open source Python package that researches a question on the web and writes a cited report. It plans the search, reads the sources, and asks a language model to write each part of the report.
@@ -26,7 +26,7 @@ The tabs below show GPT Researcher, installed from the `gpt-researcher` package 
 
 **Check** runs the three model roles and one tool call. Each role replies through the gateway, and the tool call returns `first_primes` with `n` set to 10.
 
-![Terminal output of check.py showing the fast, smart, and strategic roles replying OK and a tool call to first_primes](/docs/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-check.png)
+![Terminal output of check.py showing the fast, smart, and strategic roles replying OK and a tool call to first_primes](https://cdn.neonapi.io/public/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-check.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show GPT Researcher, installed from the `gpt-researcher` package 
 
 **Report** runs `research.py` with the `research_report` type and `RETRIEVER=arxiv`. The output shows the `Wrote` line with the saved report path, the start of the report, and four arXiv source URLs from the sources file.
 
-![Terminal output of research.py run with RETRIEVER=arxiv, showing the saved report path, the start of the report, and four arXiv source URLs](/docs/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-report.png)
+![Terminal output of research.py run with RETRIEVER=arxiv, showing the saved report path, the start of the report, and four arXiv source URLs](https://cdn.neonapi.io/public/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-report.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show GPT Researcher, installed from the `gpt-researcher` package 
 
 **Database** runs `read_reports.py`, a read-only query over the reports table in Postgres on Neon. Each row shows the report type, the retriever, and how many sources the report kept.
 
-![Terminal output of read_reports.py listing rows from the gpr_reports table in Postgres on Neon](/docs/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-database.png)
+![Terminal output of read_reports.py listing rows from the gpr_reports table in Postgres on Neon](https://cdn.neonapi.io/public/guides/gpt-researcher-neon-ai-gateway/gpt-researcher-neon-ai-gateway-database.png)
 
 </TabItem>
 

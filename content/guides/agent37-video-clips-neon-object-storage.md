@@ -4,7 +4,7 @@ enableTableOfContents: true
 createdAt: '2026-11-06T00:00:00.000Z'
 title: Build a video clipping app with Agent37 and Neon Object Storage
 subtitle: Use a Neon Function Trigger to wake an Agent37 agent when a video is uploaded to Neon Object Storage, cut clips with ffmpeg, and title them with Neon AI Gateway.
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Cutting clips from a video takes a lot of CPU: ffmpeg has to decode the file, pick the moments to cut, and encode new files. In this guide, each user gets an [Agent37](https://www.agent37.com) agent, a computer of their own with ffmpeg installed that only remains awake until the process is complete. The user uploads a video directly to a [Neon Object Storage](/docs/storage/overview) bucket, a [Function Trigger](/docs/compute/functions/triggers/object-storage) on that upload wakes their agent, and the agent puts its clips back in the bucket for the app to serve with presigned URLs. When the agent finishes, [Neon AI Gateway](/docs/ai-gateway/overview) writes a title and caption for each clip from its thumbnail.
@@ -37,7 +37,7 @@ The tabs below show each part of the application:
 
 **Upload and clips** takes a video, how many clips to cut, and what to look for. Each finished job shows its clips, with the title and caption AI Gateway wrote from each thumbnail. The sidebar lists every object the job has in the bucket.
 
-![Upload form with a finished job showing two clips](/docs/guides/agent37-video-clips-upload.png)
+![Upload form with a finished job showing two clips](https://cdn.neonapi.io/public/guides/agent37-video-clips-upload.png)
 
 </TabItem>
 
@@ -45,7 +45,7 @@ The tabs below show each part of the application:
 
 **Agent chat** shows one job from the agent's side: the brief the function sent, every command the agent ran on its computer, and its reply. Here the agent built contact sheets of frames with ffmpeg and looked at them to find the movement.
 
-![The agent's commands and reply for one job](/docs/guides/agent37-video-clips-chat.png)
+![The agent's commands and reply for one job](https://cdn.neonapi.io/public/guides/agent37-video-clips-chat.png)
 
 </TabItem>
 
@@ -53,7 +53,7 @@ The tabs below show each part of the application:
 
 **Thumbnail** opens one object from the bucket through a short-lived presigned URL.
 
-![A thumbnail the agent made, opened from the bucket](/docs/guides/agent37-video-clips-thumbnail.png)
+![A thumbnail the agent made, opened from the bucket](https://cdn.neonapi.io/public/guides/agent37-video-clips-thumbnail.png)
 
 </TabItem>
 
@@ -61,7 +61,7 @@ The tabs below show each part of the application:
 
 **Manifest** is the file the agent uploads last. Uploading it fires the second trigger, which marks the job done.
 
-![The manifest the agent wrote, listing each clip's start, end, and reason](/docs/guides/agent37-video-clips-manifest.png)
+![The manifest the agent wrote, listing each clip's start, end, and reason](https://cdn.neonapi.io/public/guides/agent37-video-clips-manifest.png)
 
 </TabItem>
 

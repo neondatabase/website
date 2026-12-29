@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:25:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Agent Zero](https://github.com/agent0ai/agent-zero) is a self-hosted agent that runs inside a Docker container with a web UI. It writes and runs code in its own Linux workspace, and it can save and recall memories.
@@ -26,7 +26,7 @@ The tabs below show Agent Zero v2.16 running through the gateway in Docker on Li
 
 **Models** shows the Models section of Agent Zero's settings. The main model is Claude Sonnet 5.5 on Anthropic, the utility model is Claude Haiku 5.5 on Anthropic, and the embedding model is `qwen3-embedding-0-6b` on an OpenAI-compatible provider.
 
-![Agent Zero settings listing Claude Sonnet 5.5 as the main model, Claude Haiku 5.5 as the utility model, and qwen3-embedding-0-6b as the embedding model](/docs/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-models.png)
+![Agent Zero settings listing Claude Sonnet 5.5 as the main model, Claude Haiku 5.5 as the utility model, and qwen3-embedding-0-6b as the embedding model](https://cdn.neonapi.io/public/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Agent Zero v2.16 running through the gateway in Docker on Li
 
 **Chat** shows Agent Zero writing `prime_demo.py`, running it in its container with `python3`, and printing the first 10 prime numbers.
 
-![Agent Zero chat that creates prime_demo.py, runs it with python3 in the container, and reports the output 2, 3, 5, 7, 11, 13, 17, 19, 23, 29](/docs/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-chat.png)
+![Agent Zero chat that creates prime_demo.py, runs it with python3 in the container, and reports the output 2, 3, 5, 7, 11, 13, 17, 19, 23, 29](https://cdn.neonapi.io/public/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Agent Zero v2.16 running through the gateway in Docker on Li
 
 **Memory** shows a new chat that recalls a codename saved to memory in an earlier chat.
 
-![Agent Zero answering with the saved codename in a new chat after the codename was saved to memory](/docs/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-memory.png)
+![Agent Zero answering with the saved codename in a new chat after the codename was saved to memory](https://cdn.neonapi.io/public/guides/agent-zero-neon-ai-gateway/agent-zero-neon-ai-gateway-memory.png)
 
 </TabItem>
 

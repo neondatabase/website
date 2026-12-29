@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/logical-replication-aurora-to-neon
   - /docs/guides/sequin
   - /docs/guides/bemi
-updatedOn: '2026-11-14T16:16:16.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature, available to all Neon users, allows you to replicate data to and from your Lakebase Postgres database:
@@ -25,7 +25,7 @@ Neon's logical replication feature, available to all Neon users, allows you to r
 - Perform live migrations to Neon from external sources such as AWS RDS and Google Cloud SQL, or from any platform that runs Postgres. See [Replicate data to Neon](#replicate-data-to-neon).
 - Replicate data from one Neon project to another for Neon project, account, Postgres version, or region migration. See [Replicate data from one Neon project to another](/docs/guides/logical-replication-neon-to-neon).
 
-![Neon logical replication subscribers image](/docs/guides/logical_replication_publishers_subscribers.jpg)
+![Neon logical replication subscribers image](https://cdn.neonapi.io/public/guides/logical_replication_publishers_subscribers.jpg)
 
 Logical replication in Neon works like it does on any standard Postgres installation. It uses a publisher-subscriber model to replicate data from the source database to the destination database. Neon can act as a publisher or subscriber.
 

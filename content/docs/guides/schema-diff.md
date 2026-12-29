@@ -11,7 +11,7 @@ summary: >-
   A Schema Diff GitHub Action is available to post diff comments on pull
   requests.
 enableTableOfContents: true
-updatedOn: '2026-11-13T18:55:22.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's Schema Diff tool lets you compare an SQL script of the schemas for two selected branches in a side-by-side view (or line-by-line on mobile devices).
@@ -53,7 +53,7 @@ You can launch the Schema Diff viewer from the **Branches** and **Restore** page
 
 Open the detailed view for the child branch whose schema you want to inspect. Open the three-dot menu and select **Compare to parent**.
 
-![Schema diff from branches page](/docs/guides/schema_diff_compare_parent.png)
+![Schema diff from branches page](https://cdn.neonapi.io/public/guides/schema_diff_compare_parent.png)
 
 ### From the Restore page
 
@@ -63,7 +63,7 @@ Click the **Schema Diff** button, verify that your selections are correct, then 
 
 The two-pane view shows the schema for both your target and your selected branches.
 
-![schema diff results](/docs/guides/schema_diff_result.png)
+![schema diff results](https://cdn.neonapi.io/public/guides/schema_diff_result.png)
 
 ### Using the Neon CLI
 

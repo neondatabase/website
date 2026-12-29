@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T15:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [nanobot](https://github.com/HKUDS/nanobot) is a self-hosted personal AI assistant written in Python. It runs an agent with tools and memory, and you start it with the `nanobot` command in a terminal.
@@ -26,7 +26,7 @@ The tabs below show nanobot 0.5.1 running through the gateway on Linux.
 
 **Session** shows nanobot on GPT 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![nanobot creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](/docs/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-session.png)
+![nanobot creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show nanobot 0.5.1 running through the gateway on Linux.
 
 **Models** shows the `/model` command listing the presets from `config.json`, with `gpt` as the current preset.
 
-![nanobot /model output listing the default, gpt, and kimi presets with gpt-5-5 as the current model](/docs/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-models.png)
+![nanobot /model output listing the default, gpt, and kimi presets with gpt-5-5 as the current model](https://cdn.neonapi.io/public/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show nanobot 0.5.1 running through the gateway on Linux.
 
 **Memory** shows nanobot saving a release notes preference to `USER.md` after a request in the chat.
 
-![nanobot saving a release notes preference to USER.md through Neon AI Gateway](/docs/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-memory.png)
+![nanobot saving a release notes preference to USER.md through Neon AI Gateway](https://cdn.neonapi.io/public/guides/nanobot-neon-ai-gateway/nanobot-neon-ai-gateway-memory.png)
 
 </TabItem>
 

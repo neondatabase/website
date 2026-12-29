@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/autoscaling-algorithm
-updatedOn: '2026-11-10T13:07:59.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -31,7 +31,7 @@ The key concept behind autoscaling is that compute resizing happens _automatical
 
 That said, it can be helpful to understand exactly when and under what circumstances the algorithm optimizes your database on two key fronts: **performance** and **efficiency**. The algorithm **scales up** your compute for performance and **scales down** to improve efficiency.
 
-![autoscaling algorithm](/docs/guides/autoscaling_algorithm.png)
+![autoscaling algorithm](https://cdn.neonapi.io/public/guides/autoscaling_algorithm.png)
 
 ## How the algorithm works
 

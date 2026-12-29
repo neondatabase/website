@@ -4,7 +4,7 @@ subtitle: Build a Todo app using React, Managed Better Auth, and the Neon Data A
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-24T00:00:00.000Z'
-updatedOn: '2026-12-03T18:26:29.455Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide walks you through building a Todo application using **React**, [Managed Better Auth](/docs/auth/overview), and the [Neon Data API](/docs/data-api/overview).
@@ -650,7 +650,7 @@ The `<SignedIn>` component ensures that only authenticated users can access the 
 4.  Sign up with an email or use Google OAuth to create an account.
 5.  Once logged in, you will see the Todo application interface where you can add, toggle, and delete tasks.
 
-![Todo App Screenshot](/docs/guides/react-neon-auth-data-api-todos-demo.png)
+![Todo App Screenshot](https://cdn.neonapi.io/public/guides/react-neon-auth-data-api-todos-demo.png)
 
 </Steps>
 

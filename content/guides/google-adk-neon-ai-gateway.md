@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T01:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) is an open-source Python framework for building agents, giving them tools, and combining them into multi-agent systems. Each ADK model class sends requests to the endpoint you give it, so your code decides where the requests go.
@@ -26,7 +26,7 @@ The tabs below show Google ADK 2.17.1 running through the gateway on Linux.
 
 **Session** shows the ADK web UI running `primes_gemini` on Gemini. The reply comes after a `get_primes` tool call, and the event list shows both steps.
 
-![ADK web UI running primes_gemini on Gemini 3.8 Flash through Neon AI Gateway, with a get_primes call and the reply](/docs/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-session.png)
+![ADK web UI running primes_gemini on Gemini 3.8 Flash through Neon AI Gateway, with a get_primes call and the reply](https://cdn.neonapi.io/public/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Google ADK 2.17.1 running through the gateway on Linux.
 
 **Multi-agent** shows the `primes_team` agent. The coordinator passes the request to `prime_writer`, which calls the tool, and then to `prime_explainer`, which writes the explanation.
 
-![ADK web UI showing a coordinator agent transferring work to prime_writer and prime_explainer, with the agent graph on the left](/docs/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-team.png)
+![ADK web UI showing a coordinator agent transferring work to prime_writer and prime_explainer, with the agent graph on the left](https://cdn.neonapi.io/public/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-team.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Google ADK 2.17.1 running through the gateway on Linux.
 
 **Streaming** shows the `stream_primes.py` script on Claude Sonnet 5.5. The tool call and its result print as they happen, and the reply text prints as the model writes it.
 
-![Terminal running python stream_primes.py primes_claude, printing a get_primes tool call, its result, and the list of primes](/docs/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-stream.png)
+![Terminal running python stream_primes.py primes_claude, printing a get_primes tool call, its result, and the list of primes](https://cdn.neonapi.io/public/guides/google-adk-neon-ai-gateway/google-adk-neon-ai-gateway-stream.png)
 
 </TabItem>
 

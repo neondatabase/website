@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-12-18T11:40:09.406Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -44,24 +44,24 @@ To set a branch as protected:
 1. In the Neon Console, select a project.
 2. Select **Branches** in the sidebar to view the branches for the project.
 
-   ![Branch page](/docs/guides/ip_allow_branch_page.png)
+   ![Branch page](https://cdn.neonapi.io/public/guides/ip_allow_branch_page.png)
 
 3. Select a branch from the table. In this example, we'll configure our default branch (named `main` if the project was created with the CLI or API, or `production` if created in the Console) as a protected branch.
 4. On the branch page, click **Protect**. The **Protect** button appears for branches created in the Console. For other branches, open the three-dot menu (⋮) on the branch page and select **Set as protected**.
 
-   ![Set as protected](/docs/guides/ip_allow_set_as_protected.png)
+   ![Set as protected](https://cdn.neonapi.io/public/guides/ip_allow_set_as_protected.png)
 
 5. In the **Set as protected** confirmation dialog, click **Set as protected** to confirm your selection.
 
-   ![Set as protected confirmation](/docs/guides/ip_allow_set_as_protected_confirmation.png)
+   ![Set as protected confirmation](https://cdn.neonapi.io/public/guides/ip_allow_set_as_protected_confirmation.png)
 
    Your branch is now designated as protected, as indicated by the protected branch shield icon, shown below.
 
-   ![Branch page badge](/docs/guides/ip_allow_branch_badge.png)
+   ![Branch page badge](https://cdn.neonapi.io/public/guides/ip_allow_branch_badge.png)
 
    The protected branch designation also appears on your **Branches** page.
 
-   ![Branches page badge](/docs/guides/ip_allow_branch_badge_2.png)
+   ![Branches page badge](https://cdn.neonapi.io/public/guides/ip_allow_branch_badge_2.png)
 
 ## New passwords generated for Postgres roles on child branches
 

@@ -4,7 +4,7 @@ subtitle: Learn how to set up Managed Better Auth in a Next.js application
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-26T00:00:00.000Z'
-updatedOn: '2026-11-26T20:44:20.251Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide walks you through building a demo todo application with **Next.js**, [Managed Better Auth](/docs/auth/overview), and **Drizzle ORM**. By following along, you’ll learn how to integrate Managed Better Auth into your Next.js projects and manage database interactions with Drizzle ORM.
@@ -558,7 +558,7 @@ Create the main page and components to display and manage todos.
 3.  You'll be redirected to the sign-in page.
 4.  Once logged in, you can manage your todos.
 
-    ![Todo App Screenshot](/docs/guides/neon-auth-nextjs-todo-demo.png)
+    ![Todo App Screenshot](https://cdn.neonapi.io/public/guides/neon-auth-nextjs-todo-demo.png)
 
 </Steps>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:30:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [NextChat](https://github.com/ChatGPTNextWeb/NextChat) is an open source chat app for AI models. You run it yourself in Docker and open it in your browser, and its server sends each chat request to the provider you set.
@@ -26,7 +26,7 @@ The tabs below show NextChat 2.16.1 running through the gateway on Linux.
 
 **Setup** shows the Settings page with the access code field and the default model, Gemini 3.1 Pro, with the sampling settings for new chats.
 
-![NextChat Settings page with the Access Code field, the Model set to Gemini 3.1 Pro, and the Temperature, Top P, and Max Tokens settings](/docs/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-setup.png)
+![NextChat Settings page with the Access Code field, the Model set to Gemini 3.1 Pro, and the Temperature, Top P, and Max Tokens settings](https://cdn.neonapi.io/public/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-setup.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show NextChat 2.16.1 running through the gateway on Linux.
 
 **Session** shows GPT-5.5 replying with the first 10 prime numbers through Neon AI Gateway.
 
-![NextChat chat with GPT-5.5 replying with the first 10 prime numbers](/docs/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-session.png)
+![NextChat chat with GPT-5.5 replying with the first 10 prime numbers](https://cdn.neonapi.io/public/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show NextChat 2.16.1 running through the gateway on Linux.
 
 **Tools** shows Gemini 3.1 Pro calling the `is_prime` tool through MCP, reading the result, and answering that 91 is not prime.
 
-![NextChat chat with Gemini 3.1 Pro calling the is_prime MCP tool, receiving the result that 91 divides by 7, and answering that 91 is not prime](/docs/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-tools.png)
+![NextChat chat with Gemini 3.1 Pro calling the is_prime MCP tool, receiving the result that 91 divides by 7, and answering that 91 is not prime](https://cdn.neonapi.io/public/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-tools.png)
 
 </TabItem>
 
@@ -205,7 +205,7 @@ A chat that still uses the old token shows this error:
 invalid or missing credential. Use an active AI Gateway credential in the Authorization: Bearer or x-api-key header. https://neon.com/docs/ai-gateway/authentication
 ```
 
-![NextChat chat showing the Oops notice and the gateway error that says the credential is invalid or missing](/docs/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-error.png)
+![NextChat chat showing the Oops notice and the gateway error that says the credential is invalid or missing](https://cdn.neonapi.io/public/guides/nextchat-neon-ai-gateway/nextchat-neon-ai-gateway-error.png)
 
 To stop NextChat from calling models, revoke the credential:
 

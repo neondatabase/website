@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T11:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Crush](https://github.com/charmbracelet/crush) is Charm's coding agent that runs in the terminal. You start it with the `crush` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Crush 1.1.0 running through the gateway on Linux.
 
 **Session** shows Crush on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and the output of that run.
 
-![Crush writing primes.mjs and running it with node on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-session.png)
+![Crush writing primes.mjs and running it with node on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Crush 1.1.0 running through the gateway on Linux.
 
 **Models** shows the `ctrl+l` model picker with the Neon providers from `crushrc`, grouped by provider.
 
-![Crush model picker listing GPT-5.5 under Neon GPT, Claude Sonnet 5.5 under Neon Claude, and Kimi K3 under Neon Chat](/docs/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-models.png)
+![Crush model picker listing GPT-5.5 under Neon GPT, Claude Sonnet 5.5 under Neon Claude, and Kimi K3 under Neon Chat](https://cdn.neonapi.io/public/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Crush 1.1.0 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Crush opens before it runs a shell command, with the options Allow, Allow for Session, and Deny.
 
-![Crush permission prompt asking to allow the node primes.mjs command, with Allow, Allow for Session, and Deny buttons](/docs/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-approvals.png)
+![Crush permission prompt asking to allow the node primes.mjs command, with Allow, Allow for Session, and Deny buttons](https://cdn.neonapi.io/public/guides/crush-neon-ai-gateway/crush-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

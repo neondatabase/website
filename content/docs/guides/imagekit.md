@@ -9,7 +9,7 @@ summary: >-
   (Hono) and Python (Flask), a curl test workflow, and SQL patterns for
   per-user metadata retrieval.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:09:58.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [ImageKit.io](https://imagekit.io/) is a cloud-based image and video optimization and delivery platform. It provides real-time manipulation, storage, and delivery via a global CDN, simplifying media management for web and mobile applications.
@@ -36,7 +36,7 @@ This guide demonstrates how to integrate ImageKit.io with Neon. You'll learn how
 1.  Sign up for a free or paid account at [ImageKit.io](https://imagekit.io/registration).
 2.  Once logged in, navigate to the **Developer options** section in the dashboard sidebar.
 3.  Under **API Keys**, note your **Public Key**, **Private Key**, and **URL Endpoint**. These are essential for interacting with the ImageKit API and SDKs.
-    ![ImageKit API Keys](/docs/guides/imagekit-api-keys.png)
+    ![ImageKit API Keys](https://cdn.neonapi.io/public/guides/imagekit-api-keys.png)
 
 ## Create a table in Neon for file metadata
 

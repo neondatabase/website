@@ -4,7 +4,7 @@ subtitle: 'Make schema changes with natural language using Windsurf and the Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-22T00:00:00.000Z'
-updatedOn: '2026-11-22T09:08:00.969Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to use [Windsurf](https://codeium.com/windsurf) with the [Neon MCP Server](https://github.com/neondatabase/mcp-server-neon) to manage your Neon databases.
@@ -44,7 +44,7 @@ By default, the remote MCP Server connects to your personal Neon account. To con
 1. Open Windsurf.
 2. Open Cascade by using `⌘L` on MacOS or `Ctrl+L` on Windows/Linux.
 3. Click the hammer (MCP) icon, then click **Configure**.
-   ![Windsurf Configure MCP](/docs/guides/windsurf-configure-mcp.png)
+   ![Windsurf Configure MCP](https://cdn.neonapi.io/public/guides/windsurf-configure-mcp.png)
 4. This opens the MCP configuration file. Click **View raw config** to edit the JSON directly.
 5. Add the "Neon" server entry within the `mcpServers` object:
 
@@ -62,10 +62,10 @@ By default, the remote MCP Server connects to your personal Neon account. To con
 
 6. **Save** the MCP configuration file.
 7. An OAuth window will open in your browser. Follow the prompts to authorize Windsurf to access your Neon account.
-   ![Neon OAuth window](/docs/guides/neon-oauth-window.png)
+   ![Neon OAuth window](https://cdn.neonapi.io/public/guides/neon-oauth-window.png)
 8. Check the toolbar to confirm Neon appears in your MCP servers.
 
-   ![Windsurf MCP Toolbar](/docs/guides/windsurf-mcp-server-available.png)
+   ![Windsurf MCP Toolbar](https://cdn.neonapi.io/public/guides/windsurf-mcp-server-available.png)
 
 <Admonition type="tip" title="Troubleshooting OAuth errors">
 If you encounter an error message like `{"code":"invalid_request","error":"invalid redirect uri"}` when starting Windsurf with the remote MCP server, it's usually caused by cached OAuth credentials. To fix it:
@@ -84,7 +84,7 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 1. Open Windsurf.
 2. Open Cascade by using `⌘L` on MacOS or `Ctrl+L` on Windows/Linux.
 3. Click the hammer (MCP) icon, then click **Configure**.
-   ![Windsurf Configure MCP](/docs/guides/windsurf-configure-mcp.png)
+   ![Windsurf Configure MCP](https://cdn.neonapi.io/public/guides/windsurf-configure-mcp.png)
 4. This opens the Cascade MCP settings panel.
 5. Click **View raw config** to edit the JSON directly.
 6. Add the "Neon" server entry within the `mcpServers` object:
@@ -108,7 +108,7 @@ This method uses the hosted Neon MCP Server with a Neon API key.
 
 7. **Save** the MCP configuration file.
 8. Check the toolbar to confirm Neon appears in your MCP servers.
-   ![Windsurf MCP Toolbar with Server Available](/docs/guides/windsurf-mcp-server-available.png)
+   ![Windsurf MCP Toolbar with Server Available](https://cdn.neonapi.io/public/guides/windsurf-mcp-server-available.png)
 
 For a full list of available tools, see [available tools](/docs/ai/neon-mcp-server#available-tools) in the Neon MCP Server overview.
 
@@ -144,7 +144,7 @@ Cascade: I'll help you add a created_at column to the playing_with_neon table. I
 
 You can verify the changes in your Neon Console or by querying the database directly.
 
-![Neon Console with added column](/docs/guides/neon-cursor-mcp-added-column.png)
+![Neon Console with added column](https://cdn.neonapi.io/public/guides/neon-cursor-mcp-added-column.png)
 
 <Admonition type="note">
 The Neon MCP Server covers Neon project management, branching, and schema changes. If you only need to query a database, you can also use a [generic Postgres MCP server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres) to connect to Neon.

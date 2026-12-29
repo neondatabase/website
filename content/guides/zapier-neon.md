@@ -4,7 +4,7 @@ subtitle: Automate workflows by connecting Lakebase Postgres to thousands of app
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-29T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Zapier is a no-code automation platform that lets you connect Lakebase Postgres to thousands of other web services. By linking your Neon database with apps like Slack, Google Sheets, Gmail, Stripe, or Typeform, you can automate actions based on database events (e.g., a new row is added) or push data into Neon from these external systems.
@@ -61,9 +61,9 @@ Before creating Zaps, you need to connect your Neon database to Zapier. Zapier u
 
 1.  **Log in to Zapier.**
 2.  Navigate to "**App Connections**" from the left sidebar.
-    ![App Connections in Zapier](/docs/guides/zapier-app-connections.png)
+    ![App Connections in Zapier](https://cdn.neonapi.io/public/guides/zapier-app-connections.png)
 3.  Click "**Add connection**" and search for "**PostgreSQL**".
-    ![Add connection page in Zapier](/docs/guides/zapier-add-connection.png)
+    ![Add connection page in Zapier](https://cdn.neonapi.io/public/guides/zapier-add-connection.png)
 4.  A pop-up window will appear asking for connection details. You can find most of these in your Neon Console by clicking **Connect** in the nav for your database. Fill in the following fields:
     - **Host:** Your Neon host (e.g., `ep-tight-boat-a6aplura-pooler.us-west-2.aws.neon.tech`)
     - **Port:** `5432`
@@ -91,7 +91,7 @@ Before creating Zaps, you need to connect your Neon database to Zapier. Zapier u
 
 5.  After filling in all fields, including the specially formatted password, click "**Yes, Continue to PostgreSQL**". Zapier will test the connection.
 6.  If the connection is successful, you should see **PostgreSQL** listed under your connected apps in Zapier. You can now use this connection in your Zaps.
-    ![PostgreSQL connection in Zapier](/docs/guides/zapier-postgresql-connection.png)
+    ![PostgreSQL connection in Zapier](https://cdn.neonapi.io/public/guides/zapier-postgresql-connection.png)
 
 ## Use case 1: Notify on new database entries
 
@@ -100,18 +100,18 @@ Let's create a Zap that sends a Slack message whenever a new user is added to th
 ### Step 1: Set up the trigger (new row in Neon)
 
 1. Navigate to your Zapier dashboard and click "**Create > Zap**" to create a new Zap.
-   ![Create Zap in Zapier](/docs/guides/zapier-create-zap.png)
+   ![Create Zap in Zapier](https://cdn.neonapi.io/public/guides/zapier-create-zap.png)
 
 2. **Trigger setup:**
    - Search for and select "**PostgreSQL**" as the trigger app.
    - For "Event", choose "**New Row**".
    - For "Account", select the PostgreSQL connection to Neon you configured earlier. Click "Continue".
-     ![PostgreSQL trigger in Zapier](/docs/guides/zapier-postgresql-trigger.png)
+     ![PostgreSQL trigger in Zapier](https://cdn.neonapi.io/public/guides/zapier-postgresql-trigger.png)
    - You will be prompted to set up the trigger. Fill in your trigger details.
    - **Table:** Select or type the name of your table (e.g., `users`).
    - **Order By:** Select the column Zapier should use to find new rows. An auto-incrementing primary key like `id` or a timestamp like `signed_up_at` works well. This example uses the `id` column.
 3. Click "**Continue**".
-   ![PostgreSQL trigger setup in Zapier](/docs/guides/zapier-postgresql-trigger-setup.png)
+   ![PostgreSQL trigger setup in Zapier](https://cdn.neonapi.io/public/guides/zapier-postgresql-trigger-setup.png)
 
 4. Add sample data to your `users` table in Neon if you haven't already. Use the following SQL command in the Neon SQL Editor or any Postgres client to insert a sample user:
 
@@ -121,7 +121,7 @@ Let's create a Zap that sends a Slack message whenever a new user is added to th
 
 5. **Test trigger:** Click "**Test trigger**". Zapier will attempt to find a recent row in your `users` table.
    You should see data from the row appear. Click "**Continue with selected record**".
-   ![PostgreSQL trigger test in Zapier](/docs/guides/zapier-postgresql-trigger-test.png)
+   ![PostgreSQL trigger test in Zapier](https://cdn.neonapi.io/public/guides/zapier-postgresql-trigger-test.png)
 
 ### Step 2: Set up the action (send a Slack message)
 
@@ -140,13 +140,13 @@ Let's create a Zap that sends a Slack message whenever a new user is added to th
 
       This inserts the user's name and email from the Neon trigger data. Refer to the image below for an example.
 
-      ![Slack action setup in Zapier](/docs/guides/zapier-slack-action-setup.png)
+      ![Slack action setup in Zapier](https://cdn.neonapi.io/public/guides/zapier-slack-action-setup.png)
 
     - Configure other options like "Bot Name", "Bot Icon", etc., as desired.
 
 2.  Click "**Continue**".
 3.  **Test action:** Click "**Test step**". Zapier will send a sample message to your selected Slack channel using the data from the trigger test.
-    ![Zapier message test in Slack](/docs/guides/zapier-slack-test-message.png)
+    ![Zapier message test in Slack](https://cdn.neonapi.io/public/guides/zapier-slack-test-message.png)
 4.  If the test is successful, click "**Publish Zap**".
 
 Now, whenever a new row is added to your `users` table in Lakebase Postgres, Zapier posts a message to your Slack channel.
@@ -182,7 +182,7 @@ Let's create a Zap that adds a new row to our `form_submissions` table in Neon w
       - For `submitter_email`, select the Google Forms field that collects the email (e.g., `{{Email}}`).
       - For `feedback_text`, select the Google Forms field for feedback (e.g., `{{Feedback}}`).
       - The `id` and `submitted_at` columns in our example `form_submissions` table have default values (SERIAL and CURRENT_TIMESTAMP respectively), so you can often leave them unmapped in Zapier, and Postgres will handle them. If your table structure requires them, map them accordingly.
-        ![Google Forms to Neon mapping in Zapier](/docs/guides/zapier-google-forms-to-neon-mapping.png)
+        ![Google Forms to Neon mapping in Zapier](https://cdn.neonapi.io/public/guides/zapier-google-forms-to-neon-mapping.png)
 2.  Click "**Continue**".
 3.  **Test action:** Click "**Test step**". Zapier will attempt to create a new row in your `form_submissions` table in Neon using the data from the Google Forms test.
 4.  **Verify in Neon:** Check your `form_submissions` table in Neon to confirm the new row was added.

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-25T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To keep a copy of prompts and responses from [Neon AI Gateway](/docs/ai-gateway/overview) next to its [log lines](/docs/ai-gateway/logs), deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its archive module. You start from an example app. For the keys and teams you pick, the module saves each request body, final response text, usage, and caller as a JSON object in a private [Object Storage](/docs/storage/overview) bucket. Each record gets a row in Postgres that holds its object key, so you can search the records with SQL.
@@ -22,7 +22,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Claude Code** runs a session on Sonnet 5.5. Its proxy key belongs to a team with the archive on, so every model request in the session is saved.
 
-![Claude Code writing and running primes.mjs on Sonnet 5.5 through the AI Gateway proxy](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-session.png)
+![Claude Code writing and running primes.mjs on Sonnet 5.5 through the AI Gateway proxy](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-session.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Record** is the session's last request, downloaded with `neon buckets object get`. It holds the prompt that Claude Code sent, the reply it streamed back, and the token usage.
 
-![The JSON record of a Claude Code request, with the caller, the agent=claude-code tag, the prompt, the response text, and the usage](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-record.png)
+![The JSON record of a Claude Code request, with the caller, the agent=claude-code tag, the prompt, the response text, and the usage](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-record.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Search** runs a full-text query on the `archive_records` table. It finds a team's support questions by the words in them.
 
-![A neon psql query that returns three archived support questions with their key ID, model, and tags](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-search.png)
+![A neon psql query that returns three archived support questions with their key ID, model, and tags](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-search.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Export** writes three archived requests to a JSONL dataset. The runner from the evals recipe then grades that dataset across three models.
 
-![The export command writing dataset.jsonl, three lines of the file, and an eval table for gpt-6-luna, claude-sonnet-5-5, and gemini-3-8-flash](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-export.png)
+![The export command writing dataset.jsonl, three lines of the file, and an eval table for gpt-6-luna, claude-sonnet-5-5, and gemini-3-8-flash](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-export.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T18:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Junie CLI](https://junie.jetbrains.com/docs/junie-cli.html) is JetBrains' terminal coding agent. You start it with the `junie` command, and it reads its models from profile files that you write yourself.
@@ -26,7 +26,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Session** shows Junie on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Junie CLI task result for primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-session.png)
+![Junie CLI task result for primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Models** shows the `/model` picker on the Custom tab, with the profiles from the `models` folder and the Claude Sonnet 5.5 profile selected.
 
-![Junie CLI model picker on the Custom tab listing Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, Kimi K3, and GLM 5.3](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-models.png)
+![Junie CLI model picker on the Custom tab listing Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, Kimi K3, and GLM 5.3](https://cdn.neonapi.io/public/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Approval** shows Junie asking before it runs `node primes.mjs`. The prompt offers **Allow once**, **Deny**, and a reason field.
 
-![Junie CLI asking for approval to run node primes.mjs, with Allow once and Deny options](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-approval.png)
+![Junie CLI asking for approval to run node primes.mjs, with Allow once and Deny options](https://cdn.neonapi.io/public/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Switch** shows `/model` changing the session from Claude Sonnet 5.5 to GPT-6.1 Sol, and the next task answering from GPT-6.1 Sol through the Responses endpoint.
 
-![Junie CLI after switching from Claude Sonnet 5.5 to GPT-6.1 Sol, answering a question about the primes output](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-switch.png)
+![Junie CLI after switching from Claude Sonnet 5.5 to GPT-6.1 Sol, answering a question about the primes output](https://cdn.neonapi.io/public/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-switch.png)
 
 </TabItem>
 

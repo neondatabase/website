@@ -4,7 +4,7 @@ subtitle: 'Automate database branching for every preview deployment with the Ver
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-07-14T00:00:00.000Z'
-updatedOn: '2026-11-25T02:50:12.255Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Nuxt](https://nuxt.com) is an open-source framework built on [Vue.js](https://vuejs.org/). It adds rendering options to Vue, including default [universal rendering (SSR)](https://nuxt.com/docs/guide/concepts/rendering#universal-rendering) for fast initial loads and strong SEO, and [client-side rendering](https://nuxt.com/docs/guide/concepts/rendering#client-side-rendering) for highly interactive applications. Nuxt also supports advanced strategies like [hybrid rendering](https://nuxt.com/docs/guide/concepts/rendering#hybrid-rendering) to mix modes per-route.
@@ -127,7 +127,7 @@ Next, you'll set up the Vercel-Managed Neon integration. This step provisions a 
 4.  Vercel will automatically detect that this is a Nuxt application and configure the build settings accordingly.
 5.  Click **Deploy** to create your Vercel project.
 
-    ![Create Nuxt project in Vercel](/docs/guides/nuxt-vercel-create-project.png)
+    ![Create Nuxt project in Vercel](https://cdn.neonapi.io/public/guides/nuxt-vercel-create-project.png)
 
 ## Configure the Vercel Neon integration
 
@@ -143,7 +143,7 @@ With the integration installed, you need to connect your `nuxt-neon-vercel-todo`
 1.  From the **Storage** tab in your Vercel dashboard, select your Neon database.
 2.  Click the **Connect Project** tab and select your `nuxt-neon-vercel-todo` project from the dropdown.
 3.  **Enable Preview Branches:** Under **Advanced Options**, in the **Deployments Configuration** section, make sure the **Preview** toggle is enabled. This step tells Vercel to create a new Neon database branch for every Preview Deployment.
-    ![Connect Vercel Project and enable Preview deployments](/docs/guides/nuxt-vercel-neon-connect-project.png)
+    ![Connect Vercel Project and enable Preview deployments](https://cdn.neonapi.io/public/guides/nuxt-vercel-neon-connect-project.png)
 4.  Click **Connect**.
 
 Vercel will now automatically add the `DATABASE_URL` environment variable to your project, making it available in Production, Preview, and Development environments.
@@ -472,7 +472,7 @@ With the database configured, build the Todo application: server routes for CRUD
 
     Open your browser and navigate to [http://localhost:3000](http://localhost:3000). You should see your Todo application running. You can add, toggle, and remove todos, which reads and writes your database on Neon.
 
-    ![Nuxt Todo Application](/docs/guides/nuxt-todo-app.png)
+    ![Nuxt Todo Application](https://cdn.neonapi.io/public/guides/nuxt-todo-app.png)
 
 5.  **Commit and push the application code:**
 
@@ -744,7 +744,7 @@ To demonstrate the automated branching workflow, you will add a new feature to y
 
     When Vercel built the preview deployment, the `npm run build` command ran `db:migrate` against the **new preview database branch**, applying the migration to add the `priority` column. Your preview URL is now running the new feature code against a database with the updated schema, all without touching production.
 
-    ![Preview deployment](/docs/guides/nuxt-vercel-neon-preview-deployment.png)
+    ![Preview deployment](https://cdn.neonapi.io/public/guides/nuxt-vercel-neon-preview-deployment.png)
 
 8.  **Merge the pull request:**
 

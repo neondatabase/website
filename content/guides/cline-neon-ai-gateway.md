@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-15T15:40:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Cline](https://cline.bot) is an open-source coding agent for VS Code and, as the Cline CLI, for your terminal. Both can send model requests to the [Chat Completions endpoint](/docs/ai-gateway/chat-completions) of [Neon AI Gateway](/docs/ai-gateway/overview).
@@ -26,7 +26,7 @@ The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the 
 
 **Session** shows Cline in VS Code on Claude Sonnet 5.5. It writes `primes.mjs` and runs it with `node` after you approve the command, then reports the output. The task header shows the cost, which Cline calculates from the model's prices.
 
-![Cline in VS Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-session.png)
+![Cline in VS Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the 
 
 **Provider** shows the Neon provider in Cline's settings, with the gateway's base URL. Cline filled in the context window and prices for Claude Sonnet 5.5.
 
-![Cline settings with the Neon provider, the Neon AI Gateway base URL, and the Claude Sonnet 5.5 context window and prices](/docs/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-provider.png)
+![Cline settings with the Neon provider, the Neon AI Gateway base URL, and the Claude Sonnet 5.5 context window and prices](https://cdn.neonapi.io/public/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-provider.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the 
 
 **Models** shows the **Model ID** list, which Cline loads from the gateway.
 
-![Cline Model ID list with Claude models from Neon AI Gateway](/docs/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-models.png)
+![Cline Model ID list with Claude models from Neon AI Gateway](https://cdn.neonapi.io/public/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the 
 
 **Plan and Act** shows a separate model for each mode, with Claude Opus 5.5 for Plan.
 
-![Cline settings with separate Plan and Act models, using Claude Opus 5.5 for Plan mode](/docs/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-plan-act.png)
+![Cline settings with separate Plan and Act models, using Claude Opus 5.5 for Plan mode](https://cdn.neonapi.io/public/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-plan-act.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The following tabs show Cline 4.1.28 for VS Code and Cline CLI 3.0.76 using the 
 
 **CLI** shows a Cline CLI session that planned a change on Claude Opus 5.5, then made it on Claude Sonnet 5.5 in Act.
 
-![Cline CLI session on Claude Sonnet 5.5 editing primes.mjs and running it through Neon AI Gateway](/docs/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-cli.png)
+![Cline CLI session on Claude Sonnet 5.5 editing primes.mjs and running it through Neon AI Gateway](https://cdn.neonapi.io/public/guides/cline-neon-ai-gateway/cline-neon-ai-gateway-cli.png)
 
 </TabItem>
 
