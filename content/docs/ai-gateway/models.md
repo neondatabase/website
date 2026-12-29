@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T12:38:47.774Z'
+updatedOn: '2026-12-29T12:52:05.351Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -322,7 +322,7 @@ For what Databricks and model providers retain, see [Data retention](/docs/ai-ga
 
 AI Gateway access is restricted in some countries and regions. Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms) and the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), including Section 10.3 (Export Controls; Trade Sanctions).
 
-Model providers also set the countries and regions where their models are available. Depending on your location or your organization's billing details, some models may not be available to you. Check each provider's policy:
+Model providers also set the countries and regions where their models are available. Depending on your location, some models may not be available to you. Check each provider's policy:
 
 - Anthropic: [Supported countries and regions](https://www.anthropic.com/supported-countries)
 - OpenAI: [Supported countries and territories](https://platform.openai.com/docs/supported-countries)
