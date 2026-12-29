@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-28T19:47:40.305Z'
+updatedOn: '2026-12-29T12:37:54.325Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -316,10 +316,16 @@ Review a model's provider terms before you use it. You're responsible for comply
 
 Jev is hosted by TypeSafe AI, Inc. and served through Neon AI Gateway. Neon provides access, authentication, and routing, and TypeSafe AI operates the environment the model runs in. OpenJev, the open-weight decision model, is hosted by Databricks. See [Decisions](/docs/ai-gateway/decisions#models).
 
-<Admonition type="important">
-Use of AI Gateway is subject to our Terms of Service. Access is not available to users, organizations, or entities located in or operating from regions restricted by Anthropic's [Supported Regions Policy](https://www.anthropic.com/supported-countries). This restriction also applies to entities that are majority owned, directly or indirectly, by companies headquartered in unsupported regions.
-</Admonition>
-
 For what Databricks and model providers retain, see [Data retention](/docs/ai-gateway/data-retention).
+
+## Regional availability
+
+AI Gateway isn't available in mainland China, Hong Kong, or Macau, or in countries and regions subject to US embargoes. Requests from these locations are rejected.
+
+Some model providers set their own regional restrictions. If your organization's billing country is mainland China, Hong Kong, or Macau, models from Anthropic, OpenAI, and Google stay locked, even if you connect from another location. For Anthropic's list of supported locations, see the [Supported Regions Policy](https://www.anthropic.com/supported-countries).
+
+These restrictions also apply to organizations that are majority owned, directly or indirectly, by companies headquartered in a restricted region.
+
+Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms), Section 10.3 (Export Controls; Trade Sanctions) of the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), and the [provider terms](#provider-terms) for each model you use.
 
 <NeedHelp/>
