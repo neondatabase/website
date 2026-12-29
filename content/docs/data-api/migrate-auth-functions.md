@@ -4,14 +4,14 @@ subtitle: Move RLS policies and other database objects from the pg_session_jwt e
   auth functions to the neon_auth functions
 summary: >-
   Step-by-step guide for replacing the `pg_session_jwt` extension's
-  `auth.user_id()`, `auth.uid()`, `auth.session()`, and `auth.jwt()` with the
-  plain SQL `neon_auth.user_id()`, `neon_auth.uid()`, and `neon_auth.jwt()`
-  functions. Covers finding dependent policies, views, column defaults, and
+  `auth.user_id()`, `auth.uid()`, `auth.session()`, `auth.jwt()`,
+  `auth.organization()`, and `auth.organization_id()` with the plain SQL
+  `neon_auth` functions. Covers finding dependent policies, views, column defaults, and
   function bodies, switching them with `ALTER POLICY` and related statements,
   optionally dropping the extension, the behavior differences between the two
   sets of functions, and a known issue while both are in use.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:53:56.645Z'
+updatedOn: '2026-12-29T20:03:27.745Z'
 ---
 
 <InfoBlock>
@@ -63,7 +63,13 @@ There is no `neon_auth.session()` function: use `neon_auth.jwt()`. Keep the `(se
 
 ## Step 1: Find what calls the auth functions
 
-Postgres tracks most objects that call a function, such as policies, views, and column defaults, but not the bodies of other functions. Run all three queries.
+Postgres tracks most objects that call a function, such as policies, views, column defaults, and functions written with a SQL-standard `BEGIN ATOMIC` body, but not the bodies of other functions, such as PL/pgSQL functions. Run all three queries in the same session, after this command:
+
+```sql
+SET search_path = pg_catalog;
+```
+
+With only `pg_catalog` on the `search_path`, Postgres shows every other function with its schema, such as `auth.user_id()`. Otherwise a policy can show `user_id()` without its schema, and the first query misses it.
 
 Policies:
 
@@ -75,7 +81,7 @@ WHERE qual ~ '\mauth\.' OR with_check ~ '\mauth\.';
 
 The `\m` in the pattern matches only at the start of a word, so the query finds `auth.user_id()` but not `neon_auth.user_id()`.
 
-Every object that Postgres tracks as calling a function in the `auth` schema, including views, column defaults, and the policies from the first query:
+Every object that Postgres tracks as calling a function in the `auth` schema, including views, column defaults, `BEGIN ATOMIC` functions, and the policies from the first query:
 
 ```sql
 SELECT pg_catalog.pg_describe_object(d.classid, d.objid, d.objsubid) AS dependent_object,
@@ -89,7 +95,7 @@ WHERE d.refclassid = 'pg_catalog.pg_proc'::regclass
 ORDER BY 1;
 ```
 
-Functions whose body calls the auth functions, such as PL/pgSQL functions and trigger functions. Postgres doesn't track these:
+Functions whose body calls the auth functions, such as PL/pgSQL functions and trigger functions. Postgres doesn't track these, so this query searches the text of each function body:
 
 ```sql
 SELECT p.oid::regprocedure AS function_name
@@ -99,7 +105,7 @@ WHERE n.nspname NOT IN ('auth', 'pg_catalog', 'information_schema')
   AND p.prosrc ~ '\mauth\.';
 ```
 
-Also search your application code and migration files for `auth.` calls, so that the next migration doesn't bring the old functions back.
+This text search finds calls written as `auth.`, not calls that leave out the schema and rely on the `search_path`, or SQL built at run time. Review your functions too. Also search your application code and migration files for `auth.` calls, so that the next migration doesn't bring the old functions back.
 
 ## Step 2: Switch each object
 
@@ -126,7 +132,7 @@ CREATE OR REPLACE VIEW public.my_todos AS
 ALTER TABLE public.todos ALTER COLUMN user_id SET DEFAULT neon_auth.user_id();
 ```
 
-**Functions:** recreate each function from the third query with `CREATE OR REPLACE FUNCTION`, with the same signature and the new function calls in its body.
+**Functions:** recreate each function from the second and third queries with `CREATE OR REPLACE FUNCTION`, with the same signature and the new function calls in its body.
 
 When you're done, run the queries from step 1 again. They should return no rows.
 
@@ -150,12 +156,12 @@ Dropping the extension is optional. Once nothing in your database calls the `aut
 
 ## Known issue while both are in use
 
-Enabling the Data API currently also installs the `pg_session_jwt` extension. While your database still calls its `auth.*` functions, a known issue in the extension ([pg_session_jwt#54](https://github.com/neondatabase/pg_session_jwt/issues/54)) can affect the `neon_auth` functions too. On a new database connection, the extension loads the first time an `auth.*` function runs. When that first call happens inside a `SECURITY DEFINER` function, loading the extension clears the request's claims. For the rest of that transaction, both the `auth.*` and the `neon_auth.*` functions return `NULL`, so RLS policies match no rows and the Data API returns an empty result (`200` with `[]`).
+Enabling the Data API currently also installs the `pg_session_jwt` extension. While your database still calls its `auth.*` functions, a known issue in the extension ([pg_session_jwt#54](https://github.com/neondatabase/pg_session_jwt/issues/54)) can affect the `neon_auth` functions too. On a new database connection, the extension loads the first time an `auth.*` function runs. When that first call happens inside a `SECURITY DEFINER` function, loading the extension clears the request's claims. For the rest of that transaction, both the `auth.*` and the `neon_auth.*` functions see no claims. A policy that compares a column with the user ID then matches no rows, so the Data API returns an empty result (`200` with `[]`).
 
 The `neon_auth` functions never load the extension. Once no policy or function in your database calls `auth.*`, including `SECURITY DEFINER` functions, the issue can't occur. Finish the migration rather than mixing the two sets of functions.
 
 ## Security
 
-The `neon_auth` functions trust the `request.jwt.claims` setting, as the extension's functions do when you use the Data API. Scope policies that use them to the Data API roles, such as `TO authenticated, anonymous`, and set the claims only from verified tokens if your own backend calls the functions. See [Only trusted code should set request.jwt.claims](/docs/data-api/access-control#not-using-neon-auth).
+The `neon_auth` functions trust the `request.jwt.claims` setting, as the extension's functions do when you use the Data API. Scope policies that use them to the Data API roles, such as `TO authenticated, anonymous`, and set the claims only from verified tokens if your own backend calls the functions. See the warning at the end of [Not using Neon Auth?](/docs/data-api/access-control#not-using-neon-auth).
 
 <NeedHelp/>

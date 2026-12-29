@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
   found" errors.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:53:56.645Z'
+updatedOn: '2026-12-29T20:03:27.745Z'
 ---
 
 <InfoBlock>
@@ -34,7 +34,7 @@ unknown internal server error
 
 The Data API depends on the `pg_session_jwt` extension, which isn't available on Postgres 19 yet.
 
-Your RLS policies don't need the extension: the [`neon_auth` functions](/docs/data-api/access-control#not-using-neon-auth) are plain SQL.
+Enabling the Data API still needs the extension, even though the [`neon_auth` functions](/docs/data-api/access-control#not-using-neon-auth) that your RLS policies call are plain SQL.
 
 ### Fix
 

@@ -10,7 +10,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-rls
-updatedOn: '2026-12-29T19:53:56.645Z'
+updatedOn: '2026-12-29T20:03:27.745Z'
 ---
 
 <InfoBlock>
@@ -48,7 +48,7 @@ ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
 
 -- Create a policy that only allows users to access their own notes
 CREATE POLICY "users_can_only_access_own_notes" ON notes
-  FOR ALL USING (neon_auth.user_id() = user_id);
+  FOR ALL TO authenticated USING (neon_auth.user_id() = user_id);
 ```
 
 The policy has no `WITH CHECK` clause, so Postgres applies the same condition to new and changed rows. A user can't insert a row for another user, or change a row's `user_id` to another user's ID.

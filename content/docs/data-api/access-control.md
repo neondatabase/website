@@ -12,7 +12,7 @@ summary: >-
   `neon_auth.user_id()`, which extracts the `sub` claim from the request JWT,
   and to create the `neon_auth` functions yourself when you don't use Neon Auth.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:53:56.645Z'
+updatedOn: '2026-12-29T20:03:27.745Z'
 redirectFrom:
   - /docs/data-api/authentication
 ---
@@ -184,8 +184,8 @@ CREATE TABLE posts (
     CREATE POLICY "User owns data" ON posts
       FOR ALL
       TO authenticated
-      USING ( select neon_auth.user_id() = user_id )
-      WITH CHECK ( select neon_auth.user_id() = user_id );
+      USING ( (select neon_auth.user_id()) = user_id )
+      WITH CHECK ( (select neon_auth.user_id()) = user_id );
     ```
 
 Now, even though the `authenticated` role has `SELECT` permission on the table, the database will only return rows where the `user_id` column matches the ID in the user's token.
@@ -264,4 +264,6 @@ These functions trust whatever is in the `request.jwt.claims` setting. The Data 
 
 - Scope policies that use these functions to the Data API roles, for example `TO authenticated, anonymous`, and not to `PUBLIC` (the default when a policy has no `TO` clause).
 - If your own backend calls these functions over a direct connection, set `request.jwt.claims` only from a token your backend has verified, and don't let untrusted clients run arbitrary SQL as a role whose policies use these functions.
-  </Admonition>
+- In a `SECURITY DEFINER` function that calls these functions, set the function's own `search_path`, as you should for every `SECURITY DEFINER` function. Otherwise the caller's `search_path` decides which operators the functions use.
+
+</Admonition>
