@@ -1,6 +1,5 @@
 const templateUrl = '/functions/templates/software-factory';
-const templateSource =
-  'https://github.com/neondatabase/examples/tree/main/registry/software-factory';
+const templateSource = 'https://github.com/neondatabase/registry/tree/main/software-factory';
 const starterPromptUrl = '/docs/ai/software-factory-starter-prompt';
 const scaffoldCommand = 'neon functions new software-factory';
 
