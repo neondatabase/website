@@ -9,7 +9,7 @@ summary: >-
   and unsubscribe webhooks in Lakebase Postgres on Neon, and answer inbound
   email with an AI agent.
 enableTableOfContents: true
-updatedOn: '2026-11-29T11:02:09.358Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [AutoSend](https://autosend.com) is an email platform for transactional and marketing email. You design emails as [templates](https://docs.autosend.com/transactional-emails/email-templates), send them through the AutoSend API or SMTP, and start [automations](https://docs.autosend.com/automations): email sequences that run when a contact is added or an event arrives.
@@ -36,7 +36,7 @@ By default, [Managed Better Auth](/docs/auth/overview) sends its emails, such as
 
 In AutoSend, open **Project Settings** > [**SMTP**](https://autosend.com/settings/smtp) and click **Create new SMTP key**. An API key doesn't work as the SMTP password.
 
-![The SMTP Credentials panel in AutoSend, with the Password value and the Create new SMTP key link highlighted](/docs/guides/autosend/autosend-smtp-credentials.png)
+![The SMTP Credentials panel in AutoSend, with the Password value and the Create new SMTP key link highlighted](https://cdn.neonapi.io/public/guides/autosend/autosend-smtp-credentials.png)
 
 ## Configure the SMTP provider
 
@@ -129,7 +129,7 @@ neon functions get autosendemail
 
 Create a template in AutoSend. On the [**Email Templates**](https://autosend.com/dynamic-templates) page, open the template's menu and select **Template ID** to copy its ID, which starts with `A-`.
 
-![The Email Templates list in AutoSend, with a template's menu open and the Template ID option highlighted](/docs/guides/autosend/autosend-template-id.png)
+![The Email Templates list in AutoSend, with a template's menu open and the Template ID option highlighted](https://cdn.neonapi.io/public/guides/autosend/autosend-template-id.png)
 
 The keys in `dynamicData` fill the template's `{{variables}}`:
 
@@ -158,7 +158,7 @@ An AutoSend [event](https://docs.autosend.com/automations/events) records someth
 
 Create the event in AutoSend first. On the [**Events**](https://autosend.com/events) page, click **New Event**, enter the event name, and add each property with its type, such as `plan` as a string. AutoSend rejects events and properties it doesn't know.
 
-![The event dialog in AutoSend, with the signup_completed event name and the plan property of type String highlighted](/docs/guides/autosend/autosend-event-properties.png)
+![The event dialog in AutoSend, with the signup_completed event name and the plan property of type String highlighted](https://cdn.neonapi.io/public/guides/autosend/autosend-event-properties.png)
 
 Then call `/send-event` from your backend:
 
@@ -177,7 +177,7 @@ If no contact has that email yet, AutoSend creates one.
 
 To send an email when the event arrives, open the [**Automations**](https://autosend.com/automations) page and click **New Automation**. Select the **Event received** trigger, choose your event, and add the email to send. AutoSend requires an unsubscribe group before it activates an automation, which you select in the automation's settings. Only events that arrive after you activate the automation start it.
 
-![The Select Trigger panel of an AutoSend automation, with the Event received trigger and the signup_completed event highlighted](/docs/guides/autosend/autosend-automation-trigger.png)
+![The Select Trigger panel of an AutoSend automation, with the Event received trigger and the signup_completed event highlighted](https://cdn.neonapi.io/public/guides/autosend/autosend-automation-trigger.png)
 
 ## Store AutoSend email events in Postgres
 

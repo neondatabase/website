@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T18:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LiteLLM](https://www.litellm.ai/) is a Python library that gives many model providers one function signature. You call `litellm.completion()` with a model name such as `anthropic/claude-sonnet-5-5`, and LiteLLM turns the call into the request that the provider's API expects. The LiteLLM Proxy runs the same library as a server, so your apps can send requests to one OpenAI-compatible address.
@@ -26,7 +26,7 @@ The tabs below show LiteLLM 1.115.0 running through the gateway on Linux, and th
 
 **Session** shows the Python agent from [Check the connection](#check-the-connection) running `gpt-5-5` through the gateway. It writes `primes.mjs`, runs it with `node`, and prints the output.
 
-![LiteLLM agent creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](/docs/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-session.png)
+![LiteLLM agent creating and running primes.mjs on GPT 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LiteLLM 1.115.0 running through the gateway on Linux, and th
 
 **Models** shows the LiteLLM Proxy Model Management page, which lists the models from `config.yaml`. The proxy reads them from the file at startup and routes each request to the endpoint in its entry.
 
-![LiteLLM Proxy Model Management page listing the models from config.yaml](/docs/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-models.png)
+![LiteLLM Proxy Model Management page listing the models from config.yaml](https://cdn.neonapi.io/public/guides/litellm-neon-ai-gateway/litellm-neon-ai-gateway-models.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T19:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [CrewAI](https://docs.crewai.com/) is a Python framework for building teams of agents. You give each agent a role, a goal, and tools, then group the agents into a crew or a flow. Each agent calls a language model through CrewAI's `LLM` class.
@@ -26,7 +26,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Session** shows the `primes.py` agent on Claude Sonnet 5.5. The agent calls the `first_primes` tool, which runs in the Python process, and then returns the list.
 
-![CrewAI running primes.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-session.png)
+![CrewAI running primes.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](https://cdn.neonapi.io/public/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Models** runs the same task on Claude Haiku 5.5 through Anthropic Messages, GPT 5.5 through Responses, and Kimi K3 through Chat Completions. Each run prints the same list.
 
-![Three runs of primes.py in a terminal, one each for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-models.png)
+![Three runs of primes.py in a terminal, one each for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](https://cdn.neonapi.io/public/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show CrewAI 1.15.54 running through the gateway on Linux.
 
 **Memory** shows the memory browser from `crewai memory`, which lists a release-notes memory that the embeddings endpoint stored.
 
-![CrewAI memory browser listing the saved memory: The release notes go out on Fridays.](/docs/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-memory.png)
+![CrewAI memory browser listing the saved memory: The release notes go out on Fridays.](https://cdn.neonapi.io/public/guides/crewai-neon-ai-gateway/crewai-neon-ai-gateway-memory.png)
 
 </TabItem>
 

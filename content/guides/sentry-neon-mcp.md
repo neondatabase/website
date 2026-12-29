@@ -4,7 +4,7 @@ subtitle: 'How to use AI agents to fetch stack traces from Sentry and safely tes
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-04-06T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Resolving stateful production bugs requires exact runtime context and a safe place to experiment. If an AI agent only has access to your local codebase, its ability to troubleshoot database bottlenecks is severely limited.
@@ -81,7 +81,7 @@ Customer support mentioned the internal dashboard is timing out. Use Sentry to f
 
 Cursor typically starts with Sentry discovery calls (`whoami`, `find_organizations`, and `find_projects`) before querying issues:
 
-![Cursor prompt to find recent issues in Sentry MCP](/docs/guides/sentry-mcp-find-issues-prompt.png)
+![Cursor prompt to find recent issues in Sentry MCP](https://cdn.neonapi.io/public/guides/sentry-mcp-find-issues-prompt.png)
 
 Cursor uses the `search_issues` tool in the Sentry MCP to retrieve a list of recent issues. It retrieves the exact error (`error: canceling statement due to statement timeout`) with a stack trace pointing to the user management endpoint.
 
@@ -93,7 +93,7 @@ Yes, Get the issue details. What exact database query is causing the bottleneck?
 
 In this output, Cursor returns the unresolved issue, endpoint details, and maps the bottleneck query to `src/api/users.ts`, giving you direct code-level context from Sentry telemetry:
 
-![Sentry MCP issue details and bottleneck SQL query in code](/docs/guides/sentry-mcp-issue-details-and-query.png)
+![Sentry MCP issue details and bottleneck SQL query in code](https://cdn.neonapi.io/public/guides/sentry-mcp-issue-details-and-query.png)
 
 Sentry provides the relevant file path (e.g., `src/api/users.ts:17-22`) and the offending SQL query. The agent identifies that a `SELECT` query used to populate the admin table is performing a sequential scan on the `users` table because it lacks a compound index on `organization_id` and `created_at`.
 
@@ -111,7 +111,7 @@ Prompt Cursor with the remediation task:
 Ok, please add indexes. Test if it solves the issue by using a separate Neon Branch.
 ```
 
-![Cursor transitions from Sentry findings to Neon branch remediation](/docs/guides/neon-mcp-remediation-request.png)
+![Cursor transitions from Sentry findings to Neon branch remediation](https://cdn.neonapi.io/public/guides/neon-mcp-remediation-request.png)
 
 Cursor will execute the following workflow using Neon MCP tools:
 
@@ -121,11 +121,11 @@ Cursor will execute the following workflow using Neon MCP tools:
 
 The run output shows this branch workflow in action, with Cursor creating the branch, applying the index, and confirming the performance improvement through query plan analysis:
 
-![Neon MCP branch execution showing schema inspect, SQL run, and explain plan](/docs/guides/neon-mcp-branch-index-execution.png)
+![Neon MCP branch execution showing schema inspect, SQL run, and explain plan](https://cdn.neonapi.io/public/guides/neon-mcp-branch-index-execution.png)
 
 After the index is created, Cursor compares before/after plan behavior and timing from `EXPLAIN ANALYZE`, confirming the query moved from a sequential scan to an index scan with substantially lower latency:
 
-![Neon MCP explain analyze results before and after indexing](/docs/guides/neon-mcp-explain-analyze-results.png)
+![Neon MCP explain analyze results before and after indexing](https://cdn.neonapi.io/public/guides/neon-mcp-explain-analyze-results.png)
 
 ## Validate the fix
 
@@ -137,7 +137,7 @@ Ask Cursor to apply the fix to production and create a migration file:
 Yes please apply this migration to production branch and also create a migrations file noting it down.
 ```
 
-![Cursor applying validated index to production branch and creating migration](/docs/guides/neon-mcp-apply-prod-and-create-migration.png)
+![Cursor applying validated index to production branch and creating migration](https://cdn.neonapi.io/public/guides/neon-mcp-apply-prod-and-create-migration.png)
 
 Cursor then applies the index to the production branch, so the fix is live for users. It also generates a migration file in your codebase with the necessary SQL commands and a description of the change for your version control history.
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To give every app and coding agent that calls [Neon AI Gateway](/docs/ai-gateway/overview) retries and model fallback, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its fallback module. The proxy retries failed attempts with exponential backoff, as the [troubleshooting page](/docs/ai-gateway/troubleshooting#upstream-errors) recommends. Then it moves to the next model in a fallback chain stored in Postgres and records each attempt.
@@ -22,7 +22,7 @@ Here the proxy moves requests to another model. The tabs use curl, Claude Code 2
 
 **curl** sends a request for the `fast` alias on a preview branch, where a test fault makes GPT-5.4 Mini return `503`. After three attempts on GPT-5.4 Mini, Claude Haiku 5.5 answers. The `x-proxy-*` headers show that.
 
-![Terminal adding a 503 test fault for gpt-5-4-mini, then running curl against the proxy, which prints pgvector and the headers x-proxy-attempts 4, x-proxy-fallback true, and x-proxy-model claude-haiku-5-5](/docs/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-curl.png)
+![Terminal adding a 503 test fault for gpt-5-4-mini, then running curl against the proxy, which prints pgvector and the headers x-proxy-attempts 4, x-proxy-fallback true, and x-proxy-model claude-haiku-5-5](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-curl.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here the proxy moves requests to another model. The tabs use curl, Claude Code 2
 
 **Claude Code** runs a session where a test fault makes Claude Sonnet 5.5 fail after the first task. The proxy retries Sonnet, then sends the requests to Claude Haiku 5.5. The second task finishes without an error.
 
-![Claude Code creating primes.mjs on Sonnet 5.5, then changing it to print 20 primes after the proxy fell back to Haiku 5.5](/docs/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-claude-code.png)
+![Claude Code creating primes.mjs on Sonnet 5.5, then changing it to print 20 primes after the proxy fell back to Haiku 5.5](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-claude-code.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here the proxy moves requests to another model. The tabs use curl, Claude Code 2
 
 **Attempts** lists the `proxy_attempts` rows for that session. They show the retries on Sonnet and the fallback to Haiku.
 
-![neon psql output listing proxy_attempts rows: three claude-sonnet-5-5 requests with status 200, then two requests that each retried claude-sonnet-5-5 after 503 and fell back to claude-haiku-5-5](/docs/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-attempts.png)
+![neon psql output listing proxy_attempts rows: three claude-sonnet-5-5 requests with status 200, then two requests that each retried claude-sonnet-5-5 after 503 and fell back to claude-haiku-5-5](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-attempts.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here the proxy moves requests to another model. The tabs use curl, Claude Code 2
 
 **Streaming** runs an OpenAI SDK script that streams from the `fast` alias with the same test fault. The stream starts on Claude Haiku 5.5, because GPT-5.4 Mini failed before it sent any content.
 
-![Terminal running node stream.ts, printing model claude-haiku-5-5, attempts 4, followed by the numbers 1 to 10](/docs/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-stream.png)
+![Terminal running node stream.ts, printing model claude-haiku-5-5, attempts 4, followed by the numbers 1 to 10](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-retries-fallback/ai-gateway-proxy-retries-fallback-stream.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:30:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Open Notebook](https://github.com/lfnovo/open-notebook) is a self-hosted, open-source research assistant. You collect sources, such as web pages, PDF files, and text files, into a notebook. Then you chat with them and run transformations that write summaries and insights. It runs in Docker, uses [SurrealDB](https://surrealdb.com) as its database, and opens in your browser.
@@ -26,7 +26,7 @@ The tabs below show Open Notebook 1.16.0 running in Docker through the gateway.
 
 **Models** shows the default model assignments. Claude Sonnet 5.5 is the chat model, and `qwen3-embedding-0-6b` is the embedding model. Both providers appear below them as configured.
 
-![Open Notebook Models page with Claude Sonnet 5.5 as the chat model and qwen3-embedding-0-6b as the embedding model, above the Neon AI Gateway connections](/docs/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-models.png)
+![Open Notebook Models page with Claude Sonnet 5.5 as the chat model and qwen3-embedding-0-6b as the embedding model, above the Neon AI Gateway connections](https://cdn.neonapi.io/public/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Open Notebook 1.16.0 running in Docker through the gateway.
 
 **Chat** shows a notebook chat about an uploaded text file. The answer ends with a numbered reference that points to the source.
 
-![Open Notebook notebook chat with a text file source, an answer about the Anthropic Messages path, and a numbered reference](/docs/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-chat.png)
+![Open Notebook notebook chat with a text file source, an answer about the Anthropic Messages path, and a numbered reference](https://cdn.neonapi.io/public/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Open Notebook 1.16.0 running in Docker through the gateway.
 
 **Transformation** shows the Simple Summary transformation run on the same text in the transformation playground. The screenshot shows the input text and the start of the output.
 
-![Open Notebook transformation playground with the gateway notes as input and the start of a Simple Summary output](/docs/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-transform.png)
+![Open Notebook transformation playground with the gateway notes as input and the start of a Simple Summary output](https://cdn.neonapi.io/public/guides/open-notebook-neon-ai-gateway/open-notebook-neon-ai-gateway-transform.png)
 
 </TabItem>
 

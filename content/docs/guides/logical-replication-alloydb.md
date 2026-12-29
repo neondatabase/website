@@ -9,7 +9,7 @@ summary: >-
   psql before starting the subscription.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T18:56:48.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide describes how to replicate data from AlloyDB Postgres to Neon using native Postgres logical replication. The publisher steps follow the native Postgres logical replication setup in the [Postgres documentation](https://www.postgresql.org/docs/current/logical-replication-quick-setup.html). For the AlloyDB-specific flags, see the [AlloyDB flags reference](https://docs.cloud.google.com/alloydb/docs/reference/alloydb-flags), in the _Google AlloyDB documentation_.
@@ -48,7 +48,7 @@ To enable these flags:
 
 Afterward, you can verify that logical replication is enabled by running `SHOW wal_level;` from **AlloyDB Studio** or your terminal:
 
-![show wal_level](/docs/guides/alloydb_show_wal_level.png)
+![show wal_level](https://cdn.neonapi.io/public/guides/alloydb_show_wal_level.png)
 
 ### Allow connections from Neon
 
@@ -66,7 +66,7 @@ You need to allow connections to your AlloyDB Postgres instance from Neon. To do
 
    In the example shown below, you can see that three addresses were added in CIDR format by appending `/32`.
 
-   ![AlloyDB network configuration](/docs/guides/alloydb_network_config.png)
+   ![AlloyDB network configuration](https://cdn.neonapi.io/public/guides/alloydb_network_config.png)
 
 6. Under **Network Security**, select **Require SSL Encryption (default)** if it's not already selected.
 7. Click **Update Instance** when you are finished.
@@ -79,7 +79,7 @@ Record the public IP address of your AlloyDB Postgres instance. You'll need this
 If you do not use a public IP address, you'll need to configure access via a private IP. See [Private IP overview](https://cloud.google.com/alloydb/docs/private-ip), in the AlloyDB documentation.
 </Admonition>
 
-![AlloyDB public IP address](/docs/guides/alloydb_public_ip.png)
+![AlloyDB public IP address](https://cdn.neonapi.io/public/guides/alloydb_public_ip.png)
 
 ### Create a Postgres role for replication
 

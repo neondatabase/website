@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T12:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Stakpak](https://github.com/stakpak/agent) is an open-source DevOps agent written in Rust. You start it with the `stakpak` command in a terminal, and it reads your code and infrastructure files, edits them, and runs shell commands after you approve them. Stakpak reads each provider from a profile in its config file, and its built-in Anthropic and OpenAI providers accept a custom base URL.
@@ -26,7 +26,7 @@ The tabs below show Stakpak 0.3.88 running through the gateway on Linux.
 
 **Session** shows Stakpak writing `primes.mjs` and running it with `node` after you approve each action, then reporting the output.
 
-![Stakpak session creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-session.png)
+![Stakpak session creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Stakpak 0.3.88 running through the gateway on Linux.
 
 **Approvals** shows the Approval Required prompt that Stakpak opens before it creates a file.
 
-![Stakpak Approval Required prompt for creating tui-approval.txt, with options to toggle, navigate, submit, or reject all](/docs/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-approvals.png)
+![Stakpak Approval Required prompt for creating tui-approval.txt, with options to toggle, navigate, submit, or reject all](https://cdn.neonapi.io/public/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

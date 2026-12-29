@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T16:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [mini-swe-agent](https://mini-swe-agent.com/latest/) is a minimal software engineering agent from the team behind SWE-bench and SWE-agent. It gives the model one tool, `bash`, and runs the commands on your machine, which makes it a small starting point for coding tasks and benchmark runs.
@@ -26,7 +26,7 @@ The tabs below show mini-swe-agent 3.1.0 running Claude Haiku 5.5 through the ga
 
 **Session** shows `mini` in confirm mode. Before it runs each command, `mini` waits for you to press Enter.
 
-![mini in confirm mode, with the agent's bash command waiting for confirmation](/docs/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-session.png)
+![mini in confirm mode, with the agent's bash command waiting for confirmation](https://cdn.neonapi.io/public/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show mini-swe-agent 3.1.0 running Claude Haiku 5.5 through the ga
 
 **Exit** shows the prompt that appears when the agent wants to finish. Press Enter to quit, or type a new task to keep going.
 
-![mini asking whether to quit after the agent wants to finish](/docs/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-exit.png)
+![mini asking whether to quit after the agent wants to finish](https://cdn.neonapi.io/public/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-exit.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show mini-swe-agent 3.1.0 running Claude Haiku 5.5 through the ga
 
 **Trajectory** shows the saved run in `mini-extra inspect`. This step is the agent writing `primes.mjs` with a heredoc.
 
-![mini-extra inspect showing the assistant step that writes primes.mjs](/docs/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-trajectory.png)
+![mini-extra inspect showing the assistant step that writes primes.mjs](https://cdn.neonapi.io/public/guides/mini-swe-agent-neon-ai-gateway/mini-swe-agent-neon-ai-gateway-trajectory.png)
 
 </TabItem>
 

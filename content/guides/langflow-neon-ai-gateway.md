@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:55:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Langflow](https://docs.langflow.org) is an open-source visual builder for AI flows and agents. You place components on a canvas, connect them, and run the flow in the Playground or through an API. The OpenAI component sends Chat Completions requests, the Anthropic component sends Anthropic Messages requests, and the Embedding Model component sends embedding requests. Each one accepts a base URL, so you point it at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
@@ -26,7 +26,7 @@ The tabs below show Langflow 1.14.1 running through the gateway on Linux in Dock
 
 **Global variables** lists the gateway token in Langflow's settings. Langflow masks the value, and the flows refer to the variable by name.
 
-![Langflow Global Variables page with the NEON_AI_GATEWAY_TOKEN and NEON_DATABASE_URL credentials masked](/docs/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-global-variables.png)
+![Langflow Global Variables page with the NEON_AI_GATEWAY_TOKEN and NEON_DATABASE_URL credentials masked](https://cdn.neonapi.io/public/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-global-variables.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Langflow 1.14.1 running through the gateway on Linux in Dock
 
 **Canvas** shows the Basic Prompting flow with its OpenAI component. The OpenAI API Key field holds the NEON_AI_GATEWAY_TOKEN variable, so the token doesn't appear in the flow.
 
-![Langflow canvas with the OpenAI component using the NEON_AI_GATEWAY_TOKEN global variable as its API key](/docs/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-canvas.png)
+![Langflow canvas with the OpenAI component using the NEON_AI_GATEWAY_TOKEN global variable as its API key](https://cdn.neonapi.io/public/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-canvas.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Langflow 1.14.1 running through the gateway on Linux in Dock
 
 **Playground** shows the RAG chat flow answering from a table in Lakebase Postgres. The question and answer pass through the gateway, and the embeddings for the search come from the gateway too.
 
-![Langflow Playground answering a question from a PGVector table in Lakebase Postgres through Neon AI Gateway](/docs/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-playground.png)
+![Langflow Playground answering a question from a PGVector table in Lakebase Postgres through Neon AI Gateway](https://cdn.neonapi.io/public/guides/langflow-neon-ai-gateway/langflow-neon-ai-gateway-playground.png)
 
 </TabItem>
 

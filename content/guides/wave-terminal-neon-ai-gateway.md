@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:20:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Wave Terminal](https://waveterm.dev/) is an open-source terminal with a built-in AI panel called Wave AI. It reads the output of a terminal block, reads and writes files with your approval, and answers questions about your workspace.
@@ -26,7 +26,7 @@ The tabs below show Wave Terminal 0.14.5 running through the gateway on Linux.
 
 **Session** shows Claude Sonnet 5.5 asking to write `primes.mjs`. After you approve the change, Wave AI reads the terminal, where `node primes.mjs` printed the first 10 primes, and lists them.
 
-![Wave AI chat beside a terminal, showing Claude Sonnet 5.5 writing primes.mjs and then reading the terminal output back as the first 10 primes](/docs/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-session.png)
+![Wave AI chat beside a terminal, showing Claude Sonnet 5.5 writing primes.mjs and then reading the terminal output back as the first 10 primes](https://cdn.neonapi.io/public/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Wave Terminal 0.14.5 running through the gateway on Linux.
 
 **Picker** shows the mode menu with Claude Sonnet 5.5 as the current mode. The GPT-5.5 and Kimi K3 modes are listed as incompatible with this chat.
 
-![Wave AI mode picker listing Claude Sonnet 5.5 as the current mode and GPT-5.5 (Responses), GPT-5.5 (Chat Completions), and Kimi K3 as incompatible modes](/docs/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-picker.png)
+![Wave AI mode picker listing Claude Sonnet 5.5 as the current mode and GPT-5.5 (Responses), GPT-5.5 (Chat Completions), and Kimi K3 as incompatible modes](https://cdn.neonapi.io/public/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-picker.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Wave Terminal 0.14.5 running through the gateway on Linux.
 
 **Config** shows `waveai.json` open in an editor, with the Claude mode. The endpoint line is hidden in the screenshot, and the key is read from `NEON_AI_GATEWAY_TOKEN`.
 
-![waveai.json open in an editor, showing the Claude Sonnet 5.5 mode with anthropic-messages as its API type and the key read from an environment variable](/docs/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-config.png)
+![waveai.json open in an editor, showing the Claude Sonnet 5.5 mode with anthropic-messages as its API type and the key read from an environment variable](https://cdn.neonapi.io/public/guides/wave-terminal-neon-ai-gateway/wave-terminal-neon-ai-gateway-config.png)
 
 </TabItem>
 

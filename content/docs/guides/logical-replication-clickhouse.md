@@ -10,7 +10,7 @@ summary: >-
   wal_level=logical for the entire Neon project.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-16T20:51:43.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -52,7 +52,7 @@ To enable logical replication in Neon:
 3. Select **Postgres**, then **Logical replication**.
 4. Click **Enable** to enable logical replication.
 
-   ![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+   ![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 </TabItem>
 
@@ -227,9 +227,9 @@ Now that your Neon source database is prepared, you can create the CDC integrati
 
 1.  Log in to your [ClickHouse Cloud account](https://clickhouse.cloud/) and navigate to your service.
 2.  Select **Data Sources** on the left-side menu and click **Create ClickPipe**.
-    ![ClickHouse Cloud create ClickPipe button](/docs/guides/clickhouse_create_clickpipe.png)
+    ![ClickHouse Cloud create ClickPipe button](https://cdn.neonapi.io/public/guides/clickhouse_create_clickpipe.png)
 3.  Select the **Neon** tile.
-    ![ClickHouse Cloud Neon tile for ClickPipe source selection](/docs/guides/clickhouse_neon_clickpipe_tile.png)
+    ![ClickHouse Cloud Neon tile for ClickPipe source selection](https://cdn.neonapi.io/public/guides/clickhouse_neon_clickpipe_tile.png)
 4.  Enter the connection details for your Neon database. You can find these details by clicking **Connect** in the Console nav. Toggle **Parameters only** to easily copy individual connection values.
     <Admonition type="important">
     Use a **direct connection** to your compute endpoint, not a pooled connection. Logical replication requires a persistent connection and is not compatible with connection poolers. When copying your connection string from Neon, make sure it does not include `-pooler` in the hostname. For more information, see [Connection pooling](/docs/connect/connection-pooling).
@@ -254,7 +254,7 @@ Now that your Neon source database is prepared, you can create the CDC integrati
 
 ClickPipes will immediately begin provisioning. It will first take a snapshot of the source tables (Initial Load) and then transition to `Running` state, actively streaming Change-Data-Capture (CDC) events from Neon to ClickHouse using the write-ahead log (WAL).
 
-![ClickHouse Cloud ClickPipe running status](/docs/guides/clickhouse_clickpipe_running.png)
+![ClickHouse Cloud ClickPipe running status](https://cdn.neonapi.io/public/guides/clickhouse_clickpipe_running.png)
 
 </TabItem>
 

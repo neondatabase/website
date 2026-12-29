@@ -4,7 +4,7 @@ subtitle: 'Learn how to add error tracking, structured logs, and request tracing
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-08-05T00:00:00.000Z'
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 canonical: 'https://sentry.io/cookbook/monitor-neon-functions-sentry/'
 ---
 
@@ -755,15 +755,15 @@ Click the issue to open its detail page. This is the view a real alert drops you
 - **Where it ran**: the `environment` tag (`production`, or the preview branch name) and, if you set `SENTRY_RELEASE`, the release, so you can see which deploy introduced the error and get flagged if it regresses.
 - **What led up to it**: breadcrumbs recorded before the throw.
 - **Which request produced it**: the trace attached to the event, one click away from the full waterfall.
-  ![Sentry Issues page for the neon-functions-api project, showing the grouped "sentry test: unhandled route error" issue with its event count and environment tag](/docs/guides/sentry-neon-functions-issues.png)
-  ![Issue in detail for the captured error](/docs/guides/sentry-neon-functions-issue-detail.png)
+  ![Sentry Issues page for the neon-functions-api project, showing the grouped "sentry test: unhandled route error" issue with its event count and environment tag](https://cdn.neonapi.io/public/guides/sentry-neon-functions-issues.png)
+  ![Issue in detail for the captured error](https://cdn.neonapi.io/public/guides/sentry-neon-functions-issue-detail.png)
 
 ### Logs: the narrative record
 
 Open **Explore > Logs**. Every `Sentry.logger.*` call lands here as a row: the `order received` and `order charged` info records, and the `payment provider failed` warning from the forced-failure curl.
 
 The win over raw stdout is the query bar. The attributes you logged are searchable fields: `component:api` narrows to API records, `phase:charge-attempt` lists every recovered payment attempt, `provider:stripe` isolates one provider. Click a row to expand all its attributes, then follow the trace link to the exact request that produced it. In a real incident, that turns "stripe had trouble this morning" into a precise list of every affected order, without grepping anything.
-![Sentry Logs page for the neon-functions-api project](/docs/guides/sentry-neon-functions-explore-logs.png)
+![Sentry Logs page for the neon-functions-api project](https://cdn.neonapi.io/public/guides/sentry-neon-functions-explore-logs.png)
 
 ### Traces: where the time went
 
@@ -771,13 +771,13 @@ Open **Explore > Traces**. Each request your function served shows up as a trace
 
 With real traffic, this page answers "why is it slow?" Filter to one route, sort the samples by duration, and open the slowest one: the waterfall shows exactly which span consumed the time, whether that's the model call, a tool execution, or your own charge logic.
 
-![Trace waterfall for a POST /api/orders request, showing the http.server root span](/docs/guides/sentry-neon-functions-explore-traces.png)
+![Trace waterfall for a POST /api/orders request, showing the http.server root span](https://cdn.neonapi.io/public/guides/sentry-neon-functions-explore-traces.png)
 
 ### AI agent runs: tools and tokens
 
 You can also see traces for the AI agent. Open **Explore > Traces** and click a `POST /chat` trace. The waterfall shows the `http.server` root span with a nested `gen_ai.generate_content` span for the model call, and beneath that, one or more `gen_ai.execute_tool` spans for each tool the agent called. Each span shows its duration and token usage, so you can see exactly how long each step took and how many tokens it consumed.
 
-![Trace for AI Agent Run](/docs/guides/sentry-neon-functions-ai-agent-run.png)
+![Trace for AI Agent Run](https://cdn.neonapi.io/public/guides/sentry-neon-functions-ai-agent-run.png)
 
 ### Putting it together
 

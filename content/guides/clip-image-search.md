@@ -2,7 +2,7 @@
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-07-24T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 title: Build image search over CLIP embeddings with Lakebase Search
 subtitle: Search a Flickr30k corpus by text, by image, and by caption from one vector(512) column on Lakebase Postgres with Lakebase Search.
 ---
@@ -25,7 +25,7 @@ Try it at [neon-demo-lakebase-search-clip-embeddings.vercel.app](https://neon-de
 
 [dogs running in a grassy field](https://neon-demo-lakebase-search-clip-embeddings.vercel.app/?q=dogs+running+in+a+grassy+field&mode=semantic)
 
-![Semantic search over CLIP image embeddings](/docs/guides/clip-search-semantic.png)
+![Semantic search over CLIP image embeddings](https://cdn.neonapi.io/public/guides/clip-search-semantic.png)
 
 </TabItem>
 
@@ -35,7 +35,7 @@ Try it at [neon-demo-lakebase-search-clip-embeddings.vercel.app](https://neon-de
 
 [bicycle](https://neon-demo-lakebase-search-clip-embeddings.vercel.app/?q=bicycle&mode=keyword)
 
-![Keyword search with BM25](/docs/guides/clip-search-keyword.png)
+![Keyword search with BM25](https://cdn.neonapi.io/public/guides/clip-search-keyword.png)
 
 </TabItem>
 
@@ -45,7 +45,7 @@ Try it at [neon-demo-lakebase-search-clip-embeddings.vercel.app](https://neon-de
 
 [dogs running in a grassy field](https://neon-demo-lakebase-search-clip-embeddings.vercel.app/?q=dogs+running+in+a+grassy+field&mode=captions)
 
-![Caption search](/docs/guides/clip-search-captions.png)
+![Caption search](https://cdn.neonapi.io/public/guides/clip-search-captions.png)
 
 </TabItem>
 
@@ -55,7 +55,7 @@ Try it at [neon-demo-lakebase-search-clip-embeddings.vercel.app](https://neon-de
 
 [near-duplicates of this dog at 0.15](https://neon-demo-lakebase-search-clip-embeddings.vercel.app/?photo=1020651753&mode=radius&radius=0.15)
 
-![Near-duplicate search](/docs/guides/clip-search-near-duplicates.png)
+![Near-duplicate search](https://cdn.neonapi.io/public/guides/clip-search-near-duplicates.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:20:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [OpenManus](https://github.com/FoundationAgents/OpenManus) is an open-source general agent. It plans a task, calls tools such as a Python runner, a file editor, and a browser, and reports the result in your terminal. It reads the model settings from a single `[llm]` table in `config/config.toml`. [Neon AI Gateway](/docs/ai-gateway/overview) gives each branch of your project a [Chat Completions endpoint](/docs/ai-gateway/chat-completions). OpenManus can send its requests there with a Neon credential instead of an OpenAI key.
@@ -24,7 +24,7 @@ The tabs below show OpenManus at commit `3309bf4` running through the gateway on
 
 **Session** shows `python main.py` writing and running a script. The lines name each step: the model call, the tool it chose, and the tool's output.
 
-![OpenManus writing and running a primes script through Neon AI Gateway](/docs/guides/openmanus-neon-ai-gateway/openmanus-neon-ai-gateway-session.png)
+![OpenManus writing and running a primes script through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openmanus-neon-ai-gateway/openmanus-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show OpenManus at commit `3309bf4` running through the gateway on
 
 **Browser** shows the page that the browser tool loaded. The prompt asked for a screenshot with `browser_screenshot` and the page title. This image is the screenshot the tool saved.
 
-![Screenshot from the browser tool showing the example.com page](/docs/guides/openmanus-neon-ai-gateway/openmanus-neon-ai-gateway-browser.png)
+![Screenshot from the browser tool showing the example.com page](https://cdn.neonapi.io/public/guides/openmanus-neon-ai-gateway/openmanus-neon-ai-gateway-browser.png)
 
 </TabItem>
 

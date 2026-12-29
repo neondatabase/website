@@ -4,7 +4,7 @@ subtitle: Use Neon's branching with Hasura's dynamic routing for development, te
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-04-20T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Running separate database environments for development, testing, staging, and production usually means provisioning separate database instances, maintaining data synchronization scripts, or waiting on snapshot restores. Neon gives Lakebase Postgres Git-like branching, and Hasura provides an instant GraphQL API layer on top.
@@ -82,22 +82,22 @@ Now, add your Neon branches to the connection set for the data source you just c
 1.  Go to the `Hasura Console -> Data -> Manage`.
 2.  Click "Edit" next to your data source.
 
-        ![Edit Data Source](/docs/guides/hasura/edit-data-source.png)
+        ![Edit Data Source](https://cdn.neonapi.io/public/guides/hasura/edit-data-source.png)
 
 3.  Navigate to the `Dynamic Routing` tab.
 4.  Under "Available Connections for Templating", click `+ Add Connection`.
-    ![Add Connections for Templating](/docs/guides/hasura/add-connection-for-templating.png)
+    ![Add Connections for Templating](https://cdn.neonapi.io/public/guides/hasura/add-connection-for-templating.png)
 5.  In the modal:
     - **Connection name:** Enter a unique, lowercase name (e.g., `dev_branch`). This name will be used in the Kriti template.
     - **Connect Database via:** Select `Database URL`.
     - **Database URL:** Paste the connection string for your `dev` Neon branch which you copied earlier in the [Create Neon Branches](#create-neon-branches) section.
-      ![Add Connection Modal](/docs/guides/hasura/add-connection-modal.png)
+      ![Add Connection Modal](https://cdn.neonapi.io/public/guides/hasura/add-connection-modal.png)
     - Click `Add Connection`.
 
       <Admonition type="tip">
       To keep connection strings out of your data source configuration, use environment variables in Hasura instead of hardcoding the connection string. To do this, navigate to **Hasura Project settings** > **Env vars** > **New env var** and create a new variable (e.g., `NEON_DATABASE_URL_DEV_BRANCH`) with your connection string as its value.
           
-          ![Create Environment Variable](/docs/guides/hasura/create-env-var.png)
+          ![Create Environment Variable](https://cdn.neonapi.io/public/guides/hasura/create-env-var.png)
 
       Then, in the connection modal, select **Connect database via Environment variable** and enter the variable name you created. You can then rotate the connection string by updating the variable.
       </Admonition>
@@ -106,7 +106,7 @@ Now, add your Neon branches to the connection set for the data source you just c
 
 You should now see `dev_branch`, `feature_x_branch` and `staging_branch` listed under "Available Connections for Templating".
 
-    ![Available Connections for Templating](/docs/guides/hasura/available-connections-for-templating.png)
+    ![Available Connections for Templating](https://cdn.neonapi.io/public/guides/hasura/available-connections-for-templating.png)
 
 ### Create the connection template
 
@@ -114,7 +114,7 @@ This template defines the routing logic. We'll create a template that routes req
 
 1.  In the `Dynamic Routing` tab for your data source, find the "Connection Template" section.
 2.  Select `Custom Template`.
-    ![Custom Template Kriti](/docs/guides/hasura/custom-template-kriti.png)
+    ![Custom Template Kriti](https://cdn.neonapi.io/public/guides/hasura/custom-template-kriti.png)
 3.  Enter the following Kriti template in the editor:
 
     ```json
@@ -166,7 +166,7 @@ For more advanced routing logic, or for information on dynamically creating and 
 You can test your connection template directly in the Hasura Console. Validation simulates a GraphQL request based on the context you provide (headers, session variables, etc.).
 
 1.  You can find the **Validate** button in the **Dynamic Routing** tab of your data source configuration.
-    ![Validate Dynamic Routing](/docs/guides/hasura/validate-dynamic-routing.png)
+    ![Validate Dynamic Routing](https://cdn.neonapi.io/public/guides/hasura/validate-dynamic-routing.png)
 
 2.  **Simulate Request Context:**
     This modal allows you to define the context (`$.request`) that your Kriti template will evaluate against.
@@ -176,7 +176,7 @@ You can test your connection template directly in the Hasura Console. Validation
       - Leave **Operation Type** as `Query`.
       - Click the `► Validate` button at the _bottom right_ of the modal.
       - **Expected Result:** The output below should show `Routing to: $.connection_set. Value: dev_branch`.
-        ![Validate Dynamic Routing to dev_branch](/docs/guides/hasura/validate-dynamic-routing-dev-branch.png)
+        ![Validate Dynamic Routing to dev_branch](https://cdn.neonapi.io/public/guides/hasura/validate-dynamic-routing-dev-branch.png)
 
     - **Test Fallback Routing (Query):**
       - Remove the `x-hasura-branch-name` header
@@ -207,11 +207,11 @@ To configure read replicas for your primary Neon data source within Hasura, foll
 2.  Locate your primary data source and click the "Edit" button next to it.
 3.  Navigate to the `Connection Details` tab.
 4.  Scroll down to the "Read Replicas" section and click `+ Add New Read Replica`.
-    ![Add Read Replica](/docs/guides/hasura/add-read-replica.png)
+    ![Add Read Replica](https://cdn.neonapi.io/public/guides/hasura/add-read-replica.png)
 5.  In the modal, paste the connection string **you copied earlier for your Neon read replica** into the `Database URL` field, then click `Add Read Replica` (within the modal).
 6.  (Optional) Repeat step 5 if you have multiple read replicas to add for this primary source.
 7.  **Finally, ensure you click** the main `Update Connection` button at the bottom of the page to save these changes to the data source configuration.
-    ![Hasura Update Connection](/docs/guides/hasura/update-connection-read-replica.png)
+    ![Hasura Update Connection](https://cdn.neonapi.io/public/guides/hasura/update-connection-read-replica.png)
 
 ### Kriti variables for replica routing
 

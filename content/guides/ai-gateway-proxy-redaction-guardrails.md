@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-26T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To keep personal data and secrets out of the prompts you send through Neon AI Gateway, add a redaction module to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The module asks Jev, a decision model on the gateway's [Decisions](/docs/ai-gateway/decisions) endpoint, to label each value in a request. Jev decides which values are personal data, such as a name or a card number, and which are secrets. The module swaps the personal data for placeholders such as `[EMAIL_1]`, blocks secrets, and puts the values back in replies.
@@ -22,7 +22,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Gateway view** shows the body that a test function received in place of the gateway. The name, email address, phone number, and card number all arrived as placeholders.
 
-![A curl request through the proxy on a preview branch, and the echoed body with [NAME_1], [EMAIL_1], [PHONE_1], and [CARD_1] in place of the values](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-gateway-view.png)
+![A curl request through the proxy on a preview branch, and the echoed body with [NAME_1], [EMAIL_1], [PHONE_1], and [CARD_1] in place of the values](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-gateway-view.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Claude Code** runs version 2.1.358 with a test key that doesn't restore placeholders. The model repeats the fake name, email address, and API key back as placeholders, which shows what it received.
 
-![Claude Code through the proxy, with the model repeating [NAME_1], [EMAIL_1], and [SECRET_1] in place of the values in the prompt](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-claude-code.png)
+![Claude Code through the proxy, with the model repeating [NAME_1], [EMAIL_1], and [SECRET_1] in place of the values in the prompt](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-claude-code.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Blocked secret** shows a prompt that includes an AWS access key ID. The proxy stops it with a `400`.
 
-![Claude Code showing API Error: 400 Request blocked by the redaction policy: it contains secret](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-blocked.png)
+![Claude Code showing API Error: 400 Request blocked by the redaction policy: it contains secret](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-blocked.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Each tab shows one part of the flow: a redacted request, a Claude Code session, 
 
 **Audit** shows a SQL report of the day's detections, grouped by label and action. It has counts and guardrail scores, but no values.
 
-![A psql report from redaction_events listing labels such as email, person_name, secret, and prompt_injection with request counts, hits, and scores](/docs/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-audit.png)
+![A psql report from redaction_events listing labels such as email, person_name, secret, and prompt_injection with request counts, hits, and scores](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-redaction-guardrails/ai-gateway-proxy-redaction-guardrails-audit.png)
 
 </TabItem>
 

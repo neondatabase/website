@@ -11,7 +11,7 @@ summary: >-
   credentials to the Inngest integration wizard (credentials are not stored).
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-16T20:15:07.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -36,7 +36,7 @@ The Inngest integration relies on Neon's logical replication feature to get noti
 
 Navigate to your Neon Project using the Neon Console and open the **Settings** > **Postgres** page. From here, follow the instructions to enable logical replication:
 
-![Neon dashboard settings with option to enable logical replication](/docs/guides/neon-console-settings-logical-replication.png)
+![Neon dashboard settings with option to enable logical replication](https://cdn.neonapi.io/public/guides/neon-console-settings-logical-replication.png)
 
 ## Configuring the Inngest integration
 
@@ -44,11 +44,11 @@ Your Neon database is now ready to work with Inngest.
 
 To configure the Inngest Neon Integration, navigate to the Inngest Platform, open the [Integrations page](https://app.inngest.com/settings/integrations?utm_source=neon&utm_medium=logical-replication-guide), and follow the instructions of the [Neon Integration installation wizard](https://app.inngest.com/settings/integrations/neon/connect?utm_source=neon&utm_medium=logical-replication-guide):
 
-![Neon integration card inside the Inngest integrations page](/docs/guides/inngest-integrations-page.png)
+![Neon integration card inside the Inngest integrations page](https://cdn.neonapi.io/public/guides/inngest-integrations-page.png)
 
 The Inngest Integration requires Postgres admin credentials to complete its setup. _These credentials are not stored and are only used during the installation process_.
 
-![Neon authorization step inside the Inngest integrations page](/docs/guides/inngest-integration-neon-authorize-step.png)
+![Neon authorization step inside the Inngest integrations page](https://cdn.neonapi.io/public/guides/inngest-integration-neon-authorize-step.png)
 
 You can find your admin Neon database connection credentials by clicking the **Connect** button in the Console nav to open the **Connect to your branch** modal. For details, see [Connect from any application](/docs/connect/connect-from-any-app). Use a direct connection, not a pooled connection. Logical replication requires a persistent connection and is not compatible with connection poolers, so make sure the connection string does not include `-pooler` in the hostname. See [Connection pooling](/docs/connect/connection-pooling).
 

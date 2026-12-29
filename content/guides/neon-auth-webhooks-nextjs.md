@@ -4,7 +4,7 @@ subtitle: Learn how to use Managed Better Auth webhooks to build custom authenti
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-24T00:00:00.000Z'
-updatedOn: '2026-12-18T20:38:47.300Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Managed Better Auth is a managed authentication and user management service that stores its data in your Neon database. By default, it handles common authentication flows and delivers OTPs for email verification and passwordless login.
@@ -375,9 +375,9 @@ export function ResetPasswordEmail({ appName, code, url }: EmailProps) {
 
 Each component wraps the shared `AuthEmail` layout, so you change the branding in one place. A sign-in code and a password reset link render like this:
 
-![The SignInCodeEmail component rendered with the code 482913](/docs/guides/neon-auth-webhooks-nextjs-react-email-code.png)
+![The SignInCodeEmail component rendered with the code 482913](https://cdn.neonapi.io/public/guides/neon-auth-webhooks-nextjs-react-email-code.png)
 
-![The ResetPasswordEmail component rendered with a Reset password button](/docs/guides/neon-auth-webhooks-nextjs-react-email-link.png)
+![The ResetPasswordEmail component rendered with a Reset password button](https://cdn.neonapi.io/public/guides/neon-auth-webhooks-nextjs-react-email-link.png)
 
 To preview the emails in your browser while you design them, see React Email's [manual setup](https://react.email/docs/getting-started/manual-setup).
 
@@ -588,7 +588,7 @@ With the webhook active and your Next.js app running, test the full authenticati
    - Open your browser to `http://localhost:3000`.
    - In the Sign Up form, try to register with `testuser@spam.com` and a random password.
    - **Result:** Managed Better Auth halts the signup. The UI immediately displays the error you defined in your webhook: _"Signups from this domain are not allowed. Please use a work email."_
-     ![Blocked Signup](/docs/guides/neon-auth-webhooks-nextjs-blocked-signup.png)
+     ![Blocked Signup](https://cdn.neonapi.io/public/guides/neon-auth-webhooks-nextjs-blocked-signup.png)
 
 2. **Test custom OTP and magic link delivery:**
    - Sign up using a valid email.

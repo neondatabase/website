@@ -4,7 +4,7 @@ subtitle: Learn how to track and visualize your Neon usage programmatically usin
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-02-15T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 On Neon's usage-based plans (**Launch, Scale, Agent, and Enterprise**), you pay for the resources you consume. To monitor that usage programmatically, use the [project consumption metrics API](/docs/reference/api/consumption/get-consumption-history-per-project-v2). It returns usage data for your projects, including compute, storage, and data transfer.
@@ -693,7 +693,7 @@ export default async function DashboardPage() {
     ```
 
 2.  Open `http://localhost:3000` in your browser to see your usage dashboard.
-    ![Example Neon Usage Dashboard Consumption API](/docs/guides/neon-usage-dashboard-consumption-api.png)
+    ![Example Neon Usage Dashboard Consumption API](https://cdn.neonapi.io/public/guides/neon-usage-dashboard-consumption-api.png)
 
 You should see a summary of your total compute time, average storage usage, data transfer, and peak extra branches, along with a bar chart showing your daily compute usage over the last month. Use the project filter dropdown to scope the dashboard to specific projects.
 

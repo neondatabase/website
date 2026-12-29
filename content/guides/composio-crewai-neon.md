@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents using CrewAI, Composio, and
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-01-31T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to build AI agents that can query your database, manage resources, and perform tasks on your Neon account. It uses **CrewAI** for agent orchestration, **Composio** for tool integration, and the **Neon API** for database management.
@@ -253,7 +253,7 @@ The script connects to Composio and Neon using your API keys, creates a CrewAI a
 
 After running `python main.py`, you should see the information about your Neon user printed in the terminal. The output will look something like this:
 
-![Example output](/docs/guides/composio-crewai-neon-example-output.png)
+![Example output](https://cdn.neonapi.io/public/guides/composio-crewai-neon-example-output.png)
 
 You have built and run an AI agent that can interact with your Neon account using CrewAI and Composio.
 
@@ -271,7 +271,7 @@ Here's a list of all the available actions that you can use with the Neon Compos
 
 <Admonition type="important">
     These actions are subject to change. For the latest information and a complete list of available actions, please check the available actions under [Neon app in your Composio dashboard](https://app.composio.dev/app/neon).
-    ![Neon Composio Tool Actions](/docs/guides/neon-composio-tool-actions.png)
+    ![Neon Composio Tool Actions](https://cdn.neonapi.io/public/guides/neon-composio-tool-actions.png)
 </Admonition>
 
 | Action name                                     | Description                                                                                             |
@@ -354,7 +354,7 @@ You can find detailed information about each action, including its required para
 
 For example, consider the `NEON_GET_PROJECT_CONNECTION_URI` action.
 
-![Composio Neon Get Connection URI Action](/docs/guides/composio-neon-get-connection-uri-action.png)
+![Composio Neon Get Connection URI Action](https://cdn.neonapi.io/public/guides/composio-neon-get-connection-uri-action.png)
 
 This action needs the `project_id`, `database_name`, and `role_name` to retrieve the correct connection string. Here's how you would define a task to use this action, embedding the necessary parameters directly in the task description:
 

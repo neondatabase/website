@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:35:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Fabric](https://github.com/danielmiessler/fabric) is a command-line tool for prompt patterns, written in Go by Daniel Miessler. A pattern is a Markdown file that holds a system prompt, such as `summarize`. You pipe text into a pattern, and Fabric sends the prompt and your text to the model you choose.
@@ -26,7 +26,7 @@ The tabs below show Fabric 1.4.683 running through the gateway on Linux.
 
 **A pattern run.** `fabric -p summarize` reads the text from stdin and prints a summary from Claude Sonnet 5.5.
 
-![Fabric running the summarize pattern through the gateway](/docs/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-pattern.png)
+![Fabric running the summarize pattern through the gateway](https://cdn.neonapi.io/public/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-pattern.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Fabric 1.4.683 running through the gateway on Linux.
 
 **The model list.** `fabric -L` lists the models from each vendor that has a base URL and a key. The asterisk marks the default model.
 
-![Fabric listing models from the Anthropic and LM Studio vendors](/docs/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-models.png)
+![Fabric listing models from the Anthropic and LM Studio vendors](https://cdn.neonapi.io/public/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Fabric 1.4.683 running through the gateway on Linux.
 
 **A streamed reply.** `--stream` prints the reply as the model writes it, instead of waiting for the whole answer.
 
-![Fabric printing a streamed reply from Claude Haiku 5.5](/docs/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-stream.png)
+![Fabric printing a streamed reply from Claude Haiku 5.5](https://cdn.neonapi.io/public/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Fabric 1.4.683 running through the gateway on Linux.
 
 **A session.** The second command answers from the first turn, so the model returns the code word from the first command.
 
-![Two Fabric commands in one session, where the second answers from the first](/docs/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-session.png)
+![Two Fabric commands in one session, where the second answers from the first](https://cdn.neonapi.io/public/guides/fabric-neon-ai-gateway/fabric-neon-ai-gateway-session.png)
 
 </TabItem>
 

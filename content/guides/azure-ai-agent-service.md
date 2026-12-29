@@ -4,7 +4,7 @@ subtitle: 'Learn how to build an AI agent for Postgres using Azure AI Agent Serv
 author: boburmirzo
 enableTableOfContents: true
 createdAt: '2025-04-07T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 AI agents are getting a lot of attention lately, but getting started can be confusing. You may have heard about tools like [LangChain/LangGraph](https://python.langchain.com/v0.1/docs/modules/agents/), [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/), [AutoGen](https://microsoft.github.io/autogen/), or [LlamaIndex](https://docs.llamaindex.ai/en/stable/use_cases/agents/). They do a lot, but sometimes you only need something simple.
@@ -56,7 +56,7 @@ Create a new hub and project in the Azure AI Foundry portal by [following the gu
 
 You only need the **Project connection string** and **Model Deployment Name** from the Azure AI Foundry portal. You can also find your connection string in the **overview** for your project in the [**Azure AI Foundry portal**](https://ai.azure.com/), under **Project details** > **Project connection string**.
 
-![Project connection string in Azure AI Foundry Portal](/docs/guides/azure-ai-agent-service/azure-ai-foundry-find-project-connection-string.png)
+![Project connection string in Azure AI Foundry Portal](https://cdn.neonapi.io/public/guides/azure-ai-agent-service/azure-ai-foundry-find-project-connection-string.png)
 
 Once you have all three values on hand: **Neon connection string**, **Project connection string,** and **Model Deployment Name,** you're ready to set up the Python project to create an agent.
 
@@ -382,7 +382,7 @@ Messages:
 
 After running your agent using the Azure AI Agent SDK, it is saved within your Azure AI Foundry project. You can now experiment with it using the **Agent Playground**.
 
-![Azure AI Foundry agent playground](/docs/guides/azure-ai-agent-service/azure-ai-foundry-portal-agents-view.png)
+![Azure AI Foundry agent playground](https://cdn.neonapi.io/public/guides/azure-ai-agent-service/azure-ai-foundry-portal-agents-view.png)
 
 **To try it out:**
 

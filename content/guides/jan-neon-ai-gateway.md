@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T11:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Jan](https://jan.ai/) is an open-source desktop chat app that runs models on your computer and connects to remote providers, and its [custom endpoint documentation](https://jan.ai/docs/desktop/remote-models/custom-endpoint) covers adding any OpenAI-compatible endpoint.
@@ -26,7 +26,7 @@ The tabs below show Jan 0.8.8 running through the gateway on Linux.
 
 **Session** shows Kimi K3 replying to a prompt with the first 10 prime numbers.
 
-![Jan chat with kimi-k3 replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-session.png)
+![Jan chat with kimi-k3 replying with the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Jan 0.8.8 running through the gateway on Linux.
 
 **Provider** shows the Neon AI Gateway provider with its base URL and an API key that Jan masks.
 
-![Jan provider settings for Neon AI Gateway with the base URL ending in /v1 and a masked API key](/docs/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-provider.png)
+![Jan provider settings for Neon AI Gateway with the base URL ending in /v1 and a masked API key](https://cdn.neonapi.io/public/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-provider.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Jan 0.8.8 running through the gateway on Linux.
 
 **Models** shows the model picker in a chat, filtered to `kimi`. Each model from the gateway appears under the Neon AI Gateway header, and the wrench icon marks a model with tool calls turned on.
 
-![Jan model picker filtered to kimi, listing kimi-k3, kimi-k3-1-pro, and kimi-k3-1-pro-fast under Neon AI Gateway](/docs/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-models.png)
+![Jan model picker filtered to kimi, listing kimi-k3, kimi-k3-1-pro, and kimi-k3-1-pro-fast under Neon AI Gateway](https://cdn.neonapi.io/public/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Jan 0.8.8 running through the gateway on Linux.
 
 **Tool call** shows kimi-k3 calling the echo tool from the MCP server and replying with its result.
 
-![Jan chat with kimi-k3 calling the echo tool and replying with Echo: gateway tools work](/docs/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-tool-result.png)
+![Jan chat with kimi-k3 calling the echo tool and replying with Echo: gateway tools work](https://cdn.neonapi.io/public/guides/jan-neon-ai-gateway/jan-neon-ai-gateway-tool-result.png)
 
 </TabItem>
 

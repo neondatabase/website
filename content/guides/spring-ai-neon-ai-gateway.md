@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:00:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Spring AI](https://docs.spring.io/spring-ai/reference/) is the Spring team's AI framework for Java applications. You use it inside a Spring Boot app. Its starters create a chat model for each provider. The `ChatClient` you build on top of it sends each request with the messages and the tool definitions to that provider's endpoint. The OpenAI starter sends Chat Completions requests, and it sends OpenAI Responses requests when you build a Responses model. The Anthropic starter sends Anthropic Messages requests. Both starters take a base URL property, and the OpenAI starter also sends embedding requests to `/v1/embeddings`.
@@ -26,7 +26,7 @@ The tabs below show Spring AI 2.1.1 with Spring Boot 4.2.1 running through the g
 
 **Primes** shows the app asking `kimi-k3` for the first 10 prime numbers. The model calls the `firstPrimes` method and lists the result.
 
-![Spring AI calling firstPrimes through Neon AI Gateway](/docs/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-primes.png)
+![Spring AI calling firstPrimes through Neon AI Gateway](https://cdn.neonapi.io/public/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-primes.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Spring AI 2.1.1 with Spring Boot 4.2.1 running through the g
 
 **Streaming** shows a short list that prints as the gateway sends each part of the reply.
 
-![Spring AI streaming a list through Neon AI Gateway](/docs/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-stream.png)
+![Spring AI streaming a list through Neon AI Gateway](https://cdn.neonapi.io/public/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-stream.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Spring AI 2.1.1 with Spring Boot 4.2.1 running through the g
 
 **Structured output** shows a `City` record filled from one reply, returned as JSON.
 
-![Spring AI returning a City record through Neon AI Gateway](/docs/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-city.png)
+![Spring AI returning a City record through Neon AI Gateway](https://cdn.neonapi.io/public/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-city.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Spring AI 2.1.1 with Spring Boot 4.2.1 running through the g
 
 **Retrieval** shows an answer built from documents stored in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![Spring AI answering from a pgvector store through Neon AI Gateway](/docs/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-rag.png)
+![Spring AI answering from a pgvector store through Neon AI Gateway](https://cdn.neonapi.io/public/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-rag.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The tabs below show Spring AI 2.1.1 with Spring Boot 4.2.1 running through the g
 
 **MCP tools** shows the model calling the `get_sum` tool from an MCP server and reporting the result.
 
-![Spring AI calling an MCP tool through Neon AI Gateway](/docs/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-mcp.png)
+![Spring AI calling an MCP tool through Neon AI Gateway](https://cdn.neonapi.io/public/guides/spring-ai-neon-ai-gateway/spring-ai-neon-ai-gateway-mcp.png)
 
 </TabItem>
 

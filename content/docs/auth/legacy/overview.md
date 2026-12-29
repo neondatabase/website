@@ -14,7 +14,7 @@ enableTableOfContents: true
 tag: archived
 tagTheme: gray
 noindex: true
-updatedOn: '2026-11-10T14:15:46.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="warning" title="You are viewing legacy documentation">
@@ -39,7 +39,7 @@ Neon Auth helps you move faster by handling the auth stack for you:
 
 When you set up Neon Auth, we create a `neon_auth` schema in your database. As users authenticate and manage their profiles in Neon Auth, you'll see them appear in your list of users on the **Auth** page.
 
-![Users in Neon Auth](/docs/guides/identity_users.png)
+![Users in Neon Auth](https://cdn.neonapi.io/public/guides/identity_users.png)
 
 **User data is immediately available in your database**
 

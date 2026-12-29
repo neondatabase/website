@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:35:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [GraphRAG](https://microsoft.github.io/graphrag/) is a Python library and command line tool from Microsoft Research. It reads your text, asks a language model to pull out entities and the relationships between them, groups those into communities, and writes a summary for each community. You then ask questions against that index.
@@ -26,7 +26,7 @@ The tabs below show GraphRAG 3.3.0 running through the gateway on Linux.
 
 **Index** shows `graphrag index` building the index from a short text file. The last lines list the files the index wrote to `output/`.
 
-![GraphRAG index run through Neon AI Gateway](/docs/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-index.png)
+![GraphRAG index run through Neon AI Gateway](https://cdn.neonapi.io/public/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-index.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show GraphRAG 3.3.0 running through the gateway on Linux.
 
 **Query** shows a global search answer built from the community reports in the index.
 
-![GraphRAG global query answered through Neon AI Gateway](/docs/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-query.png)
+![GraphRAG global query answered through Neon AI Gateway](https://cdn.neonapi.io/public/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-query.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show GraphRAG 3.3.0 running through the gateway on Linux.
 
 **Prompt tuning** shows `graphrag prompt-tune` rewriting the entity types in the extraction prompt to match the input.
 
-![GraphRAG prompt tuning through Neon AI Gateway](/docs/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-prompt-tune.png)
+![GraphRAG prompt tuning through Neon AI Gateway](https://cdn.neonapi.io/public/guides/graphrag-neon-ai-gateway/graphrag-neon-ai-gateway-prompt-tune.png)
 
 </TabItem>
 

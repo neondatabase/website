@@ -4,7 +4,7 @@ subtitle: 'Automate parallel feature development by giving every Claude Code sub
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-03T00:00:00.000Z'
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 AI assistants generate code quickly, but the development process often stays sequential. You ask an agent to build a feature and wait. You request a query optimization and wait again. This workflow is bottlenecked by the linear nature of the standard AI interface, which can only run one agent at a time, completing one task before starting the next.
@@ -276,7 +276,7 @@ Use subagents to complete the work in parallel.
 
 Hit enter. Claude Code evaluates the prompt, delegates the tasks to your subagents based on their descriptions, and dispatches them to run in the background.
 
-![Claude Code parallel subagents](/docs/guides/claude-code-parallel-subagents-example.png)
+![Claude Code parallel subagents](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-example.png)
 
 ## Step 4: Watch them work in parallel
 
@@ -295,17 +295,17 @@ While your main terminal remains free for you to continue working, a sequence of
 
 You can check this by logging in to the [Neon Console](https://console.neon.tech). You will see your newly provisioned branches corresponding to each subagent's worktree.
 
-![Neon Console branches](/docs/guides/claude-code-parallel-subagents-neon-branches.png)
+![Neon Console branches](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-neon-branches.png)
 
 ## Step 5: Reviewing and merging
 
 When the background subagents complete their tasks, they return their findings back to your main Claude Code conversation. Each agent provides a detailed summary of the files they changed, the database schemas they modified, and the test scripts they ran.
 
-![Claude Code subagent reports](/docs/guides/claude-code-parallel-subagents-reports.png)
+![Claude Code subagent reports](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-reports.png)
 
 Because they worked in isolated Git worktrees, their changes are committed to local branches on your machine. If you are using VS Code or a similar Git GUI, you can switch to the branches corresponding to each subagent's worktree to review the code:
 
-![VS Code Git branches](/docs/guides/claude-code-parallel-subagents-vscode-branches.png)
+![VS Code Git branches](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-vscode-branches.png)
 
 Once Claude presents the reports, it will then prompt you to review the changes and ask if you want to merge them into the main branch. This is your opportunity to inspect the code, run the tests they generated, and verify the database changes in their isolated branches before committing to a merge.
 
@@ -319,7 +319,7 @@ From here, you can thoroughly review the code changes, run any generated tests o
 
 Once you're confident in the changes across both isolated environments, return to your main branch. You can then instruct Claude Code to merge the subagents' work or request further refinements.
 
-![Claude Code merge prompt](/docs/guides/claude-code-parallel-subagents-merge-prompt.png)
+![Claude Code merge prompt](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-merge-prompt.png)
 
 You can respond to the merge prompt with a simple confirmation:
 
@@ -329,7 +329,7 @@ Yes, please merge both branches into main.
 
 Assuming the agents resolved their tasks cleanly, the merge will complete without conflicts.
 
-![Claude Code merge success](/docs/guides/claude-code-parallel-subagents-merge-success.png)
+![Claude Code merge success](https://cdn.neonapi.io/public/guides/claude-code-parallel-subagents-merge-success.png)
 
 In cases where changes overlap, Claude may prompt you to resolve merge conflicts. However, if your subagents are well-designed and focused on their specific tasks within isolated environments, you should experience minimal to no conflicts.
 

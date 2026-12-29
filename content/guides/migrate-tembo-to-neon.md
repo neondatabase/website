@@ -4,7 +4,7 @@ subtitle: 'Learn how to migrate your data and applications from Tembo.io to Lake
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-08T00:00:00.000Z'
-updatedOn: '2026-12-11T18:47:41.571Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Tembo.io](https://legacy.tembo.io/cloud) announced in 2025 that it was sunsetting its managed Postgres service. If you've decided to migrate your service from Tembo.io to Neon, follow the steps in this guide.
@@ -166,7 +166,7 @@ Logical replication gives you a near-zero downtime migration by continuously str
       - Locate the **IP Allow List** section.
       - For each Neon NAT Gateway IP address obtained in the previous step, click **Add New**.
       - Enter each Neon IP address in the provided field.
-        ![Tembo IP Allow List](/docs/guides/tembo-ip-allowlist.webp)
+        ![Tembo IP Allow List](https://cdn.neonapi.io/public/guides/tembo-ip-allowlist.webp)
       - After adding all necessary Neon IP addresses, click **Save Changes** to apply the new network restrictions.
 
 ### Prepare Neon (target subscriber)

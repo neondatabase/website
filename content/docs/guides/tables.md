@@ -9,14 +9,14 @@ summary: >-
   and RLS policies without writing SQL. Choose this page over the SQL Editor
   when you want point-and-click record editing or schema changes.
 enableTableOfContents: true
-updatedOn: '2026-12-24T01:23:34.147Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The **Tables** page in the Neon Console is a visual editor for the data and schema of a branch. You can browse your database objects, filter and sort rows, edit data in place, export what you've loaded, and create or change tables, views, and enums without writing SQL.
 
 To open it, select **Postgres database** > **Tables** in the sidebar. The page opens on the branch you have selected.
 
-![Tables page in the Neon Console](/docs/guides/tables-overview.png)
+![Tables page in the Neon Console](https://cdn.neonapi.io/public/guides/tables-overview.png)
 
 ## Browse database objects
 
@@ -62,7 +62,7 @@ The editor remembers each table's sort. When you return to a table, its sort com
 
 Hover a column header and click its filter icon to add a filter for that column. The operators you can choose depend on the column's data type. For example, text columns offer **Contains** and **Starts with**, number columns offer **Greater than** and **Between**, and boolean columns offer **Is true** and **Is false**.
 
-![Filtering rows on the Tables page](/docs/guides/tables-filter.png)
+![Filtering rows on the Tables page](https://cdn.neonapi.io/public/guides/tables-filter.png)
 
 - Select **Filter rows** in the toolbar to open the filter panel. Use **Add another filter** to add a filter that rows must also match. Filters on different columns must all match.
 - Use **Add OR condition** to add a condition to the same filter, so rows match if any of its conditions match.
@@ -162,7 +162,7 @@ Right-click a row to open the row menu. If the row isn't already selected, right
 
 With rows selected, `Cmd/Ctrl + C` copies them as tab-separated text, which pastes into a spreadsheet as a grid.
 
-![Row menu on the Tables page](/docs/guides/tables-row-menu.png)
+![Row menu on the Tables page](https://cdn.neonapi.io/public/guides/tables-row-menu.png)
 
 You can only delete rows from tables that have a primary key. If some rows can't be deleted, for example because a trigger or a row-level security policy protects them, a message reports how many rows were deleted, and the rest stay selected.
 
@@ -174,7 +174,7 @@ On a [protected branch](/docs/guides/protected-branches), the Tables editor show
 - Confirmation dialogs, such as deleting rows or a table, add a **Create a test branch for this change** checkbox. It's unchecked by default.
 - Renaming a table inline or moving it to another schema asks which you want.
 
-![Tables editor on a protected branch, with the Submit menu showing Apply changes to this branch and Test changes in a disposable branch](/docs/guides/tables-test-changes.png)
+![Tables editor on a protected branch, with the Submit menu showing Apply changes to this branch and Test changes in a disposable branch](https://cdn.neonapi.io/public/guides/tables-test-changes.png)
 
 When you test a change, Neon creates a branch named `testing-changes-<timestamp>` from the protected branch, runs your change there, and opens the same table on the new branch. The protected branch stays as it was. If the change fails or writes nothing, you stay on the protected branch, and a message names the branch that was created. Delete the test branch when you're done with it.
 

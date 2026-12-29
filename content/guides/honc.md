@@ -4,7 +4,7 @@ subtitle: Building a serverless Task API with Hono, Drizzle, Neon, and Cloudflar
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-14T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The [HONC stack](https://honc.dev/) (Hono + ORM/Drizzle + Neon + Cloudflare) is a set of tools for building type-safe data APIs that run on Cloudflare's edge network.
@@ -130,7 +130,7 @@ Start a HONC project with the [`create-honc-app`](https://github.com/fiberplane/
     - **Install dependencies:** Yes, to install the required packages.
     - **Git repository:** Yes, to initialize a git repository and stage all files.
     - **Neon authentication:** Follow the link to authenticate with Neon. This will allow the CLI to set up your database connection.
-      ![Neon authentication prompt](/docs/guides/honc-neon-auth.png)
+      ![Neon authentication prompt](https://cdn.neonapi.io/public/guides/honc-neon-auth.png)
     - **Create a new project:** Choose to create a new Neon project or use an existing one. Here, we created a new one.
     - **Project name:** Provide a name for your Neon project (e.g., `honc-task-api`) if creating a new one.
     - **Project branch:** Select the main branch for your Neon project.
@@ -219,7 +219,7 @@ With the schema updated, generate and apply database migrations.
     npm run db:migrate
     ```
     This applies the migrations to your Neon database. Your `tasks` table should now exist. You can verify this on the **Tables** page of your project in the Neon Console.
-    ![Neon Console - Tasks table](/docs/guides/honc-neon-tasks-table.png)
+    ![Neon Console - Tasks table](https://cdn.neonapi.io/public/guides/honc-neon-tasks-table.png)
 
 ## Adapt API endpoints for tasks
 
@@ -600,7 +600,7 @@ Run your HONC application locally using Wrangler:
       ```
 
       You can also check that the task was added by opening your project in the Neon Console. The task should appear in the `tasks` table.
-      ![Neon Console - Tasks table with new task](/docs/guides/honc-neon-tasks-table-new-task.png)
+      ![Neon Console - Tasks table with new task](https://cdn.neonapi.io/public/guides/honc-neon-tasks-table-new-task.png)
 
     - **List all tasks:**
 
@@ -701,7 +701,7 @@ Within the playground, you'll find a visual exploration of your API. It reads yo
 
 This is useful for testing and debugging during development without switching to tools like Postman or cURL.
 
-![Fiberplane API Playground showing API endpoints for the HONC Task API](/docs/guides/honc-fiberplane-api-playground.png)
+![Fiberplane API Playground showing API endpoints for the HONC Task API](https://cdn.neonapi.io/public/guides/honc-fiberplane-api-playground.png)
 
 </Admonition>
 

@@ -4,7 +4,7 @@ subtitle: Learn how to authenticate requests using Managed Better Auth JWTs in a
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-30T00:00:00.000Z'
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to connect a **standalone React frontend** to a **custom backend API**, with [Managed Better Auth](/docs/auth/overview) handling identity.
@@ -699,7 +699,7 @@ npm run dev
     - The backend extracts your user ID and saves the entry to the database.
     - The entry appears in your list.
 
-    ![Journal app demo](/docs/guides/journal-app-demo.png)
+    ![Journal app demo](https://cdn.neonapi.io/public/guides/journal-app-demo.png)
 
 </Steps>
 

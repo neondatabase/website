@@ -6,7 +6,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/tutorial/data-recovery
   - /docs/guides/branching-data-recovery
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="comingSoon" title="New feature: Branch restore">
@@ -28,7 +28,7 @@ To create a point-in-time branch:
 1. In the Neon Console, select a project.
 2. Select **Branches**.
 3. Click **New Branch** to open the branch creation dialog.
-   ![Create branch dialog](/docs/guides/create_data_recovery_branch.png)
+   ![Create branch dialog](https://cdn.neonapi.io/public/guides/create_data_recovery_branch.png)
 4. Enter a name for the branch.
 5. Select a parent branch.
 6. Under **Include data up to**, select the **Specific date and time** option, which creates a branch with data up to the specified date and time. For example, if the data loss occurred on Nov 26, 2023 at 5:01pm, select Nov 11, 2023, at 5:00pm, just before the faulty query was run.
@@ -64,7 +64,7 @@ To connect to your branch:
 
 1. In the Neon Console, select your project.
 2. Click **Connect** in the Console nav, and select your `recovery_branch`, the database, and the role you want to connect with.
-   ![Connection details widget recovery branch](/docs/guides/data_recovery_connection_details.png)
+   ![Connection details widget recovery branch](https://cdn.neonapi.io/public/guides/data_recovery_connection_details.png)
 3. Copy the connection string. A connection string includes your role name, password, compute hostname, and database name.
 4. Connect with `psql`.
 

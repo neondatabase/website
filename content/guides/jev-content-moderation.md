@@ -4,7 +4,7 @@ subtitle: 'Use the TypeSafe System One model through the Neon AI Gateway to clas
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-17T00:00:00.000Z'
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Content moderation is a common problem when building products that accept user-generated content. You need to evaluate every message against a few key questions: Is it spam? Does it contain abusive language? Does it expose sensitive personal information? Should it be allowed, flagged for review, or blocked? A common approach is to use a large language model (LLM) to assess content and explain its decisions in natural language. LLMs are good at understanding text, but their responses can be inconsistent and difficult to integrate into automated workflows. For pipelines that process large volumes of messages, typed, machine-readable outputs are more reliable for driving moderation decisions.
@@ -180,13 +180,13 @@ You need a Neon project with the AI Gateway enabled. Create one in the Neon Cons
 3. Under **Services**, make sure **AI gateway** is enabled. See [Create a project](/docs/manage/projects#create-a-project) for details about the services you can enable.
 4. Click **Create project**.
 
-![The create project dialog with the AI gateway service enabled](/docs/guides/create-neon-project-with-ai-gateway.png 'no-border')
+![The create project dialog with the AI gateway service enabled](https://cdn.neonapi.io/public/guides/create-neon-project-with-ai-gateway.png 'no-border')
 
 ## Get your AI Gateway credential
 
 In the Neon Console, open your project, click **Connect** at the top of the sidebar, and open the **AI Gateway** tab. Click **Copy snippet** to copy both environment variables.
 
-![The AI Gateway tab in the Connect dialog showing the environment variables and credential controls](/docs/guides/connect-ai-gateway.png 'no-border')
+![The AI Gateway tab in the Connect dialog showing the environment variables and credential controls](https://cdn.neonapi.io/public/guides/connect-ai-gateway.png 'no-border')
 
 If you'd rather use the Neon CLI or a `neon.ts` file, see [AI Gateway authentication](/docs/ai-gateway/authentication).
 

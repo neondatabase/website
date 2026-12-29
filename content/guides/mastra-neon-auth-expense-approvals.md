@@ -4,7 +4,7 @@ subtitle: Build a Mastra agent whose workflow pauses for human approval, with Ma
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-25T00:00:00.000Z'
-updatedOn: '2026-11-25T08:12:33.048Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 It's easy to build an approve button that only checks whether someone is signed in. But signing in only proves who someone is. It doesn't check whether their role, such as finance admin or employee, allows them to approve an expense. This gap, called broken access control, is the [top risk in the OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/). When your whole organization uses an expense agent, that gap lets any employee approve their own expenses, or anyone else's.
@@ -260,7 +260,7 @@ npm run dev
 
 Open Studio at `http://localhost:4111`. Studio shows an email and password form that checks credentials with Managed Better Auth. There's no sign-up link, because sign-up is off:
 
-![The Mastra Studio sign-in form with email and password fields and no sign-up link](/docs/guides/mastra-neon-auth-expense-approvals/studio-sign-in.png)
+![The Mastra Studio sign-in form with email and password fields and no sign-up link](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/studio-sign-in.png)
 
 Sign in as Alex with `alex@example.com` and `AbC123dEf`. Open **Agents** > **Expense Agent** and ask it to file an expense over the travel limit, for example:
 
@@ -270,11 +270,11 @@ File my $1,250 flight to the Denver customer onsite as a travel expense
 
 The agent calls `submit-expense`, which starts the workflow. The flight is over the $500 travel limit, so the workflow pauses:
 
-![The Expense Agent in Studio filing a $1,250 travel expense and saying a finance admin needs to approve it](/docs/guides/mastra-neon-auth-expense-approvals/expense-agent-chat.png)
+![The Expense Agent in Studio filing a $1,250 travel expense and saying a finance admin needs to approve it](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/expense-agent-chat.png)
 
 Then file a $40 team lunch. It's under the $75 meals limit, so it's approved right away. Ask the agent "What's the status of my expenses?" to see both.
 
-![The Expense Agent in Studio auto-approving a $40 team lunch and listing both expenses, with the flight still pending](/docs/guides/mastra-neon-auth-expense-approvals/expense-status.png)
+![The Expense Agent in Studio auto-approving a $40 team lunch and listing both expenses, with the flight still pending](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/expense-status.png)
 
 ## Approve it as finance
 
@@ -282,15 +282,15 @@ Studio lists paused runs under **Workflows** > **expense-approval** > **Recent r
 
 First, try to approve it as Alex. Check **Approved** and click **Resume**. The run stays suspended. Reload the page and expand the `finance-approval` payload under **The step is asking**, which now says Alex can't approve:
 
-![The suspended finance-approval step in Studio with the message that alex@example.com can't approve expenses](/docs/guides/mastra-neon-auth-expense-approvals/member-cant-approve.png)
+![The suspended finance-approval step in Studio with the message that alex@example.com can't approve expenses](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/member-cant-approve.png)
 
 Sign out, and sign in as Zhang with `zhang@example.com` and `AbC123dEf`. Open the same run, check **Approved**, add a note, and click **Resume**:
 
-![Zhang's approval form in Studio with Approved checked and a note](/docs/guides/mastra-neon-auth-expense-approvals/finance-approval-form.png)
+![Zhang's approval form in Studio with Approved checked and a note](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/finance-approval-form.png)
 
 This time the step finds the `admin` role in Acme, and the run finishes:
 
-![The expense-approval run in Studio with all three steps completed](/docs/guides/mastra-neon-auth-expense-approvals/expense-approved.png)
+![The expense-approval run in Studio with all three steps completed](https://cdn.neonapi.io/public/guides/mastra-neon-auth-expense-approvals/expense-approved.png)
 
 A resume can take a few seconds. If Studio still shows **Resuming workflow** after that, reload the page.
 

@@ -11,7 +11,7 @@ summary: >-
   (generate-upload-sas and save-metadata) in JavaScript (Hono) and Python
   (Flask), and generating read-only SAS tokens for secure file retrieval.
 enableTableOfContents: true
-updatedOn: '2026-11-16T20:52:57.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) is Microsoft's object storage solution for the cloud. It's optimized for storing massive amounts of unstructured data, such as text or binary data, including images, documents, streaming media, and archive data.
@@ -38,11 +38,11 @@ This guide demonstrates how to integrate Azure Blob Storage with Neon by storing
 1.  Sign up for or log in to your [Azure Account](https://azure.microsoft.com/free/).
 2.  Navigate to [Storage accounts](https://portal.azure.com/#create/Microsoft.StorageAccount) in the Azure portal.
 3.  Click **+ Create**. Fill in the required details: select a Subscription, create or select a Resource group, provide a unique Storage account name (for example, `myneonappblobstorage`), choose a Region (for example, `East US`), and select performance/redundancy options (Standard/LRS is fine for this example). Click **Review + create**, then **Create**.
-    ![Azure Storage Account Creation](/docs/guides/azure-blob-storage-creation.png)
+    ![Azure Storage Account Creation](https://cdn.neonapi.io/public/guides/azure-blob-storage-creation.png)
 4.  Once the storage account is deployed, go to the resource.
 5.  In the storage account menu, under **Data storage**, click **Containers**.
 6.  Click **+ Container**. Provide a name for your container (for example, `uploads`), set the **Public access level** to **Private (no anonymous access)**. This is the recommended setting for security; we will use SAS tokens for controlled access. Click **Create**.
-    ![Azure Storage Container Creation](/docs/guides/azure-blob-storage-container-creation.png)
+    ![Azure Storage Container Creation](https://cdn.neonapi.io/public/guides/azure-blob-storage-container-creation.png)
 
     <Admonition type="note" title="Public access vs. SAS tokens">
      While you *can* set container access levels to allow public read access (`Blob` or `Container`), it's generally more secure to keep containers private and use **Shared Access Signatures (SAS)** tokens for both uploads and downloads. SAS tokens provide temporary, granular permissions. This guide focuses on using SAS tokens for uploads. For serving files, you can either generate read-only SAS tokens on demand or, if needed, set the container to public `Blob` access.
@@ -51,7 +51,7 @@ This guide demonstrates how to integrate Azure Blob Storage with Neon by storing
 7.  **Get connection string:**
     - In your storage account menu, under **Security + networking**, click **Access keys**.
     - Copy one of the **Connection strings**. This will be used by your backend application to authenticate with Azure Blob Storage. Store it securely.
-      ![Azure Storage Account Access Keys](/docs/guides/azure-blob-storage-access-keys.png)
+      ![Azure Storage Account Access Keys](https://cdn.neonapi.io/public/guides/azure-blob-storage-access-keys.png)
 
 ## Configure CORS for client-side uploads
 
@@ -67,7 +67,7 @@ Here’s an example CORS configuration allowing `PUT` uploads and `GET` requests
 - **Exposed headers:** `*`
 - **Max age (seconds):** `3600` (Example: 1 hour)
 
-  ![Azure Storage CORS Configuration](/docs/guides/azure-blob-storage-cors.png)
+  ![Azure Storage CORS Configuration](https://cdn.neonapi.io/public/guides/azure-blob-storage-cors.png)
 
 ## Create a table in Neon for file metadata
 

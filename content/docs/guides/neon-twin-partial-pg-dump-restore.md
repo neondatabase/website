@@ -11,7 +11,7 @@ summary: >-
   and is subject to GitHub Actions' 6-hour job limit.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T19:01:23.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This workflow will create a partial Neon Twin using `pg_dump`, `pg_restore` and `psql`.
@@ -182,13 +182,13 @@ Before running the Action, ensure that both `PROD_DATABASE_URL` and `DEV_DATABAS
 
 In your repository, go to **Settings** > **Secrets and variables** > **Actions** to add them.
 
-![GitHub repository secrets](/docs/guides/twin_diagram_github_secrets.png)
+![GitHub repository secrets](https://cdn.neonapi.io/public/guides/twin_diagram_github_secrets.png)
 
 ## Testing the workflow
 
 To manually trigger your workflow go to **Actions** > **Create Neon Twin** then click **Run workflow**. From the dropdown, click the **Run workflow** button.
 
-![GitHub Actions run workflow](/docs/guides/twin_diagram_test_workflow.png)
+![GitHub Actions run workflow](https://cdn.neonapi.io/public/guides/twin_diagram_test_workflow.png)
 
 ## Syncing with migration changes
 

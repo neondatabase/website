@@ -10,7 +10,7 @@ summary: >-
   email, and shows how to test the endpoint on a Neon branch with its own
   function URL, database, and Loops team.
 enableTableOfContents: true
-updatedOn: '2026-12-23T12:49:30.541Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Loops](https://loops.so) can send a [webhook](https://loops.so/docs/webhooks) each time something happens to an email or contact: an email is delivered, bounces, or is reported as spam, or a contact unsubscribes. This guide receives those webhooks in a [Neon Function](/docs/compute/functions/overview) and writes each one to Postgres. With the events in your database, you can join email outcomes with your own users and stop emailing addresses that bounce or complain.
@@ -191,7 +191,7 @@ Deploy again so the function has the secret, then turn on **Enable webhooks** in
 neon deploy --env .env.local
 ```
 
-![The Loops webhook endpoint configuration, with Enable webhooks turned on, the function URL as the endpoint URL, and the signing secret highlighted](/docs/guides/loops-webhooks/loops-webhook-endpoint.png)
+![The Loops webhook endpoint configuration, with Enable webhooks turned on, the function URL as the endpoint URL, and the signing secret highlighted](https://cdn.neonapi.io/public/guides/loops-webhooks/loops-webhook-endpoint.png)
 
 Under **Subscribed events**, Loops turns on every event by default, and the function stores any event it receives. The queries in this guide use:
 
@@ -202,7 +202,7 @@ Under **Subscribed events**, Loops turns on every event by default, and the func
 
 Turn off the events you don't want to store. You can turn one back on later, such as `email.clicked`, without changing the code.
 
-![The Email events group under Subscribed events in Loops, with email.delivered, email.hardBounced, and email.spamReported highlighted](/docs/guides/loops-webhooks/loops-webhook-email-events.png)
+![The Email events group under Subscribed events in Loops, with email.delivered, email.hardBounced, and email.spamReported highlighted](https://cdn.neonapi.io/public/guides/loops-webhooks/loops-webhook-email-events.png)
 
 ## Send a test event
 
@@ -212,7 +212,7 @@ Under **Send test**, click **Send test event**. Loops sends a `testing.testEvent
 SELECT webhook_id, event_name, event_time FROM loops_events ORDER BY received_at DESC LIMIT 5;
 ```
 
-![The Send test panel in Loops and a testing.testEvent delivery marked Success under Messages](/docs/guides/loops-webhooks/loops-webhook-test-event.png)
+![The Send test panel in Loops and a testing.testEvent delivery marked Success under Messages](https://cdn.neonapi.io/public/guides/loops-webhooks/loops-webhook-test-event.png)
 
 If a delivery fails, **Messages** marks it as retrying, and Loops sends it again a few minutes later. The function logs are in the Neon Console under **Observability** > **Logs**, with the **Functions** source selected. A `401` with `Invalid webhook signature` usually means `LOOPS_WEBHOOK_SECRET` is from a different endpoint or team.
 

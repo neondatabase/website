@@ -9,7 +9,7 @@ summary: >-
   sets wal_level to logical for all databases in the project.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-02T15:32:39.175Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -188,7 +188,7 @@ The Airbyte UI currently allows selecting any table for Change Data Capture (CDC
    - Select **Read Changes using Change Data Capture (CDC)** from available replication methods.
    - In the **Replication Slot** field, enter the name of the replication slot you created previously: `airbyte_slot`.
    - In the **Publication** field, enter the name of the publication you created previously: `airbyte_publication`.
-     ![Airbyte advanced fields](/docs/guides/airbyte_cdc_advanced_fields.png)
+     ![Airbyte advanced fields](https://cdn.neonapi.io/public/guides/airbyte_cdc_advanced_fields.png)
 
 ## Allow inbound traffic
 

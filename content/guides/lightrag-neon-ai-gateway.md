@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:55:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LightRAG](https://github.com/HKUDS/LightRAG) is an open source framework for retrieval-augmented generation. It reads your documents, extracts the entities and relations in them, and answers questions from the text and graph entries it finds. You can call it from a Python script, or run it as a server with a web UI and a REST API.
@@ -28,7 +28,7 @@ The tabs below show LightRAG 1.5.8 running through the gateway on Linux.
 
 **Session** shows a hybrid query answered from the indexed document. The log lines go to stderr, so the screenshot hides them.
 
-![LightRAG answering a question in hybrid mode through Neon AI Gateway](/docs/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-session.png)
+![LightRAG answering a question in hybrid mode through Neon AI Gateway](https://cdn.neonapi.io/public/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show LightRAG 1.5.8 running through the gateway on Linux.
 
 **Postgres** shows the rows that the storage classes wrote to Lakebase Postgres for one workspace, with the document's status.
 
-![Rows that LightRAG wrote to Lakebase Postgres for one workspace](/docs/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-rows.png)
+![Rows that LightRAG wrote to Lakebase Postgres for one workspace](https://cdn.neonapi.io/public/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-rows.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show LightRAG 1.5.8 running through the gateway on Linux.
 
 **Web UI** shows the Retrieval panel of LightRAG Server. The `/hybrid` prefix in the query sets the mode, and the answer cites the document.
 
-![LightRAG Server web UI answering a hybrid query through Neon AI Gateway](/docs/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-retrieval.png)
+![LightRAG Server web UI answering a hybrid query through Neon AI Gateway](https://cdn.neonapi.io/public/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-retrieval.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show LightRAG 1.5.8 running through the gateway on Linux.
 
 **API** shows a `curl` call to the server's `/query` endpoint and the answer in the response.
 
-![A curl call to LightRAG Server returning an answer from the indexed document](/docs/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-api.png)
+![A curl call to LightRAG Server returning an answer from the indexed document](https://cdn.neonapi.io/public/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-api.png)
 
 </TabItem>
 
@@ -461,7 +461,7 @@ curl -s http://localhost:9621/health
 
 The web UI runs at `/webui/`, so open http://localhost:9621/webui/ in a browser. The Documents tab lists the indexed documents with their status and chunk count:
 
-![LightRAG Server Documents tab listing an indexed document as completed](/docs/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-documents.png)
+![LightRAG Server Documents tab listing an indexed document as completed](https://cdn.neonapi.io/public/guides/lightrag-neon-ai-gateway/lightrag-neon-ai-gateway-documents.png)
 
 To index a document from the UI, use the Upload button. Then open the Retrieval tab and type a question. Start the question with a mode, such as `/hybrid`, to pick the mode for that question. The Parameters panel on the right sets the defaults for the browser.
 

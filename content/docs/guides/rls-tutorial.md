@@ -11,7 +11,7 @@ summary: >-
   LEVEL SECURITY` to expose the leak, then shows how `crudPolicy` restores
   isolation without touching application code.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 redirectFrom:
   - /docs/guides/neon-rls-authorize-tutorial
   - /docs/guides/neon-authorize-tutorial
@@ -67,7 +67,7 @@ Create your `Alice` user using Google. Then, using a private browser session, cr
 
 Side by side, here's the empty state for both users:
 
-![empty state two users in data api demo](/docs/guides/data_api_demo_empty_state.png)
+![empty state two users in data api demo](https://cdn.neonapi.io/public/guides/data_api_demo_empty_state.png)
 
 When each user creates a note, it's securely linked to their `ownerId` in the database schema. Here's the structure of the `notes` table:
 
@@ -90,11 +90,11 @@ The `ownerId` column is populated directly from the authenticated `(auth.user_id
 
 Let's create some sample notes for both Alice and Bob.
 
-![isolated note lists](/docs/guides/data_api_demo_isolated_notes.png)
+![isolated note lists](https://cdn.neonapi.io/public/guides/data_api_demo_isolated_notes.png)
 
 The paragraphs in the notes are:
 
-![paragraphs in notes](/docs/guides/data_api_demo_paragraphs_in_notes.png)
+![paragraphs in notes](https://cdn.neonapi.io/public/guides/data_api_demo_paragraphs_in_notes.png)
 
 > The notes act as a top level container for paragraphs. Each paragraph is stored in `paragraphs` table, linked to the parent note by `noteId`.
 
@@ -190,7 +190,7 @@ function useNotes() {
 
 Check your two open Notes users, reload the page, and see what happens:
 
-![isolated notes](/docs/guides/data_api_demo_isolated_notes.png)
+![isolated notes](https://cdn.neonapi.io/public/guides/data_api_demo_isolated_notes.png)
 
 Nothing happens. RLS is still in place, and isolation is maintained: no data leaks.
 
@@ -203,7 +203,7 @@ ALTER TABLE public.notes DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.paragraphs DISABLE ROW LEVEL SECURITY;
 ```
 
-![data leak](/docs/guides/data_api_demo_data_leak.png)
+![data leak](https://cdn.neonapi.io/public/guides/data_api_demo_data_leak.png)
 
 Bob can see all of Alice's notes and paragraphs within them, including the 'inquisitive cyan' note where her birthday party is planned. Alice now knows about her birthday party. Disabling RLS turns off enforcement of every policy, including the `crudPolicy` on `read` queries that helped enforce data isolation. The policies stay in the database, but Postgres no longer checks them. Birthday surprise is _ruined_.
 
@@ -216,7 +216,7 @@ ALTER TABLE public.notes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.paragraphs ENABLE ROW LEVEL SECURITY;
 ```
 
-![isolated notes restored](/docs/guides/data_api_demo_isolated_notes.png)
+![isolated notes restored](https://cdn.neonapi.io/public/guides/data_api_demo_isolated_notes.png)
 
 With RLS back on, there are no more data leaks, despite the lack of access control in the application code. In this case, RLS acts as a backstop, preventing unintended data exposure due to application-side mistakes.
 

@@ -4,7 +4,7 @@ subtitle: 'Use Vercel logs and Neon branching to give AI agents the context to d
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-03-02T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 If an agent is tasked with fixing a production bug that requires a database schema change, executing SQL directly against a live database is risky. The agent needs two things:
@@ -85,7 +85,7 @@ Then ask Claude Code to investigate with a focused prompt that includes scope (p
 We are seeing dropped analytics events. Use the Vercel MCP tools to check the production runtime logs for the project 'ecommerce-web-prod' over the last hour. Focus on the `/api/analytics/track` route and find the root cause of the failures.
 ```
 
-![Claude Code terminal session where the investigation prompt is submitted, then `get_runtime_logs` is used to pull logs for the production deployment and isolate failures on `/api/analytics/track`.](/docs/guides/claude-code-vercel-logs.png)
+![Claude Code terminal session where the investigation prompt is submitted, then `get_runtime_logs` is used to pull logs for the production deployment and isolate failures on `/api/analytics/track`.](https://cdn.neonapi.io/public/guides/claude-code-vercel-logs.png)
 
 In this step, Claude Code calls Vercel MCP tools (specifically [`get_runtime_logs`](https://vercel.com/docs/agent-resources/vercel-mcp/tools#get_runtime_logs)) to retrieve production logs and parse relevant stack traces.
 
@@ -93,7 +93,7 @@ From the logs, it identifies a Postgres error indicating a schema mismatch: the 
 
 To validate that conclusion, Claude Code then uses Neon MCP tools to inspect the current table schema and confirm which columns are missing.
 
-![Claude Code response showing the verified root cause: the production schema for `analytics_events` is missing expected columns, confirming why inserts are failing.](/docs/guides/claude-code-schema-issue.png)
+![Claude Code response showing the verified root cause: the production schema for `analytics_events` is missing expected columns, confirming why inserts are failing.](https://cdn.neonapi.io/public/guides/claude-code-schema-issue.png)
 
 ## Step 4: Safely remediate with Neon branching
 
@@ -107,15 +107,15 @@ Prompt Claude Code with the remediation task:
 Some steps may have been missed in the rushed deployment. Please run full end-to-end tests using a separate Neon branch and give me a report with the steps and next actions.
 ```
 
-![Claude Code terminal session showing a remediation prompt that asks the agent to create an isolated Neon branch, apply the fix, and run full validation.](/docs/guides/claude-code-fix-prompt.png)
+![Claude Code terminal session showing a remediation prompt that asks the agent to create an isolated Neon branch, apply the fix, and run full validation.](https://cdn.neonapi.io/public/guides/claude-code-fix-prompt.png)
 
 Claude Code now runs the workflow end to end: it creates a branch from the production database state, applies the required schema updates, and runs tests against that branch.
 
 If validation fails, it can iterate safely on the branch until the issue is resolved. If validation succeeds, you get evidence that the fix works under production-like conditions without risking live data.
 
-![Claude Code output showing successful validation on the Neon branch, including confirmation that the schema update resolves the failing analytics writes.](/docs/guides/claude-code-fix-validation.png)
+![Claude Code output showing successful validation on the Neon branch, including confirmation that the schema update resolves the failing analytics writes.](https://cdn.neonapi.io/public/guides/claude-code-fix-validation.png)
 
-![Claude Code final report summarizing what changed, what was validated, and concrete next actions for safely promoting the fix to production.](/docs/guides/claude-code-fix-report.png)
+![Claude Code final report summarizing what changed, what was validated, and concrete next actions for safely promoting the fix to production.](https://cdn.neonapi.io/public/guides/claude-code-fix-report.png)
 
 Now that the fix has been validated on the branch, the schema change can be promoted to production through your standard release process.
 

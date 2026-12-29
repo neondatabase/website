@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T12:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Goose](https://github.com/aaif-goose/goose) is an open-source AI agent from the Agentic AI Foundation that runs in the terminal as `goose` and reads files, edits code, and runs commands on your machine.
@@ -26,7 +26,7 @@ The tabs below show Goose 1.64.0 running through the gateway on Linux.
 
 **Session** shows Goose on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Goose session creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-session.png)
+![Goose session creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Goose 1.64.0 running through the gateway on Linux.
 
 **Models** shows the `/model` command in a session. It prints the current model and the provider that serves it.
 
-![Goose /model output showing claude-sonnet-5-5 on the custom Neon AI Gateway Anthropic provider](/docs/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-models.png)
+![Goose /model output showing claude-sonnet-5-5 on the custom Neon AI Gateway Anthropic provider](https://cdn.neonapi.io/public/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Goose 1.64.0 running through the gateway on Linux.
 
 **Desktop** shows the same task in Goose Desktop, with the file write and the `node` command as tool cards above the reply.
 
-![Goose Desktop creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-desktop.png)
+![Goose Desktop creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-desktop.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Goose 1.64.0 running through the gateway on Linux.
 
 **ACP** shows a client that starts `goose acp`, opens a session, and sends a prompt over standard input and output.
 
-![ACP client output: initialize, session/new, a write tool call, and the session/prompt reply from goose acp](/docs/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-acp.png)
+![ACP client output: initialize, session/new, a write tool call, and the session/prompt reply from goose acp](https://cdn.neonapi.io/public/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-acp.png)
 
 </TabItem>
 
@@ -326,7 +326,7 @@ Goose reads `GOOSE_PROVIDER` and `GOOSE_MODEL` from the environment and override
 
 Instead of writing a file, you can add a provider in `goose configure`. Choose **Custom Providers**, then **Add A Custom Provider**. Enter the API type, name, URL, and the model list, and answer **Yes** to authentication. Then choose **Command (refreshable)**, enter `security` or `cat`, and put the arguments in the next prompt. Separate the arguments with commas.
 
-![goose configure custom provider prompts for Neon AI Gateway, with the credential set to the cat command and the token file path](/docs/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-wizard.png)
+![goose configure custom provider prompts for Neon AI Gateway, with the credential set to the cat command and the token file path](https://cdn.neonapi.io/public/guides/goose-neon-ai-gateway/goose-neon-ai-gateway-wizard.png)
 
 The wizard writes the same JSON file under `~/.config/goose/custom_providers/`, with a generated name such as `custom_neon_ai_gateway.json`, but it doesn't set `dynamic_models`.
 

@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a semantic and full-text search application with N
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-06-15T00:00:00.000Z'
-updatedOn: '2026-11-29T17:17:46.943Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 When building an AI application, like a knowledge base, a support agent, or a retrieval-augmented generation (RAG) pipeline, you typically need two types of search:
@@ -506,13 +506,13 @@ Open `http://localhost:3000` in your browser. You can now test how the two diffe
    Select _Semantic Vector Search_ and search for: `"How do I safely duplicate my database?"`
    Even though the exact words "duplicate" and "safely" might not be in the articles, the vector search understands the _meaning_ and returns the "Understanding Database Branching" article first. The remaining results are weaker matches, which is why their cosine distances are higher.
 
-   ![Vector Search Result](/docs/guides/lakebase-vector-search-result.png)
+   ![Vector Search Result](https://cdn.neonapi.io/public/guides/lakebase-vector-search-result.png)
 
 2. **Test BM25 keyword search:**
    Select _BM25 Keyword Search_ and search for: `"password reset"`
    Keyword search is good at exact term matches. It skips unrelated articles and returns the "How to reset your password" article with a strong BM25 score, while ignoring the branching and billing articles that don't contain those keywords.
 
-   ![BM25 Search Result](/docs/guides/lakebase-bm25-search-result.png)
+   ![BM25 Search Result](https://cdn.neonapi.io/public/guides/lakebase-bm25-search-result.png)
 
 </Steps>
 

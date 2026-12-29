@@ -12,7 +12,7 @@ summary: >-
   Stale branches count toward plan branch limits and incur storage costs even
   after being auto-archived.
 enableTableOfContents: true
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -86,7 +86,7 @@ These exceptions protect _deployments_, not branches, and they are the usual rea
 
 The following screenshot shows Vercel's default retention policy settings, where pre-production deployments are set to 180 days:
 
-![Vercel retention policy defaults](/docs/guides/vercel_retention_policy_defaults.png)
+![Vercel retention policy defaults](https://cdn.neonapi.io/public/guides/vercel_retention_policy_defaults.png)
 
 ---
 

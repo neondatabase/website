@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T07:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Factory Droid](https://factory.ai/) is Factory's coding agent for the terminal. You start it with the `droid` command, and it reads your code, edits files, and runs commands. Its headless command, `droid exec`, runs one prompt and exits.
@@ -28,7 +28,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Session** shows `droid exec` on Claude Sonnet 5.5 creating `primes.mjs`, running it with `node` at `--auto low`, and printing the output.
 
-![Factory Droid exec creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-session.png)
+![Factory Droid exec creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Output** shows a `droid exec` run with `-o json`, filtered with `jq`, and the exit code of the run.
 
-![Factory Droid exec JSON output on GPT-5.5 through Neon AI Gateway, with the result field set to hello and exit code 0](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-output.png)
+![Factory Droid exec JSON output on GPT-5.5 through Neon AI Gateway, with the result field set to hello and exit code 0](https://cdn.neonapi.io/public/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-output.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Factory Droid 1.38.1 running through the gateway on Linux.
 
 **Models** shows the custom model IDs that `droid exec --help` lists under Custom Models, one for each entry in `customModels`.
 
-![Output of droid exec --help listing the custom model IDs under Custom Models](/docs/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-models.png)
+![Output of droid exec --help listing the custom model IDs under Custom Models](https://cdn.neonapi.io/public/guides/factory-droid-neon-ai-gateway/factory-droid-neon-ai-gateway-models.png)
 
 </TabItem>
 

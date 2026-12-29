@@ -11,7 +11,7 @@ summary: >-
   automatic synchronization of max_connections and related Postgres parameters
   between primary and replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Read replicas](/docs/introduction/read-replicas) are supported with all Neon plans. The number of read replicas you can add depends on your plan. See [Read replicas](/docs/introduction/plans#read-replicas) on the plans page. This guide steps you through the process of creating and managing read replicas.
@@ -118,7 +118,7 @@ You can view read replicas using the Neon Console or [Neon API](/docs/reference/
 <TabItem>
 To view read replicas for a branch, in the Neon Console select your branch from the project/branch menu at the top of the sidebar, then select **Postgres database** > **Computes**. Read replicas are listed on the **Computes** tab.
 
-![View read replicas](/docs/guides/view_read_replica.png)
+![View read replicas](https://cdn.neonapi.io/public/guides/view_read_replica.png)
 </TabItem>
 
 <TabItem>

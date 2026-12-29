@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents using AutoGen and Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-12T00:00:00.000Z'
-updatedOn: '2026-12-16T10:21:22.641Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide shows how to integrate AutoGen with Neon. [AutoGen](https://microsoft.github.io/autogen/stable) is an open-source framework developed by Microsoft for building AI agents that can converse, plan, and interact with tools (APIs). With AutoGen and Neon, AI agents can create databases, run SQL queries, and automate data tasks.
@@ -520,13 +520,13 @@ Executing this command will:
 
 When you run `python main.py`, you'll see a turn-based conversation between your agents in your console.
 
-![Autogen-Neon example output 1](/docs/guides/autogen-neon-output-1.png)
-![Autogen-Neon example output 2](/docs/guides/autogen-neon-output-2.png)
-![Autogen-Neon example output 3](/docs/guides/autogen-neon-output-3.png)
+![Autogen-Neon example output 1](https://cdn.neonapi.io/public/guides/autogen-neon-output-1.png)
+![Autogen-Neon example output 2](https://cdn.neonapi.io/public/guides/autogen-neon-output-2.png)
+![Autogen-Neon example output 3](https://cdn.neonapi.io/public/guides/autogen-neon-output-3.png)
 
 You can verify the successful completion of the task by checking the [Neon Console](https://console.neon.tech/). The `arxiv_papers` project should have been created, and the recent ML papers from arXiv should be stored in the database.
 
-![Output in Neon console](/docs/guides/autogen-neon-console.png)
+![Output in Neon console](https://cdn.neonapi.io/public/guides/autogen-neon-console.png)
 
 You've built an AutoGen agent team that creates a Neon project and stores data in it. From here, you can add more tools, such as branch creation, or swap in `DockerCommandLineCodeExecutor` for safer code execution.
 

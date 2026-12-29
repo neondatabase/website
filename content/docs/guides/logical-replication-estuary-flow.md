@@ -11,7 +11,7 @@ summary: >-
   allowlisting for Estuary's egress addresses.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-16T20:16:02.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -152,7 +152,7 @@ For information about configuring allowed IPs in Neon, see [Configure IP Allow](
    postgresql://cdc_role:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
    ```
 
-   ![Creating a Neon capture connector in Estuary](/docs/guides/estuary_flow_create_neon_capture.png)
+   ![Creating a Neon capture connector in Estuary](https://cdn.neonapi.io/public/guides/estuary_flow_create_neon_capture.png)
 
    Enter the details for **your connection string** into the source connector fields. Based on the sample connection string above, the values would be specified as shown below. Your values will differ.
    - **Name**: Name of the capture connector
@@ -161,12 +161,12 @@ For information about configuring allowed IPs in Neon, see [Configure IP Allow](
    - **Password**: Click **Add a new secret...**, then specify a name for that secret and `AbC123dEf` as its value
    - **Database**: dbname
 
-   ![Configuring Neon capture in Estuary](/docs/guides/estuary_flow_configure_neon_capture.png)
+   ![Configuring Neon capture in Estuary](https://cdn.neonapi.io/public/guides/estuary_flow_configure_neon_capture.png)
 
 4. Click **Next**. Estuary will now scan the source database for all the tables that can be replicated. Select one or more tables by checking the checkbox next to their name.
    Optionally, you can change the name of the destination name for each table. You can also take a look at the schema of each stream by clicking on the **Collection** tab.
 
-   ![Selecting collections for replication in Estuary](/docs/guides/estuary_flow_configure_collections.png)
+   ![Selecting collections for replication in Estuary](https://cdn.neonapi.io/public/guides/estuary_flow_configure_collections.png)
 
 5. Click **Save and Publish** to provision the connector and kick off the automated backfill process.
 
@@ -174,4 +174,4 @@ For information about configuring allowed IPs in Neon, see [Configure IP Allow](
 
 Once the connector is up and running, navigate to the Collections page in the Estuary dashboard and click on the collection being filled by your capture.
 
-![Preview data in Estuary](/docs/guides/estuary_flow_preview_collections.png)
+![Preview data in Estuary](https://cdn.neonapi.io/public/guides/estuary_flow_preview_collections.png)

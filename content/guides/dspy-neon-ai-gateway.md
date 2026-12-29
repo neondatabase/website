@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T22:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [DSPy](https://dspy.ai) is a Python framework for language model programs. You describe a step with a signature, such as `question -> answer`, and DSPy builds the prompt, sends it to a model, and parses the reply. Its `dspy.LM` class takes a model name and an `api_base`, so you can point it at a gateway. `dspy.Embedder` takes the same two settings for embeddings.
@@ -28,7 +28,7 @@ The tabs below show DSPy 3.5.1 running through the gateway on Linux.
 
 **Session** shows the ReAct primes agent script running and printing the first 10 primes.
 
-![DSPy ReAct primes agent printing the first 10 primes through Neon AI Gateway](/docs/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-session.png)
+![DSPy ReAct primes agent printing the first 10 primes through Neon AI Gateway](https://cdn.neonapi.io/public/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show DSPy 3.5.1 running through the gateway on Linux.
 
 **Endpoints** shows one small program for each of the Chat Completions, Responses, and Anthropic Messages endpoints, each answering the same question.
 
-![Three DSPy programs answering through Chat Completions, Responses, and Anthropic Messages through Neon AI Gateway](/docs/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-endpoints.png)
+![Three DSPy programs answering through Chat Completions, Responses, and Anthropic Messages through Neon AI Gateway](https://cdn.neonapi.io/public/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-endpoints.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show DSPy 3.5.1 running through the gateway on Linux.
 
 **Stream** shows the tokens of a reply printed as the model writes them.
 
-![DSPy printing a one-sentence streamed answer through Neon AI Gateway](/docs/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-stream.png)
+![DSPy printing a one-sentence streamed answer through Neon AI Gateway](https://cdn.neonapi.io/public/guides/dspy-neon-ai-gateway/dspy-neon-ai-gateway-stream.png)
 
 </TabItem>
 

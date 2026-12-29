@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T01:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is Nous Research's open-source agent that runs in the terminal. You start it with the `hermes` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Session.** Hermes writes `primes.mjs` with Claude Sonnet 5.5, runs it with Node, and reports the output.
 
-![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-session.png)
+![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](https://cdn.neonapi.io/public/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Models.** The `/model` picker lists the providers from `config.yaml`.
 
-![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-models.png)
+![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](https://cdn.neonapi.io/public/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Approvals.** With `approvals.mode: manual`, Hermes asks before it runs a command that it flags as dangerous.
 
-![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-approval.png)
+![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](https://cdn.neonapi.io/public/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-approval.png)
 
 </TabItem>
 

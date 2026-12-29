@@ -4,7 +4,7 @@ subtitle: Compare Neon database branches for every pull request with a classic s
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-07-10T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Before a database change reaches production, you want to test it in a hosted environment that is neither your local machine nor production itself. You have two ways to set that up: a shared staging database that all team members would use for testing, or a preview database created for each pull request. They sound interchangeable, but they differ in how long it takes to sync your production database with a preview environment, and how fast each developer can iterate against data (including authentication data) that looks like production.
@@ -13,7 +13,7 @@ In this guide, you will learn what each approach is good for, how the two differ
 
 ## The two approaches, compared
 
-![Two ways to test before production. On the left, three pull requests all point at one shared staging database, while on the right each pull request forks its own isolated copy from the production parent](/docs/guides/branch-vs-staging-models.svg 'no-border')
+![Two ways to test before production. On the left, three pull requests all point at one shared staging database, while on the right each pull request forks its own isolated copy from the production parent](https://cdn.neonapi.io/public/guides/branch-vs-staging-models.svg 'no-border')
 
 Here's how the two compare:
 

@@ -1,5 +1,5 @@
 ---
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Managed Better Auth lets you add authentication to your app in seconds. User data is stored directly in your database, so you can query and join it just like any other table.
@@ -44,7 +44,7 @@ Or **add Managed Better Auth** to an existing project.
 
 You can create test users directly from the Neon Console without any app integration. This is useful for development or testing.
 
-![Create user in Neon Console](/docs/guides/neon_auth_create_user.png)
+![Create user in Neon Console](https://cdn.neonapi.io/public/guides/neon_auth_create_user.png)
 
 Now you can [see your users in the database](#see-your-users-in-the-database).
 

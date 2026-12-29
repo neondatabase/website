@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:45:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [SillyTavern](https://docs.sillytavern.app) is a self-hosted chat front end for characters and roleplay. You run it in Docker and open it in your browser, and it keeps your characters, chats, and API keys on your server.
@@ -26,7 +26,7 @@ The tabs below show SillyTavern 1.20.1 running through the gateway on Linux.
 
 **Chat** shows Seraphina, the sample character, answering a prompt with the first 10 prime numbers. The reply comes from Claude Sonnet 5.5 through the Custom source.
 
-![SillyTavern chat with the sample character Seraphina replying with the first 10 prime numbers through Neon AI Gateway](/docs/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-chat.png)
+![SillyTavern chat with the sample character Seraphina replying with the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show SillyTavern 1.20.1 running through the gateway on Linux.
 
 **Connection** shows the API Connections panel with the Custom (OpenAI-compatible) source, the gateway endpoint, and the saved key. The endpoint is blurred in this screenshot.
 
-![SillyTavern API Connections panel with Chat Completion set to Custom (OpenAI-compatible), a blurred endpoint, and a saved API key](/docs/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-api-connections.png)
+![SillyTavern API Connections panel with Chat Completion set to Custom (OpenAI-compatible), a blurred endpoint, and a saved API key](https://cdn.neonapi.io/public/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-api-connections.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show SillyTavern 1.20.1 running through the gateway on Linux.
 
 **Models** shows the Available Models list, which SillyTavern fills from the gateway's `/v1/models` response.
 
-![SillyTavern Available Models list showing model IDs from Neon AI Gateway, including Claude models and the bge-large-en embedding model](/docs/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-model-picker.png)
+![SillyTavern Available Models list showing model IDs from Neon AI Gateway, including Claude models and the bge-large-en embedding model](https://cdn.neonapi.io/public/guides/sillytavern-neon-ai-gateway/sillytavern-neon-ai-gateway-model-picker.png)
 
 </TabItem>
 

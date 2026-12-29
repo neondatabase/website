@@ -13,7 +13,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/auto-suspend-guide
 enableTableOfContents: true
-updatedOn: '2026-12-17T01:49:07.760Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's [Scale to Zero](/docs/introduction/scale-to-zero) feature controls whether a Neon compute transitions to an idle state due to inactivity. For example, if scale to zero is enabled, your compute will transition to an idle state after it's been inactive for 5 minutes. Neon's paid plans and the Agent plan allow you to disable scale to zero to keep your compute active. On the Scale and Agent plans, you can configure the scale to zero threshold.
@@ -110,7 +110,7 @@ curl --request PATCH \
 
 After configuring a non-default value via the Neon API, you'll be able to adjust the setting via the console. Setting a non-default value makes the time selector control visible on the **Edit compute** modal.
 
-![Scale to zero control on the Edit compute page](/docs/guides/scale_to_zero_setting.png)
+![Scale to zero control on the Edit compute page](https://cdn.neonapi.io/public/guides/scale_to_zero_setting.png)
 
 ### Configure the scale to zero default
 

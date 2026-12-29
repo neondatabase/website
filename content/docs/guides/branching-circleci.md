@@ -13,7 +13,7 @@ summary: >-
   zero between runs. The orb is community-maintained, not officially supported by
   Neon.
 enableTableOfContents: true
-updatedOn: '2026-12-01T13:43:03.587Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 tag: community
 tagTheme: gray
 ---
@@ -49,7 +49,7 @@ To allow CircleCI to communicate with Neon, configure your Neon credentials as e
 
 - `NEON_API_KEY`: Your Neon API key.
 - `NEON_PROJECT_ID`: The ID of your Neon project.
-  ![CircleCI environment variable configuration](/docs/guides/circleci-env-vars.png)
+  ![CircleCI environment variable configuration](https://cdn.neonapi.io/public/guides/circleci-env-vars.png)
 
 ## Configuring pipeline triggers
 
@@ -59,7 +59,7 @@ To configure when your CircleCI pipeline runs, set the pipeline trigger settings
 2. Under the **Triggers** section, select the trigger condition.
 3. Set it to **"PR opened or pushed to, default branch and tag pushes"**.
 
-![CircleCI pipeline trigger configuration](/docs/guides/circleci-pipeline-trigger-settings.png)
+![CircleCI pipeline trigger configuration](https://cdn.neonapi.io/public/guides/circleci-pipeline-trigger-settings.png)
 
 This configuration triggers the pipeline for:
 

@@ -4,7 +4,7 @@ subtitle: A step-by-step guide for building a RAG chatbot in an Astro applicatio
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-11T00:00:00.000Z'
-updatedOn: '2026-12-16T11:25:58.555Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This guide builds a RAG chatbot in Astro that uses LlamaIndex to store and query vector embeddings in a Postgres database on Neon, then deploys it to Amazon ECS with GitHub Actions.
@@ -59,7 +59,7 @@ To get started, create a Neon project with the AI Gateway enabled:
 3. Under **Services**, make sure **AI gateway** is enabled.
 4. Click **Create project**.
 
-![The create project dialog with the AI gateway service enabled](/docs/guides/create-neon-project-with-ai-gateway.png 'no-border')
+![The create project dialog with the AI gateway service enabled](https://cdn.neonapi.io/public/guides/create-neon-project-with-ai-gateway.png 'no-border')
 
 Open your project, select your branch, and click **Connect** at the top of the sidebar to open the **Connect to your branch** modal.
 
@@ -88,7 +88,7 @@ Save the connection string somewhere safe. It will be used to set the **POSTGRES
 
 In the same **Connect to your branch** dialog, open the **AI Gateway** tab. Click **Reveal credential** to inspect the token, or click **Copy snippet** to copy both `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`:
 
-![The AI Gateway tab in the Connect dialog showing the environment variables and credential controls](/docs/guides/connect-ai-gateway.png 'no-border')
+![The AI Gateway tab in the Connect dialog showing the environment variables and credential controls](https://cdn.neonapi.io/public/guides/connect-ai-gateway.png 'no-border')
 
 ## Create a new Astro application
 

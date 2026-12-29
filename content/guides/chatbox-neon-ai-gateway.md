@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T19:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Chatbox](https://chatboxai.app/) is a desktop chat client that sends each chat request to the endpoint of the model provider you add in its settings.
@@ -26,7 +26,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Session** shows Chatbox replying to a prompt from Claude Sonnet 5.5 through Neon AI Gateway.
 
-![Chatbox chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-session.png)
+![Chatbox chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](https://cdn.neonapi.io/public/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Models** shows the Models dialog after you click **Fetch** and search for `embedding`. Qwen3 Embedding 0.6B has the EMBEDDING badge.
 
-![Chatbox Models dialog searched for embedding, showing Qwen3 Embedding 0.6B with the EMBEDDING badge](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-models.png)
+![Chatbox Models dialog searched for embedding, showing Qwen3 Embedding 0.6B with the EMBEDDING badge](https://cdn.neonapi.io/public/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Endpoints** shows the Neon AI Gateway provider with the Claude and OpenAI Responses endpoints added next to the default Chat Completions host.
 
-![Chatbox Neon AI Gateway provider settings with an OpenAI Responses endpoint and a Claude endpoint, each with its own host](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-endpoints.png)
+![Chatbox Neon AI Gateway provider settings with an OpenAI Responses endpoint and a Claude endpoint, each with its own host](https://cdn.neonapi.io/public/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-endpoints.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Model settings** shows the Edit Model dialog for Claude Haiku 5.5, with the API Mode set to Claude and the Vision and Tool use capabilities turned on.
 
-![Chatbox Edit Model dialog for claude-haiku-5-5 with API Mode set to Claude, Vision checked, and Tool use checked](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-model-edit.png)
+![Chatbox Edit Model dialog for claude-haiku-5-5 with API Mode set to Claude, Vision checked, and Tool use checked](https://cdn.neonapi.io/public/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-model-edit.png)
 
 </TabItem>
 

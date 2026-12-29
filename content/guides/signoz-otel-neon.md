@@ -4,7 +4,7 @@ subtitle: Using the OpenTelemetry (OTEL) integration in Neon
 author: nagesh-bansal
 enableTableOfContents: true
 createdAt: '2026-06-12T00:00:00.000Z'
-updatedOn: '2026-12-04T00:20:06.172Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [SigNoz](https://signoz.io/) is an open source observability platform built on OpenTelemetry that brings logs, metrics, and traces together in one application. [Neon's OpenTelemetry integration](/docs/guides/opentelemetry) sends your project's metrics and Postgres logs to SigNoz, so you can monitor your database alongside the rest of your stack.
@@ -54,11 +54,11 @@ Use the credentials from SigNoz to configure the integration in your Neon projec
 2.  From the sidebar, go to the **Integrations** page.
 3.  Find the **OpenTelemetry** card and click **Add**.
 
-    ![Neon Integrations page with OpenTelemetry card](/docs/guides/neon-add-otel.png)
+    ![Neon Integrations page with OpenTelemetry card](https://cdn.neonapi.io/public/guides/neon-add-otel.png)
 
 4.  A sidebar form opens. Choose the telemetry you want to export. Check both **Metrics** and **Postgres logs** to send all available data.
 
-    ![Selecting metrics and Postgres logs to export from Neon](/docs/guides/signoz-neon-export-type.webp)
+    ![Selecting metrics and Postgres logs to export from Neon](https://cdn.neonapi.io/public/guides/signoz-neon-export-type.webp)
 
 5.  Next, fill in the destination details using the credentials you gathered from SigNoz:
     - **Connection:** Select **HTTP**.
@@ -76,11 +76,11 @@ Use the credentials from SigNoz to configure the integration in your Neon projec
     The Neon OpenTelemetry integration sends data for all computes in your Neon project. For example, if you have multiple branches, each with an attached compute, metrics and logs will be collected and sent for each one.
     </Admonition>
 
-    ![Configuring the Neon OpenTelemetry integration with SigNoz credentials](/docs/guides/signoz-neon-otel-config.webp)
+    ![Configuring the Neon OpenTelemetry integration with SigNoz credentials](https://cdn.neonapi.io/public/guides/signoz-neon-otel-config.webp)
 
 6.  Once saved, the OpenTelemetry integration appears as active on your project's **Integrations** page.
 
-    ![Neon Integrations page showing the active OpenTelemetry integration](/docs/guides/signoz-neon-integration-added.webp)
+    ![Neon Integrations page showing the active OpenTelemetry integration](https://cdn.neonapi.io/public/guides/signoz-neon-integration-added.webp)
 
     > The integration is now active and will begin sending data from your Neon project's computes to SigNoz.
 
@@ -93,7 +93,7 @@ To confirm that your integration is working, check that both logs and metrics ar
 
     You should see Postgres logs from your Neon compute streaming into SigNoz. This confirms the integration is working.
 
-    ![Lakebase Postgres logs in the SigNoz Logs Explorer](/docs/guides/signoz-neon-logs.webp)
+    ![Lakebase Postgres logs in the SigNoz Logs Explorer](https://cdn.neonapi.io/public/guides/signoz-neon-logs.webp)
 
     <Admonition type="note">
     It may take a few minutes for the first logs and metrics to appear after you enable the integration.
@@ -101,7 +101,7 @@ To confirm that your integration is working, check that both logs and metrics ar
 
 3.  To confirm metrics are arriving, open **Metrics** > **Metrics Explorer** and search for metrics prefixed with `neon_`, such as `neon_connection_counts`.
 
-    ![Neon metrics in the SigNoz Metrics Explorer](/docs/guides/signoz-neon-metrics.webp)
+    ![Neon metrics in the SigNoz Metrics Explorer](https://cdn.neonapi.io/public/guides/signoz-neon-metrics.webp)
 
     <Admonition type="info" title="Compute activity">
     Neon computes only send logs and metrics when they are active. If you have [scale to zero](/docs/introduction/scale-to-zero) enabled and a compute is suspended due to inactivity, no telemetry data will be sent. If you notice gaps in your data, check your compute's status on the **Branches** page in the Neon console.

@@ -4,7 +4,7 @@ subtitle: Grade each student submission on a fresh InstaBox machine with no cred
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-22T18:58:34.171Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Auto-grading has grown fast: in [The Rise of Program Auto-grading in Introductory CS Courses](https://peer.asee.org/the-rise-of-program-auto-grading-in-introductory-cs-courses-a-case-study-of-zylabs), the zyLabs auto-grader went from 24,216 to 132,121 students a year between 2016 and 2020. With [InstaBox](https://instabox.sh), you can run each submission on a new machine that can't reach your keys or the internet, and then delete the machine.
@@ -173,7 +173,7 @@ assignments: 403 {"error":"Teachers only"}
 
 From here on, you'll use the web page that the function serves. Open the function URL in your browser and sign in as Ada with the password you chose:
 
-![The sign-in card of the classroom page, with ada@example.com in the email field](/docs/guides/instabox-grading-platform-sign-in.png)
+![The sign-in card of the classroom page, with ada@example.com in the email field](https://cdn.neonapi.io/public/guides/instabox-grading-platform-sign-in.png)
 
 After you sign in, the page shows the class's first assignment, an upload form, your submissions, and the class leaderboard. Both lists update live. To act as another user, sign out first or open a private window.
 
@@ -181,11 +181,11 @@ After you sign in, the page shows the class's first assignment, an upload form, 
 
 Start with a solution that fails one test. As Ada, choose `examples/fizzbuzz/fail.py` and click **Submit**. While the tests run on a new machine, the submission shows **Running**:
 
-![The student view while a submission is running: the upload form above, and a Running submission marked Testing on a new InstaBox machine](/docs/guides/instabox-grading-platform-running.png)
+![The student view while a submission is running: the upload form above, and a Running submission marked Testing on a new InstaBox machine](https://cdn.neonapi.io/public/guides/instabox-grading-platform-running.png)
 
 About 20 seconds later, the submission shows its score and pytest's output:
 
-![The student view after grading: a Failed submission with 3 of 4 tests passed and the pytest failure for fizzbuzz(15), next to the leaderboard with Ada at 3 of 4](/docs/guides/instabox-grading-platform-student.png)
+![The student view after grading: a Failed submission with 3 of 4 tests passed and the pytest failure for fizzbuzz(15), next to the leaderboard with Ada at 3 of 4](https://cdn.neonapi.io/public/guides/instabox-grading-platform-student.png)
 
 Next, fill the leaderboard. Submit `examples/fizzbuzz/pass.py` as Ada, then sign in as Alan and submit the same file. As Linus, submit `examples/fizzbuzz/hardcoded.py`, which returns a table of the five answers the tests check, so it passes all 4 tests without solving the task.
 
@@ -193,7 +193,7 @@ To see what happens when code never finishes, submit `examples/fizzbuzz/loop.py`
 
 Sign in as Grace to see the teacher's view, where the leaderboard shows each student's best score:
 
-![The live leaderboard: Alan Turing, Linus Torvalds, and Ada Lovelace, each at 4 of 4](/docs/guides/instabox-grading-platform-leaderboard.png)
+![The live leaderboard: Alan Turing, Linus Torvalds, and Ada Lovelace, each at 4 of 4](https://cdn.neonapi.io/public/guides/instabox-grading-platform-leaderboard.png)
 
 The same results are in Postgres, and you can check them with `neon psql`:
 
@@ -246,7 +246,7 @@ neon neon-auth domain add https://<branch-id>-classroom.compute.<region>.neon.te
 
 Open the branch's function URL and sign in as Grace. The header shows `branch: regrade-fizzbuzz`. Choose `test_solution_v2.py` and click **Regrade on this branch**. The function grades every submission again, each on its own machine, and the table fills in as the scores arrive:
 
-![The teacher view on the regrade-fizzbuzz branch: each submission's score before and after the new tests, with Linus Torvalds's hard-coded solution highlighted at 4 of 5, next to the branch's leaderboard](/docs/guides/instabox-grading-platform-regrade.png)
+![The teacher view on the regrade-fizzbuzz branch: each submission's score before and after the new tests, with Linus Torvalds's hard-coded solution highlighted at 4 of 5, next to the branch's leaderboard](https://cdn.neonapi.io/public/guides/instabox-grading-platform-regrade.png)
 
 The hard-coded solution passed the old tests but fails the new one, while the leaderboard on `main` still shows the old scores.
 
@@ -260,7 +260,7 @@ node --env-file=.env.local --env-file=.env.regrade scripts/regrade.ts <assignmen
 
 When the new scores look right, publish them. Open the function URL of `main`, sign in as Grace, choose `test_solution_v2.py`, and click **Publish to main**:
 
-![The teacher view on main after the publish: the same before and after scores as on the branch](/docs/guides/instabox-grading-platform-publish.png)
+![The teacher view on main after the publish: the same before and after scores as on the branch](https://cdn.neonapi.io/public/guides/instabox-grading-platform-publish.png)
 
 The regrade on `main` also replaces the tests in the `tests` bucket, so new submissions use them, and the leaderboard updates as each score arrives. You don't need the branch anymore, so delete it:
 

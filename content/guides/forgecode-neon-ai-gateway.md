@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T16:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [ForgeCode](https://forgecode.dev) is a terminal coding agent that you start with the `forge` command. Its source code is in the [ForgeCode repository](https://github.com/tailcallhq/forgecode).
@@ -28,7 +28,7 @@ The tabs below show Forge 2.13.21, installed from npm, running on Linux through 
 
 **Session** shows Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![ForgeCode creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-session.png)
+![ForgeCode creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Forge 2.13.21, installed from npm, running on Linux through 
 
 **Models** shows the `:config-model` picker with the models from each Neon provider, and the tool and image support that the gateway reports.
 
-![ForgeCode model picker listing Claude, GPT, Kimi, GLM, and Grok models under the Neon providers](/docs/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-models.png)
+![ForgeCode model picker listing Claude, GPT, Kimi, GLM, and Grok models under the Neon providers](https://cdn.neonapi.io/public/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Forge 2.13.21, installed from npm, running on Linux through 
 
 **Agents** shows the `:agent` picker. Each agent takes the session model unless its own file sets a provider and model, so `claude-reviewer` stays on Claude Sonnet 5.5 while the built-in agents use Kimi K3.
 
-![ForgeCode agent picker showing a custom agent with its own Neon provider and model next to the built-in agents](/docs/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-agents.png)
+![ForgeCode agent picker showing a custom agent with its own Neon provider and model next to the built-in agents](https://cdn.neonapi.io/public/guides/forgecode-neon-ai-gateway/forgecode-neon-ai-gateway-agents.png)
 
 </TabItem>
 

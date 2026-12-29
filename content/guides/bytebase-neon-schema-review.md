@@ -4,7 +4,7 @@ subtitle: Review every schema change from an AI coding agent or a developer in B
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-20T00:00:00.000Z'
-updatedOn: '2026-11-20T04:26:34.352Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 AI coding agents (Claude Code, Codex, etc.) write migrations in seconds, faster than anyone can read them, and their SQL can look fine but still fail on production data. With [Bytebase](https://www.bytebase.com), you can check every change an agent proposes against [SQL Review rules](https://docs.bytebase.com/sql-review/review-rules), run it on a copy of production in a [Neon branch](/docs/introduction/branching), and promote it to production only when you're ready.
@@ -93,30 +93,30 @@ Bytebase can find the branches of a Neon project with your API key and import ea
 2. If you use [IP Allow](/docs/introduction/ip-allow) on your Neon project, add the Bytebase Cloud IP, `34.27.188.162`, to the allowlist. Bytebase Cloud connects over the public internet.
 3. Open **Database** > **Instances** and click **Connect instance**.
 
-   ![The empty Instances page in Bytebase with the Connect instance button](/docs/guides/bytebase-neon-schema-review/bytebase-neon-instances.png)
+   ![The empty Instances page in Bytebase with the Connect instance button](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-instances.png)
 
 4. Set **Engine** to **PostgreSQL**, **Hosted on** to **Neon**, and **Setup method** to **Discover branches with a Neon API key**. Paste your API key and your Neon project ID, which a project-scoped key requires, then click **Find branches**.
 
-   ![The Connect instance form with Neon selected and the Discover branches with a Neon API key setup method](/docs/guides/bytebase-neon-schema-review/bytebase-neon-connect.png)
+   ![The Connect instance form with Neon selected and the Discover branches with a Neon API key setup method](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-connect.png)
 
 5. Select both `production` and `dev`, then click **Configure 2 instances**.
 
-   ![The Select branches step with both branches of the Neon project selected](/docs/guides/bytebase-neon-schema-review/bytebase-neon-select-branches.png)
+   ![The Select branches step with both branches of the Neon project selected](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-select-branches.png)
 
 6. For each instance, set the **Environment** and **Connection role** in its row of the **Instances** table. Leave the shared **Environment** at the top empty, since the two instances go in different environments.
    - `dev`: environment `Test`
    - `production`: environment `Prod`
    - **Connection role** for both: the role that owns your tables, which is `neondb_owner` in a new Neon project. Bytebase runs each change as this role, and only a table's owner can alter it.
 
-   ![The Configure step with one branch in the Prod environment, the other in Test, and neondb_owner as the connection role for both](/docs/guides/bytebase-neon-schema-review/bytebase-neon-configure.png)
+   ![The Configure step with one branch in the Prod environment, the other in Test, and neondb_owner as the connection role for both](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-configure.png)
 
 7. Click **Import 2 instances**, then confirm.
 
-   ![The Import 2 instances confirmation dialog](/docs/guides/bytebase-neon-schema-review/bytebase-neon-import.png)
+   ![The Import 2 instances confirmation dialog](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-import.png)
 
 8. On the Community plan, Bytebase doesn't sync imported instances on a schedule, so they start with no databases. Open each instance and click **Sync instance** > **Sync all databases**. The `neondb` database appears under **Databases**, already in the `Shop` project, since an imported instance is bound to the project it was imported into.
 
-   ![The dev instance in Bytebase after a sync, with the neondb database in the Test environment](/docs/guides/bytebase-neon-schema-review/bytebase-neon-sync-databases.png)
+   ![The dev instance in Bytebase after a sync, with the neondb database in the Test environment](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-sync-databases.png)
 
 <Admonition type="note" title="This instance has not been bound to the environment">
 If an instance shows this warning, it was imported without an environment. Edit the instance and set its environment to `Test` or `Prod`. A database with no environment can't be part of a rollout stage.
@@ -149,7 +149,7 @@ SQL Review policies belong to the entire workspace and are not limited to a proj
 1. Click your workspace name in the top bar to open the workspace sidebar, then open **CI/CD** > **SQL Review** and click **Create**.
 2. Set **Display name** to `Neon branches`, choose **Start from scratch**, and click **Next**.
 
-   ![The Basic info step of a new SQL review policy with the Start from scratch template selected](/docs/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-template.png)
+   ![The Basic info step of a new SQL review policy with the Start from scratch template selected](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-template.png)
 
 3. Open the rule list, select the **PostgreSQL** tab, and turn on the following rules that catch changes that block writes on a table or delete data.
 
@@ -165,15 +165,15 @@ SQL Review policies belong to the entire workspace and are not limited to a proj
    | Check application backward compatibility                              | Warning |
    | Prohibit using CASCADE when removing a table                          | Warning |
 
-   ![The Select SQL review rules panel on the PostgreSQL tab with three rules checked](/docs/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-rules.png)
+   ![The Select SQL review rules panel on the PostgreSQL tab with three rules checked](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-rules.png)
 
 4. A new rule starts at **Warning**. Change the level of each rule marked **Error** in the table.
 
-   ![The Neon branches policy with four PostgreSQL rules at Error and five at Warning](/docs/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-levels.png)
+   ![The Neon branches policy with four PostgreSQL rules at Error and five at Warning](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-levels.png)
 
 5. Attach the policy to resources: check both `Test` and `Prod` under **Environment**, then click **Confirm**.
 
-   ![The Attach to resources panel with the Test and Prod environments checked](/docs/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-attach.png)
+   ![The Attach to resources panel with the Test and Prod environments checked](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-sql-review-attach.png)
 
 ## Open a change as a developer
 
@@ -188,7 +188,7 @@ Say a developer needs a `shipped_at` column on `orders` and an index on it for a
    CREATE INDEX orders_shipped_at_idx ON orders (shipped_at);
    ```
 
-![A new plan in Bytebase targeting neondb on the Test and Prod instances, with the shipped_at SQL entered](/docs/guides/bytebase-neon-schema-review/bytebase-neon-new-plan.png)
+![A new plan in Bytebase targeting neondb on the Test and Prod instances, with the shipped_at SQL entered](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-new-plan.png)
 
 Bytebase saves the plan and its issue, then runs SQL Review on both databases. The SQL doesn't run yet. The review returns an error on both targets:
 
@@ -197,7 +197,7 @@ Enforce concurrent index creation
 Creating indexes will block writes on the table, unless use CONCURRENTLY
 ```
 
-![The Checks panel with the Enforce concurrent index creation error on both the Test and Prod targets](/docs/guides/bytebase-neon-schema-review/bytebase-neon-plan-checks-error.png)
+![The Checks panel with the Enforce concurrent index creation error on both the Test and Prod targets](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-plan-checks-error.png)
 
 - A plain `CREATE INDEX` blocks inserts and updates on `orders` until the index is built.
 - `CREATE INDEX CONCURRENTLY` builds it without blocking writes.
@@ -219,7 +219,7 @@ Connect the agent to Bytebase:
 
 1. In the workspace sidebar, open **Integration** > **MCP**. Bytebase Cloud serves its MCP server at `https://cloud.bytebase.com/mcp`.
 
-   ![The MCP Integration page in Bytebase with the access policy and the Claude Code command](/docs/guides/bytebase-neon-schema-review/bytebase-neon-mcp.png)
+   ![The MCP Integration page in Bytebase with the access policy and the Claude Code command](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-mcp.png)
 
 2. A new workspace allows only reads over MCP. Under **Access policy**, click **Edit policy**, select **Read-write**, and click **Save policy**.
 3. On the same page, copy the command for Claude Code:
@@ -282,11 +282,11 @@ The tool returns `AWAIT_HUMAN_APPROVAL` whether or not the review passes. A pass
 
 1. The reviewer, with the releaser role, opens the issue. It shows the SQL, the review findings, and who created it.
 
-   ![The agent's Add refunds table issue with its SQL, passing checks, and the Run · Test button](/docs/guides/bytebase-neon-schema-review/bytebase-neon-agent-issue.png)
+   ![The agent's Add refunds table issue with its SQL, passing checks, and the Run · Test button](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-agent-issue.png)
 
 2. In the **Deploy** section, click **Run · Test**. Bytebase runs the change on `dev` and shows **Deployed** when it finishes.
 
-   ![The agent's issue marked Deployed, with the Test stage done](/docs/guides/bytebase-neon-schema-review/bytebase-neon-run-test-deployed.png)
+   ![The agent's issue marked Deployed, with the Test stage done](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-run-test-deployed.png)
 
 3. Compare the schema of `dev` with `production`:
 
@@ -382,7 +382,7 @@ The tool returns `AWAIT_HUMAN_APPROVAL` whether or not the review passes. A pass
 
    - **Developer's change:** click **Run · Prod** in the same issue. Bytebase runs the reviewed SQL on `production`.
 
-   ![The developer's issue with the Test stage done and the Run · Prod button](/docs/guides/bytebase-neon-schema-review/bytebase-neon-run-prod.png)
+   ![The developer's issue with the Test stage done and the Run · Prod button](https://cdn.neonapi.io/public/guides/bytebase-neon-schema-review/bytebase-neon-run-prod.png)
 
    In both cases, the SQL that runs on `production` has passed review and already run on `dev`.
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T00:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [smolagents](https://github.com/huggingface/smolagents) is a Python library from Hugging Face for building agents. An agent gets a model and some tools, and it either writes Python code that calls the tools (`CodeAgent`) or asks for tool calls in JSON (`ToolCallingAgent`). Two of its model classes take a base URL, so you can point them at [Neon AI Gateway](/docs/ai-gateway/overview). The `OpenAIModel` class sends requests to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions), and the `LiteLLMModel` class sends Claude requests to the gateway's [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages).
@@ -24,7 +24,7 @@ The tabs below show smolagents 1.26.1 running through the gateway on Linux, with
 
 **Session** shows `primes_agent.py` on Claude Sonnet 5.5. The agent calls the `first_primes` tool, which runs in your Python process, and then returns the list.
 
-![smolagents running primes_agent.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](/docs/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-session.png)
+![smolagents running primes_agent.py on Claude Sonnet 5.5 through Neon AI Gateway, with the first_primes tool call and the final answer](https://cdn.neonapi.io/public/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show smolagents 1.26.1 running through the gateway on Linux, with
 
 **Models** runs the same script three times, on Claude Haiku 5.5 through Anthropic Messages, GPT 5.5 through Chat Completions, and Kimi K3 through Chat Completions. Each run prints the same list.
 
-![Three runs of primes_agent.py in a terminal, for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](/docs/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-models.png)
+![Three runs of primes_agent.py in a terminal, for claude-haiku-5-5, gpt-5-5, and kimi-k3, each printing the first 10 primes](https://cdn.neonapi.io/public/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show smolagents 1.26.1 running through the gateway on Linux, with
 
 **Gradio UI** shows the chat page from `gradio_app.py` after the agent answers the primes task. The page runs locally, and it doesn't need an account.
 
-![smolagents Gradio chat page showing a CodeAgent run that returns the first 10 primes](/docs/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-gradio.png)
+![smolagents Gradio chat page showing a CodeAgent run that returns the first 10 primes](https://cdn.neonapi.io/public/guides/smolagents-neon-ai-gateway/smolagents-neon-ai-gateway-gradio.png)
 
 </TabItem>
 

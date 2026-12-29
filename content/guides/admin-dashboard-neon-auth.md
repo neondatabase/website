@@ -4,7 +4,7 @@ subtitle: Learn how to create an internal admin dashboard for user management us
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-31T00:00:00.000Z'
-updatedOn: '2026-11-26T20:44:20.251Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Support and operations teams need internal tools to manage users. The Managed Better Auth [Admin plugin](/docs/auth/guides/plugins/admin) (powered by Better Auth) exposes user management APIs through the SDK, so you can build these tools without writing your own backend.
@@ -730,12 +730,12 @@ This setup provides a **client dashboard** that shows session details, user stat
 3. In a separate browser or incognito window, create some test user accounts by signing up.
 4. In the original browser window, log in with the account you assigned the **admin** role to in [Step 2](#create-an-admin-user).
 5. You should now see the dashboard populated with user accounts.  
-   ![Support dashboard](/docs/guides/admin-dashboard-demo.png)
+   ![Support dashboard](https://cdn.neonapi.io/public/guides/admin-dashboard-demo.png)
 6. Return to the admin dashboard, where you can list, ban, and impersonate users.
 7. Try impersonating the user. The app will switch to their perspective, allowing you to debug issues they may encounter.  
-   ![Impersonation banner](/docs/guides/admin-dashboard-impersonation.png)
+   ![Impersonation banner](https://cdn.neonapi.io/public/guides/admin-dashboard-impersonation.png)
 8. The **Go to Admin Dashboard** link is only visible to users with the `admin` role and provides quick access to the admin interface.  
-   ![Admin access](/docs/guides/admin-dashboard-admin-access.png)
+   ![Admin access](https://cdn.neonapi.io/public/guides/admin-dashboard-admin-access.png)
 
 </Steps>
 

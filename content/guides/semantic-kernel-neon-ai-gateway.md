@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T14:05:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Semantic Kernel](https://learn.microsoft.com/semantic-kernel/) is Microsoft's SDK for adding AI to Python and .NET apps. You create a `Kernel`, register a chat service and some plugins, and the SDK sends each model request for you. A plugin holds Python functions that the model can call. When the model asks for one, the SDK runs it and sends the result back.
@@ -26,7 +26,7 @@ The tabs below show Semantic Kernel 1.48.0 for Python running through the gatewa
 
 **Primes check** shows the command and the ten primes that the connection check prints.
 
-![Semantic Kernel printing the first ten primes after a function call through Neon AI Gateway](/docs/guides/semantic-kernel-neon-ai-gateway/semantic-kernel-neon-ai-gateway-terminal-check.png)
+![Semantic Kernel printing the first ten primes after a function call through Neon AI Gateway](https://cdn.neonapi.io/public/guides/semantic-kernel-neon-ai-gateway/semantic-kernel-neon-ai-gateway-terminal-check.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Semantic Kernel 1.48.0 for Python running through the gatewa
 
 **Postgres retrieval** shows the IDs and scores of the two notes closest to a question, and the answer the model writes from them.
 
-![Semantic Kernel searching embeddings in Lakebase Postgres and answering through Neon AI Gateway](/docs/guides/semantic-kernel-neon-ai-gateway/semantic-kernel-neon-ai-gateway-terminal-rag.png)
+![Semantic Kernel searching embeddings in Lakebase Postgres and answering through Neon AI Gateway](https://cdn.neonapi.io/public/guides/semantic-kernel-neon-ai-gateway/semantic-kernel-neon-ai-gateway-terminal-rag.png)
 
 </TabItem>
 

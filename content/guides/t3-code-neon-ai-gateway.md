@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T11:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [T3 Code](https://t3.codes) is an open-source control plane for coding agents that runs the Codex CLI and Claude Code on your machine, with one interface for their threads. T3 Code doesn't call models directly, so each agent reads its own settings and sends its own requests.
@@ -24,7 +24,7 @@ The tabs below show T3 Code 0.1.17 running through the gateway on Linux.
 
 **Session** shows a Codex thread on GPT-5.5 that writes `primes.mjs`, runs it with Node, and reports the output.
 
-![T3 Code thread running a Codex primes task through Neon AI Gateway](/docs/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-session.png)
+![T3 Code thread running a Codex primes task through Neon AI Gateway](https://cdn.neonapi.io/public/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show T3 Code 0.1.17 running through the gateway on Linux.
 
 **Models** shows the model picker in a Codex thread. The GPT models come from the model catalog that Codex reads, and the icons on the left switch between providers.
 
-![T3 Code model picker listing GPT models from the Neon AI Gateway catalog](/docs/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-models.png)
+![T3 Code model picker listing GPT models from the Neon AI Gateway catalog](https://cdn.neonapi.io/public/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show T3 Code 0.1.17 running through the gateway on Linux.
 
 **Providers** shows Codex and Claude turned on for the `t3-code-neon` project. Claude reports a custom API endpoint when its settings point at the gateway base URL.
 
-![T3 Code Settings Providers page with Codex and Claude enabled for the t3-code-neon project](/docs/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-providers.png)
+![T3 Code Settings Providers page with Codex and Claude enabled for the t3-code-neon project](https://cdn.neonapi.io/public/guides/t3-code-neon-ai-gateway/t3-code-neon-ai-gateway-providers.png)
 
 </TabItem>
 

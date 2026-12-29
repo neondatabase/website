@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-archiving
-updatedOn: '2026-11-10T19:59:44.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -77,11 +77,11 @@ The following actions will automatically unarchive a branch, transferring the br
 
 Archived branches can be identified by an archive icon on the **Branches** page in the Neon Console:
 
-![the archive icon shown on a branch in the branches list page](/docs/guides/archived_branch_icon.png)
+![the archive icon shown on a branch in the branches list page](https://cdn.neonapi.io/public/guides/archived_branch_icon.png)
 
 If you select an archived branch on the **Branches** page to view its details, you can see when the branch was archived:
 
-![the archive status shown on a branch in the branch detail page](/docs/guides/archived_branch_details.png)
+![the archive status shown on a branch in the branch detail page](https://cdn.neonapi.io/public/guides/archived_branch_details.png)
 
 Archive and unarchive operations can also be monitored in the Neon Console or using the Neon API. See [Monitoring branch archiving](#monitoring-branch-archiving).
 

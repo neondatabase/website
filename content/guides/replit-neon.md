@@ -4,7 +4,7 @@ subtitle: A guide to building AI applications with Replit Agent
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-03-15T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Replit Agent](https://docs.replit.com/replitai/agent) is an AI tool in [Replit](https://replit.com) that builds applications from a natural-language description. It's useful for people new to coding and for quickly testing app ideas.
@@ -33,7 +33,7 @@ You can also follow along with the video below to see the step-by-step process:
 1.  Navigate to [replit.com](https://replit.com) and log into your Replit account, ensuring you are under a Core or Teams subscription.
 2.  Click on [Create App](https://replit.com/new) to begin. You'll be presented with the chat interface for Replit Agent.
 
-    ![Replit Agent Create App](/docs/guides/replit-agent-create-new-app.png)
+    ![Replit Agent Create App](https://cdn.neonapi.io/public/guides/replit-agent-create-new-app.png)
 
 ### Describe your app
 
@@ -76,7 +76,7 @@ Should you encounter an error, **carefully examine the error message** displayed
 
 Replit Agent reads the error, looks for the root cause, and proposes code changes. In this example, Agent identified and fixed a `pdf.js` library error.
 
-![Replit Agent PDF.js error](/docs/guides/replit-agent-pdfjs-error.png)
+![Replit Agent PDF.js error](https://cdn.neonapi.io/public/guides/replit-agent-pdfjs-error.png)
 
 Review the Agent's proposed solution and watch as it implements the necessary code modifications. Expect to repeat this debug-and-refine loop a few times as you build.
 
@@ -84,25 +84,25 @@ Review the Agent's proposed solution and watch as it implements the necessary co
 
 To enable the AI-powered MCQ generation, you must integrate your OpenAI API key into the generated application. Replit Agent will prompt you to add this key to integrate with OpenAI's `gpt-4o-mini` model.
 
-![Replit Agent OpenAI API key prompt](/docs/guides/replit-agent-openai-key.png)
+![Replit Agent OpenAI API key prompt](https://cdn.neonapi.io/public/guides/replit-agent-openai-key.png)
 
 ### Validate MCQ generation functionality
 
 With the OpenAI API key integrated, test the core application feature: generating MCQs from uploaded PDF documents. Upload a sample PDF file to the application and observe the MCQ generation process.
 
-![Replit Agent Test app](/docs/guides/replit-agent-test-app.png)
+![Replit Agent Test app](https://cdn.neonapi.io/public/guides/replit-agent-test-app.png)
 
 ### Review, verify, and share generated MCQs
 
 Check the generated MCQs for relevance and accuracy against the source PDF. Test the generated shareable link by opening it in a new browser session. This link should direct users to the generated MCQs, enabling them to review and attempt the quiz.
 
-![Replit Agent Share Quiz](/docs/guides/replit-agent-share-quiz.png)
+![Replit Agent Share Quiz](https://cdn.neonapi.io/public/guides/replit-agent-share-quiz.png)
 
 ### Database integration
 
 If you review the generated code, you'll see that Replit Agent defaulted to an in-memory database. You can confirm this by asking the Agent about data storage. In-memory storage is fine for initial development, but production applications need persistent data. Ask Replit Agent to switch your application's data layer to Replit's managed Postgres database, which runs on Neon. Replit Agent updates the application code to use it.
 
-![Replit Agent Database Integration](/docs/guides/replit-agent-create-database.png)
+![Replit Agent Database Integration](https://cdn.neonapi.io/public/guides/replit-agent-create-database.png)
 
 ### Deploying your application to production
 
@@ -112,11 +112,11 @@ After iteratively refining and testing your AI MCQ Generator application, you're
 2.  Review and adjust [deployment settings](https://youtu.be/sXP5d0k1atk) as needed. For simple applications, default settings are typically sufficient.
 3.  Confirm deployment initiation by clicking "Deploy" again.
 
-    ![Replit Agent Deploy App](/docs/guides/replit-agent-deploy-app.png)
+    ![Replit Agent Deploy App](https://cdn.neonapi.io/public/guides/replit-agent-deploy-app.png)
 
 Replit manages the deployment process, making your application publicly accessible via a unique `.replit.app` URL. This URL can be found in the "Deployments" tab within your Replit project. You can also add a [custom domain](https://docs.replit.com/cloud-services/deployments/custom-domains) to your application.
 
-![Replit Agent Final App](/docs/guides/replit-agent-final-app.png)
+![Replit Agent Final App](https://cdn.neonapi.io/public/guides/replit-agent-final-app.png)
 
 Your AI MCQ Generator application should now be live and accessible to users. Share the deployment link with others to show what you built with Replit Agent.
 
@@ -126,7 +126,7 @@ A few practices help when building with Replit Agent:
 
 - **Prompt engineering:**
   - **Improve Prompt**: Use the "Improve Prompt" feature in Replit Agent to refine the prompt and add context, so Replit Agent generates code closer to your requirements.
-    ![Replit Agent Improve Prompt](/docs/guides/replit-agent-improve-prompt.png)
+    ![Replit Agent Improve Prompt](https://cdn.neonapi.io/public/guides/replit-agent-improve-prompt.png)
   - **Contextual prompts:** Start prompts with clear, complete context. For example, "Modify the MCQ display to show one question at a time."
   - **Incremental iteration:** Break complex features into smaller, incremental prompts. For instance, when developing a multi-step form, address each form section sequentially.
   - **Specific feedback:** When encountering issues, provide precise and detailed feedback to Replit Agent. Include error messages, expected vs. actual behavior, and relevant context.

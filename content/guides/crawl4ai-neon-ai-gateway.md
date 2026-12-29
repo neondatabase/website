@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:25:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Crawl4AI](https://github.com/unclecode/crawl4ai) is an open source Python library for crawling web pages with a headless browser. It turns each page into clean Markdown, and it can ask a language model to pull structured data out of that Markdown. The project also includes a Docker server that exposes crawling over HTTP.
@@ -26,7 +26,7 @@ The tabs below show Crawl4AI 0.9.7 running through the gateway on Linux.
 
 **Crawl** shows a headless browser loading a Neon docs page and printing its Markdown. The script selects the `main` element and drops the navigation.
 
-![Crawl4AI crawling a Neon docs page to Markdown](/docs/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-crawl.png)
+![Crawl4AI crawling a Neon docs page to Markdown](https://cdn.neonapi.io/public/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-crawl.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Crawl4AI 0.9.7 running through the gateway on Linux.
 
 **Schema extraction** shows Claude reading the same page and returning sections that validate as a Pydantic model.
 
-![Crawl4AI schema extraction with Claude through Neon AI Gateway returning Pydantic sections](/docs/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-extract.png)
+![Crawl4AI schema extraction with Claude through Neon AI Gateway returning Pydantic sections](https://cdn.neonapi.io/public/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-extract.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Crawl4AI 0.9.7 running through the gateway on Linux.
 
 **Playground** shows the Crawl4AI Docker server's built-in request builder, which runs at `/playground`.
 
-![Crawl4AI Docker server playground page](/docs/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-playground.png)
+![Crawl4AI Docker server playground page](https://cdn.neonapi.io/public/guides/crawl4ai-neon-ai-gateway/crawl4ai-neon-ai-gateway-playground.png)
 
 </TabItem>
 

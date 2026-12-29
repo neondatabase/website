@@ -4,7 +4,7 @@ subtitle: 'Build a Discord bot with AI chat and image generation using Neon Func
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-06-28T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 If you've spent any time on Discord, you've run into bots: moderation bots, music players, AI image generators like Midjourney, which started out as a Discord bot before becoming a standalone product. They all do the same basic thing under the hood: listen for a command and respond, whether that's a one-line reply or a fully generated image.
@@ -272,7 +272,7 @@ Now that your bot is deployed, connect it to Discord:
 
 1. Go back to the **Discord Developer Portal** > **General Information**.
 2. Paste your Neon function URL into the **Interactions Endpoint URL** field and hit **Save Changes**.
-   ![Discord Developer Portal Interactions Endpoint URL](/docs/guides/discord-bot-interactions-endpoint.png)
+   ![Discord Developer Portal Interactions Endpoint URL](https://cdn.neonapi.io/public/guides/discord-bot-interactions-endpoint.png)
 3. Discord will immediately send a `PING` request to your URL. If everything is configured correctly, it will show a green success message.
 
 ## Register your slash commands
@@ -343,7 +343,7 @@ Generate an invite link to add the bot to your Discord server. This uses Discord
 3. Copy the generated URL at the bottom, paste it into your browser, and invite the bot to your server.
 4. Alternatively, you can use the following URL template, replacing `YOUR_APP_ID` with your Discord Application ID:
    `    https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&scope=bot%20applications.commands&permissions=2147483648`
-   ![Add discord bot to server](/docs/guides/discord-bot-add-to-server.png)
+   ![Add discord bot to server](https://cdn.neonapi.io/public/guides/discord-bot-add-to-server.png)
    You will be prompted to select a server where you have permission to add bots. After authorizing, your bot will appear in the server's member list.
 
 ## Test your bot
@@ -536,11 +536,11 @@ The CLI will output the same deployment details as before. Your bot is now runni
 Go to your Discord server and try the new commands:
 
 - `/chat Who are you?`: The bot will defer the message, generate a response using the AI Gateway, and reply with the generated text.
-  ![Discord bot responding with generated text](/docs/guides/discord-bot-chat-response.png)
+  ![Discord bot responding with generated text](https://cdn.neonapi.io/public/guides/discord-bot-chat-response.png)
 - `/imagine An astronaut in a bustling cafe, sipping coffee`: Similarly, the bot will defer the message, generate an image using the AI Gateway, and reply with the generated image.
 
-  ![Discord bot responding with generated text and image](/docs/guides/discord-bot-astronaut-cafe.png)
-  ![Discord bot responding with generated text and image 2](/docs/guides/discord-bot-living-room.png)
+  ![Discord bot responding with generated text and image](https://cdn.neonapi.io/public/guides/discord-bot-astronaut-cafe.png)
+  ![Discord bot responding with generated text and image 2](https://cdn.neonapi.io/public/guides/discord-bot-living-room.png)
 
 Your Discord bot now handles AI chat and image generation, running on Neon Functions and AI Gateway. The next section covers how to turn it into something you can charge for.
 

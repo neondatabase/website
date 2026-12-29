@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T23:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Pydantic AI](https://pydantic.dev/docs/ai/overview/) is a Python agent framework from the team behind Pydantic. You write a model object, attach Python functions as tools, and call `agent.run()` from your own code.
@@ -26,7 +26,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Session** shows `anthropic_messages.py` running the primes check on Claude Sonnet 5.5 and printing the list it returns.
 
-![Terminal output of anthropic_messages.py listing the first 10 primes through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-session.png)
+![Terminal output of anthropic_messages.py listing the first 10 primes through Neon AI Gateway](https://cdn.neonapi.io/public/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Web UI** shows the chat page from `web_ui.py` answering a question after the picker switches to Claude Sonnet 5.5.
 
-![Pydantic AI web chat UI with a Claude Sonnet 5.5 reply through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-web.png)
+![Pydantic AI web chat UI with a Claude Sonnet 5.5 reply through Neon AI Gateway](https://cdn.neonapi.io/public/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-web.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Models** shows the model picker in the same page, which lists GPT 5.5 and Claude Sonnet 5.5.
 
-![Pydantic AI web chat UI model picker listing GPT 5.5 and Claude Sonnet 5.5](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-models.png)
+![Pydantic AI web chat UI model picker listing GPT 5.5 and Claude Sonnet 5.5](https://cdn.neonapi.io/public/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Pydantic AI 2.84.0 running through the gateway on Linux.
 
 **Delegation** shows `delegate.py`, where a planner on GPT 5.5 calls a writer on Claude Haiku 5.5 for each section.
 
-![Terminal output of delegate.py with two sections written by a second agent through Neon AI Gateway](/docs/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-delegate.png)
+![Terminal output of delegate.py with two sections written by a second agent through Neon AI Gateway](https://cdn.neonapi.io/public/guides/pydantic-ai-neon-ai-gateway/pydantic-ai-neon-ai-gateway-delegate.png)
 
 </TabItem>
 

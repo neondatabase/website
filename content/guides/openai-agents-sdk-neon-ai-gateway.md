@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T21:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) is a library for Python and TypeScript where you define agents with instructions, tools, handoffs, and guardrails, and your program runs them. The Python package is `openai-agents`, and the TypeScript package is `@openai/agents`.
@@ -26,7 +26,7 @@ The tabs below show the OpenAI Agents SDK 0.29.0 for Python and 0.25.0 for TypeS
 
 **Session** shows the Python primes agent on GPT 5.5. The agent calls two tools, one to write `primes.mjs` and one to run it with Node, then reports the output.
 
-![OpenAI Agents SDK primes agent on GPT 5.5 through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-session.png)
+![OpenAI Agents SDK primes agent on GPT 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show the OpenAI Agents SDK 0.29.0 for Python and 0.25.0 for TypeS
 
 **Handoffs** shows a triage agent passing a timeout question to the technical agent, which answers it. The first line names the agent that produced the final reply.
 
-![Python handoffs example returning the technical agent as the last agent through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-handoffs.png)
+![Python handoffs example returning the technical agent as the last agent through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-handoffs.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show the OpenAI Agents SDK 0.29.0 for Python and 0.25.0 for TypeS
 
 **Sessions in Neon** shows the session example recalling a value from an earlier run. The lines below it count the rows that the SDK wrote to the session tables in your Neon project.
 
-![Python session example recalling a value stored in Lakebase Postgres through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-sessions.png)
+![Python session example recalling a value stored in Lakebase Postgres through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-sessions.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show the OpenAI Agents SDK 0.29.0 for Python and 0.25.0 for TypeS
 
 **TypeScript** shows the same primes agent written in TypeScript, run with `node` against the gateway.
 
-![OpenAI Agents SDK TypeScript primes agent through Neon AI Gateway](/docs/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-ts-primes.png)
+![OpenAI Agents SDK TypeScript primes agent through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openai-agents-sdk-neon-ai-gateway/openai-agents-sdk-neon-ai-gateway-ts-primes.png)
 
 </TabItem>
 

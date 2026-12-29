@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:00:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Cognee](https://github.com/topoteretes/cognee) is a Python framework that builds a memory layer from your documents. You add text, and Cognee cognifies it: a model reads each chunk, extracts entities and connections into a graph, and writes embeddings of the chunks. Later, a search answers a question from the graph, the vectors, or both. Cognee calls models through its own settings, so you point the LLM settings at a Chat Completions endpoint and the embedding settings at the embeddings endpoint.
@@ -26,7 +26,7 @@ The tabs below show Cognee 1.6.19 running through the gateway on Linux.
 
 **Connection** runs a structured-output call through Cognee's own LLM client. The model returns the first 10 prime numbers as a Pydantic model.
 
-![Cognee structured output call printing the first 10 primes through Neon AI Gateway](/docs/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-connection.png)
+![Cognee structured output call printing the first 10 primes through Neon AI Gateway](https://cdn.neonapi.io/public/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-connection.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Cognee 1.6.19 running through the gateway on Linux.
 
 **Search** runs a `CHUNKS` search after cognify. The output lists the chunks that match the question for the dataset.
 
-![Cognee CHUNKS search output for the harbor-tea-guide dataset](/docs/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-search.png)
+![Cognee CHUNKS search output for the harbor-tea-guide dataset](https://cdn.neonapi.io/public/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-search.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Cognee 1.6.19 running through the gateway on Linux.
 
 **Stored rows** runs a read-only query against Lakebase Postgres. It lists the datasets, counts the data rows, and reads the first stored chunk and its vector length.
 
-![Read-only query output listing Cognee datasets and a stored 1024-length vector in Lakebase Postgres](/docs/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-rows.png)
+![Read-only query output listing Cognee datasets and a stored 1024-length vector in Lakebase Postgres](https://cdn.neonapi.io/public/guides/cognee-neon-ai-gateway/cognee-neon-ai-gateway-rows.png)
 
 </TabItem>
 

@@ -17,7 +17,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/vercel-previews-integration
 enableTableOfContents: true
-updatedOn: '2026-12-04T13:07:54.836Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -79,19 +79,19 @@ On the Vercel page, click **Install**.
 
 This opens the **Install Neon** modal where you can choose between two options. Select **Link Existing Neon Account**, then click **Continue**.
 
-![Install on Existing Neon Account](/docs/guides/vercel_install_neon_modal_existing_account.png)
+![Install on Existing Neon Account](https://cdn.neonapi.io/public/guides/vercel_install_neon_modal_existing_account.png)
 
 <Admonition type="tip">
 Alternatively, if you're accessing this directly from the Vercel Marketplace, locate the **Connectable Accounts** section, find **Neon**, and click **Add**. This differs from the **Native Integrations** section in the Vercel Marketplace.
 
-![Add Neon from Connectable Accounts](/docs/guides/vercel_add_connected_neon_account.png)
+![Add Neon from Connectable Accounts](https://cdn.neonapi.io/public/guides/vercel_add_connected_neon_account.png)
 </Admonition>
 
 ## Configure the connection
 
 Choose which Vercel account and projects can use this integration. Each Neon project connects to exactly one Vercel project. Selecting **All projects** makes the integration available to other Vercel projects.
 
-![Connect Neon Account Projects](/docs/guides/vercel_connect_neon_account_projects.png)
+![Connect Neon Account Projects](https://cdn.neonapi.io/public/guides/vercel_connect_neon_account_projects.png)
 
 ## Set up project integration
 
@@ -99,11 +99,11 @@ In the **Integrate Neon** dialog:
 
 1. **Select your Vercel project**
 
-   ![Select a Vercel project](/docs/guides/vercel_select_project.png)
+   ![Select a Vercel project](https://cdn.neonapi.io/public/guides/vercel_select_project.png)
 
 2. **Choose your Neon account, project, production branch, database, and role**
 
-   ![Connect to Neon](/docs/guides/vercel_connect_neon.png)
+   ![Connect to Neon](https://cdn.neonapi.io/public/guides/vercel_connect_neon.png)
 
    Under **Production branch**, pick the Neon branch whose credentials Vercel should use for **Production** deployments. If you leave the default selection, Production uses your project's default branch. The read-only **Default branch** field shows the branch that preview branches are created from.
 
@@ -120,9 +120,9 @@ In the **Integrate Neon** dialog:
 
 4. Click **Connect**, then **Done**
 
-![Confirm integration settings](/docs/guides/vercel_confirm_settings.png)
+![Confirm integration settings](https://cdn.neonapi.io/public/guides/vercel_confirm_settings.png)
 
-![Vercel integration success](/docs/guides/vercel_success.png)
+![Vercel integration success](https://cdn.neonapi.io/public/guides/vercel_success.png)
 
 </Steps>
 
@@ -155,13 +155,13 @@ Once connected successfully, you'll see:
 - A `vercel-dev` branch (if enabled) under **Branches**
 - Future preview branches will appear here automatically
 
-![Neon branches](/docs/guides/vercel_neon_branches.png)
+![Neon branches](https://cdn.neonapi.io/public/guides/vercel_neon_branches.png)
 
 **In Vercel:**
 
 - `DATABASE_URL` and other environment variables under **Settings → Environment Variables**
 
-![Vercel environment variables](/docs/guides/vercel_env_variables.png)
+![Vercel environment variables](https://cdn.neonapi.io/public/guides/vercel_env_variables.png)
 
 ---
 
@@ -199,13 +199,13 @@ This isolation allows you to test data and schema changes safely in each pull re
 
 This ensures schema changes in your commits are applied to each preview deployment's database branch.
 
-![Vercel build commands](/docs/guides/vercel_build_command.png)
+![Vercel build commands](https://cdn.neonapi.io/public/guides/vercel_build_command.png)
 
-![Neon preview deployment branch](/docs/guides/vercel_deployments.png)
+![Neon preview deployment branch](https://cdn.neonapi.io/public/guides/vercel_deployments.png)
 
-![Neon preview deployment branch](/docs/guides/vercel_neon_app_update.png)
+![Neon preview deployment branch](https://cdn.neonapi.io/public/guides/vercel_neon_app_update.png)
 
-![Vercel preview settings](/docs/guides/vercel_preview_settings.png)
+![Vercel preview settings](https://cdn.neonapi.io/public/guides/vercel_preview_settings.png)
 
 ---
 
@@ -225,7 +225,7 @@ By default, the integration sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for 
 2. Under **Vercel environment variables**, select the variables you want (for example, `PGHOST` or `PGUSER`)
 3. Click **Save changes**
 
-![Select Vercel variables](/docs/guides/vercel_select_variables.png)
+![Select Vercel variables](https://cdn.neonapi.io/public/guides/vercel_select_variables.png)
 
 ### Custom environment mappings
 

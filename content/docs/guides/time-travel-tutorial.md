@@ -11,7 +11,7 @@ summary: >-
   timestamp from query history, and verifying pre- and post-activation values
   with time-scoped queries.
 enableTableOfContents: true
-updatedOn: '2026-11-02T21:44:13.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 This tutorial shows how to use Time Travel to debug a common problem: an issue that appears right after a CI/CD deployment to production.
@@ -67,7 +67,7 @@ Because the complaints started right after the release, your first step is to pi
 
 To find the timestamp of your own `UPDATE`, select **History** in the left pane of the **SQL Editor**:
 
-![SQL Editor History pane showing the timestamp of the UPDATE statement](/docs/guides/time_travel_tutorial_activation.png)
+![SQL Editor History pane showing the timestamp of the UPDATE statement](https://cdn.neonapi.io/public/guides/time_travel_tutorial_activation.png)
 
 <Admonition type="note">
 The Neon Console shows timestamps in your local time zone. The time in this screenshot, `2025-08-06 at 10:52 PM IST`, is `2025-08-06 at 5:22 PM UTC`.
@@ -89,7 +89,7 @@ Confirm that the feature was disabled just before the flag was turned on.
 
    The flag shows `f` (false), as expected.
 
-   ![Time Travel query showing the flag disabled one minute before activation](/docs/guides/time_travel_tutorial_before.png)
+   ![Time Travel query showing the flag disabled one minute before activation](https://cdn.neonapi.io/public/guides/time_travel_tutorial_before.png)
 
 ## Check the flag after activation
 
@@ -105,7 +105,7 @@ Now check the flag's state just after activation.
 
    The flag now shows `t` (true).
 
-   ![Time Travel query showing the flag enabled one minute after activation](/docs/guides/time_travel_tutorial_after.png)
+   ![Time Travel query showing the flag enabled one minute after activation](https://cdn.neonapi.io/public/guides/time_travel_tutorial_after.png)
 
 The flag changed state at the same moment the complaints started, which points to the new checkout process as the likely cause. From here, you can turn off the flag, fix the problem, and update stakeholders.
 

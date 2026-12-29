@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a remote MCP server on Neon Functions, serve it fr
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-10-26T00:00:00.000Z'
-updatedOn: '2026-12-04T13:00:16.174Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 An AI assistant like Cursor or Claude needs tools it can call over the internet to work with your APIs, your backend, or your data. [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is the standard for providing those tools. An MCP server advertises a set of tools, each with a description the model reads and a schema for its arguments. When the user asks for something, the model picks a tool, fills in the arguments, and the client sends the call to your server. Your server runs the code and returns a result the assistant can read.
@@ -445,7 +445,7 @@ Create 10 random contacts with placeholder values
 
 and the agent will call `create_contact` ten times, returning the created rows.
 
-![Claude Code creating contacts](/docs/guides/neon-functions-mcp-claude-code.png)
+![Claude Code creating contacts](https://cdn.neonapi.io/public/guides/neon-functions-mcp-claude-code.png)
 
 You now have a working MCP server running locally. Next, you'll deploy it so any MCP client can reach it over HTTPS.
 
@@ -538,7 +538,7 @@ Create a CNAME record at your DNS provider. Follow [Configure DNS](/docs/compute
 
 For example, on Cloudflare, create a CNAME record with `mcp` as the name and `fn-custom-domains.us-east-2.aws.neon.tech` as the target, and set it to **DNS only** (grey cloud). Neon can't validate the domain through a proxied record.
 
-![Cloudflare CNAME record example](/docs/guides/neon-functions-custom-domain-cloudflare.png)
+![Cloudflare CNAME record example](https://cdn.neonapi.io/public/guides/neon-functions-custom-domain-cloudflare.png)
 
 DNS changes can take a few minutes to propagate. Neon checks the record, provisions a TLS certificate, and flips the domain status to `active`. Verify with an HTTPS request:
 
@@ -994,7 +994,7 @@ npx add-mcp https://mcp.example.com/mcp -a cursor
 
 Open the AI agent where you added the MCP server and start the connection. In Claude Code, run `/mcp` in the chat and select the server from the list. The first time the client calls your `/mcp` route, it reads the `401` challenge, discovers the authorization server, and opens a browser. Sign in as `dana@example.com` and select **Allow**.
 
-![Sign-in and consent flow in the browser](/docs/guides/neon-functions-mcp-claude-code-oauth.png)
+![Sign-in and consent flow in the browser](https://cdn.neonapi.io/public/guides/neon-functions-mcp-claude-code-oauth.png)
 
 The client then lists the three tools. Ask it to create, search, or delete a contact to confirm it reaches the deployed server over HTTPS.
 
@@ -1027,11 +1027,11 @@ You can also use desktop applications such as Claude Desktop. To add the server,
 
 Claude inspects the server, reads the `401` challenge, and fills in the OAuth settings for you. Both **Sign in now** under Authentication and **Use Claude's published identity** (CIMD) under OAuth client show a **Detected** badge, so you can leave the defaults and confirm:
 
-![Claude Desktop's Add custom connector dialog showing the Contacts MCP name, the MCP server URL, and the detected OAuth settings](/docs/guides/neon-functions-mcp-claude-desktop-connector.png)
+![Claude Desktop's Add custom connector dialog showing the Contacts MCP name, the MCP server URL, and the detected OAuth settings](https://cdn.neonapi.io/public/guides/neon-functions-mcp-claude-desktop-connector.png)
 
 The browser opens so you can sign in and allow access. Once the connector is added, Claude lists the tools from your server and calls them in chat. Ask it to list your contacts to confirm the flow works:
 
-![Claude Desktop chat where Claude calls the Contacts MCP integration and returns a table of ten contacts](/docs/guides/neon-functions-mcp-claude-desktop-contacts.png)
+![Claude Desktop chat where Claude calls the Contacts MCP integration and returns a table of ten contacts](https://cdn.neonapi.io/public/guides/neon-functions-mcp-claude-desktop-contacts.png)
 
 Claude calls `search_contacts` with no query, and renders the returned rows as a table. You can also ask it to create or delete contacts, and it calls the corresponding tools on your server.
 

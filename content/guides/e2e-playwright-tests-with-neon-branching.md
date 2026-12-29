@@ -4,7 +4,7 @@ subtitle: Learn how to use GitHub Actions to create isolated database branches f
 enableTableOfContents: true
 author: dhanush-reddy
 createdAt: '2025-09-03T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 End-to-end (E2E) testing catches problems unit tests miss, but it gets complicated when database changes are involved. Running tests that depend on a specific schema against a shared staging environment leads to flaky results and teams waiting on each other.
@@ -102,7 +102,7 @@ The [Neon GitHub integration](/docs/guides/neon-github-integration) connects you
 
 1.  In the Neon Console, navigate to the **Integrations** page for your project.
 2.  Locate the **GitHub** card and click **Add**.
-    ![GitHub App card](/docs/guides/github_card.png)
+    ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3.  On the **GitHub** drawer, click **Install GitHub App**.
 4.  If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5.  Select the GitHub repository to connect to your Neon project, and click **Connect**.
@@ -378,7 +378,7 @@ Test the pipeline by making a schema change, updating the UI, and adding a new P
 Opening the PR triggers the GitHub Actions workflow. It creates a database branch, runs migrations, starts your app, and runs the Playwright tests, including the one you just added. The workflow posts a schema diff comment on the PR. Once you merge, it applies the changes to your production database and deletes the preview branch.
 
 The pull request should now show a comment summarizing the schema changes:
-![Schema Diff Comment](/docs/guides/e2e-tests-schema-diff-comment-github-actions.png)
+![Schema Diff Comment](https://cdn.neonapi.io/public/guides/e2e-tests-schema-diff-comment-github-actions.png)
 
 ## Source code
 

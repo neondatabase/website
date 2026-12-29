@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-checklist
-updatedOn: '2026-12-22T14:24:30.041Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <CheckList title="Production checklist">
@@ -114,7 +114,7 @@ Keep reading: [Manage branches](/docs/manage/branches)
 
 Neon makes it easy to branch, reset, and restore databases. In production, that power should be paired with explicit safeguards. Branch protection helps ensure that powerful features like restore, reset, and snapshot operations are used deliberately when applied to production data. This is especially important in teams or automated environments.
 
-![Protect branch button](/docs/guides/ip_allow_set_as_protected.png)
+![Protect branch button](https://cdn.neonapi.io/public/guides/ip_allow_set_as_protected.png)
 
 Keep reading: [Protected branches](/docs/guides/protected-branches)
 
@@ -194,7 +194,7 @@ Snapshot schedules provide regular, durable restore points taken daily, weekly, 
 
 Snapshot schedules are only available on [root branches](/docs/manage/branches#root-branch).
 
-![Snapshot schedule](/docs/guides/backup_restore_ui.png)
+![Snapshot schedule](https://cdn.neonapi.io/public/guides/backup_restore_ui.png)
 
 Keep reading: [Snapshot schedules](/docs/guides/backup-restore#create-backup-schedules)
 

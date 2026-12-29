@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T02:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) is Anthropic's library for building agents in Python and TypeScript. Your program calls `query()` with a prompt, and the SDK runs the same agent loop as Claude Code, with its built-in file and shell tools, permissions, sessions, subagents, and hooks.
@@ -26,7 +26,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Python** shows `primes.py` on Sonnet 5.5. The agent writes `primes.mjs`, runs it with Node.js, and reports the output.
 
-![Claude Agent SDK for Python running primes.py through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-python-primes.png)
+![Claude Agent SDK for Python running primes.py through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-python-primes.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **TypeScript** shows `primes.mjs` on the same model, run with the TypeScript package.
 
-![Claude Agent SDK for TypeScript running primes.mjs through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-typescript-primes.png)
+![Claude Agent SDK for TypeScript running primes.mjs through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-typescript-primes.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Hooks** shows a `PreToolUse` hook printing each Bash command before the tool runs.
 
-![Claude Agent SDK hook printing each Bash command before it runs](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-hooks.png)
+![Claude Agent SDK hook printing each Bash command before it runs](https://cdn.neonapi.io/public/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-hooks.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show the Claude Agent SDK for Python 0.2.205 and TypeScript 0.3.3
 
 **Subagents** shows the main agent calling the `prime-checker` subagent, which runs on Haiku 5.5 and reports back.
 
-![Claude Agent SDK calling a prime-checker subagent through Neon AI Gateway](/docs/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-subagents.png)
+![Claude Agent SDK calling a prime-checker subagent through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-agent-sdk-neon-ai-gateway/claude-agent-sdk-neon-ai-gateway-subagents.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To call [Neon AI Gateway](/docs/ai-gateway/overview) from browsers and Vercel deployments without storing a credential, add two token resolvers to the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions. The resolvers accept the session JWTs that [Managed Better Auth](/docs/auth/overview) issues to signed-in users, and the [OIDC tokens](https://vercel.com/docs/oidc) that Vercel issues to each deployment. The proxy checks each token's signature. A Postgres table lists the workloads it trusts.
@@ -22,7 +22,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Browser** is a page that signs in with Managed Better Auth. It streams a Claude reply through the proxy and uses the session JWT as its key.
 
-![A browser page signed in as alice@example.com, streaming a two-sentence explanation of Postgres MVCC through the proxy](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-browser.png)
+![A browser page signed in as alice@example.com, streaming a two-sentence explanation of Postgres MVCC through the proxy](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-browser.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Vercel** shows a Vercel Function that streams a reply with its OIDC token. It also shows the caller the proxy resolves for the production deployment.
 
-![A terminal calling a Vercel Function that streams a reply through the proxy, then its whoami route, which shows source oidc, the trusted name, team web, and environment production](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-vercel.png)
+![A terminal calling a Vercel Function that streams a reply through the proxy, then its whoami route, which shows source oidc, the trusted name, team web, and environment production](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-vercel.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Claude Code** writes and runs `primes.mjs`. Its `apiKeyHelper` reads a session JWT, so the proxy sees each request as the signed-in user.
 
-![Claude Code 2.1.358 on Sonnet 5.5 writing primes.mjs and running it with node, which prints the first 10 primes](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-claude-code.png)
+![Claude Code 2.1.358 on Sonnet 5.5 writing primes.mjs and running it with node, which prints the first 10 primes](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-claude-code.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's one proxy accepting a session JWT, a Vercel OIDC token, an exchanged key,
 
 **Resolvers** shows the caller the proxy resolves for five credentials: a session JWT, a Vercel OIDC token, an exchanged key, a proxy key, and an unknown key.
 
-![A terminal calling the whoami route with five credentials: a session JWT resolves to source jwt, a Vercel token to oidc, an exchanged key and a proxy key to key, and an unknown key returns invalid_api_key](/docs/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-resolvers.png)
+![A terminal calling the whoami route with five credentials: a session JWT resolves to source jwt, a Vercel token to oidc, an exchanged key and a proxy key to key, and an unknown key returns invalid_api_key](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-oidc-session-auth/ai-gateway-proxy-oidc-session-auth-resolvers.png)
 
 </TabItem>
 

@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-22T19:45:47.994Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -45,7 +45,7 @@ In the Neon Console, select your branch, then open **Postgres database** > **Bac
 
 You can revert a branch to an earlier point in time in its own history, or restore it from another branch's history, using time and date or Log Sequence Number (LSN). For example, you can revert to a state just before a data loss occurred. On the **Backup & Restore** page, the branch you restore from must be a root branch.
 
-![branch restore to timestamp](/docs/guides/branch-restore_feature.png)
+![branch restore to timestamp](https://cdn.neonapi.io/public/guides/branch-restore_feature.png)
 
 The default **history window** for a Neon project differs by plan. You can revert a branch to any time within that window using **instant restore**, down to the millisecond. See [History window](/docs/postgres/backup-restore/history-window).
 
@@ -80,7 +80,7 @@ A restore can change whether your branch is a [root branch](/docs/manage/branche
 Don't restore your production root branch from another branch to move data into it if you rely on snapshots or backup schedules. After the restore, your production branch is no longer a root branch.
 </Admonition>
 
-![Backup branch created after restore](/docs/guides/branch_restore_backup.png)
+![Backup branch created after restore](https://cdn.neonapi.io/public/guides/branch_restore_backup.png)
 
 #### Overwrite, not a merge
 
@@ -134,7 +134,7 @@ Use the **Restore** page to restore a branch to an earlier timestamp in its own 
 
 First, select the **Branch to restore**. This is the target branch for the restore operation.
 
-![branch restore to timestamp](/docs/guides/branch_restore_timestamp.png)
+![branch restore to timestamp](https://cdn.neonapi.io/public/guides/branch_restore_timestamp.png)
 
 #### To restore a branch from its own history:
 
@@ -159,7 +159,7 @@ First, select the **Branch to restore**. This is the target branch for the resto
 
 All databases on the selected branch are instantly updated with the data and schema from the chosen point in time. From the **Branches** page, you can now see a backup branch was created with the state of the branch at the restore point in time.
 
-![branch restore backup branch](/docs/guides/branch_restore_backup_file.png)
+![branch restore backup branch](https://cdn.neonapi.io/public/guides/branch_restore_backup_file.png)
 
 </TabItem>
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T13:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The [Poolside Agent CLI](https://docs.poolside.ai/cli/pool) is Poolside's coding agent for the terminal. You start it with the `pool` command, and it reads your code, edits files, and runs commands. It can also run as an [ACP](https://agentclientprotocol.com/) server inside editors, and as a non-interactive command for scripts.
@@ -26,7 +26,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Session** shows pool writing `primes.mjs` with Claude Sonnet 5.5, running it with `node` after you approve each action, and reporting the output.
 
-![Poolside Agent CLI writing primes.mjs with Claude Sonnet 5.5 through Neon AI Gateway, then reporting the first 10 primes](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-session.png)
+![Poolside Agent CLI writing primes.mjs with Claude Sonnet 5.5 through Neon AI Gateway, then reporting the first 10 primes](https://cdn.neonapi.io/public/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Models** shows the model picker with Claude models from the gateway and `claude-sonnet-5-5` selected.
 
-![Poolside Agent CLI model picker listing Claude models from Neon AI Gateway, with claude-sonnet-5-5 selected](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-models.png)
+![Poolside Agent CLI model picker listing Claude models from Neon AI Gateway, with claude-sonnet-5-5 selected](https://cdn.neonapi.io/public/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Approvals** shows the prompt that pool opens before it writes a file in the default approval mode.
 
-![Poolside Agent CLI asking to allow a write to primes.mjs, with options to allow once, accept edits for this session, or reject](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-approvals.png)
+![Poolside Agent CLI asking to allow a write to primes.mjs, with options to allow once, accept edits for this session, or reject](https://cdn.neonapi.io/public/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-approvals.png)
 
 </TabItem>
 

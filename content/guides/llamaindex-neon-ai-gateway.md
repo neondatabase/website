@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-27T20:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [LlamaIndex](https://www.llamaindex.ai/) is a Python framework for LLM applications. You use it to build agents that call your own functions, to answer questions from your documents, and to extract structured data from text. Each of its model classes sends requests to one provider API, and each one takes a base URL. `OpenAILike` sends Chat Completions requests, `OpenAIResponses` sends OpenAI Responses requests, `Anthropic` sends Anthropic Messages requests, and `GoogleGenAI` sends Gemini requests. Point each class at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and the class sends its requests there.
@@ -26,7 +26,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Session** shows an agent with two tools. It looks up the weather, converts the temperature to Fahrenheit, and prints each tool call and result before the final answer.
 
-![LlamaIndex agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-session.png)
+![LlamaIndex agent calling get_weather and celsius_to_fahrenheit through Neon AI Gateway](https://cdn.neonapi.io/public/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Multi-agent** shows a weather agent that passes the conversion to a second agent, which calls its own tool.
 
-![LlamaIndex AgentWorkflow passing control from WeatherAgent to ConversionAgent through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-handoff.png)
+![LlamaIndex AgentWorkflow passing control from WeatherAgent to ConversionAgent through Neon AI Gateway](https://cdn.neonapi.io/public/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-handoff.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Structured output** shows a Pydantic model filled from one chat reply, printed as a Python object and as JSON.
 
-![LlamaIndex structured output printing a City model through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-structured.png)
+![LlamaIndex structured output printing a City model through Neon AI Gateway](https://cdn.neonapi.io/public/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-structured.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show LlamaIndex 0.14.26 running through the gateway on Linux.
 
 **Retrieval** shows a question answered from a short document stored in a Lakebase Postgres table, with the embeddings made through the gateway.
 
-![LlamaIndex answering from a Lakebase Postgres vector store through Neon AI Gateway](/docs/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-rag.png)
+![LlamaIndex answering from a Lakebase Postgres vector store through Neon AI Gateway](https://cdn.neonapi.io/public/guides/llamaindex-neon-ai-gateway/llamaindex-neon-ai-gateway-rag.png)
 
 </TabItem>
 

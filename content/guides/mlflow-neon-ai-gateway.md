@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T15:40:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [MLflow](https://mlflow.org/docs/latest/genai/) is an open-source platform for tracing and evaluating LLM applications. Your code turns on autologging for an SDK, and MLflow records each model call as a span inside a trace. A trace shows the inputs, outputs, tool calls, and model names for one run of your agent.
@@ -26,7 +26,7 @@ The tabs below show MLflow 3.19.0 with the OpenAI and Anthropic SDKs running thr
 
 **Run** shows `agent_chat.py` printing the first 10 prime numbers after the model calls the `first_primes` tool.
 
-![Terminal output of agent_chat.py listing the first 10 prime numbers through Neon AI Gateway](/docs/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-run.png)
+![Terminal output of agent_chat.py listing the first 10 prime numbers through Neon AI Gateway](https://cdn.neonapi.io/public/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-run.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show MLflow 3.19.0 with the OpenAI and Anthropic SDKs running thr
 
 **Traces** lists the runs in the `neon-ai-gateway-primes` experiment. Each row shows the model name that the script sent and the answer the model returned.
 
-![MLflow traces list for the neon-ai-gateway-primes experiment, with one row per agent run](/docs/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-traces.png)
+![MLflow traces list for the neon-ai-gateway-primes experiment, with one row per agent run](https://cdn.neonapi.io/public/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-traces.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show MLflow 3.19.0 with the OpenAI and Anthropic SDKs running thr
 
 **Trace** opens the `kimi-k3` run. The tree has two `Completions` generations, with the `first_primes` tool span between them.
 
-![MLflow trace detail for primes-task with two Completions spans and a first_primes tool span between them](/docs/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-trace.png)
+![MLflow trace detail for primes-task with two Completions spans and a first_primes tool span between them](https://cdn.neonapi.io/public/guides/mlflow-neon-ai-gateway/mlflow-neon-ai-gateway-trace.png)
 
 </TabItem>
 

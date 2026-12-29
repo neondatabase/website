@@ -4,7 +4,7 @@ subtitle: Learn how to scale Django applications with Neon read replicas
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-10-20T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Neon read replicas](/docs/introduction/read-replicas) are independent read-only computes that read from the same storage as your primary compute. Sending read queries to replicas takes load off your primary compute, which helps read-heavy applications. Because replicas don't duplicate data, adding one doesn't require extra storage; you pay only for the replica's compute.
@@ -256,7 +256,7 @@ These commands generate and apply the database migrations for the Note model and
 
 Visit `http://localhost:8000` to test the note-taking app.
 
-![Django Notes App](/docs/guides/django_notes_app.png)
+![Django Notes App](https://cdn.neonapi.io/public/guides/django_notes_app.png)
 
 ### Part 2: Use a read replica for read-only operations
 
@@ -278,7 +278,7 @@ Your read replica compute is provisioned and appears on the **Computes** tab und
 
 To get the read replica connection string, click **Connect** in the Console nav. In the **Connect to your branch** modal, select the branch and database, then select a **Replica** under **Compute**:
 
-![Read replica connection string](/docs/guides/read_replica_connection_string.png)
+![Read replica connection string](https://cdn.neonapi.io/public/guides/read_replica_connection_string.png)
 
 #### Set up database routing for read replicas
 

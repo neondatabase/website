@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T06:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Kilo Code](https://kilo.ai) is an open-source coding agent with a terminal CLI and a VS Code extension. The Kilo CLI is a fork of [OpenCode](https://opencode.ai), and both surfaces read the same `kilo.jsonc` or `kilo.json` file.
@@ -26,7 +26,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **CLI Session** shows Kilo on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Kilo CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-session.png)
+![Kilo CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](https://cdn.neonapi.io/public/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **Models** shows the model picker, opened with `ctrl+x m` and filtered to Sonnet 5.5, with Claude Sonnet 5.5 under the **Neon** group.
 
-![Kilo CLI model picker listing Claude Sonnet 5.5 under the Neon group](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-models.png)
+![Kilo CLI model picker listing Claude Sonnet 5.5 under the Neon group](https://cdn.neonapi.io/public/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kilo CLI 7.10.0 and the Kilo Code extension 7.10.0 running t
 
 **Extension** shows the Kilo Code extension in VS Code after the primes task on Claude Sonnet 5.5 from the `neon` provider, with `primes.mjs` open in the editor.
 
-![Kilo Code extension in the VS Code side bar showing the primes output from Claude Sonnet 5.5 through Neon AI Gateway, with primes.mjs open in the editor](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension.png)
+![Kilo Code extension in the VS Code side bar showing the primes output from Claude Sonnet 5.5 through Neon AI Gateway, with primes.mjs open in the editor](https://cdn.neonapi.io/public/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension.png)
 
 </TabItem>
 
@@ -314,13 +314,13 @@ The Kilo Code extension reads the same `~/.config/kilo/kilo.json` file that the 
 
 Open the Kilo Code view in the activity bar. On first launch, the extension asks how you want to work: **Review first** or **High autonomy**. Choosing **Review first** adds display settings, such as `reasoning_display`, to `~/.config/kilo/kilo.json`. The composer starts on the `model` from that file, Claude Sonnet 5.5. To use another model, open the model picker and choose a model labeled **Neon**. Models labeled **Kilo Gateway**, such as **Auto Free**, go through Kilo's own gateway, not Neon.
 
-![Kilo Code model picker in VS Code filtered to Sonnet 5.5, listing each model from Kilo Gateway and from Neon, with Claude Sonnet 5.5 from Neon highlighted](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-models.png)
+![Kilo Code model picker in VS Code filtered to Sonnet 5.5, listing each model from Kilo Gateway and from Neon, with Claude Sonnet 5.5 from Neon highlighted](https://cdn.neonapi.io/public/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-models.png)
 
 Send the primes task from [Check the connection](#check-the-connection) to run it in the extension, as in the [Extension](#demo) tab.
 
 Approvals in the extension follow the `permission` rules in `~/.config/kilo/kilo.json`. The `code` agent writes `primes.mjs` without asking. With the `"bash": "ask"` rule from [Configure Kilo](#configure-kilo), the extension asks before it runs `node primes.mjs`, so choose **Allow once**:
 
-![Kilo Code in VS Code asking for permission to run node primes.mjs after it wrote primes.mjs, with Allow once and Deny buttons](/docs/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-approval.png)
+![Kilo Code in VS Code asking for permission to run node primes.mjs after it wrote primes.mjs, with Allow once and Deny buttons](https://cdn.neonapi.io/public/guides/kilo-code-neon-ai-gateway/kilo-code-neon-ai-gateway-extension-approval.png)
 
 If the file has `"bash": "allow"` instead, the extension runs the command without asking and shows `Auto-approved by your global config matched bash rule *`.
 

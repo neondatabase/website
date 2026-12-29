@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to integrating Convex with Lakebase Postgres
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-02-14T00:00:00.000Z'
-updatedOn: '2026-11-02T23:30:14.016Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="tip" title="Want to replace Convex with Neon Realtime?">
@@ -55,7 +55,7 @@ To get started with your Postgres database, create a new Neon project in the [Ne
 
 - Once the database is created, you can retrieve the connection string by clicking **Connect** in the Console nav. Select the `convex_self_hosted` database and copy the connection string. You will need this connection string later to configure the Convex backend to use Lakebase Postgres.
 
-  ![Neon Connection string for convex_self_hosted database](/docs/guides/neon-connection-string-for-convex-database.png)
+  ![Neon Connection string for convex_self_hosted database](https://cdn.neonapi.io/public/guides/neon-connection-string-for-convex-database.png)
 
 ## Setting up self-hosted Convex with Docker Compose
 
@@ -114,7 +114,7 @@ Now, you'll set up the self-hosted Convex backend using Docker Compose, configur
 
     You should see the Convex dashboard login screen:
 
-    ![Convex Dashboard](/docs/guides/convex-dashboard.png)
+    ![Convex Dashboard](https://cdn.neonapi.io/public/guides/convex-dashboard.png)
 
     **Log in to the Convex dashboard:**
     - When you access the dashboard for the first time, you will be prompted to log in.
@@ -130,7 +130,7 @@ Now, you'll set up the self-hosted Convex backend using Docker Compose, configur
 
     Examine the logs for messages indicating a successful connection to a Postgres database, similar to the example below:
 
-    ![Convex Postgres Logs](/docs/guides/convex-postgres-logs.png)
+    ![Convex Postgres Logs](https://cdn.neonapi.io/public/guides/convex-postgres-logs.png)
 
 7.  **Retrieve the admin key:** You need the `CONVEX_SELF_HOSTED_ADMIN_KEY` to log into the Convex dashboard and configure your chat application. Execute this command to retrieve it:
 

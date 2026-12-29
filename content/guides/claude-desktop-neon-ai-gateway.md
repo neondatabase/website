@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T06:00:00.000Z'
-updatedOn: '2026-12-28T15:10:16.363Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Claude Desktop](https://claude.com/download) is Anthropic's desktop app. It has a Chat tab for conversations and a Code tab that runs Claude Code sessions. Its Third-Party Inference setting sends those sessions to a gateway instead of Anthropic's own service, and [Neon AI Gateway](/docs/ai-gateway/overview) can be that gateway.
@@ -26,7 +26,7 @@ The tabs below show Claude Desktop 20.3155.1 running through the gateway on Linu
 
 **Session** shows the Code tab writing `primes.mjs` in the app's work folder, running it with `node`, and printing the first 10 primes.
 
-![Claude Desktop Code session creating primes.mjs, running it with node, and printing the first 10 primes through Neon AI Gateway](/docs/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-session.png)
+![Claude Desktop Code session creating primes.mjs, running it with node, and printing the first 10 primes through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Claude Desktop 20.3155.1 running through the gateway on Linu
 
 **Chat** shows a new conversation with the reply to a one-line prompt. The reply comes from the Claude model that the gateway serves.
 
-![Claude Desktop Chat tab replying pong through Neon AI Gateway](/docs/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-chat.png)
+![Claude Desktop Chat tab replying pong through Neon AI Gateway](https://cdn.neonapi.io/public/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Claude Desktop 20.3155.1 running through the gateway on Linu
 
 **Models** shows the model picker, with the Claude models that the gateway returns for your credential.
 
-![Claude Desktop model picker listing Claude models from the gateway](/docs/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-models.png)
+![Claude Desktop model picker listing Claude models from the gateway](https://cdn.neonapi.io/public/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Claude Desktop 20.3155.1 running through the gateway on Linu
 
 **Gateway settings** shows the Developer > Configure Third-Party Inference window after a connection test. The test result appears above the Apply Changes button.
 
-![Configure Third-Party Inference window with a passing connection test above Apply Changes](/docs/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-gateway-settings.png)
+![Configure Third-Party Inference window with a passing connection test above Apply Changes](https://cdn.neonapi.io/public/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-gateway-settings.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The tabs below show Claude Desktop 20.3155.1 running through the gateway on Linu
 
 **Managed setup** shows the first screen after the app starts from a managed settings file. The screen says the organization uses a custom gateway, and it doesn't ask for a Claude.ai account.
 
-![Claude Desktop welcome screen for a custom gateway set in a managed settings file](/docs/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-managed-welcome.png)
+![Claude Desktop welcome screen for a custom gateway set in a managed settings file](https://cdn.neonapi.io/public/guides/claude-desktop-neon-ai-gateway/claude-desktop-neon-ai-gateway-managed-welcome.png)
 
 </TabItem>
 

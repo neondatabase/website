@@ -11,7 +11,7 @@ summary: >-
   connection string stable, or when you need temporary preview branches from any
   saved version. Snapshot limits and storage pricing vary by plan.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="note">
@@ -72,7 +72,7 @@ Every agent project maps to one Neon project with a designated [root branch](/do
 - Store only incremental changes (cost-efficient)
 - Can be restored to the active branch or to a temporary preview branch
 
-![Active branch pattern diagram](/docs/guides/active_branch_pattern.jpg)
+![Active branch pattern diagram](https://cdn.neonapi.io/public/guides/active_branch_pattern.jpg)
 
 ## Implementation
 
@@ -220,7 +220,7 @@ for (const id of operationIds) {
 // NOW safe to connect to the restored database
 ```
 
-![Polling operations flow diagram](/docs/guides/polling_operations_flow.jpg)
+![Polling operations flow diagram](https://cdn.neonapi.io/public/guides/polling_operations_flow.jpg)
 
 **Potential restore-related problems:**
 

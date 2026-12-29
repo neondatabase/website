@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-github-app
-updatedOn: '2026-12-22T14:52:58.809Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 The Neon GitHub integration connects your Neon project to a GitHub repository, so you can manage database changes alongside your application code. For instance, you can configure GitHub Actions to create a database branch for each pull request and automatically apply schema changes to that database branch. To help you get started, we provide a [sample GitHub Actions workflow](#add-the-github-actions-workflow-to-your-repository).
@@ -47,7 +47,7 @@ To get started:
 
 1. In the Neon Console, navigate to the **Integrations** page in your Neon project.
 2. Locate the **GitHub** card and click **Add**.
-   ![GitHub App card](/docs/guides/github_card.png)
+   ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3. On the **GitHub** drawer, click **Install GitHub App**.
 4. If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5. Select whether to install and authorize the GitHub app for **All repositories** in your GitHub account or **Only select repositories**.
@@ -312,7 +312,7 @@ To connect another Neon project to a GitHub repository:
 
 1. In the Neon Console, navigate to the **Integrations** page in your Neon project.
 2. Locate the **GitHub** integration and click **Add**.
-   ![GitHub App card](/docs/guides/github_card.png)
+   ![GitHub App card](https://cdn.neonapi.io/public/guides/github_card.png)
 3. Select a GitHub repository to connect to your Neon project, and click **Connect**.
 
 <Admonition type="note">

@@ -11,7 +11,7 @@ summary: >-
   Schema Diff to see exactly which tables, sequences, and constraints differ
   before merging or restoring.
 enableTableOfContents: true
-updatedOn: '2026-12-09T11:05:49.951Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 In this guide we will create an initial schema on a new database called `people` on our `production` branch. We'll then create a development branch called `feature/address`, following one possible convention for naming feature branches. After making schema changes on `feature/address`, we'll use the **Schema Diff** tool on the **Branches** page to get a side-by-side, GitHub-style visual comparison between the `feature/address` development branch and `production`.
@@ -173,7 +173,7 @@ For the purposes of this tutorial, name the branch `feature/address`, which coul
 
    From the **SQL Editor**, use the meta-command `\d person` to inspect the schema of the `person` table. Make sure that the `people` database on the branch `feature/address` is selected.
 
-   ![use metacommand to inspect schema](/docs/guides/schema_diff_d_metacommand.png)
+   ![use metacommand to inspect schema](https://cdn.neonapi.io/public/guides/schema_diff_d_metacommand.png)
 
 </TabItem>
 
@@ -376,11 +376,11 @@ Now that you have some differences between your branches, you can view the schem
 
 1. Click on `feature/address` to open the detailed view, then click **Schema diff**.
 
-   ![select branches for schema diff](/docs/guides/schema_diff_make_selection.png)
+   ![select branches for schema diff](https://cdn.neonapi.io/public/guides/schema_diff_make_selection.png)
 
 1. Make sure you select `people` as the database and then click **Compare**.
 
-   ![schema diff results](/docs/guides/schema_diff_result.png)
+   ![schema diff results](https://cdn.neonapi.io/public/guides/schema_diff_result.png)
 
 You will see the schema differences between `feature/address` and its parent `production`, including the new address table that we added to the `feature/address` branch.
 

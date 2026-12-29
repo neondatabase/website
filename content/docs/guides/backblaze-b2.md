@@ -12,7 +12,7 @@ summary: >-
   implementations in JavaScript (Hono, @aws-sdk/client-s3) and Python (Flask,
   boto3).
 enableTableOfContents: true
-updatedOn: '2026-11-16T22:07:37.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Backblaze B2 Cloud Storage](https://www.backblaze.com/cloud-storage) is an S3-compatible object storage service known for its affordability and ease of use. It's suitable for storing large amounts of unstructured data like backups, archives, images, videos, and application assets.
@@ -39,7 +39,7 @@ This guide demonstrates how to integrate Backblaze B2 with Neon by storing file 
 1.  Sign up for or log in to your [Backblaze account](https://www.backblaze.com/sign-up/cloud-storage?referrer=getstarted).
 2.  Navigate to **B2 Cloud Storage** > **Buckets** in the left sidebar.
 3.  Click **Create a Bucket**. Provide a globally unique bucket name (for example, `my-neon-app-b2-files`), choose whether files should be **Private** or **Public**. For this guide, we'll use **Public** for simplicity, but **Private** is recommended for production applications where you want to control access to files.
-    ![Create B2 Bucket](/docs/guides/backblaze-b2-create-bucket.png)
+    ![Create B2 Bucket](https://cdn.neonapi.io/public/guides/backblaze-b2-create-bucket.png)
 4.  **Create application key:**
     - Navigate to **B2 Cloud Storage** > **Application Keys** in the left sidebar.
     - Click **+ Add a New Application Key**.
@@ -49,11 +49,11 @@ This guide demonstrates how to integrate Backblaze B2 with Neon by storing file 
     - Leave other fields blank unless needed (for example, File name prefix).
     - Click **Create New Key**.
     - Copy the **Key ID** and **Application Key**. These will be used in your application to authenticate with B2.
-      ![Create B2 Application Key](/docs/guides/backblaze-b2-create-app-key.png)
+      ![Create B2 Application Key](https://cdn.neonapi.io/public/guides/backblaze-b2-create-app-key.png)
 5.  **Find S3 endpoint:**
     - Navigate back to **B2 Cloud Storage** > **Buckets**.
     - Find your bucket and note the **Endpoint** URL listed (for example, `s3.us-west-000.backblazeb2.com`). You'll need this S3-compatible endpoint for the SDK configuration.
-      ![B2 Bucket Endpoint](/docs/guides/backblaze-b2-bucket-endpoint.png)
+      ![B2 Bucket Endpoint](https://cdn.neonapi.io/public/guides/backblaze-b2-bucket-endpoint.png)
 
 ## Configure CORS for client-side uploads
 
@@ -62,7 +62,7 @@ If your application involves uploading files **directly from a web browser** usi
 Follow Backblaze's guide to [Cross-Origin Resource Sharing Rules](https://www.backblaze.com/docs/cloud-storage-cross-origin-resource-sharing-rules). You configure CORS rules in the B2 Bucket Settings page in the Backblaze web UI.
 
 Here’s an example CORS configuration allowing `http://localhost:3000` to view and upload files:
-![Example CORS configuration](/docs/guides/backblaze-b2-cors-example.png)
+![Example CORS configuration](https://cdn.neonapi.io/public/guides/backblaze-b2-cors-example.png)
 
 > In a production environment, replace `http://localhost:3000` with your actual domain
 

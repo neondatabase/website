@@ -12,7 +12,7 @@ summary: >-
   default, or parent branches, and deletion is permanent and also removes
   associated compute endpoints.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:11:19.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 ## Overview
@@ -213,7 +213,7 @@ curl --request POST \
 1. Navigate to the **Branches** page in the Console
 2. Choose the **Update expiration** option for your branch
 
-![Update branch expiration](/docs/guides/branch-update-set-expiration.png)
+![Update branch expiration](https://cdn.neonapi.io/public/guides/branch-update-set-expiration.png)
 
 3. To update: Select a new date and time
 4. To remove: Uncheck **Automatically delete branch after**
@@ -290,7 +290,7 @@ Check expiration status of your branches:
 2. Click on the desired branch to open the **Branch Overview**
 3. See information similar to the following if branch expiration is set:
 
-![View branch expiration](/docs/guides/branch-view-expiration.png)
+![View branch expiration](https://cdn.neonapi.io/public/guides/branch-view-expiration.png)
 
 </TabItem>
 

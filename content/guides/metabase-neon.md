@@ -4,7 +4,7 @@ subtitle: Learn how to connect Metabase to your Lakebase Postgres database for i
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-01-25T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [Metabase](https://www.metabase.com/) is an open-source business intelligence and data visualization tool. By connecting Metabase to your Lakebase Postgres database, you can build interactive dashboards, explore your data, and share findings with your team without writing SQL.
@@ -191,7 +191,7 @@ Once the tables are created and populated:
 3. Click **Sync database schema** to scan the schema and make the tables available in Metabase.
 4. Click **Re-scan field values** to collect metadata for improved querying and filtering.
 
-![Metabase database sync](/docs/guides/metabase-database-sync.png)
+![Metabase database sync](https://cdn.neonapi.io/public/guides/metabase-database-sync.png)
 
 <Admonition type="note" title="Sync frequency">
 Metabase automatically syncs your database schema on a regular schedule (1 hour by default). You can adjust the sync frequency in the database settings if needed. Learn more in the [Metabase docs: Syncing and scanning databases](https://www.metabase.com/docs/latest/databases/sync-scan).
@@ -215,16 +215,16 @@ In Metabase, _Questions_ are saved queries that can be visualized and added to d
 4. For your first question, create a summary of orders by status:
    - Click **Summarize** and select **Count** of rows.
    - Click **Group by** and choose **Order Status**.  
-      ![Metabase setting up a question](/docs/guides/metabase-setup-question.png)
+      ![Metabase setting up a question](https://cdn.neonapi.io/public/guides/metabase-setup-question.png)
    - Click **Visualize** to display the results as a bar chart.  
-      ![Metabase question visualization](/docs/guides/metabase-question-visualization.png)
+      ![Metabase question visualization](https://cdn.neonapi.io/public/guides/metabase-question-visualization.png)
 
 5. Click **Save** and name the question _Orders by Status_.
 
 ### Exploring SQL queries
 
 You can inspect the SQL that Metabase generates by clicking **View SQL**. This shows the query behind your visualization.
-![Metabase view SQL](/docs/guides/metabase-view-sql.png)
+![Metabase view SQL](https://cdn.neonapi.io/public/guides/metabase-view-sql.png)
 
 If you need more control, click **Convert to SQL** to switch into SQL mode and edit the query directly.
 
@@ -242,7 +242,7 @@ Now, create a dashboard to combine multiple questions and visualizations.
 4. Click **Visualize**. A line chart will appear by default.
 5. Save the question as _Revenue Over Time_.
 
-![Metabase line chart visualization](/docs/guides/metabase-line-chart.png)
+![Metabase line chart visualization](https://cdn.neonapi.io/public/guides/metabase-line-chart.png)
 
 #### Question 2: Top selling products
 
@@ -257,7 +257,7 @@ Now, create a dashboard to combine multiple questions and visualizations.
 5. Set **Sort** to descending order by the sum of quantity.
 6. Set the **Rows limit** to **10** to display the top 10 products.
 
-   ![Metabase top selling products question setup](/docs/guides/metabase-top-products-setup.png)
+   ![Metabase top selling products question setup](https://cdn.neonapi.io/public/guides/metabase-top-products-setup.png)
 
 7. Save the question as _Top Selling Products_.
 
@@ -282,7 +282,7 @@ Now, create a dashboard to combine multiple questions and visualizations.
 4. Rearrange the cards by dragging them into your preferred layout.
 5. Click **Save** to create the dashboard.
 
-![Metabase dashboard with multiple visualizations](/docs/guides/metabase-dashboard.png)
+![Metabase dashboard with multiple visualizations](https://cdn.neonapi.io/public/guides/metabase-dashboard.png)
 
 ### Adding filters to dashboards
 

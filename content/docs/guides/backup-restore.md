@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-18T16:21:47.223Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -34,7 +34,7 @@ The **Enhanced view** toggle in the Neon Console lets you access the Backup & Re
 
 You can also manage snapshots from the terminal with the Neon CLI. For every subcommand, flag, and default, see the [snapshots](/docs/cli/snapshots) CLI reference.
 
-![Backup and restore UI](/docs/guides/backup_restore_ui.png)
+![Backup and restore UI](https://cdn.neonapi.io/public/guides/backup_restore_ui.png)
 
 ---
 
@@ -70,13 +70,13 @@ You can restore from any time that falls within your project's [history window](
 
    Click the date & time selector, choose a date & time, and click **Restore**.
 
-   ![Backup and restore select a restore time](/docs/guides/backup_restore_select_time.png)
+   ![Backup and restore select a restore time](https://cdn.neonapi.io/public/guides/backup_restore_select_time.png)
 
    You'll see a confirmation modal that outlines what will happen:
    - Your branch will be restored to its state at the selected date & time
    - Your current branch will be saved as a backup, in case you want to revert
 
-   ![Backup and restore preview data](/docs/guides/backup_restore_preview_modal.png)
+   ![Backup and restore preview data](https://cdn.neonapi.io/public/guides/backup_restore_preview_modal.png)
 
    At this point, you can either click **Restore** to proceed or select **Preview data** to inspect the data first.
 
@@ -89,7 +89,7 @@ You can restore from any time that falls within your project's [history window](
    - **Query data** directly from the restore page to run read-only SQL against the selected restore point
    - **Compare schemas** with the schema diff tool to see how your current schema differs from the one at the selected restore point
 
-   ![Backup and restore preview data options](/docs/guides/backup_restore_preview_options.png)
+   ![Backup and restore preview data options](https://cdn.neonapi.io/public/guides/backup_restore_preview_options.png)
 
 3. **Restore**
 
@@ -97,7 +97,7 @@ You can restore from any time that falls within your project's [history window](
 
    When you restore, a backup branch is automatically created (named `<branch_name>_old_<timestamp>`) in case you need to revert back. You can find this branch on the **Branches** page.
 
-   ![Backup branch on the Branches page](/docs/guides/backup_restore_backup_branch.png)
+   ![Backup branch on the Branches page](https://cdn.neonapi.io/public/guides/backup_restore_backup_branch.png)
 
    For information about removing backup branches, see [Deleting backup branches](/docs/postgres/backup-restore/branch-restore#deleting-backup-branches).
 
@@ -167,7 +167,7 @@ Snapshots capture the state of your branch at a point in time. You can create sn
 
 To create a snapshot manually, click **Create snapshot**. This captures the current state of your data and saves it as a **Manual snapshot**. It's a good idea to create a snapshot before making significant changes to your schema or data.
 
-![Backup branch on the Branches page](/docs/guides/backup_restore_create_snapshot.png)
+![Backup branch on the Branches page](https://cdn.neonapi.io/public/guides/backup_restore_create_snapshot.png)
 
 </TabItem>
 
@@ -295,7 +295,7 @@ To create a backup schedule:
 
    From the **Backup & restore** page, click **Edit schedule** to open the backup schedule configuration dialog.
 
-   ![Edit schedule button on Backup & restore page](/docs/guides/edit_snapshot_schedule.png)
+   ![Edit schedule button on Backup & restore page](https://cdn.neonapi.io/public/guides/edit_snapshot_schedule.png)
 
 2. **Select a schedule frequency**
 
@@ -305,7 +305,7 @@ To create a backup schedule:
    - **Weekly**: Creates a snapshot on a specific day of the week
    - **Monthly**: Creates a snapshot on a specific day of the month
 
-   ![Schedule frequency options dropdown](/docs/guides/snapshot_schedule_menu.png)
+   ![Schedule frequency options dropdown](https://cdn.neonapi.io/public/guides/snapshot_schedule_menu.png)
 
 3. **Configure schedule details**
 
@@ -447,7 +447,7 @@ From the **Backup & restore** page, click **Edit schedule** to open the **Edit b
 
 **To turn off a snapshot schedule:** Select **No schedule** from the dropdown in the **Edit backup schedule** modal, then click **Update schedule**. No snapshots will be created until you set a schedule again.
 
-![Edit backup schedule modal](/docs/guides/edit_backup_schedule_modal.png)
+![Edit backup schedule modal](https://cdn.neonapi.io/public/guides/edit_backup_schedule_modal.png)
 
 </TabItem>
 
@@ -507,19 +507,19 @@ Use this option if you want to restore the snapshot data immediately without ins
 
 1. Locate the snapshot you want to use and click **Restore → One-step restore**.
 
-   ![One step restore option](/docs/guides/one_step_restore.png)
+   ![One step restore option](https://cdn.neonapi.io/public/guides/one_step_restore.png)
 
 2. The **One-step restore** modal explains the operation:
    - The restore operation will occur instantly.
    - The current branch will be restored to the snapshot state.
    - A branch named `<branch_name> (old)` will be created as a backup. Other snapshots you may have taken previously remain attached to this branch.
 
-   ![One step restore confirmation modal](/docs/guides/one_step_restore_modal.png)
+   ![One step restore confirmation modal](https://cdn.neonapi.io/public/guides/one_step_restore_modal.png)
 
    Click **Restore** to proceed with the operation.
 
 3. Your branch is immediately restored to the snapshot state, and the `<branch_name> (old)` branch is created, which you'll find on the **Branches** page in the Neon Console, as shown here:
-   ![Branches page that shows the backup branch](/docs/guides/one_step_restore_branches_page.png)
+   ![Branches page that shows the backup branch](https://cdn.neonapi.io/public/guides/one_step_restore_branches_page.png)
 
    After you verify that the restore operation was successful, you can delete the backup branch if you no longer need it.
 
@@ -587,19 +587,19 @@ Use this option if you need to inspect the restored data before you switch over 
 <TabItem>
 
 1. Locate the snapshot you want to use and click **Restore → Multi-step restore**.
-   ![Multi-step restore option](/docs/guides/multi_step_restore.png)
+   ![Multi-step restore option](https://cdn.neonapi.io/public/guides/multi_step_restore.png)
 2. The **Multi-step restore** modal explains the operation:
    - The restore will occur instantly
    - Your current branch will remain unchanged
    - A new branch with the snapshot data will be created
 
-   ![Multi-step restore confirmation modal](/docs/guides/multi_step_restore_modal.png)
+   ![Multi-step restore confirmation modal](https://cdn.neonapi.io/public/guides/multi_step_restore_modal.png)
 
 3. Clicking **Restore** creates the new branch with the restored data and directs you to the **Branch overview** page where you can:
    - **Get connection details** for the new branch to preview the data restored from the snapshot
    - **Migrate connections and settings** to move your database URLs and compute settings from the old branch to the new branch so you don't have to update the connection configuration in your application
 
-   ![Branch overview page](/docs/guides/branch_overview_page.png)
+   ![Branch overview page](https://cdn.neonapi.io/public/guides/branch_overview_page.png)
 
 </TabItem>
 

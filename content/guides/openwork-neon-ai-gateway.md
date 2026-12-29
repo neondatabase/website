@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-28T13:20:00.000Z'
-updatedOn: '2026-12-29T09:30:00.028Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 [OpenWork](https://github.com/different-ai/openwork) is an open-source desktop app for running AI agents on your own files. It runs [OpenCode](https://opencode.ai) underneath, so its sessions use the same tools for shell commands and file edits.
@@ -26,7 +26,7 @@ The tabs below show OpenWork 0.18.83 running through the gateway on Linux.
 
 **Session** shows a session on Claude Sonnet 5.5 through the Chat Completions provider. The agent creates `primes.mjs`, runs it with `node`, and reports the output.
 
-![OpenWork session on Claude Sonnet 5.5 creating and running primes.mjs through Neon AI Gateway](/docs/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-session.png)
+![OpenWork session on Claude Sonnet 5.5 creating and running primes.mjs through Neon AI Gateway](https://cdn.neonapi.io/public/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show OpenWork 0.18.83 running through the gateway on Linux.
 
 **Models** shows the model picker with the Neon AI Gateway groups from the workspace config, next to the default OpenWork model.
 
-![OpenWork model picker listing Neon AI Gateway models under their provider groups](/docs/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-models.png)
+![OpenWork model picker listing Neon AI Gateway models under their provider groups](https://cdn.neonapi.io/public/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show OpenWork 0.18.83 running through the gateway on Linux.
 
 **Responses** shows a session on GPT-5.5 through the Responses provider. The agent runs the same primes task.
 
-![OpenWork session on GPT-5.5 creating and running primes.mjs through Neon AI Gateway Responses](/docs/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-responses.png)
+![OpenWork session on GPT-5.5 creating and running primes.mjs through Neon AI Gateway Responses](https://cdn.neonapi.io/public/guides/openwork-neon-ai-gateway/openwork-neon-ai-gateway-responses.png)
 
 </TabItem>
 

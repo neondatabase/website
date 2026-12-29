@@ -8,7 +8,7 @@ summary: >-
   database as a REST API locally using Docker, including JWT-based
   authentication and row-level security for per-user access control.
 enableTableOfContents: true
-updatedOn: '2026-11-16T17:34:43.000Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -91,7 +91,7 @@ Retrieve an unpooled database connection string. We recommend a direct connectio
 3. Toggle **Connection pooling** to disable it; you need an unpooled connection string.
 4. Copy the connection string.
 
-![Connect to your database modal](/docs/guides/postgrest_connection_string.png)
+![Connect to your database modal](https://cdn.neonapi.io/public/guides/postgrest_connection_string.png)
 
 ## Run PostgREST
 
@@ -138,7 +138,7 @@ docker run --rm \
 
 Once running, visit http://localhost:3000/students to confirm the API is working. You should see the following records in your browser:
 
-![local host students](/docs/guides/postgrest_local_host_students.png)
+![local host students](https://cdn.neonapi.io/public/guides/postgrest_local_host_students.png)
 
 ## Add authenticated access
 
@@ -221,7 +221,7 @@ curl http://localhost:3000/students \
 
 You should see the following records after refreshing your browser:
 
-![local host students](/docs/guides/postgrest_local_host_students_insert.png)
+![local host students](https://cdn.neonapi.io/public/guides/postgrest_local_host_students_insert.png)
 
 **Update a student:**
 
@@ -235,7 +235,7 @@ curl "http://localhost:3000/students?id=eq.1" \
 
 Refresh your browser to see the updated records:
 
-![local host students](/docs/guides/postgrest_local_host_students_update.png)
+![local host students](https://cdn.neonapi.io/public/guides/postgrest_local_host_students_update.png)
 
 **Delete a student:**
 
@@ -247,7 +247,7 @@ curl "http://localhost:3000/students?id=eq.3" \
 
 You should now see these records:
 
-![local host students](/docs/guides/postgrest_local_host_students_delete.png)
+![local host students](https://cdn.neonapi.io/public/guides/postgrest_local_host_students_delete.png)
 
 ## Use Row-Level Security (RLS)
 

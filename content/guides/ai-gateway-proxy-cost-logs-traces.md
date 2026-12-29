@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-24T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 To log the cost of each [Neon AI Gateway](/docs/ai-gateway/overview) request and trace it with OpenTelemetry, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) with its cost logs module on Neon Functions. The module prices each request with the proxy's [`model_prices` table](/guides/ai-gateway-proxy-neon-functions#store-model-prices). It writes a row to Postgres with the caller, tags, tokens, and cost, and exports spans to a collector you choose. The rows add per-caller detail to the gateway's [log lines](/docs/ai-gateway/logs) and [consumption metrics](/docs/guides/consumption-metrics).
@@ -22,7 +22,7 @@ Each tab shows one part of the module's output: a spend report, a trace in Jaege
 
 **Report** runs two of the queries from [Report spend in SQL](#report-spend-in-sql), spend by team and user and spend by tag, with `neon psql` against the proxy's request log.
 
-![neon psql output with spend by team and user and spend by tag from the proxy_requests table](/docs/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-report.png)
+![neon psql output with spend by team and user and spend by tag from the proxy_requests table](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-report.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Each tab shows one part of the module's output: a spend report, a trace in Jaege
 
 **Trace** follows one streamed request in Jaeger. It has the proxy's server span, the model call with its GenAI attributes, and the request to the gateway.
 
-![A Jaeger trace with the proxy's POST span, a chat span with gen_ai attributes, and the upstream POST span](/docs/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-trace.png)
+![A Jaeger trace with the proxy's POST span, a chat span with gen_ai attributes, and the upstream POST span](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-trace.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Each tab shows one part of the module's output: a spend report, a trace in Jaege
 
 **Claude Code** has Claude Code 2.1.358 write and run `primes.mjs` through the proxy. Each of its requests is tagged `agent=claude-code`.
 
-![Claude Code creating and running primes.mjs through the AI Gateway proxy](/docs/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-claude-code.png)
+![Claude Code creating and running primes.mjs through the AI Gateway proxy](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-claude-code.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Each tab shows one part of the module's output: a spend report, a trace in Jaege
 
 **Cost header** shows `curl` printing the headers of a non-streaming response. The cost is in `x-proxy-cost-usd`, next to `x-proxy-request-id`.
 
-![curl output with x-proxy-cost-usd and x-proxy-request-id response headers](/docs/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-cost-header.png)
+![curl output with x-proxy-cost-usd and x-proxy-request-id response headers](https://cdn.neonapi.io/public/guides/ai-gateway-proxy-cost-logs-traces/ai-gateway-proxy-cost-logs-traces-cost-header.png)
 
 </TabItem>
 

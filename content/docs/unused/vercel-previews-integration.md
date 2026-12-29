@@ -4,7 +4,7 @@ subtitle: Create a database branch for each preview deployment in Vercel
 redirectFrom:
   - /docs/guides/vercel
 enableTableOfContents: true
-updatedOn: '2025-11-13T02:12:26.600Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 <InfoBlock>
@@ -72,20 +72,20 @@ To add the integration:
     </Admonition>
 1.  Click **Install**.
 1.  On the **Install Neon Postgres** modal, you are presented with two options. Select **Link Existing Neon Account**, and click **Continue**.
-    ![Select the linked account integration option](/docs/guides/vercel_select_linked.png)
+    ![Select the linked account integration option](https://cdn.neonapi.io/public/guides/vercel_select_linked.png)
 
 1.  Select a **Vercel Account** to add the integration to.
 1.  Select the Vercel projects to add the integration to. You can select **All Projects** or **Specific Projects** but be aware that you can only connect one Vercel project to one Neon project and vice versa. By selecting **All projects**, you are simply [making the integration available to other Vercel projects](#make-the-integration-available-to-other-vercel-projects).
 1.  Review the permissions required by the integration, and click **Install**.
 1.  In the **Integrate Neon** dialog:
     1.  Select a Vercel project.
-        ![Select a Vercel project](/docs/guides/vercel_select_project.png)
+        ![Select a Vercel project](https://cdn.neonapi.io/public/guides/vercel_select_project.png)
     1.  Select the Neon project that you want to connect to your Vercel project by selecting the Neon project, database, and role that Vercel will use to connect.
 
       <Admonition type="note">
       The integration is dependent on the selected Postgres role. Removing it would cause the integration to stop functioning. If you need to change the role used by the integration in the future, see [Change the database and role for preview branches](/docs/guides/vercel-overview).
       </Admonition>
-        ![Connect to Neon](/docs/guides/vercel_connect_neon.png)
+        ![Connect to Neon](https://cdn.neonapi.io/public/guides/vercel_connect_neon.png)
 
             The **Create a branch for your development environment** option creates a branch named `vercel-dev` and sets Vercel development environment variables for it. The `vercel-dev` branch is a clone of your project's default branch (`main`) that you can modify without affecting data on your default branch.
 
@@ -101,11 +101,11 @@ To add the integration:
         - Set environment variables for your Vercel project's production, development, and preview environments.
         - Create database branches for preview deployments.
         - Create a development branch for your Vercel development environment.
-          ![Confirm integration settings](/docs/guides/vercel_confirm_settings.png)
+          ![Confirm integration settings](https://cdn.neonapi.io/public/guides/vercel_confirm_settings.png)
     1.  Click **Connect** to confirm and proceed with the integration. If you encounter a connection error, see [Troubleshoot connection issues](#troubleshoot-connection-issues).
 
         After the settings are configured, you are presented with a **Success** dialog.
-        ![Vercel integration success](/docs/guides/vercel_success.png)
+        ![Vercel integration success](https://cdn.neonapi.io/public/guides/vercel_success.png)
 
     1.  Click **Done** to complete the installation.
 
@@ -114,13 +114,13 @@ To add the integration:
     1. Select the project you are connected to.
     1. Select **Branches**.
        You will see the default branch of your project (`main`). If you created a development branch, you will also see a `vercel-dev` branch.
-       ![Neon branches](/docs/guides/vercel_neon_branches.png)
+       ![Neon branches](https://cdn.neonapi.io/public/guides/vercel_neon_branches.png)
 1.  To view the results of the integration in Vercel:
     1. Navigate to [Vercel](https://vercel.com/).
     1. Select the Vercel project you added the integration to.
     1. Select **Settings** > **Environment Variables**.
        You should see the `DATABASE_URL` and `DATABASE_URL_UNPOOLED` variable settings added by the integration.
-       ![Vercel environment variables](/docs/guides/vercel_env_variables.png)
+       ![Vercel environment variables](https://cdn.neonapi.io/public/guides/vercel_env_variables.png)
 
     <Admonition type="note">
     The `DATABASE_URL` variable set by the integration is set to a pooled Neon database connection string. The `DATABASE_URL_UNPOOLED` variable is set to an unpooled connection string for tools or applications that require a direct connection to the database. For more information, see [Manage Vercel environment variables](#manage-integration-settings).
@@ -152,11 +152,11 @@ After you add the integration to a Vercel project, Neon creates a database branc
 
    Pushing the commit triggers the following actions:
    - The commit triggers a preview deployment in Vercel, as would occur without the Neon integration.
-     ![Neon preview deployment branch](/docs/guides/vercel_deployments.png)
+     ![Neon preview deployment branch](https://cdn.neonapi.io/public/guides/vercel_deployments.png)
    - The integration creates a branch in Neon. This branch is an isolated copy-on-write clone of your default branch, with its own dedicated compute. The branch is created with the same name as your `git` branch but includes a `preview/` prefix.
-     ![Neon preview deployment branch](/docs/guides/vercel_neon_app_update.png)
+     ![Neon preview deployment branch](https://cdn.neonapi.io/public/guides/vercel_neon_app_update.png)
    - The integration sets Vercel preview environment variables to connect the preview deployment to the new branch.
-     ![Vercel preview settings](/docs/guides/vercel_preview_settings.png)
+     ![Vercel preview settings](https://cdn.neonapi.io/public/guides/vercel_preview_settings.png)
 
 ## Applying schema changes to database branches
 
@@ -169,7 +169,7 @@ To add build commands to your Vercel project previews:
 3. On the **General** page, navigate to the **Build & Development Settings** section.
 4. Enable the **Override** option and enter your build commands, including your schema migration command. For example, if you're using Prisma, you might enter the following commands to apply database migrations, generate your Prisma Client, and run your build:
 
-![Vercel build commands](/docs/guides/vercel_build_command.png)
+![Vercel build commands](https://cdn.neonapi.io/public/guides/vercel_build_command.png)
 
 This setup apply any schema changes in your commits to the database branch created for your preview deployment.
 
@@ -222,7 +222,7 @@ To remove branches from your Neon project using the Console, CLI, or API, see [D
 <Admonition type="note">
 The latest version of the Neon integration displays a message on the **Deployment Details** page in Vercel under **Running checks** if you exceed the branch limit for your Neon project.
 
-![Vercel branch limit](/docs/guides/vercel_branch_limit.png)
+![Vercel branch limit](https://cdn.neonapi.io/public/guides/vercel_branch_limit.png)
 </Admonition>
 
 ## Manage integration settings
@@ -253,7 +253,7 @@ You can choose the variables you want to use from the Neon Console:
 - The integration appends the `sslmode=require` option to all Neon connection strings.
 </Admonition>
 
-![Select Vercel variables](/docs/guides/vercel_select_variables.png)
+![Select Vercel variables](https://cdn.neonapi.io/public/guides/vercel_select_variables.png)
 
 ### Change the database and role for preview branches
 
@@ -297,7 +297,7 @@ The Neon Postgres Previews Integration can be used with more than one Vercel pro
    1. Click **Save**.
 1. Navigate to this URL: [https://vercel.com/integrations/neon/new](https://vercel.com/integrations/neon/new).
 1. Follow the prompts. When you reach the **Integrate Neon** dialog, select the Vercel project you want to add the integration to. Vercel projects that are already integrated with Neon are identified as `CONNECTED`.
-   ![Confirm integration settings](/docs/guides/vercel_add_new_project.png)
+   ![Confirm integration settings](https://cdn.neonapi.io/public/guides/vercel_add_new_project.png)
 1. Continue following the prompts to complete the setup. These are the same steps described above, in [Add the Neon integration](#add-the-neon-vercel-integration). When you select a Neon project to connect to, make sure to select one that is not already connected to a Vercel project, as you cannot connect a Vercel project to multiple Neon projects or vice versa.
 
 ## Manage the integration in Vercel

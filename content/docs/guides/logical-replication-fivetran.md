@@ -10,7 +10,7 @@ summary: >-
   irreversible change, and Fivetran IPs must be added to Neon's IP Allow list.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-09T19:02:29.171Z'
+updatedOn: '2026-12-29T11:26:29.276Z'
 ---
 
 Neon's logical replication feature allows you to replicate data from your Lakebase Postgres database to external destinations.
@@ -165,11 +165,11 @@ The name assigned to the replication slot is `fivetran_pgoutput_slot`. You will 
 
 1. For **Connection Method**, select **Logical replication** and enter values for the **Replication Slot** and **Publication Name**. You defined these values earlier (`fivetran_pgoutput_slot` and `fivetran_pub`, respectively).
 
-   ![Fivetran connector setup](/docs/guides/fivetran_connector_setup.png)
+   ![Fivetran connector setup](https://cdn.neonapi.io/public/guides/fivetran_connector_setup.png)
 
 1. If you are using Neon's **IP Allow** feature to limit IP addresses that can connect to Neon, add Fivetran's IPs to your allowlist in Neon.
 
-   ![Fivetran IP addresses](/docs/guides/fivetran_ips.png)
+   ![Fivetran IP addresses](https://cdn.neonapi.io/public/guides/fivetran_ips.png)
 
    For instructions, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow). You'll need to do this before you can validate your connection in the next step. If you are not using Neon's **IP Allow** feature, you can skip this step.
 
@@ -179,22 +179,22 @@ The name assigned to the replication slot is `fivetran_pgoutput_slot`. You will 
 
    When the connection test is completed, you should see an **All connection tests passed!** message in Fivetran, as shown below:
 
-   ![Fivetran all connections passed message](/docs/guides/fivetran_connection_test.png)
+   ![Fivetran all connections passed message](https://cdn.neonapi.io/public/guides/fivetran_connection_test.png)
 
 1. Click **Continue**.
 1. On the **Select Data to Sync** page, review the connector schema and select any columns you want to block or hash.
 
-   ![Fivetran select data to sync page](/docs/guides/fivetran_select_data.png)
+   ![Fivetran select data to sync page](https://cdn.neonapi.io/public/guides/fivetran_select_data.png)
 
 1. Click **Save & Continue**.
 
 1. On the **How would you like to handle changes?** page, specify how you would like to handle future schema changes. For this example, we'll select **We will allow all new schemas, tables and columns**. Choose the option that best fits your organization's requirements.
 
-   ![Fivetran how to handle changes](/docs/guides/fivetran_changes.png)
+   ![Fivetran how to handle changes](https://cdn.neonapi.io/public/guides/fivetran_changes.png)
 
 1. Click **Continue**. Your data is now ready to sync.
 
-   ![Fivetran data is ready to sync page](/docs/guides/fivetran_ready_to_sync.png)
+   ![Fivetran data is ready to sync page](https://cdn.neonapi.io/public/guides/fivetran_ready_to_sync.png)
 
 1. Click **Start Initial Sync** to enable syncing.
 
