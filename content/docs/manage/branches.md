@@ -13,7 +13,7 @@ enableTableOfContents: true
 isDraft: false
 redirectFrom:
   - /docs/get-started/get-started-branching
-updatedOn: '2026-12-18T16:21:47.223Z'
+updatedOn: '2026-12-29T17:40:16.113Z'
 ---
 
 Data resides in a branch. Each Neon project is created with a [root branch](#root-branch), which is also designated as your [default branch](#default-branch). Projects created in the Neon Console have a root branch named `production`, while projects created via the API or CLI have a root branch named `main`. You can create child branches from your root branch or from previously created branches. A branch can contain multiple databases and roles. Neon's [plan allowances](/docs/introduction/plans) define the number of branches you can create.
@@ -626,6 +626,10 @@ There are several restore operations available using Neon's instant restore feat
 - Restore a branch to the history of another branch
 
 You can use the Neon Console, CLI, or API. For more details, see [Instant restore](/docs/postgres/backup-restore/branch-restore).
+
+## Compare branch schemas
+
+Use Schema Diff to see how a branch's schema differs from its parent or from another branch. In the Neon Console, open the child branch and select **Compare to parent** from its three-dot menu. From the CLI, run [`neon branches schema-diff`](/docs/cli/branches#schema-diff) or [`neon diff`](/docs/cli/diff); the API offers the `compare_schema` endpoint. For details, see [Schema diff](/docs/guides/schema-diff).
 
 ## Delete a branch
 

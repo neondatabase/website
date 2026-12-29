@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/time-travel-assist
-updatedOn: '2026-08-24T14:50:50.826Z'
+updatedOn: '2026-12-29T17:40:16.113Z'
 ---
 
 To help review your data's history, Time Travel lets you connect to any selected point in time still covered by your project's **history window** (the retention configured for **instant restore**) and then run queries against that connection. Time Travel is part of Neon's **instant restore** feature, which maintains a history of changes through Write-Ahead Log (WAL) records.
@@ -178,13 +178,13 @@ Example:
 neon cs main@2024-01-01T00:00:00Z --project-id noisy-pond-12345678
 ```
 
-Alternatively, you can set a durable project context that remains active until you remove or change the context:
+Alternatively, link the folder to the project with `neon link`, so commands you run in that folder use it without `--project-id`:
 
 ```bash
-neon set-context --project-id <project id>
+neon link --org-id <org id> --project-id <project id>
 ```
 
-Read more about getting connection strings from the CLI in [Neon CLI commands — connection-string](/docs/cli/connection-string), and more about setting contexts in [CLI - set-context](/docs/cli/set-context).
+Read more about getting connection strings from the CLI in [Neon CLI commands — connection-string](/docs/cli/connection-string), and more about linking a folder in [CLI - link](/docs/cli/link).
 
 </TabItem>
 
