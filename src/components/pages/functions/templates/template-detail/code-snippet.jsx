@@ -13,11 +13,17 @@ import CopyIcon from './images/copy.inline.svg';
 // `--flags` as constants and each flag's value as a function token.
 const renderArgs = (args) =>
   args.map((arg, index) => {
-    let color = null;
+    let color = '';
     if (arg.startsWith('-')) color = 'text-[#94b5f7]';
     else if (index > 0 && args[index - 1].startsWith('-')) color = 'text-[#f7b983]';
 
-    return <span key={index}> {color ? <span className={color}>{arg}</span> : arg}</span>;
+    // Browsers break a line after a hyphen, which would split `--template`.
+    return (
+      <span key={index}>
+        {' '}
+        <span className={cn('whitespace-nowrap', color)}>{arg}</span>
+      </span>
+    );
   });
 
 const CodeSnippet = ({ command, className, trackingLabel = null }) => {
