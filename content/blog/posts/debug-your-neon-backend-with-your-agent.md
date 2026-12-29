@@ -16,8 +16,8 @@ categories:
 authors:
   - carlota-soto
 cover:
-  image: null
-  alt: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/cover.jpg
+  alt: An agent traces a failed avatar update to a Postgres statement timeout in Neon logs
 isFeatured: false
 seo:
   title: Debug your Neon backend with Postgres logs - Neon
@@ -30,10 +30,13 @@ seo:
   ogDescription: >-
     Neon Postgres logs (beta) share one stream with Functions, Object Storage,
     Auth, Realtime and AI Gateway, so your agent can trace failures to the database.
-  image: null
+  image: https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/social.jpg
 ---
 
-**[ADD diagram one log stream for every service in the Neon backend]**
+<video autoPlay muted loop playsInline width="708" height="358" aria-label="An agent queries one log stream across all Neon backend services">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/one-log-stream-agent.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/one-log-stream-agent.mp4" type="video/mp4" />
+</video>
 
 In August, we [made backend logs queryable outside the Console](https://neon.com/blog/query-neon-backend-logs): you could pull Functions and Object Storage logs from the CLI (`neon logs`), the MCP server or the Logs API. The same stream now also carries Managed Better Auth, Realtime and AI Gateway logs, and with this launch, [Postgres joins it too](https://neon.com/docs/introduction/postgres-logs) (in beta): Postgres and PgBouncer logs sit next to every other service, so one query covers your whole backend on a branch.
 
@@ -52,9 +55,10 @@ This makes debugging much easier. When something breaks, you describe the error 
 
 What ties these together is the [branch](https://neon.com/docs/concepts/branch-your-backend). If you haven't used Neon before, a branch is a full, isolated copy of your backend. Your live app runs on one branch, e.g. `production`. When you want to test, develop or preview, you create a new branch from it, and it's ready in seconds, with a perfect "copy" of your entire backend (the Neon services you have deployed in production + all your data in them).
 
-**[ADD clip creating a branch with a full copy of the backend]**
-
-**[ADD diagram production branch and a child branch with the same services and data]**
+<video autoPlay muted loop playsInline width="708" height="253" aria-label="A test branch starts with the same services and data as production and keeps changes isolated">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/test-branch-isolated.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/test-branch-isolated.mp4" type="video/mp4" />
+</video>
 
 The key is that this isn't a full copy. Neon storage is copy-on-write: the branch doesn't duplicate your data up front, and its compute scales to zero when it's not being used, so creating one costs almost nothing. Your test branches look exactly like prod, but changes you make on a branch stay there - they're completely isolated.
 
@@ -137,7 +141,10 @@ Behind each answer, the agent uses the same tools you could use yourself:
 
 [We built a small app to demo what this debugging experience looks like](https://github.com/carlotas19/backend-logs-demo).
 
-**[ADD clip the agent debugging the failed avatar upload]**
+<video autoPlay muted loop playsInline width="708" height="390" aria-label="An agent traces a failed avatar upload to a Postgres timeout and tests a fix on a branch">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/debugging-backend-v2.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/debugging-backend-v2.mp4" type="video/mp4" />
+</video>
 
 ### The demo app
 
@@ -146,8 +153,6 @@ The example app is called "Profiles". It is a team directory that allows you to 
 - Neon Object Storage: the app writes the photo to a `media` bucket under `uploads/`
 - Neon Functions: an [upload trigger](https://neon.com/docs/compute/functions/triggers/object-storage) runs the `onupload` Function, which resizes the photo to 256x256 and saves it under `avatars/`.
 - Lakebase Postgres: `onupload` saves the new avatar on the profile's row.
-
-**[ADD diagram Profiles demo app: upload to Object Storage, onupload Function, Postgres update]**
 
 Now, imagine there's a bug in this app. Users are reporting that the upload works, but the avatar sits on "processing" forever.
 
@@ -190,7 +195,10 @@ The agent reads these lines top to bottom, the same order the upload traveled th
 
 Storage, the trigger and the resize all worked. The problem is in the one step that touches the database.
 
-**[ADD diagram the upload traced through storage, Functions and Postgres, failing at the database step]**
+<video autoPlay muted loop playsInline width="708" height="427" aria-label="The avatar upload succeeds in Object Storage, but the onupload Function times out updating Postgres">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/logs-failed-upload.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/logs-failed-upload.mp4" type="video/mp4" />
+</video>
 
 ### The Function knows something failed, Postgres says why
 
@@ -248,7 +256,10 @@ To be sure, the agent then runs the real flow in the test branch. It deploys the
 
 With the fix proven on the branch, the agent gives you the migration to apply to `production`.
 
-**[ADD diagram fix tested on the fix-avatar-timeout branch before applying it to production]**
+<video autoPlay muted loop playsInline width="708" height="392" aria-label="The avatar update succeeds on the fix-avatar-timeout branch before the fix goes to production">
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/logs-fixed-upload.webm" type="video/webm" />
+<source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/logs-fixed-upload.mp4" type="video/mp4" />
+</video>
 
 ## Debug your Neon backend from your agent
 
