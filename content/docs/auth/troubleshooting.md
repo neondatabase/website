@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-22T00:05:45.572Z'
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -93,6 +93,25 @@ const res = await fetch(`${process.env.NEON_AUTH_BASE_URL}/sign-in/email`, {
 ```
 
 Any `localhost` origin is trusted while [localhost access](/docs/auth/production-checklist#localhost-access) is on, which it is by default. Add any other origin as a [trusted domain](/docs/auth/guides/configure-domains), for example with `neon neon-auth domain add https://myapp.com`.
+
+## Session is null after sign-in from a script
+
+A browser stores the session cookie that sign-in sets and sends it on later requests. `fetch` in a script doesn't, so `get-session` returns `null` even after a successful sign-in. Send the cookie yourself, using `res` from the [sign-in example](#origin-errors):
+
+```typescript
+// Keep each cookie's name=value pair and drop attributes such as Path and HttpOnly
+const cookie = res.headers
+  .getSetCookie()
+  .map((c) => c.split(';')[0])
+  .join('; ');
+
+const sessionRes = await fetch(`${process.env.NEON_AUTH_BASE_URL}/get-session`, {
+  headers: { Cookie: cookie },
+});
+const data = await sessionRes.json(); // { session, user }, or null without a valid cookie
+```
+
+`getSetCookie()` needs Node.js 20 or later.
 
 ## Cookies blocked in iframe or cross-site embeds
 
