@@ -1,0 +1,98 @@
+<svg viewBox="0 40 928 492" width="928" height="492" xmlns="http://www.w3.org/2000/svg" data-name="gpt-researcher-neon-ai-gateway-flow" role="img" aria-label="Flow diagram of GPT Researcher sending requests through Neon AI Gateway to the Anthropic Messages, OpenAI Responses, Chat Completions, and embeddings endpoints">
+<defs><marker id="gpt-researcher-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="gpt-researcher-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="gpt-researcher-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .code, svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="gpt-researcher-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40.16,73.64) scale(0.0464306)" style="fill: var(--fg)"><path fill-rule="evenodd" d="M391.7 456.2L343.0 407.5L350.2 402.0C365.2 390.6 383.1 371.0 393.7 354.2L397.6 348.1L447.5 398.0L497.5 448.0L469.0 476.5L440.5 505.0L391.7 456.2ZM207.0 475.5C193.4 473.6 179.5 470.4 167.4 466.4C56.0 429.5 -7.4 314.0 21.0 199.9C30.3 162.4 52.5 123.4 79.4 97.0L85.0 91.6L85.0 120.3L85.0 149.1L79.4 158.3C52.9 202.3 45.4 252.6 58.0 302.0C68.9 344.9 96.6 383.7 134.0 408.9C188.6 445.5 257.1 450.6 317.2 422.3L327.1 417.6L340.6 431.1L354.0 444.5L344.7 449.6C320.2 463.3 291.5 472.5 263.0 476.0C251.4 477.4 218.6 477.1 207.0 475.5ZM211.6 419.5C136.7 407.3 80.5 348.2 72.0 272.5C66.2 220.1 87.2 166.3 127.3 130.8C151.4 109.5 180.4 96.1 213.5 90.9C226.1 88.9 252.4 89.4 266.0 91.8C331.2 103.5 384.2 153.7 398.8 217.5C405.4 246.5 404.0 279.7 394.9 307.4C390.7 320.1 380.2 340.7 372.2 352.0C363.6 364.1 346.1 381.6 334.0 390.3C316.2 403.0 292.5 413.3 270.5 418.0C257.3 420.9 225.0 421.7 211.6 419.5ZM419.8 345.2L406.1 331.5L409.6 322.5C414.2 311.2 419.4 290.5 421.0 277.7C423.0 262.3 421.8 233.4 418.6 218.4C414.1 197.1 405.3 175.2 394.2 157.2L389.0 148.8L389.0 120.2L389.0 91.6L392.6 95.1C394.6 96.9 400.5 103.4 405.6 109.4C459.2 171.6 474.3 259.9 444.4 335.6C440.3 346.2 434.4 359.0 433.7 359.0C433.6 359.0 427.3 352.8 419.8 345.2ZM260.0 309.0L260.0 301.0L268.0 301.0L276.0 301.0L276.0 293.5L276.0 286.0L268.0 286.0L260.0 286.0L260.0 293.5L260.0 301.0L252.5 301.0L245.0 301.0L245.0 286.0L245.0 271.0L252.5 271.0L260.0 271.0L260.0 263.0L260.0 255.0L237.0 255.0L213.9 255.0L214.2 262.8L214.5 270.5L221.8 270.8L229.0 271.1L229.0 286.0L229.0 301.0L221.5 301.0L214.0 301.0L214.0 293.5L214.0 286.0L206.5 286.0L199.0 286.0L199.0 293.5L199.0 301.0L206.5 301.0L214.0 301.0L214.0 308.3C214.0 312.4 214.3 316.0 214.7 316.3C215.0 316.7 225.4 317.0 237.7 317.0L260.0 317.0L260.0 309.0ZM165.2 283.6C183.8 279.6 198.1 265.5 201.9 247.2C203.4 240.0 203.3 234.5 201.5 227.5C199.1 218.5 196.3 213.4 189.7 206.4C173.7 189.2 147.9 186.7 129.2 200.4C122.0 205.7 117.9 210.8 113.8 219.5C111.2 225.2 110.6 227.8 110.2 235.9C109.9 243.9 110.1 246.6 112.0 252.0C116.2 264.7 124.7 274.4 136.4 279.9C146.6 284.8 154.5 285.8 165.2 283.6ZM327.3 283.5C336.5 281.6 344.8 276.9 351.5 269.9C370.9 249.6 368.2 218.0 345.4 200.7C329.5 188.7 305.5 188.8 290.0 201.1C267.7 218.7 265.3 249.7 284.5 269.9C291.0 276.7 299.5 281.6 308.3 283.5C316.4 285.3 319.1 285.3 327.3 283.5ZM157.0 238.0L157.0 229.0L148.0 229.0L139.0 229.0L139.0 220.5L139.0 212.0L157.0 212.0L175.0 212.0L175.0 229.5L175.0 247.0L166.0 247.0L157.0 247.0L157.0 238.0ZM318.8 238.2L318.5 229.5L309.8 229.2L301.0 228.9L301.0 220.5L301.0 212.0L319.0 212.0L337.0 212.0L337.0 229.5L337.0 247.0L328.0 247.0L319.1 247.0L318.8 238.2ZM363.4 120.1C354.6 111.6 344.1 103.7 332.5 96.7L323.5 91.3L323.2 49.1L323.0 7.0L347.0 7.0L371.0 7.0L371.0 67.0C371.0 100.0 370.9 127.0 370.8 127.0C370.6 127.0 367.3 123.9 363.4 120.1ZM104.0 66.6L104.0 7.0L127.5 7.0L151.0 7.0L151.0 49.2L151.0 91.5L143.8 95.5C134.7 100.6 119.5 111.9 110.8 119.9L104.0 126.2L104.0 66.6ZM169.0 62.7L169.0 42.2L177.1 40.0C216.8 29.3 257.7 29.4 297.2 40.2L305.0 42.3L305.0 62.6L305.0 82.9L297.8 80.4C264.6 69.1 230.8 67.1 197.3 74.6C187.8 76.7 177.4 79.8 170.8 82.5C169.1 83.2 169.0 81.8 169.0 62.7Z" style="fill: var(--fg)"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">GPT Researcher</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">research agent</text>
+  <rect x="366" y="60" width="250" height="134" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/openai/v1/responses</text>
+  <text x="416" y="150.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <text x="416" y="170.5" class="code" text-anchor="start">/v1/embeddings</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">GPT</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">openai responses</text>
+  <rect x="688" y="312" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,326.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="342.5" class="label" text-anchor="start">Kimi, GLM, others</text>
+  <text x="738" y="362.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="688" y="438" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,452.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="468.5" class="label" text-anchor="start">Embeddings</text>
+  <text x="738" y="488.5" class="code" text-anchor="start">source ranking</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Retrievers</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">web and paper search</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">.env</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">models and token</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">plan, write</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <path d="M616,121.33 L684,223" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <path d="M616,145.67 L684,349" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <path d="M616,170 L684,475" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">search</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">sources</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#gpt-researcher-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>
