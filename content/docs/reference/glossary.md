@@ -12,7 +12,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/conceptual-guides/glossary
   - /docs/cloud/concepts
-updatedOn: '2026-12-07T17:26:43.988Z'
+updatedOn: '2026-12-29T13:14:51.003Z'
 ---
 
 ## Core Neon terms
@@ -54,7 +54,7 @@ The terms most Neon tasks depend on: the Neon object model and each product area
 **Data recovery**
 
 - [Instant restore](#instant-restore): Restoring a branch's Postgres data to its state at an earlier point in time, using Neon's change history.
-- [Snapshot](#snapshot): A point-in-time copy of a root branch's schema and data.
+- [Snapshot](#snapshot): A point-in-time copy of a branch's schema and data.
 
 **Tools**
 
@@ -581,7 +581,7 @@ A Postgres memory area that caches data blocks from storage, so frequently acces
 
 ## Snapshot
 
-A point-in-time copy of a [root branch](#root-branch)'s schema and data. See [Backup & restore](/docs/guides/backup-restore).
+A point-in-time copy of a branch's schema and data. Snapshots work on [root branches](#root-branch), and on child branches if your account supports them. See [Backup & restore](/docs/guides/backup-restore).
 
 ## SNI
 

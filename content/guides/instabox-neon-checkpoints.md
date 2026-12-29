@@ -4,7 +4,7 @@ subtitle: Save an InstaBox snapshot and a Neon snapshot as one checkpoint before
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-12-04T00:00:00.000Z'
-updatedOn: '2026-12-04T16:02:33.370Z'
+updatedOn: '2026-12-29T13:14:51.003Z'
 ---
 
 In EY's [agentic AI survey](https://www.ey.com/en_gl/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator) of senior leaders at companies that use AI agents, only 6% have a defined way to detect, halt, and roll back an incorrect action across most or all of their agents. Rolling back is hard, because an agent that works on a machine changes both the files and the data. To undo a task, you have to put them back to the same moment. If you restore only the files, the code no longer matches the data.
@@ -242,7 +242,7 @@ const { rows } = await log.query<{ id: number }>(
 
 InstaBox saves a running machine live, so the agent's machine keeps running while you take the checkpoint. The SDK returns the snapshot with `status: 'pending'` until the save ends, and the code waits for `ready`, so a checkpoint row never points at an unfinished snapshot.
 
-On the Neon side, you can only create snapshots from a root branch, which is why the app's data is on `main`. `neon.createSnapshot` calls `POST /projects/{project_id}/branches/{branch_id}/snapshot` with `expires_at`, so Neon deletes the snapshot on its own when the checkpoint expires.
+On the Neon side, snapshots work on root branches, and on child branches if your account supports them. That's why the app's data is on `main`, a root branch. `neon.createSnapshot` calls `POST /projects/{project_id}/branches/{branch_id}/snapshot` with `expires_at`, so Neon deletes the snapshot on its own when the checkpoint expires.
 
 ### In-place restore
 
