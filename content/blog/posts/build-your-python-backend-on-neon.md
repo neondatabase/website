@@ -89,7 +89,7 @@ You keep your framework's routes, middleware, and dependencies. There's no Neon-
 Install the latest [Neon CLI](https://neon.com/docs/cli/install) and [uv](https://docs.astral.sh/uv/). From a directory [linked to a Neon project](https://neon.com/docs/cli/link) in a [supported region](https://neon.com/docs/compute/functions/overview#about-neon-functions), run:
 
 ```bash
-neon functions new python
+neon functions add python --template python
 neon deploy
 neon functions get python
 ```

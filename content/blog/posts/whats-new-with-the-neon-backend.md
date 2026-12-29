@@ -82,12 +82,12 @@ Two pieces we shipped in the last few weeks make it easier to build MCPs on Neon
 You can start from the template:
 
 ```bash
-neon functions new mcp-postgres
+neon functions add mcppostgres --template mcp-postgres
 ```
 
 ### Function Registry
 
-`neon functions new` scaffolds a function from a template in the [Function Registry](https://neon.com/functions/templates). It includes ready-to-use code to help you build things like
+`neon functions add` scaffolds a function from a template in the [Function Registry](https://neon.com/functions/templates). It includes ready-to-use code to help you build things like
 
 - AI agents and chatbots ([mastra](https://neon.com/functions/templates/mastra), [openai-agents](https://neon.com/functions/templates/openai-agents), [chat-sdk](https://neon.com/functions/templates/chat-sdk), [tanstack-ai](https://neon.com/functions/templates/tanstack-ai), [telegram-bot](https://neon.com/functions/templates/telegram-bot))
 - REST and OpenAPI endpoints for a Postgres table, APIs that only signed-in users can call, rate-limited APIs, and paid APIs that charge per request ([rest-api-postgres](https://neon.com/functions/templates/rest-api-postgres), [openapi-postgres](https://neon.com/functions/templates/openapi-postgres), [authenticated-api](https://neon.com/functions/templates/authenticated-api), [rate-limit-postgres](https://neon.com/functions/templates/rate-limit-postgres), [x402-paid-api](https://neon.com/functions/templates/x402-paid-api))
@@ -98,7 +98,7 @@ To list all templates, run
 
 ```bash
 neon functions templates list
-neon functions new openai-agents
+neon functions add openaiagents --template openai-agents
 ```
 
 ## Updates for Managed Better Auth

@@ -171,7 +171,7 @@ npx neon@latest bootstrap --template mcp
 Or, to add an MCP server backed by your Postgres database to an existing project:
 
 ```bash
-npx neon@latest functions new mcp-postgres
+npx neon@latest functions add mcppostgres --template mcp-postgres
 ```
 
 Both use Hono and the MCP TypeScript SDK and come with create, list, update and delete tools over Lakebase Postgres, so you can swap in your own tables or wrap the REST API you already have. You can find the template and its source on our [function templates page](https://neon.com/functions/templates/mcp-postgres).
