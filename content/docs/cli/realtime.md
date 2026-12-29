@@ -7,7 +7,7 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-12-26T05:31:39.177Z'
+updatedOn: '2026-12-29T20:26:14.988Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
@@ -118,7 +118,7 @@ Every entry starts with a UTC timestamp. The server can send a complete `rows` r
 
 With `--changes`, it prints the raw events instead: a `rows` event with the complete current result, each row carrying a row ID, followed by `changes` events that list each change's type (`upsert`, `remove`, or `move`), row ID, and row. In table output, a `move` also shows `after_row_id`, the ID of the row it now follows, or `(head)` when it moved to the first position. A `rows` event replaces the full row set and invalidates earlier row IDs.
 
-With `--output json`, each event is one JSON object per line. With `--output yaml`, each event is a separate YAML document. Each event has a `type` of `snapshot` (the default mode), or `rows` or `changes` (with `--changes`). Machine-readable output carries only the events: the header and connection states are terminal-only.
+With `--output json`, each event is one JSON object per line. With `--output yaml`, each event is a separate YAML document. Each event has a `type` of `snapshot` (the default mode), or `rows` or `changes` (with `--changes`). A `snapshot` event holds the complete current result, so every change prints all rows again. Machine-readable output carries only the events: the header and connection states are terminal-only.
 
 ### Examples
 
