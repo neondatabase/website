@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/cli/function
-updatedOn: '2026-12-29T22:03:23.812Z'
+updatedOn: '2026-12-29T22:28:04.891Z'
 ---
 
 The `functions` command manages [Neon Functions](/docs/compute/functions/overview) on a branch. This is the command reference; for the full deployment workflow, see [Deploy functions](/docs/compute/functions/deploy). To run functions locally, see [`neon dev`](/docs/cli/dev). To add a function from a template, see [Use function templates](/docs/compute/functions/templates).
@@ -17,7 +17,7 @@ The `functions` command manages [Neon Functions](/docs/compute/functions/overvie
 
 ## neon functions add (#add)
 
-Adds a function to your project and declares it in `neon.ts`, creating the file if needed. The function starts as an empty handler, from a [Function Registry template](/functions/templates), or from your own code. `neon functions add` is the same command. It makes no Neon API calls, so it doesn't need a project or a signed-in session.
+Adds a function to your project and declares it in `neon.ts`, creating the file if needed. The function starts as an empty handler, from a [Function Registry template](/functions/templates), or from your own code. `neon functions new` is the same command. It makes no Neon API calls, so it doesn't need a project or a signed-in session.
 
 <CliUsage command="functions add" />
 
@@ -97,10 +97,10 @@ neon functions add api --source ./api
 
 Before Neon CLI 10.0.0, `neon functions new <template>` installed a template and `--slug` set its name. Both are gone:
 
-| Before 10.0.0                               | 10.0.0 and later                            |
-| ------------------------------------------- | ------------------------------------------- |
-| `neon functions add basic --template basic` | `neon functions add basic --template basic` |
-| `neon functions add hello --template basic` | `neon functions add hello --template basic` |
+| Before 10.0.0                           | 10.0.0 and later                            |
+| --------------------------------------- | ------------------------------------------- |
+| `neon functions new basic`              | `neon functions add basic --template basic` |
+| `neon functions new basic --slug hello` | `neon functions add hello --template basic` |
 
 ## neon functions templates (#templates)
 
