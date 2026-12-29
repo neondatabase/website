@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-28T19:47:40.305Z'
+updatedOn: '2026-12-29T12:52:05.351Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -316,10 +316,18 @@ Review a model's provider terms before you use it. You're responsible for comply
 
 Jev is hosted by TypeSafe AI, Inc. and served through Neon AI Gateway. Neon provides access, authentication, and routing, and TypeSafe AI operates the environment the model runs in. OpenJev, the open-weight decision model, is hosted by Databricks. See [Decisions](/docs/ai-gateway/decisions#models).
 
-<Admonition type="important">
-Use of AI Gateway is subject to our Terms of Service. Access is not available to users, organizations, or entities located in or operating from regions restricted by Anthropic's [Supported Regions Policy](https://www.anthropic.com/supported-countries). This restriction also applies to entities that are majority owned, directly or indirectly, by companies headquartered in unsupported regions.
-</Admonition>
-
 For what Databricks and model providers retain, see [Data retention](/docs/ai-gateway/data-retention).
+
+## Regional availability
+
+AI Gateway access is restricted in some countries and regions. Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms) and the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), including Section 10.3 (Export Controls; Trade Sanctions).
+
+Model providers also set the countries and regions where their models are available. Depending on your location, some models may not be available to you. Check each provider's policy:
+
+- Anthropic: [Supported countries and regions](https://www.anthropic.com/supported-countries)
+- OpenAI: [Supported countries and territories](https://platform.openai.com/docs/supported-countries)
+- Google: [Available regions for the Gemini API](https://ai.google.dev/gemini-api/docs/available-regions)
+
+Restrictions can also apply to organizations owned or controlled by entities in a restricted region. For the full terms, see the [provider terms](#provider-terms) for each model you use.
 
 <NeedHelp/>
