@@ -7,7 +7,7 @@ summary: >-
   layer 1.0 breaking changes. Use this page when updating scripts, CI jobs, or
   apps that call the Neon Platform API with TypeScript.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:22:17.759Z'
+updatedOn: '2026-12-29T04:27:08.088Z'
 ---
 
 <Admonition type="note" title="@neondatabase/api-client still works">
@@ -246,7 +246,7 @@ Some generated type names changed (for example, `DataAPI*` → `DataApi*`). Endp
 
 - **Workflow helpers** such as `projects.createAndConnect` and `branches.createAndConnect` that poll operations and return `{ project, connectionString }` or `{ branch, endpoint, connectionString }`. `create` returns the resource; `branches.create` attaches a read-write endpoint unless you pass `noCompute: true`.
 - **Readiness polling** via `waitForReadiness` and `neon.operations.waitFor`
-- **Automatic retries** on safe statuses (`423`, `429`, `503`)
+- **Automatic retries** on safe statuses (`423`, `429`, `503`), and once when an OAuth access token is rejected with a `401`
 - **Ergonomic beta APIs** for storage, functions, credentials, AI gateway, snapshots, and branch-scoped Managed Better Auth (`neon.auth`, `neon.storage`, …)
 - **Tree-shakeable raw imports** from `@neon/sdk/raw`
 
