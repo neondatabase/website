@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T12:37:54.325Z'
+updatedOn: '2026-12-29T12:38:47.774Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -320,12 +320,14 @@ For what Databricks and model providers retain, see [Data retention](/docs/ai-ga
 
 ## Regional availability
 
-AI Gateway isn't available in mainland China, Hong Kong, or Macau, or in countries and regions subject to US embargoes. Requests from these locations are rejected.
+AI Gateway access is restricted in some countries and regions. Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms) and the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), including Section 10.3 (Export Controls; Trade Sanctions).
 
-Some model providers set their own regional restrictions. If your organization's billing country is mainland China, Hong Kong, or Macau, models from Anthropic, OpenAI, and Google stay locked, even if you connect from another location. For Anthropic's list of supported locations, see the [Supported Regions Policy](https://www.anthropic.com/supported-countries).
+Model providers also set the countries and regions where their models are available. Depending on your location or your organization's billing details, some models may not be available to you. Check each provider's policy:
 
-These restrictions also apply to organizations that are majority owned, directly or indirectly, by companies headquartered in a restricted region.
+- Anthropic: [Supported countries and regions](https://www.anthropic.com/supported-countries)
+- OpenAI: [Supported countries and territories](https://platform.openai.com/docs/supported-countries)
+- Google: [Available regions for the Gemini API](https://ai.google.dev/gemini-api/docs/available-regions)
 
-Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms), Section 10.3 (Export Controls; Trade Sanctions) of the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), and the [provider terms](#provider-terms) for each model you use.
+Restrictions can also apply to organizations owned or controlled by entities in a restricted region. For the full terms, see the [provider terms](#provider-terms) for each model you use.
 
 <NeedHelp/>
