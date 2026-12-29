@@ -55,8 +55,6 @@ This makes debugging much easier. When something breaks, you describe the error 
 
 What ties these together is the [branch](https://neon.com/docs/concepts/branch-your-backend). If you haven't used Neon before, a branch is a full, isolated copy of your backend. Your live app runs on one branch, e.g. `production`. When you want to test, develop or preview, you create a new branch from it, and it's ready in seconds, with a perfect "copy" of your entire backend (the Neon services you have deployed in production + all your data in them).
 
-**[ADD clip creating a branch with a full copy of the backend]**
-
 <video autoPlay muted loop playsInline width="708" height="253" aria-label="A test branch starts with the same services and data as production and keeps changes isolated">
 <source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/test-branch-isolated.webm" type="video/webm" />
 <source src="https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/test-branch-isolated.mp4" type="video/mp4" />
@@ -155,8 +153,6 @@ The example app is called "Profiles". It is a team directory that allows you to 
 - Neon Object Storage: the app writes the photo to a `media` bucket under `uploads/`
 - Neon Functions: an [upload trigger](https://neon.com/docs/compute/functions/triggers/object-storage) runs the `onupload` Function, which resizes the photo to 256x256 and saves it under `avatars/`.
 - Lakebase Postgres: `onupload` saves the new avatar on the profile's row.
-
-**[ADD diagram Profiles demo app: upload to Object Storage, onupload Function, Postgres update]**
 
 Now, imagine there's a bug in this app. Users are reporting that the upload works, but the avatar sits on "processing" forever.
 
