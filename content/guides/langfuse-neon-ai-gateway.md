@@ -4,8 +4,8 @@ subtitle: Trace Python and TypeScript agents that call Neon AI Gateway's Chat Co
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T16:30:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T05:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Langfuse](https://langfuse.com/docs) is an open-source platform for tracing LLM applications. Your code wraps the OpenAI or Anthropic client, and Langfuse records each model call as a generation. A generation shows its input, output, tool calls, token usage, and cost, nested under the run that made it.

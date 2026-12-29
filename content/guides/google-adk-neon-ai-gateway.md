@@ -4,8 +4,8 @@ subtitle: Build agents with Google's Agent Development Kit for Python and send G
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T11:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T01:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) is an open-source Python framework for building agents, giving them tools, and combining them into multi-agent systems. Each ADK model class sends requests to the endpoint you give it, so your code decides where the requests go.

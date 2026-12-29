@@ -4,8 +4,8 @@ subtitle: Connect Genkit's OpenAI-compatible and Anthropic plugins to Neon AI Ga
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T11:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T10:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Genkit](https://genkit.dev) is Google's open source framework for AI apps and agents in TypeScript, Go, Python, and Dart. Genkit sends the model requests for the flows, tools, and prompts you write in code. The TypeScript setup in this guide uses two official plugins. The `@genkit-ai/compat-oai` plugin sends Chat Completions requests to any OpenAI-compatible base URL, and the `@genkit-ai/anthropic` plugin sends Anthropic Messages requests. Both plugins reach [Neon AI Gateway](/docs/ai-gateway/overview) through the matching endpoint of your branch.

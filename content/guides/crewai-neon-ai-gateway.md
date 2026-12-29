@@ -4,8 +4,8 @@ subtitle: Connect CrewAI agents, crews, and flows to Neon AI Gateway's Anthropic
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T02:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T19:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [CrewAI](https://docs.crewai.com/) is a Python framework for building teams of agents. You give each agent a role, a goal, and tools, then group the agents into a crew or a flow. Each agent calls a language model through CrewAI's `LLM` class.
