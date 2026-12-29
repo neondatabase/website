@@ -4,7 +4,7 @@ subtitle: 'Combine keyword and vector search in a Vite app with Neon Functions, 
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-12-27T00:00:00.000Z'
-updatedOn: '2026-12-29T10:24:26.326Z'
+updatedOn: '2026-12-29T10:31:33.078Z'
 ---
 
 Hybrid search combines keyword matching with vector similarity, but it ranks every row a query matches. If two workspaces store documents in the same `documents` table, a search for a shared term returns both workspaces' documents to every signed-in user. You need a filter that scopes rows to the caller's identity.
@@ -61,7 +61,7 @@ npm install -D drizzle-kit @types/pg dotenv tsx
 
 [`@neon/neon-js`](https://www.npmjs.com/package/@neon/neon-js) handles Managed Better Auth sessions, Organization plugin calls, and Data API RPCs from the browser. `hono`, `openai`, and `jose` power the function that verifies JWTs and calls AI Gateway embeddings. `drizzle-orm` and `pg` define the schema and seed the database. `tailwindcss` and `@tailwindcss/vite` style the app. `drizzle-kit` generates and applies migrations, while `dotenv` and `tsx` load environment variables and run scripts.
 
-Optionally, add the Neon agent skills. Coding assistants such as Claude Code and Cursor then have context for Neon, Lakebase Postgres, Managed Better Auth, the AI Gateway, and Functions:
+Optionally, add the [Neon agent skills](/docs/cli/skills). Coding assistants such as Claude Code and Cursor then have context for Neon, Lakebase Postgres, Managed Better Auth, the AI Gateway, and Functions:
 
 ```bash filename="Terminal"
 neon skills -s neon -s neon-postgres -s neon-auth -s neon-ai-gateway -s neon-functions
@@ -125,12 +125,12 @@ export default defineConfig({
 });
 ```
 
-The configuration file specifies:
+The configuration file specifies ([neon.ts reference](/docs/reference/neon-ts)):
 
 - `auth: true`: Enables Managed Better Auth on the branch.
 - `dataApi: true`: Enables the Data API with Managed Better Auth as its identity provider.
 - `aiGateway: true`: Enables the AI Gateway for embedding requests.
-- `functions.embed`: Declares a function named **Embed query** with the handler at `functions/embed.ts`. Neon injects the necessary Auth, JWKS, and AI Gateway variables into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
+- `functions.embed`: Declares a function named **Embed query** with the handler at `functions/embed.ts`. Neon [injects the necessary Auth, JWKS, and AI Gateway variables](/docs/compute/functions/environment-variables#neon-injected-variables) into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
 - `branch`: Sets a 7-day TTL on new non-default branches while keeping the default branch persistent.
 
 Add `neon.ts` to the `include` array in `tsconfig.node.json` so TypeScript type-checks it with Node.js types. The Vite template's `tsconfig.node.json` only includes `vite.config.ts`, so without this change `neon.ts` reports `Cannot find name 'process'` for `process.env`:
@@ -425,7 +425,7 @@ export const client = createClient({
 
 ### Embed queries through a Neon Function
 
-Replace the generated `functions/embed.ts` with the following handler. The function verifies the user's JWT before calling AI Gateway. That keeps `NEON_AI_GATEWAY_TOKEN` on the server and limits gateway usage to signed-in users.
+Replace the generated `functions/embed.ts` with the following handler. The function verifies the user's JWT before calling AI Gateway, using the [AI Gateway embeddings endpoint](/docs/ai-gateway/embeddings) with the `qwen3-embedding-0-6b` model. That keeps `NEON_AI_GATEWAY_TOKEN` on the server and limits gateway usage to signed-in users.
 
 ```typescript filename="functions/embed.ts" showLineNumbers collapse={17-24}
 import { Hono } from 'hono';
