@@ -6,9 +6,15 @@ import matter from 'gray-matter';
 import { describe, it, expect, vi } from 'vitest';
 
 import { AGENT_PLATFORM_NOTE, AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import {
+  GENERATED_PAGE_MARKDOWN_PATHS,
+  STANDALONE_PAGE_MARKDOWN_SOURCES,
+} from '../constants/content';
+import { SPONSORED_PROJECTS } from '../constants/sponsored-projects.js';
 
 import {
   processFile,
+  processStandalonePages,
   generateRouteIndex,
   buildNavigationMap,
   buildNavigationFooter,
@@ -16,6 +22,42 @@ import {
   addNavigationContext,
   stripNavigationContext,
 } from './process-md-for-llms.js';
+
+describe('Standalone page markdown', () => {
+  it('serves every standalone page from its generated markdown path', () => {
+    for (const route of Object.keys(STANDALONE_PAGE_MARKDOWN_SOURCES)) {
+      expect(GENERATED_PAGE_MARKDOWN_PATHS[route]).toBe(`/md/${route}.md`);
+    }
+  });
+
+  it('writes each standalone page to public/md with the page header', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'standalone-page-'));
+    await fs.mkdir(path.join(root, 'content/pages'), { recursive: true });
+    await fs.writeFile(
+      path.join(root, 'content/pages/example.md'),
+      '---\ntitle: Example page\nsummary: A short summary.\n---\n\n## Section\n\nBody text.\n'
+    );
+
+    const written = await processStandalonePages({ example: 'content/pages/example.md' }, root);
+    const output = await fs.readFile(path.join(root, 'public/md/example.md'), 'utf-8');
+
+    expect(written).toEqual([path.join(root, 'public/md/example.md')]);
+    expect(output).toContain('> Summary: A short summary.');
+    expect(output).toContain('# Example page');
+    expect(output).toContain('## Section');
+  });
+
+  it('converts the real /platforms page', async () => {
+    const { content } = await processFile(
+      STANDALONE_PAGE_MARKDOWN_SOURCES.platforms,
+      'https://neon.com/platforms',
+      process.cwd()
+    );
+
+    expect(content).toContain('# Embedded Postgres');
+    expect(content).not.toContain('<DetailIconCards');
+  });
+});
 
 // Test actual file conversion - the important stuff
 describe('MDX to Markdown Conversion', () => {
@@ -198,9 +240,8 @@ Be careful with this setting.
       const result = await processInlineMdx(`
 <SponsoredProjects />
 `);
-      expect(result).toContain(
-        'Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), [Elysia](https://github.com/elysiajs/elysia), [Fallow](https://github.com/fallow-rs/fallow), [Fumadocs](https://github.com/fuma-nama/fumadocs), [Hey API](https://github.com/hey-api/hey-api), [Hono](https://github.com/honojs/hono), [MSW](https://github.com/mswjs/msw), [node-postgres](https://github.com/brianc/node-postgres), [Nodemailer](https://github.com/nodemailer/nodemailer), [Psycopg](https://github.com/psycopg/psycopg), [Rust](https://github.com/rust-lang), [TanStack](https://github.com/TanStack), [Tokio](https://github.com/tokio-rs/tokio), [Valibot](https://github.com/open-circle/valibot), [Zustand](https://github.com/pmndrs/zustand).'
-      );
+      const links = SPONSORED_PROJECTS.map(({ name, url }) => `[${name}](${url})`);
+      expect(result).toContain(`Proudly sponsoring: ${links.join(', ')}.`);
       expect(result).not.toContain('<SponsoredProjects');
     });
 

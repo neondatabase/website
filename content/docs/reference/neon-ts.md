@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-27T14:26:45.320Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -80,7 +80,7 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 
 | Field              | Values / type                                      | Default | What it enables                                                                                                                                                                                                                                          |
 | ------------------ | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth`             | `true`, `false`, `{ enabled: bool }`               | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
+| `auth`             | `true`, `false`, [`AuthConfig`](#auth)             | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
 | `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                                    |
 | `search`           | `true`, `false`                                    | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
 | `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                                |
@@ -92,6 +92,47 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 <Admonition type="note" title="aiGateway, functions, and buckets moved out of preview">
 The `preview` block holds features that are still in preview, currently [`realtime`](#realtime). `aiGateway`, `functions`, and `buckets` used to live there too; `@neon/config` 1.6.0 and later accept them as the top-level keys shown here. Declaring those three under `preview` still works but logs a deprecation warning on `neon deploy`, so keep them there only if you're on a version earlier than 1.6.0. See [Troubleshooting](#troubleshooting) if a top-level config fails to apply on an older install.
 </Admonition>
+
+### auth (#auth)
+
+`auth: true` turns on Managed Better Auth and leaves its settings as they are. To manage the settings in code, pass an object instead. `neon deploy` applies the same settings to each target branch, and `neon config plan` shows what would change. This needs Neon CLI 9.23.0 or later.
+
+The object uses Better Auth's option names and nesting, with durations in seconds. This example requires email verification, adds GitHub sign-in, and makes magic links expire after 10 minutes:
+
+```ts
+import { defineConfig } from '@neon/config/v1';
+
+export default defineConfig({
+  auth: {
+    appName: 'Acme',
+    emailAndPassword: { requireEmailVerification: true },
+    emailVerification: { sendOnSignUp: true },
+    socialProviders: {
+      github: {
+        clientId: 'example-app',
+        clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      },
+    },
+    plugins: { magicLink: { expiresIn: 600 } },
+  },
+});
+```
+
+| Field               | What it sets                                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enabled`           | `false` turns Auth off. It can't be combined with other Auth settings                                                                                                                |
+| `appName`           | App name shown to users, 1 to 256 characters                                                                                                                                         |
+| `allowLocalhost`    | Allow requests from `localhost`                                                                                                                                                      |
+| `trustedOrigins`    | HTTP(S) origins without a trailing slash                                                                                                                                             |
+| `logsExport`        | Send Auth logs to the [Logs page](/docs/introduction/monitor-logs)                                                                                                                   |
+| `emailAndPassword`  | `enabled`, `requireEmailVerification`, `disableSignUp`, `revokeSessionsOnPasswordReset`                                                                                              |
+| `emailVerification` | `sendOnSignUp`, `sendOnSignIn`, `autoSignInAfterVerification`                                                                                                                        |
+| `socialProviders`   | `google` (`true` uses shared credentials), `github`, `discord`, `vercel`, `microsoft`, and `apple`, each with `clientId` and `clientSecret`. `{ enabled: false }` removes a provider |
+| `emailProvider`     | `"shared"`, or your own SMTP server: `host`, `port`, `username`, `password`, `senderEmail`, and optional `senderName`                                                                |
+| `plugins`           | `emailOTP`, `magicLink` (`expiresIn` 300 to 86400 seconds, in multiples of 60), `phoneNumber` (`expiresIn` 60 to 600 seconds), `organization`, and `oauthProvider` or `mcp`          |
+| `webhooks`          | `false`, or `url` (a public HTTPS URL), `events`, and `timeoutSeconds` (1 to 10)                                                                                                     |
+
+Fields you leave out keep the branch's current values. A list you declare, such as `trustedOrigins`, replaces the whole list. Managing settings requires the `better_auth` provider. Read secrets such as `clientSecret` from the environment rather than writing them in `neon.ts`.
 
 ### dataApi (#dataapi)
 
@@ -135,6 +176,7 @@ functions: {
     build?: string,      // python314 only: shell command run before packaging
     env?: Record<string, string | FunctionEnvVar>,  // literal or declaration; see below
     bundler?: "esbuild" | "none" | ((fn) => Promise<FunctionBundle>),  // default "esbuild"
+    externalPackages?: (string | { name: string, includeFiles?: boolean })[],  // esbuild bundler only; see below
     dev?: {
       port?: number,    // local port for neon dev; fails if taken; auto-assigned if omitted
     },
@@ -194,6 +236,8 @@ A declaration's value is checked only when `neon deploy`, [`neon dev`](/docs/cli
 A literal `process.env.X!` still works, but it's validated wherever `neon.ts` is evaluated, including app code and each deployed function that calls `parseEnv(config, ...)`. Each of those then needs every function's secrets. A declaration with `required: true` avoids that.
 
 `bundler` controls how `source` becomes the deployed archive. The default, `"esbuild"`, bundles your source (TypeScript is compiled here). Set `"none"` to ship a prebuilt directory or file as-is, in which case the entry must be named `index.mjs` or `index.js`. This is the config form of the CLI's [`--no-bundle`](/docs/compute/functions/deploy#deploy-with-neon-functions-deploy) flag. To use your own build system, set `bundler` to a function that receives the resolved function config and returns the files to deploy (a `FunctionBundle`, a record of path to file contents), so a framework that already emits its own build output can deploy it unchanged.
+
+`externalPackages` lists npm packages that the esbuild bundler leaves unbundled, such as packages with native code. A bare string ships the package's files in the deployed archive, so the import still resolves at runtime. The object form, `{ name, includeFiles: false }`, externalizes the import and ships no files, for a package the function never reaches. It applies only to the default `"esbuild"` bundler. `defineConfig` rejects `externalPackages` with `"none"` or a custom bundler, because those control their own output.
 
 `dev` settings apply only to `neon dev` and never affect deploy.
 
@@ -264,7 +308,8 @@ Enables [Neon Realtime](/docs/realtime/overview) on the branch, so clients can s
 ```ts
 preview: {
   realtime: {
-    allowedOrigins?: string[],  // "*", or http(s) origins with no path; max 16
+    // "*", or http(s) origins with no path; max 16
+    allowedOrigins?: string[] | ((branch: BranchTarget) => string[]),
   },
 },
 ```
@@ -278,9 +323,26 @@ Each origin must be `*` or an `http` or `https` origin with no path, query, or f
 | `false`              | Disables Realtime                                                 |
 | omitted              | Leaves Realtime unmanaged: whatever the branch has stays as it is |
 
-Realtime is a static field, so the `branch` closure can't set it per branch.
+The `branch` closure can't change Realtime. To use a different list per branch, for example one for production and one for previews, make `allowedOrigins` a function:
 
-On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
+```ts filename="neon.ts"
+import { defineConfig } from "@neon/config/v1";
+
+export default defineConfig({
+  preview: {
+    realtime: {
+      allowedOrigins: (branch) =>
+        branch.isDefault ? ["https://app.example.com"] : ["*"],
+    },
+  },
+});
+```
+
+The function receives the same [`BranchTarget`](#branchtarget-fields) as the `branch` closure. It must return a list for every branch and can't be async. A branch created with `neon checkout` gets its own list right away, instead of keeping its parent's. `neon config plan`, `neon deploy`, and `neon checkout` call the function. `neon dev` and `neon env pull` don't.
+
+The function form requires `@neon/config` 1.20.0 and Neon CLI 9.25.0 or later. Earlier versions stop with `preview.realtime: Invalid input` before they change anything.
+
+On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. With a function, that includes a branch you created in the Console, with the API, or with `neon branches create`, because it starts with its parent's list. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
 
 ## Branch policy
 
@@ -367,14 +429,16 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 
 ### BranchTuning fields
 
-| Field                                            | Type                        | Description                                                                                                                                                      |
-| ------------------------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `parent`                                         | `string`                    | Parent branch name                                                                                                                                               |
-| `protected`                                      | `boolean`                   | Mark the branch as protected                                                                                                                                     |
-| `ttl`                                            | `string \| number`          | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                |
-| `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`               | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                           |
-| `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`               | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`) |
-| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number` | Idle suspend timeout. `false` disables suspend                                                                                                                   |
+| Field                                            | Type                                         | Description                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parent`                                         | `string`                                     | Parent branch name                                                                                                                                                                                                                                                                            |
+| `protected`                                      | `boolean`                                    | Mark the branch as protected                                                                                                                                                                                                                                                                  |
+| `ttl`                                            | `string \| number`                           | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                                                                                                                                             |
+| `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`                                | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                                                                                                                                                        |
+| `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`                                | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`)                                                                                                                              |
+| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number`                  | Idle suspend timeout. `false` disables suspend                                                                                                                                                                                                                                                |
+| `functions`                                      | `Record<slug, { runtime?, customDomains? }>` | Per-function tuning, keyed by a declared function slug. `customDomains` replaces the static list for this branch, and `[]` registers none. Without it, the default branch keeps the static list and other branches get none. `runtime` can restate the function's runtime but can't change it |
+| `preview.functions`                              | `Record<slug, { runtime?, customDomains? }>` | Same as `functions`, under the deprecated `preview` key. Setting both in one closure is a validation error                                                                                                                                                                                    |
 
 ## Env files (#envfiles)
 

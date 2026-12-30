@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:14:20.017Z'
+updatedOn: '2026-12-23T13:53:10.638Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -421,5 +421,15 @@ To check a query's full error from the terminal without writing code, run [`neon
 <Admonition type="warning" title="Development only">
 Full error details can expose schema, table and column names to anyone who subscribes, including through any error message your UI shows. Never turn on `debugMode` in production.
 </Admonition>
+
+### Check the service logs
+
+Realtime writes service logs to the branch under the `function` source, with service name `neon-function/neonrealtimesocket` and scope name `realtime-proxy`. Read them with `neon logs query --source function --scope-name realtime-proxy --since 1h`.
+
+The entries below are logged at `INFO`, including refused subscriptions, so a `WARN` filter doesn't show them. Filter on the event name instead.
+
+**Subscription refused? Look for `neon_realtime_query_rejected`.** The line has `refusal_class` set to `time_dependent` when the query calls a time function such as `now()`, and its `error.message` gives the reason. The same message appears in the terminal when you run `neon realtime subscribe --debug`. Pass the time as a parameter instead of calling the function in SQL.
+
+**Connection closed with `subscriptions_admitted` set to `0`? No subscription on it was accepted.** Each connection logs `public_connection_opened` and `public_connection_closed`. The closed line has `lifetime_ms` and `subscriptions_admitted`, so you can see how long a client stayed connected and whether any of its subscriptions started. A refused query, like the one above, shows as zero admitted subscriptions.
 
 <NeedHelp/>

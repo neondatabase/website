@@ -9,7 +9,7 @@ summary: >-
   and unsubscribe webhooks in Lakebase Postgres on Neon, and answer inbound
   email with an AI agent.
 enableTableOfContents: true
-updatedOn: '2026-11-29T11:02:09.358Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 ---
 
 [AutoSend](https://autosend.com) is an email platform for transactional and marketing email. You design emails as [templates](https://docs.autosend.com/transactional-emails/email-templates), send them through the AutoSend API or SMTP, and start [automations](https://docs.autosend.com/automations): email sequences that run when a contact is added or an event arrives.
@@ -148,7 +148,7 @@ The function returns the AutoSend `emailId`, and the send appears on the AutoSen
 
 </Steps>
 
-To send your own content, pass `subject` with `html`, `text`, or both instead of `templateId`. When you send with a template, AutoSend uses the template's subject. If `dynamicData` leaves out a variable, AutoSend still sends the email, with that variable empty. The [template README](https://github.com/neondatabase/examples/tree/main/registry/autosend-email) lists every field and error.
+To send your own content, pass `subject` with `html`, `text`, or both instead of `templateId`. When you send with a template, AutoSend uses the template's subject. If `dynamicData` leaves out a variable, AutoSend still sends the email, with that variable empty. The [template README](https://github.com/neondatabase/registry/tree/main/autosend-email) lists every field and error.
 
 The function doesn't retry, and the AutoSend Send Email API doesn't detect repeated requests. If you retry a failed call, the recipient can get the email twice.
 

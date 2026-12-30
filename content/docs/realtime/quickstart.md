@@ -6,7 +6,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/realtime/get-started
-updatedOn: '2026-12-16T09:19:25.000Z'
+updatedOn: '2026-12-29T20:26:14.988Z'
 ---
 
 [Enable Realtime](#enable-realtime), run your [first live SQL queries](#subscribe-to-a-live-query) and [build an app with realtime&nbsp;reactivity](#build-a-realtime-app), or [add Realtime to an existing&nbsp;app](#add-realtime-to-an-existing-app).
@@ -36,7 +36,7 @@ neon login
 neon link
 ```
 
-[`neon link`](/docs/cli/link) asks which project to use. Pick an existing project or create a new one. Either way, it needs to be in a supported region and run Postgres 18 or 19.
+[`neon link`](/docs/cli/link) asks which project to use. Pick an existing project or create a new one. Either way, it needs to be in a supported region and run Postgres 18 or 19. New projects run Postgres 18 by default.
 
 ## Enable Realtime
 
@@ -110,7 +110,7 @@ See [`neon realtime subscribe`](/docs/cli/realtime#subscribe) for JSON output an
 
 ## Build a realtime app
 
-The `realtime-react` starter template is a shared todo app built with React, Vite, a Hono API and Drizzle, with optimistic updates.
+The `realtime-react` starter template is a shared todo app built with React, Vite, a Hono API and Drizzle, with optimistic updates. If you only want the starter app, you can start here.
 
 Scaffold it with [`neon bootstrap`](/docs/cli/bootstrap):
 
@@ -126,6 +126,8 @@ From a coding agent or CI, where there's no terminal, run it without prompts:
 neon bootstrap my-app --template realtime-react --install --no-link --no-agent-setup
 (cd my-app && neon link --yes --org-id <org-id> --project-id <project-id>)
 ```
+
+To create the project instead, replace `--project-id <project-id>` with `--project-name my-app --region-id aws-us-east-2`.
 
 If the branch doesn't have Realtime yet, the link step pulls the Postgres variables but not Realtime's, and says to run `neon deploy`. That's the next step.
 
