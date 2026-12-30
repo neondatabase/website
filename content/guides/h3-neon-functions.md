@@ -4,7 +4,7 @@ subtitle: Deploy an h3 (v2) API that queries Postgres and streams server-sent ev
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-11T00:00:00.000Z'
-updatedOn: '2026-11-12T07:04:55.193Z'
+updatedOn: '2026-12-30T20:09:08.718Z'
 ---
 
 [h3](https://h3.dev) is a JavaScript HTTP framework built on the web standard `Request`, `Response`, `URL`, and `Headers` APIs. [Neon Functions](/docs/compute/functions/overview) run any module whose default export has a `fetch(request)` method that returns a `Response`. An h3 (v2) app has a `fetch` method, so you can export the app as the function's default export.
@@ -288,7 +288,7 @@ Yes, with one change. h3 v1 apps don't have a `fetch` method, so wrap the app wi
 </FaqItem>
 
 <FaqItem question="Can I deploy a Nuxt or Nitro app this way?">
-This guide covers h3 apps that export a `fetch` handler. Neon Functions are backend primitives and [don't host websites](/docs/compute/functions/overview#how-functions-fit-with-your-app), so host a Nuxt frontend on a frontend platform and call your h3 function from it.
+This guide covers only h3 apps that export a `fetch` handler. For a Nuxt app, host the frontend on a frontend platform and call your h3 function from it. See [How Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app).
 </FaqItem>
 
 </Faq>

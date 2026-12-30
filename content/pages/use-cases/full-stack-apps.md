@@ -365,7 +365,7 @@ Enable [Realtime](/docs/realtime/overview) (public beta) and subscribe your UI t
 </FaqItem>
 
 <FaqItem question="Where does the frontend run?">
-On Vercel, Netlify, or any other frontend host. Neon Functions are backend primitives, not full-stack app hosting: use them for APIs, webhooks, agents, and WebSocket or SSE servers that need to run longer than a host's serverless limit. See [Best backend for a Next.js app on Vercel](/faqs/best-backend-nextjs-app-vercel).
+On Vercel, Netlify, or any other frontend host, with Neon Functions for APIs, webhooks, agents, and WebSocket or SSE servers that need to run longer than a host's serverless limit. A Function can also serve the whole app when your framework's server build has a `fetch` handler ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)). See [Best backend for a Next.js app on Vercel](/faqs/best-backend-nextjs-app-vercel).
 </FaqItem>
 
 <FaqItem question="Will I get locked in?">

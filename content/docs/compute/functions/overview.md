@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-12-22T19:21:21.067Z'
+updatedOn: '2026-12-30T20:09:08.718Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -105,13 +105,14 @@ For example, one function can verify the user, save an uploaded image to Object 
 
 ## How Functions fit with your app
 
-Functions are backend primitives, not full-stack app hosting. Host your app on Vercel, Netlify, or another frontend host; reach for a function for the long-running, stateful slice of your backend that belongs next to your data. Two common shapes:
+A function can be the backend for an app you host on Vercel, Netlify, or another frontend host, or it can serve the whole app. Three common shapes:
 
 - **Add a function to a full-stack app.** Your Next.js or TanStack Start app owns the UI, auth, and most routes. When one workload outgrows the host's short serverless limit (a WebSocket or SSE server, or a long-running agent), move only that piece onto a function and call it directly from the client. See [Authentication](/docs/compute/functions/authentication) for the direct-call pattern.
 - **Run the backend on functions.** When the frontend is client-only (a React or TanStack SPA), the client calls functions directly: REST APIs, request/response agents, MCP servers, and anything stateful that belongs close to Postgres and Object Storage.
+- **Serve the whole app from a function.** If your framework's production build has a server entry with a `fetch` handler, as TanStack Start's does, one function can render pages, serve the built client files, and handle API routes on the same origin.
 
-<Admonition type="note">
-Neon Functions do not support hosting websites.
+<Admonition type="note" title="Serving an app from a function">
+Your handler has to serve the app's static files. The default build bundles one JavaScript module and doesn't copy a `public/` folder, so build the server and client files into one directory and deploy it with [`bundler: "none"`](/docs/reference/neon-ts#functions). Functions have no built-in CDN, so each request for a file that isn't cached invokes the function and counts toward the [concurrency limit](/docs/compute/functions/reference/runtime-limits#concurrency). A Next.js app needs a host that runs the Next.js server.
 </Admonition>
 
 ## Request/response, not background jobs

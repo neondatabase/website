@@ -2,7 +2,7 @@
 title: "How do I serve an MCP server or API from my own domain without running a reverse proxy?"
 subtitle: "Register the hostname on a Neon Function and add one CNAME record. Neon routes mcp.example.com straight to the Function and provisions its TLS certificate, so there's no proxy layer to deploy."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-30T20:09:08.718Z'
 isDraft: false
 previousLink:
   title: 'How do I create tables in my Neon database using SQL?'
@@ -55,7 +55,7 @@ Poll `neon functions domains list --output json` until `status` is `active`. `ac
 - **One Function, one branch.** A domain points at one Function on one branch and isn't inherited by child branches. Each hostname can be registered once, so give previews their own names, such as `preview.mcp.example.com`. The static `customDomains` list in `neon.ts` applies on the default branch only.
 - **Read the requested host from `x-forwarded-host`.** Inside the Function, `Request.url` and `Host` show the native hostname. Neon overwrites any client-supplied `x-forwarded-host`, so it's safe to use for per-tenant routing ([runtime behavior](/docs/compute/functions/custom-domains#runtime-behavior)).
 - **Streaming works.** Method, path, query, body, and streaming pass through unchanged, and WebSockets and SSE work on the custom URL with no extra setup.
-- **Not for websites.** Functions don't host websites, so keep your frontend on its current host and point only the API or MCP hostname at Neon.
+- **Your frontend can stay where it is.** Point only the API or MCP hostname at Neon. A Function can also serve a whole app when its own handler returns the pages and static files ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)).
 - **Delete in order.** Remove the CNAME first, wait for DNS to stop returning the Neon target, then delete the registration. Deleting a Function or a project doesn't release its domains.
 
 Neon doesn't charge separately for a custom domain. Traffic through it bills like any other Function traffic ([blog](/blog/custom-domains-for-neon-functions), [plans](/docs/introduction/plans#functions)).

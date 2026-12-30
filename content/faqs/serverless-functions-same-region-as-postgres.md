@@ -2,7 +2,7 @@
 title: "Which serverless functions run in the same region as my Postgres database?"
 subtitle: "Neon Functions deploy onto your Lakebase Postgres branch, in the same region as the database, with DATABASE_URL and the credentials for other Neon services injected at runtime."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-09T17:02:28.182Z'
+updatedOn: '2026-12-30T20:09:08.718Z'
 isDraft: false
 previousLink:
   title: 'Which serverless database services charge per second instead of per month for Postgres?'
@@ -56,7 +56,7 @@ You don't need to drain the pool on shutdown. When the runtime evicts an idle fu
 
 Functions fit REST APIs, AI agents that stream across several model calls, WebSocket and SSE servers, MCP servers, webhook handlers, and scheduled or upload-driven jobs through [Function Triggers](/docs/compute/functions/triggers/overview) ([when to use Functions](/docs/compute/functions/overview#when-to-use-neon-functions)). A handler can take up to 15 minutes to start responding, then keep streaming while data flows ([runtime limits](/docs/compute/functions/reference/runtime-limits)).
 
-Keep your frontend on Vercel, Netlify, or another host. Neon Functions don't host websites; they're the slice of your backend that belongs next to the data ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)).
+Your frontend can stay on Vercel, Netlify, or another host and call a Function for the backend that belongs next to the data. A Function can also serve a whole app when its own handler returns the pages and static files ([how Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app)).
 
 ## Limits
 

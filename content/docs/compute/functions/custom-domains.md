@@ -7,7 +7,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/custom-domains
-updatedOn: '2026-11-10T21:39:54.000Z'
+updatedOn: '2026-12-30T20:09:08.718Z'
 ---
 
 Each Neon Function has a native invocation URL. You can also serve it from a
@@ -26,7 +26,7 @@ Custom domains are branch-scoped: a domain registered on one branch isn't
 inherited by its child branches, and each hostname can be registered only once.
 Use a distinct hostname for each preview or development branch.
 
-Neon Functions do not support hosting websites.
+The domain can serve an API or a whole app, depending on what the function's handler returns. See [How Functions fit with your app](/docs/compute/functions/overview#how-functions-fit-with-your-app).
 
 <Admonition type="warning" title="Secure both function URLs">
 Adding a custom domain doesn't authenticate the function or disable its native Neon URL. Both URLs remain publicly reachable, so protect the function with [application-level authentication](/docs/compute/functions/authentication).
