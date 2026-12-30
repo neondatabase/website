@@ -14,7 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/backend-beta
   - /docs/get-started/platform-private-preview
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-30T13:59:26.931Z'
 ---
 
 On Neon, a single [`neon.ts`](/docs/reference/neon-ts) file declares your whole backend: a **Postgres database**, S3-compatible **Object Storage**, long-running **Functions**, an **AI Gateway** for calling LLMs through one credential, managed **Auth**, and the **Data API**. Each capability is a toggle, or on by default for Postgres, plus [`neon deploy`](/docs/cli/deploy), which provisions it and injects standard environment variables into your app. Branch your project and the whole backend follows it through service-specific lifecycle mechanics.
@@ -64,7 +64,7 @@ Then create the project. Create it in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-
 neon link --project-name notes-app --region-id aws-us-east-2
 ```
 
-[`neon link`](/docs/cli/link) writes your project context to a `.neon` file and pulls the branch's `DATABASE_URL` into a local `.env`. Then scaffold a `neon.ts` to declare the rest of your backend:
+[`neon link`](/docs/cli/link) writes your project context to a `.neon` file and pulls the branch's `DATABASE_URL` into your env file (`.env` if you have one, otherwise `.env.local`). Then scaffold a `neon.ts` to declare the rest of your backend:
 
 ```bash
 neon config init
@@ -149,7 +149,7 @@ Declare an `attachments` bucket (private by default) and deploy. `neon deploy` p
 buckets: { attachments: {} },
 ```
 
-Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev):
+Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev) (install it with its `@aws-sdk/*` peer packages, as [Storage get-started](/docs/storage/get-started#install-dependencies) shows):
 
 ```typescript filename="lib/storage.ts"
 import { Files } from "files-sdk";
@@ -257,7 +257,7 @@ Enable it and deploy; `neon deploy` injects the auth base URL and JWKS URL:
 auth: true,
 ```
 
-Managed Better Auth needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
+The `@neon/auth` server SDK needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
 
 ```bash
 openssl rand -base64 32   # paste the output as NEON_AUTH_COOKIE_SECRET
@@ -288,7 +288,7 @@ neon checkout my-feature --create   # create my-feature if new, then switch to i
 neon deploy                         # provisions that branch's services
 ```
 
-`neon deploy` writes the new branch's credentials into `.env`, so the same code now runs against branch-specific infrastructure: a different database, an isolated `attachments` bucket, and its own `chat` URL. A note you write on the branch never appears on `main`.
+`neon deploy` writes the new branch's credentials into your env file, so the same code now runs against branch-specific infrastructure: a different database, an isolated `attachments` bucket, and its own `chat` URL. A note you write on the branch never appears on `main`.
 
 The `branch` function in `neon.ts` sets per-branch policy, for example auto-expiring non-default branches:
 
@@ -344,8 +344,8 @@ A fast sanity check after deploy; each capability's get-started has the real tes
 
 | Capability     | Quick check                                                                                                                                          |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres       | `grep DATABASE_URL .env` returns a value and a `select` from `notes` returns rows                                                                    |
-| Object Storage | `AWS_ENDPOINT_URL_S3` is in `.env` and a short-lived URL opens an attachment                                                                         |
+| Postgres       | `grep -s DATABASE_URL .env .env.local` returns a value and a `select` from `notes` returns rows                                                      |
+| Object Storage | `AWS_ENDPOINT_URL_S3` is in your env file and a short-lived URL opens an attachment                                                                  |
 | Functions      | `neon dev`'s local URL and the deployed `chat` URL both respond                                                                                      |
 | AI Gateway     | a `chat` call returns a streamed answer; a `401` means a bad token, and a `403` right after deploy means the credential is still propagating (retry) |
 | Auth           | a new sign-up appears in `neon_auth."user"` on your branch                                                                                           |

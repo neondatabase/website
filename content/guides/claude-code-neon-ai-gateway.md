@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-29T19:40:56.003Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -75,10 +75,10 @@ Log in to the Neon CLI, then create a project in a [region that supports AI Gate
 ```bash filename="Terminal"
 neon login
 mkdir claude-code-neon && cd claude-code-neon
-neon link --project-name claude-code --region-id aws-us-east-2
+neon link --project-name claude-code --region-id aws-us-east-2 --no-env-pull
 ```
 
-`neon link` creates a `.neon` file so the following commands know which project and branch to use. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link` without flags and choose it.
+`neon link` creates a `.neon` file so the following commands know which project and branch to use. `--no-env-pull` keeps your Postgres connection strings out of this folder, where Claude Code runs; this guide doesn't need them. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link --no-env-pull` and choose it.
 
 ## Create a credential for Claude Code
 
@@ -283,7 +283,7 @@ claude -p "Reply with only the word: pong"
 pong
 ```
 
-Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `--allowedTools` to specify the tools it can use, like `--allowedTools 'Read,Edit,Bash(npm test)'`.
+Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `--allowedTools` to specify the tools it can use. Put the prompt first, since `--allowedTools` takes several values: `claude -p "Fix the failing test" --allowedTools 'Read,Edit,Bash(npm test)'`.
 
 ## Usage limits
 

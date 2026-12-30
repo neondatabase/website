@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-12-16T01:46:41.831Z'
+updatedOn: '2026-12-30T00:57:33.060Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -46,6 +46,8 @@ export default defineConfig({
 });
 ```
 
+Each key under `buckets` is the bucket's S3 name, with no branch or project prefix.
+
 To declare a bucket without editing `neon.ts` by hand, run `neon config add bucket my-bucket` (add `--access public_read` for anonymous reads). See [`neon config add`](/docs/cli/config#add).
 
 ```bash
@@ -68,7 +70,14 @@ neon env pull
 
 ---
 
-If you prefer to manage credentials manually (for example, for CI or production deployments), follow the steps below. Replace `{project_id}` and `{branch_id}` in the API examples with your own IDs. You can find them in the Neon Console URL, or with `neon projects list` and `neon branches list`.
+If you prefer to manage storage yourself, with no `neon.ts`, the Neon CLI alone is enough: create the bucket, then pull the branch's storage variables. A new project comes with a default storage credential, and `neon env pull` writes it with the endpoint and region:
+
+```bash
+neon buckets create my-bucket
+neon env pull --service object-storage
+```
+
+The pull fails until the branch has a bucket. To manage credentials yourself instead (for example, for CI or production deployments), follow the steps below. Replace `{project_id}` and `{branch_id}` in the API examples with your own IDs. You can find them in the Neon Console URL, or with `neon projects list` and `neon branches list`.
 
 If you need a new branch, [create it first](/docs/manage/branches#create-a-branch), then wait until the branch is ready before calling object storage APIs. Branch creation is asynchronous, so a freshly-created branch can still be initializing even after the create request returns.
 
@@ -76,7 +85,7 @@ If you need a new branch, [create it first](/docs/manage/branches#create-a-branc
 
 ## Find your branch endpoint
 
-Fetch your branch's storage state from the Neon API. Do this before creating credentials so you know the branch is ready for Storage calls. The response includes the full S3 endpoint URL, the region, and whether path-style addressing is required:
+Fetch your branch's storage state from the Neon API, or with `neon api /projects/{project_id}/branches/{branch_id}/storage` if you're signed in to the Neon CLI. Do this before creating credentials so you know the branch is ready for Storage calls. The response includes the full S3 endpoint URL, the region, and whether path-style addressing is required:
 
 ```bash shouldWrap
 curl "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/storage" \
@@ -103,7 +112,7 @@ A `404` response means object storage is not available for that branch. There is
 
 ## Create a credential
 
-Create a credential with storage access. With the [Neon CLI](/docs/cli/credentials):
+A new project already has a default storage credential, which `neon env pull` uses. To create a separate one with storage access, with the [Neon CLI](/docs/cli/credentials):
 
 ```bash
 neon credentials create --scope storage:read --scope storage:write
@@ -325,6 +334,7 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 - [Buckets](/docs/storage/buckets): access levels, bucket branching, and the Console UI
 - [Objects](/docs/storage/objects): list, delete, multipart uploads, and presigned URLs
 - [Authentication](/docs/storage/authentication): credential scopes, branch binding, and rotation
+- [Authorize user access to files](/docs/storage/user-files): private files for signed-in users
 - [with-files-sdk](https://github.com/neondatabase/examples/tree/main/with-files-sdk): working example showing how to upload files to a branch-scoped bucket using the Files SDK and its `neon` adapter
 
 <NeedHelp/>

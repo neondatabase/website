@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-23T01:00:45.126Z'
+updatedOn: '2026-12-30T16:06:20.275Z'
 ---
 
 <InfoBlock>
@@ -20,7 +20,7 @@ updatedOn: '2026-12-23T01:00:45.126Z'
   </DocsList>
 </InfoBlock>
 
-This page covers managing the Data API after it is enabled. To enable via the Console, see [Getting started with Data API](/docs/data-api/get-started). To enable programmatically, see [Enable via the Neon API](#enable) or [Enable via the CLI](#enable-via-the-cli). To disable from the Console, scroll to **Disable** at the bottom of the **Settings** tab.
+This page covers managing the Data API after it is enabled. To enable via the Console, see [Getting started with Data API](/docs/data-api/get-started). To enable programmatically, see [Enable via the Neon API](#enable) or [Enable via the CLI](#enable-via-the-cli). To disable from the Console, click **Configure Data API** on the **Data API** page, then **Disable** below the **Data API** section.
 
 <Admonition type="important" title="Secure your data before exposing it">
 The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
@@ -34,9 +34,9 @@ You can configure which authentication provider validates JWT tokens for your Da
 
 <TabItem>
 
-Navigate to **Postgres database** > **Data API** and select the **Settings** tab. The **Authentication** section shows the current provider.
+Navigate to **Postgres database** > **Data API** and click **Configure Data API**. This opens **Settings** > **Postgres**, where the **Data API** section shows the current provider under **Authentication / JWKS URL**.
 
-![Data API settings](/docs/data-api/data_api_advanced_settings.png)
+![The Data API section in project Settings > Postgres, with the JWKS URL, Add provider, and the advanced settings shown](/docs/data-api/data_api_advanced_settings.png)
 
 - **Add a provider:** If no provider is currently configured, click **Add provider** and enter the JWKS URL supplied by your auth service (for example, Auth0, Clerk, or Firebase). For help finding your provider's JWKS URL, see [Custom authentication providers](/docs/data-api/custom-authentication-providers#supported-providers). Some providers also require a [JWT Audience](/docs/data-api/custom-authentication-providers#what-is-jwt-audience) value.
 - **Replace a provider:** To switch to a different provider, remove the current one first, then add the new one using **Add provider**.
@@ -91,7 +91,7 @@ If you're using Managed Better Auth, there's an interactive API reference for au
 
 ## Advanced settings
 
-The **Advanced settings** section on the Settings tab controls the security, performance, and behavior of your Data API endpoint. After making changes, click **Save** to apply them.
+Turn on **Show advanced** in the **Data API** section (**Settings** > **Postgres**) to see the settings that control the security, performance, and behavior of your Data API endpoint. After making changes, click **Save** to apply them.
 
 ### Exposed schemas
 
@@ -117,7 +117,7 @@ Specifies the database role used for requests whose JWT has no `role` claim. Req
 
 Neon Auth [anonymous tokens](/docs/data-api/access-control#2-the-anonymous-role) include `"role": "anonymous"`, so requests that use them run as the `anonymous` role. This setting doesn't apply to them.
 
-### Maximum rows per request
+### Maximum rows
 
 **Default:** `Empty`
 
