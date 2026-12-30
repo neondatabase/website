@@ -1,0 +1,58 @@
+<svg viewBox="0 20 688 432" width="688" height="432" xmlns="http://www.w3.org/2000/svg" data-name="autosana-managed-better-auth-email-otp-flow" role="img" aria-label="An Autosana run leases an email address from the lease email address hook and opens the sign-in app in its cloud browser. The sign-in app is a Neon Function on the otp-test branch. It asks Managed Better Auth on the same branch to send a code, and Managed Better Auth emails the code to the leased address. The agent reads the code from the inbox and enters it, and the app signs in. Managed Better Auth stores the user in neon_auth in Lakebase Postgres. A branch reset of otp-test clears the users.">
+<defs><marker id="autosana-managed-better-auth-email-otp-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] { --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --green: #12865F; --github: #18191B; --better-auth: #18191B; --autosana-fill: #000000; --autosana-mark: #FDFDFD; --accent-ring: transparent; }
+  :where(.dark) svg[data-name="autosana-managed-better-auth-email-otp-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --green: #00E599; --github: #FFFFFF; --better-auth: #FFFFFF; --autosana-fill: #FDFDFD; --autosana-mark: #000000; --accent-ring: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { svg:root[data-name="autosana-managed-better-auth-email-otp-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --green: #00E599; --github: #FFFFFF; --better-auth: #FFFFFF; --autosana-fill: #FDFDFD; --autosana-mark: #000000; --accent-ring: #FFFFFF; } }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .label { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 14px; fill: var(--muted); }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .small { font-size: 15.5px; fill: var(--green); }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="autosana-managed-better-auth-email-otp-flow"] .ln { fill: none; stroke: var(--green); stroke-width: 1.5; }
+</style>
+  <rect x="16" y="40" width="260" height="76" rx="10" class="box"/>
+  <svg x="30" y="66.0" width="24" height="24" viewBox="0 0 500 500" overflow="visible"><path fill="var(--autosana-fill)" opacity="1.000000" stroke="none" d="M334.000000,501.000000 &#xA;&#x9;C222.666687,501.000000 111.833389,501.000000 1.000059,501.000000 &#xA;&#x9;C1.000040,334.333405 1.000040,167.666794 1.000020,1.000149 &#xA;&#x9;C167.666565,1.000099 334.333130,1.000099 500.999756,1.000050 &#xA;&#x9;C500.999847,167.666519 500.999847,334.333038 500.999939,500.999786 &#xA;&#x9;C445.500000,501.000000 390.000000,501.000000 334.000000,501.000000 &#xA;M387.499817,412.004059 &#xA;&#x9;C392.664551,412.004059 397.829254,412.008453 402.993988,412.003052 &#xA;&#x9;C410.618073,411.995117 411.384216,410.822845 408.252594,404.033447 &#xA;&#x9;C363.071747,306.081451 317.895172,208.127502 272.711426,110.176826 &#xA;&#x9;C266.523621,96.762733 260.331940,83.350197 254.054077,69.978233 &#xA;&#x9;C253.398987,68.582893 252.143219,67.469566 251.166122,66.225395 &#xA;&#x9;C250.059937,67.519173 248.935471,68.798019 247.859116,70.116142 &#xA;&#x9;C247.549866,70.494850 247.357147,70.976608 247.148590,71.428482 &#xA;&#x9;C201.810181,169.668106 156.474197,267.908905 111.140945,366.150909 &#xA;&#x9;C105.091743,379.260162 99.029793,392.363678 93.029724,405.495392 &#xA;&#x9;C90.864319,410.234589 91.934303,411.857147 97.113365,411.999237 &#xA;&#x9;C98.278702,412.031250 99.445656,412.004059 100.611870,412.004059 &#xA;&#x9;C195.907898,412.004059 291.203918,412.004059 387.499817,412.004059 &#xA;z"/>
+<path fill="var(--autosana-mark)" opacity="1.000000" stroke="none" d="M386.999878,412.004059 &#xA;&#x9;C291.203918,412.004059 195.907898,412.004059 100.611870,412.004059 &#xA;&#x9;C99.445656,412.004059 98.278702,412.031250 97.113365,411.999237 &#xA;&#x9;C91.934303,411.857147 90.864319,410.234589 93.029724,405.495392 &#xA;&#x9;C99.029793,392.363678 105.091743,379.260162 111.140945,366.150909 &#xA;&#x9;C156.474197,267.908905 201.810181,169.668106 247.148590,71.428482 &#xA;&#x9;C247.357147,70.976608 247.549866,70.494850 247.859116,70.116142 &#xA;&#x9;C248.935471,68.798019 250.059937,67.519173 251.166138,66.225395 &#xA;&#x9;C252.143219,67.469566 253.398987,68.582893 254.054077,69.978233 &#xA;&#x9;C260.331940,83.350197 266.523621,96.762733 272.711426,110.176826 &#xA;&#x9;C317.895172,208.127502 363.071747,306.081451 408.252594,404.033447 &#xA;&#x9;C411.384216,410.822845 410.618073,411.995117 402.993988,412.003052 &#xA;&#x9;C397.829254,412.008453 392.664551,412.004059 386.999878,412.004059 &#xA;M377.967651,386.900879 &#xA;&#x9;C377.927307,386.739166 377.912445,386.565430 377.842957,386.417389 &#xA;&#x9;C336.561676,298.523163 295.278870,210.629593 253.972427,122.747162 &#xA;&#x9;C253.312973,121.344116 252.362976,120.077637 250.974762,117.810242 &#xA;&#x9;C249.488571,120.377068 248.417679,121.947250 247.619324,123.645561 &#xA;&#x9;C206.942184,210.177429 166.286942,296.719604 125.634598,383.263153 &#xA;&#x9;C122.772377,389.356415 123.195549,390.026855 129.861481,390.027466 &#xA;&#x9;C176.349686,390.031799 222.837875,390.029816 269.326080,390.029816 &#xA;&#x9;C303.650696,390.029816 337.975464,390.066589 372.299530,389.931427 &#xA;&#x9;C374.206635,389.923920 376.108154,388.493225 377.967651,386.900879 &#xA;z"/>
+<path fill="var(--autosana-fill)" opacity="1.000000" stroke="none" d="M377.989960,387.312927 &#xA;&#x9;C376.108154,388.493225 374.206635,389.923920 372.299530,389.931427 &#xA;&#x9;C337.975464,390.066589 303.650696,390.029816 269.326080,390.029816 &#xA;&#x9;C222.837875,390.029816 176.349686,390.031799 129.861481,390.027466 &#xA;&#x9;C123.195549,390.026855 122.772377,389.356415 125.634598,383.263153 &#xA;&#x9;C166.286942,296.719604 206.942184,210.177429 247.619324,123.645561 &#xA;&#x9;C248.417679,121.947250 249.488571,120.377068 250.974762,117.810242 &#xA;&#x9;C252.362976,120.077637 253.312973,121.344116 253.972427,122.747162 &#xA;&#x9;C295.278870,210.629593 336.561676,298.523163 377.842957,386.417389 &#xA;&#x9;C377.912445,386.565430 377.927307,386.739166 377.989960,387.312927 &#xA;z"/></svg>
+  <text x="66" y="74.0" class="label">Autosana run</text>
+  <text x="66" y="95.0" class="code">cloud browser</text>
+  <rect x="412" y="40" width="260" height="76" rx="10" class="box"/>
+  <g transform="translate(426,66.0)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/></g>
+  <text x="462" y="74.0" class="label">Leased inbox</text>
+  <text x="462" y="95.0" class="code">AUTOSANA_EMAIL_ADDRESS</text>
+  <rect x="16" y="196" width="260" height="76" rx="10" class="box accent"/>
+  <g transform="translate(30,222.0)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></g>
+  <text x="66" y="230.0" class="label">Sign-in app</text>
+  <text x="66" y="251.0" class="code">Neon Function</text>
+  <rect x="412" y="196" width="260" height="76" rx="10" class="box"/>
+  <svg x="426" y="222.0" width="24" height="24" viewBox="0 0 400 300" overflow="visible"><path fill="var(--better-auth)" fill-rule="evenodd"
+        d="M0 150v150h100V200h100v100h200V0H200v100H100V0H0zm300 0v50H200V100h100z" /></svg>
+  <text x="462" y="230.0" class="label">Managed Better Auth</text>
+  <text x="462" y="251.0" class="code">otp-test branch</text>
+  <rect x="16" y="352" width="260" height="76" rx="10" class="box"/>
+  <g transform="translate(30,378.0)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></g>
+  <text x="66" y="386.0" class="label">Branch reset</text>
+  <text x="66" y="407.0" class="code">neon branches reset</text>
+  <rect x="412" y="352" width="260" height="76" rx="10" class="box accent"/>
+  <svg x="427" y="380.0" width="22" height="22" viewBox="0 0 64 64" overflow="visible"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="#37C38F"/></svg>
+  <text x="462" y="386.0" class="label">Lakebase Postgres</text>
+  <text x="462" y="407.0" class="code">neon_auth.user</text>
+  <path d="M276,64 L408,64" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="344.0" y="55" class="small" text-anchor="middle">leases inbox</text>
+  <path d="M412,92 L280,92" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="344.0" y="113" class="small" text-anchor="middle">reads code</text>
+  <path d="M146.0,116 L146.0,192" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="156.0" y="161.0" class="small" text-anchor="start">opens app</text>
+  <path d="M276,220 L408,220" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="344.0" y="211" class="small" text-anchor="middle">send code</text>
+  <path d="M412,248 L280,248" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="344.0" y="269" class="small" text-anchor="middle">signed in</text>
+  <path d="M542.0,196 L542.0,120" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="552.0" y="161.0" class="small" text-anchor="start">emails code</text>
+  <path d="M542.0,272 L542.0,348" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="552.0" y="317.0" class="small" text-anchor="start">stores users</text>
+  <path d="M276,390 L408,390" class="ln" marker-end="url(#autosana-managed-better-auth-email-otp-flow-g)"/>
+  <text x="344.0" y="381" class="small" text-anchor="middle">clears users</text>
+</svg>

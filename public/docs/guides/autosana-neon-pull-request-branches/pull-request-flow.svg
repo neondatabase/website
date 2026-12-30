@@ -1,0 +1,58 @@
+<svg viewBox="0 20 688 432" width="688" height="432" xmlns="http://www.w3.org/2000/svg" data-name="pull-request-flow" role="img" aria-label="A pull request that opens, gets a new commit, or closes starts the GitHub Actions workflow preview.yml. When the pull request opens or updates, the workflow creates the Neon branch preview/pr-&lt;number&gt; from main and applies the migrations and seed data to it. The workflow deploys the orders Neon Function on that branch. The Autosana GitHub Action registers the function URL with Autosana, and the next step runs the labeled Autosana flows against it. Each flow has a run page with its video, and the job passes or fails with the flows. When the pull request closes, the workflow runs delete-branch-action, which deletes the branch and the function on it.">
+<defs><marker id="pull-request-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="pull-request-flow"] { --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --green: #12865F; --github: #18191B; --better-auth: #18191B; --autosana-fill: #000000; --autosana-mark: #FDFDFD; --accent-ring: transparent; }
+  :where(.dark) svg[data-name="pull-request-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --green: #00E599; --github: #FFFFFF; --better-auth: #FFFFFF; --autosana-fill: #FDFDFD; --autosana-mark: #000000; --accent-ring: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { svg:root[data-name="pull-request-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --green: #00E599; --github: #FFFFFF; --better-auth: #FFFFFF; --autosana-fill: #FDFDFD; --autosana-mark: #000000; --accent-ring: #FFFFFF; } }
+  svg[data-name="pull-request-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="pull-request-flow"] .label { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="pull-request-flow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 14px; fill: var(--muted); }
+  svg[data-name="pull-request-flow"] .small { font-size: 15.5px; fill: var(--green); }
+  svg[data-name="pull-request-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="pull-request-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="pull-request-flow"] .ln { fill: none; stroke: var(--green); stroke-width: 1.5; }
+</style>
+  <rect x="412" y="40" width="260" height="76" rx="10" class="box"/>
+  <g transform="translate(426,66.0)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></g>
+  <text x="462" y="74.0" class="label">Pull request</text>
+  <text x="462" y="95.0" class="code">opened, updated, closed</text>
+  <rect x="412" y="196" width="260" height="76" rx="10" class="box"/>
+  <svg x="426" y="222.0" width="24" height="24" viewBox="0 0 36 36" overflow="visible"><g clip-path="url(#pull-request-flow-gh-clip0_7688_10867)">
+<path d="M18 0C27.945 0 36 8.055 36 18C35.999 21.7715 34.8154 25.4477 32.6156 28.5111C30.4159 31.5746 27.3108 33.8712 23.7375 35.0775C22.8375 35.2575 22.5 34.695 22.5 34.2225C22.5 33.615 22.5225 31.68 22.5225 29.2725C22.5225 27.585 21.96 26.505 21.3075 25.9425C25.3125 25.4925 29.52 23.9625 29.52 17.055C29.52 15.075 28.8225 13.4775 27.675 12.2175C27.855 11.7675 28.485 9.9225 27.495 7.4475C27.495 7.4475 25.9875 6.9525 22.545 9.2925C21.105 8.8875 19.575 8.685 18.045 8.685C16.515 8.685 14.985 8.8875 13.545 9.2925C10.1025 6.975 8.595 7.4475 8.595 7.4475C7.605 9.9225 8.235 11.7675 8.415 12.2175C7.2675 13.4775 6.57 15.0975 6.57 17.055C6.57 23.94 10.755 25.4925 14.76 25.9425C14.2425 26.3925 13.77 27.18 13.6125 28.35C12.5775 28.8225 9.99 29.5875 8.37 26.865C8.0325 26.325 7.02 24.9975 5.6025 25.02C4.095 25.0425 4.995 25.875 5.625 26.2125C6.39 26.64 7.2675 28.2375 7.47 28.755C7.83 29.7675 9 31.7025 13.5225 30.87C13.5225 32.3775 13.545 33.795 13.545 34.2225C13.545 34.695 13.2075 35.235 12.3075 35.0775C8.72244 33.8842 5.60415 31.5923 3.395 28.5269C1.18586 25.4616 -0.00198108 21.7784 2.4802e-06 18C2.4802e-06 8.055 8.055 0 18 0Z" fill="var(--github)"/>
+</g>
+<defs>
+<clipPath id="pull-request-flow-gh-clip0_7688_10867">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs></svg>
+  <text x="462" y="230.0" class="label">GitHub Actions</text>
+  <text x="462" y="251.0" class="code">preview.yml</text>
+  <rect x="16" y="196" width="260" height="76" rx="10" class="box accent"/>
+  <g transform="translate(30,222.0)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></g>
+  <text x="66" y="230.0" class="label">Orders function</text>
+  <text x="66" y="251.0" class="code">runs on the branch</text>
+  <rect x="412" y="352" width="260" height="76" rx="10" class="box accent"/>
+  <svg x="427" y="380.0" width="22" height="22" viewBox="0 0 64 64" overflow="visible"><path d="M63 0.0177909V63.5526L38.4178 42.2501V63.5526H0V0L63 0.0177909ZM7.72251 55.8389H30.6953V25.3238L55.2779 47.0476V7.72922L7.72251 7.71559V55.8389Z" fill="#37C38F"/></svg>
+  <text x="462" y="386.0" class="label">Neon branch</text>
+  <text x="462" y="407.0" class="code">preview/pr-&lt;number&gt;</text>
+  <rect x="16" y="352" width="260" height="76" rx="10" class="box"/>
+  <svg x="30" y="378.0" width="24" height="24" viewBox="0 0 500 500" overflow="visible"><path fill="var(--autosana-fill)" opacity="1.000000" stroke="none" d="M334.000000,501.000000 &#xA;&#x9;C222.666687,501.000000 111.833389,501.000000 1.000059,501.000000 &#xA;&#x9;C1.000040,334.333405 1.000040,167.666794 1.000020,1.000149 &#xA;&#x9;C167.666565,1.000099 334.333130,1.000099 500.999756,1.000050 &#xA;&#x9;C500.999847,167.666519 500.999847,334.333038 500.999939,500.999786 &#xA;&#x9;C445.500000,501.000000 390.000000,501.000000 334.000000,501.000000 &#xA;M387.499817,412.004059 &#xA;&#x9;C392.664551,412.004059 397.829254,412.008453 402.993988,412.003052 &#xA;&#x9;C410.618073,411.995117 411.384216,410.822845 408.252594,404.033447 &#xA;&#x9;C363.071747,306.081451 317.895172,208.127502 272.711426,110.176826 &#xA;&#x9;C266.523621,96.762733 260.331940,83.350197 254.054077,69.978233 &#xA;&#x9;C253.398987,68.582893 252.143219,67.469566 251.166122,66.225395 &#xA;&#x9;C250.059937,67.519173 248.935471,68.798019 247.859116,70.116142 &#xA;&#x9;C247.549866,70.494850 247.357147,70.976608 247.148590,71.428482 &#xA;&#x9;C201.810181,169.668106 156.474197,267.908905 111.140945,366.150909 &#xA;&#x9;C105.091743,379.260162 99.029793,392.363678 93.029724,405.495392 &#xA;&#x9;C90.864319,410.234589 91.934303,411.857147 97.113365,411.999237 &#xA;&#x9;C98.278702,412.031250 99.445656,412.004059 100.611870,412.004059 &#xA;&#x9;C195.907898,412.004059 291.203918,412.004059 387.499817,412.004059 &#xA;z"/>
+<path fill="var(--autosana-mark)" opacity="1.000000" stroke="none" d="M386.999878,412.004059 &#xA;&#x9;C291.203918,412.004059 195.907898,412.004059 100.611870,412.004059 &#xA;&#x9;C99.445656,412.004059 98.278702,412.031250 97.113365,411.999237 &#xA;&#x9;C91.934303,411.857147 90.864319,410.234589 93.029724,405.495392 &#xA;&#x9;C99.029793,392.363678 105.091743,379.260162 111.140945,366.150909 &#xA;&#x9;C156.474197,267.908905 201.810181,169.668106 247.148590,71.428482 &#xA;&#x9;C247.357147,70.976608 247.549866,70.494850 247.859116,70.116142 &#xA;&#x9;C248.935471,68.798019 250.059937,67.519173 251.166138,66.225395 &#xA;&#x9;C252.143219,67.469566 253.398987,68.582893 254.054077,69.978233 &#xA;&#x9;C260.331940,83.350197 266.523621,96.762733 272.711426,110.176826 &#xA;&#x9;C317.895172,208.127502 363.071747,306.081451 408.252594,404.033447 &#xA;&#x9;C411.384216,410.822845 410.618073,411.995117 402.993988,412.003052 &#xA;&#x9;C397.829254,412.008453 392.664551,412.004059 386.999878,412.004059 &#xA;M377.967651,386.900879 &#xA;&#x9;C377.927307,386.739166 377.912445,386.565430 377.842957,386.417389 &#xA;&#x9;C336.561676,298.523163 295.278870,210.629593 253.972427,122.747162 &#xA;&#x9;C253.312973,121.344116 252.362976,120.077637 250.974762,117.810242 &#xA;&#x9;C249.488571,120.377068 248.417679,121.947250 247.619324,123.645561 &#xA;&#x9;C206.942184,210.177429 166.286942,296.719604 125.634598,383.263153 &#xA;&#x9;C122.772377,389.356415 123.195549,390.026855 129.861481,390.027466 &#xA;&#x9;C176.349686,390.031799 222.837875,390.029816 269.326080,390.029816 &#xA;&#x9;C303.650696,390.029816 337.975464,390.066589 372.299530,389.931427 &#xA;&#x9;C374.206635,389.923920 376.108154,388.493225 377.967651,386.900879 &#xA;z"/>
+<path fill="var(--autosana-fill)" opacity="1.000000" stroke="none" d="M377.989960,387.312927 &#xA;&#x9;C376.108154,388.493225 374.206635,389.923920 372.299530,389.931427 &#xA;&#x9;C337.975464,390.066589 303.650696,390.029816 269.326080,390.029816 &#xA;&#x9;C222.837875,390.029816 176.349686,390.031799 129.861481,390.027466 &#xA;&#x9;C123.195549,390.026855 122.772377,389.356415 125.634598,383.263153 &#xA;&#x9;C166.286942,296.719604 206.942184,210.177429 247.619324,123.645561 &#xA;&#x9;C248.417679,121.947250 249.488571,120.377068 250.974762,117.810242 &#xA;&#x9;C252.362976,120.077637 253.312973,121.344116 253.972427,122.747162 &#xA;&#x9;C295.278870,210.629593 336.561676,298.523163 377.842957,386.417389 &#xA;&#x9;C377.912445,386.565430 377.927307,386.739166 377.989960,387.312927 &#xA;z"/></svg>
+  <text x="66" y="386.0" class="label">Autosana</text>
+  <text x="66" y="407.0" class="code">video, pass or fail</text>
+  <path d="M470,116 L470,192" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="458" y="161.0" class="small" text-anchor="end">opens, updates</text>
+  <path d="M530,116 L530,192" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="540" y="161.0" class="small" text-anchor="start">closes</text>
+  <path d="M470,272 L470,348" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="458" y="308.0" class="small" text-anchor="end">creates branch</text>
+  <text x="458" y="328.0" class="small" text-anchor="end">migrate, seed</text>
+  <path d="M530,272 L530,348" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="540" y="317.0" class="small" text-anchor="start">deletes on close</text>
+  <path d="M412,222 L280,222" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="344.0" y="213" class="small" text-anchor="middle">deploys</text>
+  <path d="M412,246 H344.0 V332 H230 V348" class="ln" marker-end="url(#pull-request-flow-g)"/>
+  <text x="336.0" y="302" class="small" text-anchor="end">registers URL,</text>
+  <text x="336.0" y="320" class="small" text-anchor="end">runs labeled flows</text>
+</svg>
