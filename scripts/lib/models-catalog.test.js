@@ -331,6 +331,49 @@ describe('validateCatalog', () => {
     expect(errors).toEqual([expect.stringContaining('must be a real YYYY-MM-DD date')]);
   });
 
+  it('accepts null and missing expiration_date', () => {
+    for (const make of [model, embeddingModel, decisionModel]) {
+      expect(validateCatalog(catalog({ a: make() }))).toEqual([]);
+      expect(validateCatalog(catalog({ a: make({ expiration_date: null }) }))).toEqual([]);
+    }
+  });
+
+  it('accepts a valid YYYY-MM-DD and a leap day', () => {
+    for (const make of [model, embeddingModel, decisionModel]) {
+      for (const expiration_date of ['2027-01-05', '2028-02-29']) {
+        expect(validateCatalog(catalog({ a: make({ expiration_date }) }))).toEqual([]);
+      }
+    }
+  });
+
+  it('rejects YYYY-MM, impossible dates and non-string values', () => {
+    for (const expiration_date of [
+      '2027-01',
+      '2027-02-30',
+      '2027-02-29',
+      '01/05/2027',
+      20270105,
+      true,
+      {},
+    ]) {
+      const errors = validateCatalog(catalog({ a: model({ expiration_date }) }));
+
+      expect(errors).toEqual([
+        expect.stringContaining('a.expiration_date must be null or a YYYY-MM-DD date'),
+      ]);
+    }
+  });
+
+  it('date keys still accept YYYY-MM', () => {
+    const errors = validateCatalog(
+      catalog({
+        a: model({ release_date: '2026-01', last_updated: '2026-02', knowledge: '2025-12' }),
+      })
+    );
+
+    expect(errors).toEqual([]);
+  });
+
   it('rejects a non-boolean structured_output', () => {
     const errors = validateCatalog(catalog({ a: model({ structured_output: 'yes' }) }));
 

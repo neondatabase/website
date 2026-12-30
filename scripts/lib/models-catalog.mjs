@@ -99,6 +99,7 @@ const STATUSES = new Set(['alpha', 'beta', 'deprecated']);
 /** Nested rate blocks, keyed by the condition under which they apply. */
 const NESTED_COST_KEYS = new Set(['context_over_200k']);
 const ISO_DATE = /^\d{4}-\d{2}(-\d{2})?$/;
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /**
  * Rate keys a `[cost]` block may carry, besides the `tiers` array. `output_image` (image output
  * tokens, billed apart from text output) is ours: models.dev's cost schema has no image rate.
@@ -123,6 +124,13 @@ function isRealDate(value) {
   const [y, m, d] = [parts[0], parts[1], parts[2] ?? 1];
   const date = new Date(Date.UTC(y, m - 1, d));
   return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+// `expiration_date` is the one date that must carry a day: null, or a real YYYY-MM-DD.
+function validateExpirationDate(value) {
+  return (
+    value === null || (typeof value === 'string' && FULL_DATE.test(value) && isRealDate(value))
+  );
 }
 
 function canonical(value) {
@@ -299,6 +307,11 @@ export function validateCatalog(data) {
       if (model[field] !== undefined && !isRealDate(model[field])) {
         fail(`${at(field)} must be a real YYYY-MM-DD date, got ${JSON.stringify(model[field])}`);
       }
+    }
+    if (model.expiration_date !== undefined && !validateExpirationDate(model.expiration_date)) {
+      fail(
+        `${at('expiration_date')} must be null or a YYYY-MM-DD date, got ${JSON.stringify(model.expiration_date)}`
+      );
     }
 
     if (model.modalities !== undefined) {

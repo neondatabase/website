@@ -80,6 +80,8 @@ export function toCatalogEntry(item, committedEntry = {}) {
     family: item.family,
     // Committed `released: false` holds a model back until it is announced.
     released: committedEntry.released ?? true,
+    // Retirement date (YYYY-MM-DD); null when the listing carries none.
+    expiration_date: item.expiration_date ?? null,
   };
   const lastUpdated = committedEntry.last_updated ?? item.release_date;
   const f = item.features;

@@ -104,6 +104,7 @@ describe('toCatalogEntry', () => {
       open_weights: true,
       release_date: '2026-09-01',
       last_updated: '2026-09-01',
+      expiration_date: null,
       limit: { context: 131072 },
       cost: { input: 0.1 },
     });
@@ -118,6 +119,7 @@ describe('toCatalogEntry', () => {
       provider: 'databricks',
       family: 'gpt',
       released: true,
+      expiration_date: null,
       attachment: true,
       reasoning: true,
       reasoning_options: [{ type: 'effort', values: ['none', 'low', 'medium', 'high', 'xhigh'] }],
@@ -140,6 +142,23 @@ describe('toCatalogEntry', () => {
         context_over_200k: { input: 5, output: 22.5, cache_read: 0.5 },
       },
     });
+  });
+
+  it('passes expiration_date through for chat, embedding and decision models', () => {
+    for (const item of [GPT, EMBEDDING, DECISION]) {
+      expect(toCatalogEntry({ ...item, expiration_date: '2027-01-05' })).toMatchObject({
+        id: item.id,
+        expiration_date: '2027-01-05',
+      });
+    }
+  });
+
+  it('maps a missing expiration_date to null', () => {
+    for (const item of [GPT, EMBEDDING, DECISION]) {
+      expect(toCatalogEntry(item).expiration_date).toBeNull();
+      expect(toCatalogEntry({ ...item, expiration_date: null }).expiration_date).toBeNull();
+      expect(toCatalogEntry(item)).toEqual(toCatalogEntry(item));
+    }
   });
 
   it('carries released, last_updated and input_audio over from the committed entry', () => {
@@ -201,6 +220,7 @@ describe('buildCatalog', () => {
       provider: 'databricks',
       family: 'text-embedding',
       released: true,
+      expiration_date: null,
       type: 'embedding',
       dimensions: 1024,
       open_weights: true,
@@ -262,6 +282,15 @@ describe('skipInvalidModels', () => {
 
   it('keeps the committed entry when the listing entry is invalid', () => {
     const { catalog, skipped } = skipInvalidModels(withModels({ [id]: broken(good) }), committed);
+    expect(catalog.neon.models[id]).toBe(good);
+    expect(skipped).toMatchObject([{ id, kept: true }]);
+  });
+
+  it('an invalid expiration_date falls back to the committed entry for that model', () => {
+    const { catalog, skipped } = skipInvalidModels(
+      withModels({ [id]: { ...good, expiration_date: '2027-02-30' } }),
+      committed
+    );
     expect(catalog.neon.models[id]).toBe(good);
     expect(skipped).toMatchObject([{ id, kept: true }]);
   });
