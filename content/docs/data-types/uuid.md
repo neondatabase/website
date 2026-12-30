@@ -11,7 +11,7 @@ summary: >-
   Postgres 18 and later, the gen_random_uuid() vs uuid-ossp tradeoff, and
   indexing considerations.
 enableTableOfContents: true
-updatedOn: '2026-12-28T23:34:27.304Z'
+updatedOn: '2026-12-30T01:33:15.419Z'
 ---
 
 `UUID` stands for `Universally Unique Identifier`. A `UUID` is a 128-bit value used to ensure global uniqueness across tables and databases.
@@ -140,7 +140,7 @@ FROM orders;
 In a test on Neon with Postgres 18, inserting 1 million rows produced a 38 MB primary key index with `gen_random_uuid()` and a 30 MB index with `uuidv7()`.
 
 <Admonition type="note">
-`uuidv7()` isn't available on Postgres 17 and earlier. Because the timestamp is part of the value, anyone who can see a UUIDv7 can read roughly when the row was created. If that matters, as in the example below, use a random UUID for any ID you expose.
+`uuidv7()` isn't available on Postgres 17 and earlier. There, the [pg_uuidv7](/docs/extensions/pg_uuidv7) extension provides `uuid_generate_v7()`. Because the timestamp is part of the value, anyone who can see a UUIDv7 can read roughly when the row was created. If that matters, as in the example below, use a random UUID for any ID you expose.
 </Admonition>
 
 ### Avoiding data leakage
