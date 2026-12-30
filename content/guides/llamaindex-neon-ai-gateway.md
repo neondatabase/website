@@ -4,8 +4,8 @@ subtitle: Connect LlamaIndex's Python model classes to Neon AI Gateway's Chat Co
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T03:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T20:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [LlamaIndex](https://www.llamaindex.ai/) is a Python framework for LLM applications. You use it to build agents that call your own functions, to answer questions from your documents, and to extract structured data from text. Each of its model classes sends requests to one provider API, and each one takes a base URL. `OpenAILike` sends Chat Completions requests, `OpenAIResponses` sends OpenAI Responses requests, `Anthropic` sends Anthropic Messages requests, and `GoogleGenAI` sends Gemini requests. Point each class at the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch, and the class sends its requests there.

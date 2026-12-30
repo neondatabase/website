@@ -4,8 +4,8 @@ subtitle: Call Neon AI Gateway's Chat Completions, Anthropic Messages, Gemini, a
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T01:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T18:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [LiteLLM](https://www.litellm.ai/) is a Python library that gives many model providers one function signature. You call `litellm.completion()` with a model name such as `anthropic/claude-sonnet-5-5`, and LiteLLM turns the call into the request that the provider's API expects. The LiteLLM Proxy runs the same library as a server, so your apps can send requests to one OpenAI-compatible address.

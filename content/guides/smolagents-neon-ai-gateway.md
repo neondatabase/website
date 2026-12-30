@@ -4,8 +4,8 @@ subtitle: Connect smolagents to Neon AI Gateway's Chat Completions endpoint for 
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T00:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [smolagents](https://github.com/huggingface/smolagents) is a Python library from Hugging Face for building agents. An agent gets a model and some tools, and it either writes Python code that calls the tools (`CodeAgent`) or asks for tool calls in JSON (`ToolCallingAgent`). Two of its model classes take a base URL, so you can point them at [Neon AI Gateway](/docs/ai-gateway/overview). The `OpenAIModel` class sends requests to the gateway's [Chat Completions endpoint](/docs/ai-gateway/chat-completions), and the `LiteLLMModel` class sends Claude requests to the gateway's [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages).

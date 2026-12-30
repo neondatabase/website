@@ -4,8 +4,8 @@ subtitle: Connect DSPy's language models and embedder to Neon AI Gateway's Chat 
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-28T07:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-27T22:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [DSPy](https://dspy.ai) is a Python framework for language model programs. You describe a step with a signature, such as `question -> answer`, and DSPy builds the prompt, sends it to a model, and parses the reply. Its `dspy.LM` class takes a model name and an `api_base`, so you can point it at a gateway. `dspy.Embedder` takes the same two settings for embeddings.

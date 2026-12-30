@@ -4,8 +4,8 @@ subtitle: Connect Instructor's structured-output clients to Neon AI Gateway's Ch
 author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
-createdAt: '2026-12-29T13:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+createdAt: '2026-12-28T11:00:00.000Z'
+updatedOn: '2026-12-28T15:10:16.363Z'
 ---
 
 [Instructor](https://python.useinstructor.com) is a Python library for getting structured data out of a model. You describe the result as a Pydantic class, and Instructor asks the model to fill it. It checks the reply against the class and asks again when the check fails. Its clients wrap the OpenAI, Anthropic, and Google GenAI SDKs. Each SDK takes a base URL, so each client sends its requests to the matching [Neon AI Gateway](/docs/ai-gateway/overview) endpoint of your branch.
