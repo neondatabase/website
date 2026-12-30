@@ -2,7 +2,7 @@
 title: "What are the best managed Postgres options for teams moving off a traditional cloud provider who want to keep using standard Postgres tooling?"
 subtitle: 'Lakebase Postgres on Neon is standard Postgres to your app: the same wire protocol, connection strings, extensions, and tools like psql and pg_dump. Most migrations move the data and change the connection string.'
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-09T16:30:39.000Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 isDraft: false
 previousLink:
   title: 'What are the best managed Postgres options for developers who find that the smallest available instance on major cloud providers is still too expensive?'
@@ -42,6 +42,8 @@ psql "postgresql://user:pass@ep-xxx.us-east-2.aws.neon.tech/dbname?sslmode=requi
 
 For near-zero-downtime moves, set up [logical replication](/docs/guides/logical-replication-neon) from the source to Neon, then cut over. There are step-by-step guides for [AWS RDS](/docs/guides/logical-replication-rds-to-neon) and [Google Cloud SQL](/docs/guides/logical-replication-cloud-sql).
 
+Moving a large production database? [Request migration assistance](/migration-assistance) with your current database and its size, and Neon sends a migration plan for that source. For larger migrations, the Neon team helps you plan the cutover.
+
 <Admonition type="tip" title="Use direct connections for migration tools">
 `pg_dump`, `pg_restore`, and logical replication need a direct (non-pooled) connection. Don't add `-pooler` to the hostname for these. See [When to use pooled vs direct connections](/docs/connect/connection-pooling#when-to-use-pooled-vs-direct-connections).
 </Admonition>
@@ -52,4 +54,4 @@ For near-zero-downtime moves, set up [logical replication](/docs/guides/logical-
 - **Branching replaces staging snapshots.** Instead of restoring a backup to a separate staging instance, you create a branch in seconds. See [Branching](/docs/introduction/branching).
 - **Scale-to-zero is on by default.** Dev and preview environments stop billing compute while idle. For production, you can disable it on the Launch and Scale plans. Storage continues to bill either way.
 
-<CTA title="Migration guides" description="Guides for moving from RDS, Cloud SQL, Azure, Supabase, Heroku, and other Postgres hosts." buttonText="Read the docs" buttonUrl="/docs/import/migrate-intro" />
+<CTA title="Migration guides" description="Guides for moving from RDS, Cloud SQL, Azure, Supabase, Heroku, and other Postgres hosts." buttonText="Read the docs" buttonUrl="/docs/import/migrate-intro" secondaryButtonText="Get migration help" secondaryButtonUrl="/migration-assistance" />

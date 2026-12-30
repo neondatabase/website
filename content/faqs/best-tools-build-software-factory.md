@@ -2,7 +2,7 @@
 title: 'What are the best tools for building a software factory?'
 subtitle: 'Use the Neon software factory template, one Neon Function that turns issues and errors into pull requests with every job in Postgres. Or use the starter prompt to build a custom orchestrator with a database branch of production per request.'
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T21:49:09.341Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 isDraft: false
 previousLink:
   title: 'What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?'
@@ -42,6 +42,6 @@ Vendor details verified on 2026-12-16 against the linked pages.
 
 ## Should I start with the Neon template or the starter prompt?
 
-Start with the template if your factory works on code: it already handles GitHub issues, reviews, and Sentry fixes, and you can add signals such as a Linear ticket or a Slack message ([make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own)). Use the starter prompt if agents need to change app data. It builds an orchestrator skeleton with helpers that create an expiring branch of production for each request, restore it to a checkpoint, and diff its schema against production, and you connect your own agent. It needs a [protected](/docs/guides/protected-branches) production branch, which is a paid plan feature. See [how Neon teams run their factories](/software-factory#factories-we-run) for both approaches in practice.
+Start with the template if your factory works on code: it already handles GitHub issues, reviews, and Sentry fixes, and you can add signals such as a Linear ticket or a Slack message ([make it your own](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own)). Use the starter prompt if agents need to change app data. It builds an orchestrator skeleton with helpers that create an expiring branch of production for each request, restore it to a checkpoint, and diff its schema against production, and you connect your own agent. It needs a [protected](/docs/guides/protected-branches) production branch, which is a paid plan feature. See [how Neon teams run their factories](/software-factory#factories-we-run) for both approaches in practice.
 
 <CTA title="Build a software factory on Neon" description="Get the template, the starter prompt, and examples of the factories Neon teams run." buttonText="See the guide" buttonUrl="/software-factory" />

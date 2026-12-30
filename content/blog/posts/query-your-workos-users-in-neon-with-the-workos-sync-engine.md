@@ -43,7 +43,7 @@ You can use it right away if you're using Neon + WorkOS. You don't even need a s
 ```
 # Prompt your agent
 
-Set up the WorkOS Sync Engine on my Neon project using the workos-sync Function template. Follow the template README: https://github.com/neondatabase/examples/tree/main/registry/workos-sync
+Set up the WorkOS Sync Engine on my Neon project using the workos-sync Function template. Follow the template README: https://github.com/neondatabase/registry/tree/main/workos-sync
 
 1. Install the latest Neon CLI (npm install -g neon@latest), then run neon login, neon link, and neon functions new workos-sync --slug workossync.
 2. Add these to .env.local, keeping the Neon values already there: WORKOS_API_KEY (remind me to add WORKOS_API_KEY to .env.local myself from the WorkOS Dashboard), WORKOS_WEBHOOK_SECRET=placeholder, and WORKOS_SYNC_STATUS_TOKEN set to the output of openssl rand -hex 32.

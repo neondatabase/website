@@ -1,9 +1,14 @@
 import NEON_SERVICES from 'constants/neon-services';
 
-export const REGISTRY_SOURCE_BASE =
-  'https://raw.githubusercontent.com/neondatabase/examples/main/registry/';
+const REGISTRY_SOURCE_BASE = 'https://raw.githubusercontent.com/neondatabase/registry/main/';
 
-export const EXAMPLES_REGISTRY_TREE = 'https://github.com/neondatabase/examples/tree/main/registry';
+// neon 8.11.0 to 9.3.2 list templates from neon.com's registry.json and download their files from
+// this frozen copy, so that URL has to serve the copy's index. A newer index would list templates
+// those versions can't download.
+const FROZEN_REGISTRY_INDEX_URL =
+  'https://raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json';
+
+const REGISTRY_TREE = 'https://github.com/neondatabase/registry/tree/main';
 
 export const REGISTRY_TEMPLATE_PAGE_BASE = 'functions/templates';
 
@@ -23,11 +28,13 @@ export const registryFetchInit = () =>
 
 const JSON_TYPE = 'application/json; charset=utf-8';
 
+export const registrySourceUrl = (path) => new URL(path, REGISTRY_SOURCE_BASE).href;
+
 // Allowlist before GitHub: catalog and schemas only.
 const ALLOWED = new Map([
-  ['registry.json', JSON_TYPE],
-  ['schemas/registry.schema.json', JSON_TYPE],
-  ['schemas/template.schema.json', JSON_TYPE],
+  ['registry.json', FROZEN_REGISTRY_INDEX_URL],
+  ['schemas/registry.schema.json', registrySourceUrl('schemas/registry.schema.json')],
+  ['schemas/template.schema.json', registrySourceUrl('schemas/template.schema.json')],
 ]);
 
 export const REGISTRY_PUBLIC_PATHS = [...ALLOWED.keys()];
@@ -35,13 +42,10 @@ export const REGISTRY_PUBLIC_PATHS = [...ALLOWED.keys()];
 export const resolveRegistryPath = (segments) => {
   if (!Array.isArray(segments) || segments.length === 0) return null;
   if (!segments.every((segment) => typeof segment === 'string')) return null;
-  const path = segments.join('/');
-  const contentType = ALLOWED.get(path);
-  if (!contentType) return null;
-  return { path, contentType };
+  const sourceUrl = ALLOWED.get(segments.join('/'));
+  if (!sourceUrl) return null;
+  return { sourceUrl, contentType: JSON_TYPE };
 };
-
-export const registrySourceUrl = (path) => new URL(path, REGISTRY_SOURCE_BASE).href;
 
 export const registryTemplatePageHref = (id) => `/${REGISTRY_TEMPLATE_PAGE_BASE}/${id}`;
 
@@ -139,7 +143,7 @@ export const toRawGithubImageUrl = (url) => {
 
 const isGithubName = (value) => safePathSegments(value)?.length === 1;
 
-const examplesRegistryFolder = (template) => {
+const registryFolder = (template) => {
   if (isSafeTemplateJsonPath(template?.path)) return template.path.split('/').slice(0, -1);
   if (typeof template?.id === 'string' && REGISTRY_ID_PATTERN.test(template.id)) {
     return [template.id];
@@ -159,7 +163,7 @@ const githubSourceLocation = (github) => {
 };
 
 // Where a template's files live on GitHub: its `source.github` repo or own `owner`/`repo` (and
-// optional `folder`) for external templates, otherwise its folder in the examples registry.
+// optional `folder`) for external templates, otherwise its folder in neondatabase/registry.
 const registryTemplateLocation = (template) => {
   if (template?.source != null) {
     const location = githubSourceLocation(template.source.github);
@@ -171,13 +175,13 @@ const registryTemplateLocation = (template) => {
     const folder = template.folder ? safePathSegments(template.folder) : [];
     return folder && { owner: template.owner, repo: template.repo, ref: 'HEAD', folder };
   }
-  const folder = examplesRegistryFolder(template);
+  const folder = registryFolder(template);
   return (
     folder && {
       owner: 'neondatabase',
-      repo: 'examples',
+      repo: 'registry',
       ref: 'main',
-      folder: ['registry', ...folder],
+      folder,
     }
   );
 };
@@ -219,7 +223,7 @@ export const getFunctionRegistryTemplateReadme = async (template) => {
 export const registryTemplateSourceUrl = (template) => {
   const location = registryTemplateLocation(template);
   if (location) return githubTreeUrl(location);
-  return template?.source == null ? EXAMPLES_REGISTRY_TREE : null;
+  return template?.source == null ? REGISTRY_TREE : null;
 };
 
 export const matchesRegistryTemplateQuery = (template, query) => {
@@ -461,7 +465,7 @@ export const getRegistryTemplateFilePaths = async () =>
 const TEMPLATE_FILE_NAMES = new Set([TEMPLATE_JSON_FILE_NAME, README_FILE_NAME]);
 
 // Serves only the template.json and README.md of templates the index lists, so the route can't be
-// used to read other files from the examples repo. Throws when the index is unreachable, so a
+// used to read other files from the registry repo. Throws when the index is unreachable, so a
 // GitHub outage answers 502 instead of caching a 404 for a template that exists.
 export const resolveRegistryTemplateFilePath = async (segments) => {
   if (!Array.isArray(segments) || !segments.every((segment) => typeof segment === 'string')) {
@@ -472,7 +476,8 @@ export const resolveRegistryTemplateFilePath = async (segments) => {
   const response = await fetch(registrySourceUrl('registry.json'), registryFetchInit());
   if (!response.ok) throw new Error(`Function Registry index returned ${response.status}`);
   const files = indexRelativeTemplateFiles(await response.json());
-  return files.find((file) => file.path === path) ?? null;
+  const file = files.find((item) => item.path === path);
+  return file ? { sourceUrl: registrySourceUrl(path), contentType: file.contentType } : null;
 };
 
 const TEMPLATE_JSON_MAX_BYTES = 256 * 1024;
