@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-29T23:55:37.897Z'
+updatedOn: '2026-12-30T01:33:32.409Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -675,7 +675,7 @@ CREATE ROLE app_user NOLOGIN;
 
 -- Let your role switch to migrator without inheriting its privileges
 GRANT migrator TO neondb_owner WITH SET TRUE, INHERIT FALSE;
-GRANT CREATE ON DATABASE neondb TO migrator;
+GRANT CREATE ON DATABASE neondb TO migrator; -- use your database name
 
 SET ROLE migrator;
 CREATE SCHEMA app;
