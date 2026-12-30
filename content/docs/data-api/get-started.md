@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-30T18:39:14.663Z'
+updatedOn: '2026-12-30T21:38:46.853Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -168,7 +168,7 @@ export const posts = pgTable(
   (table) => [
     crudPolicy({
       role: authenticatedRole,
-      read: sql`is_published OR (auth.user_id() = ${table.userId})`,
+      read: sql`is_published OR ${authUid(table.userId)}`,
       modify: authUid(table.userId),
     }),
   ]
