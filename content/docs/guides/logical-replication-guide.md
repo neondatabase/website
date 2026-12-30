@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/logical-replication-aurora-to-neon
   - /docs/guides/sequin
   - /docs/guides/bemi
-updatedOn: '2026-11-14T16:16:16.000Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 Neon's logical replication feature, available to all Neon users, allows you to replicate data to and from your Lakebase Postgres database:
@@ -104,3 +104,5 @@ To replicate data from Neon, you must first enable logical replication on your p
 <a href="/docs/guides/logical-replication-supabase-to-neon" title="Supabase" description="Replicate data from Supabase to Neon" icon="supabase"></a>
 
 </TechCards>
+
+<MigrationHelp/>

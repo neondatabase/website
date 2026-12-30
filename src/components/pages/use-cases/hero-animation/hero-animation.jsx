@@ -20,6 +20,9 @@ const ANIMATIONS = {
   'agent-plan': {
     Animation: dynamic(() => import('components/pages/template/hero-animations/agent-plan')),
   },
+  'large-databases': {
+    Animation: dynamic(() => import('components/pages/template/hero-animations/large-databases')),
+  },
 };
 
 const HeroAnimation = ({ name, alt }) => {

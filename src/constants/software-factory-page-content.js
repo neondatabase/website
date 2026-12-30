@@ -80,7 +80,7 @@ const softwareFactoryPageContent = {
           url: 'https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable',
           date: '2026-12-18',
           author: 'Shivam Dixit and Hans Norheim',
-          image: '/images/pages/software-factory/using-lakebase-make-lakebase-more-reliable.jpg',
+          image: '/images/pages/software-factory/using-lakebase-make-lakebase-more-reliable-v2.jpg',
         },
         {
           type: 'Blog post',
@@ -113,7 +113,7 @@ const softwareFactoryPageContent = {
           date: '2026-12-07',
           author: 'Andre Landgraf',
           image:
-            'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+            'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v3.jpg',
         },
         {
           type: 'Blog post',
