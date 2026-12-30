@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/production-checklist
-updatedOn: '2026-12-22T14:24:30.041Z'
+updatedOn: '2026-12-28T14:12:31.059Z'
 ---
 
 <CheckList title="Production checklist">
@@ -192,7 +192,7 @@ Keep reading: [Storage and billing for instant restore](/docs/postgres/backup-re
 
 Snapshot schedules provide regular, durable restore points taken daily, weekly, or monthly. While **[instant restore](/docs/postgres/backup-restore/branch-restore)** lets you roll back to any moment still inside your **history window**, snapshots capture stable points in time that you can return to later, ensuring that recovery points exist even if they fall outside your chosen history window.
 
-Snapshot schedules are only available on [root branches](/docs/manage/branches#root-branch).
+Snapshot schedules work on [root branches](/docs/manage/branches#root-branch). On child branches, they depend on your account supporting them.
 
 ![Snapshot schedule](/docs/guides/backup_restore_ui.png)
 

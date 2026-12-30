@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-18T16:21:47.223Z'
+updatedOn: '2026-12-28T14:12:31.059Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -52,7 +52,7 @@ You can also manage snapshots from the terminal with the Neon CLI. For every sub
 
 Instantly restore your branch to a specific time in its history.
 
-> Instant restore works on root branches and child branches. Backup schedules are only available on root branches, typically your project's `production` branch. Manual snapshots on child branches depend on your account supporting them. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
+> Instant restore works on root branches and child branches. Backup schedules and manual snapshots work on root branches, typically your project's `production` branch. On child branches, they depend on your account supporting them. If your production branch is a child branch, see [If your production branch is a child branch](/docs/manage/branches#if-your-production-branch-is-a-child-branch).
 
 Restoring a root branch from another branch makes it a child of that branch. After the restore:
 
@@ -159,7 +159,7 @@ curl --request POST \
 
 ## Create snapshots manually
 
-Snapshots capture the state of your branch at a point in time. You can create snapshots manually (on root branches only). You can restore to these snapshots from any branch in your project.
+Snapshots capture the state of your branch at a point in time. You can create snapshots manually on root branches, and on child branches if your account supports them. You can restore to these snapshots from any branch in your project.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -283,7 +283,7 @@ Depending on billing mode and whether sizes have finished calculating, either fi
 
 ## Create backup schedules
 
-Schedule automated snapshots to run at regular intervals (daily, weekly, or monthly) so you get consistent backups without manual steps. Backup schedules are configured per branch and only apply to root branches.
+Schedule automated snapshots to run at regular intervals (daily, weekly, or monthly) so you get consistent backups without manual steps. Backup schedules are configured per branch. They work on root branches, and on child branches if your account supports them.
 
 <Tabs labels={["Console", "CLI", "API"]}>
 

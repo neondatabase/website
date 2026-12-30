@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/manage/backups
   - /docs/introduction/backups
   - /docs/guides/backups
-updatedOn: '2026-12-18T07:07:54.378Z'
+updatedOn: '2026-12-28T14:12:31.059Z'
 ---
 
 <InfoBlock>
@@ -64,7 +64,7 @@ If you need to automate `pg_dump` backups to remote storage, we provide a two-pa
 <FaqItem question="Does Neon automatically back up my database?">
 Yes. Every project keeps a history of changes for [instant restore](/docs/postgres/backup-restore/branch-restore) (point-in-time restore) on every plan, with nothing to configure. You can restore a branch to any moment inside its [history window](/docs/postgres/backup-restore/history-window).
 
-[Snapshots](/docs/guides/backup-restore) add restore points that don't depend on the history window. You can create them manually on any plan, and paid plans can also create them on a backup schedule. Snapshots and backup schedules work on root branches only, which is usually your `production` branch.
+[Snapshots](/docs/guides/backup-restore) add restore points that don't depend on the history window. You can create them manually on any plan, and paid plans can also create them on a backup schedule. Snapshots and backup schedules work on root branches, which is usually your `production` branch. On child branches, they depend on your account supporting them.
 </FaqItem>
 
 <FaqItem question="How far back can Neon restore?">
