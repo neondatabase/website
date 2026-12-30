@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-30T18:39:14.663Z'
 redirectFrom:
   - /docs/data-api/authentication
 ---
@@ -183,8 +183,8 @@ CREATE TABLE posts (
     CREATE POLICY "User owns data" ON posts
       FOR ALL
       TO authenticated
-      USING ( select auth.user_id() = user_id )
-      WITH CHECK ( select auth.user_id() = user_id );
+      USING ( (select auth.user_id()) = user_id )
+      WITH CHECK ( (select auth.user_id()) = user_id );
     ```
 
 Now, even though the `authenticated` role has `SELECT` permission on the table, the database will only return rows where the `user_id` column matches the ID in the user's token.

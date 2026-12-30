@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-30T16:06:20.275Z'
+updatedOn: '2026-12-30T21:38:46.853Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -110,9 +110,8 @@ For more on Drizzle RLS, see our [Drizzle RLS guide](/docs/guides/rls-drizzle).
 <CodeTabs labels={["SQL", "Drizzle (crudPolicy)", "Drizzle (pgPolicy)"]}>
 
 ```sql
--- This script creates a posts table, enables RLS, and defines two policies:
--- one allows authenticated users to read published posts, and the other
--- gives users full access (read, insert, update, delete) to their own posts.
+-- Creates a posts table with RLS. Signed-in users read published posts and their own,
+-- and change only their own. One policy per operation keeps the Data API advisors clean.
 
 -- 1. Create the table
 CREATE TABLE posts (
@@ -126,21 +125,29 @@ CREATE TABLE posts (
 -- 2. Enable RLS
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
--- 3. Read published posts
-CREATE POLICY read_published_posts ON posts
+-- 3. Read published posts and your own posts
+CREATE POLICY read_posts ON posts
 FOR SELECT TO authenticated
-USING (is_published = true);
+USING (is_published = true OR (select auth.user_id()) = user_id);
 
--- 4. Full access to own posts
-CREATE POLICY manage_own_posts ON posts
-FOR ALL TO authenticated
-USING (auth.user_id() = user_id)
-WITH CHECK (auth.user_id() = user_id);
+-- 4. Insert, update, and delete your own posts
+CREATE POLICY insert_own_posts ON posts
+FOR INSERT TO authenticated
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY update_own_posts ON posts
+FOR UPDATE TO authenticated
+USING ((select auth.user_id()) = user_id)
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY delete_own_posts ON posts
+FOR DELETE TO authenticated
+USING ((select auth.user_id()) = user_id);
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM. The crudPolicy
-// helper generates equivalent RLS: `read` allows published posts or own posts,
+// This schema defines the same rules using Drizzle ORM. The crudPolicy helper generates
+// one policy per operation: `read` allows published posts or own posts,
 // and `modify` restricts insert, update, and delete to own posts.
 
 import { sql } from 'drizzle-orm';
@@ -161,7 +168,7 @@ export const posts = pgTable(
   (table) => [
     crudPolicy({
       role: authenticatedRole,
-      read: sql`is_published OR (auth.user_id() = ${table.userId})`,
+      read: sql`is_published OR ${authUid(table.userId)}`,
       modify: authUid(table.userId),
     }),
   ]
@@ -169,8 +176,8 @@ export const posts = pgTable(
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM with pgPolicy.
-// One policy allows reading published posts; the other gives full access to own posts.
+// This schema defines the same policies using Drizzle ORM with pgPolicy,
+// one per operation, as in the SQL tab.
 
 import { sql } from 'drizzle-orm';
 import { authenticatedRole, authUid } from 'drizzle-orm/neon';
@@ -188,16 +195,26 @@ export const posts = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    pgPolicy('read_published_posts', {
+    pgPolicy('read_posts', {
       to: authenticatedRole,
       for: 'select',
-      using: sql`is_published = true`,
+      using: sql`is_published OR ${authUid(table.userId)}`,
     }),
-    pgPolicy('manage_own_posts', {
+    pgPolicy('insert_own_posts', {
       to: authenticatedRole,
-      for: 'all',
+      for: 'insert',
+      withCheck: authUid(table.userId),
+    }),
+    pgPolicy('update_own_posts', {
+      to: authenticatedRole,
+      for: 'update',
       using: authUid(table.userId),
       withCheck: authUid(table.userId),
+    }),
+    pgPolicy('delete_own_posts', {
+      to: authenticatedRole,
+      for: 'delete',
+      using: authUid(table.userId),
     }),
   ]
 );
