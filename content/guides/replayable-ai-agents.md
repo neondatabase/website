@@ -4,7 +4,7 @@ subtitle: 'Learn how to build AI agents that can checkpoint execution, replay fa
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-05-21T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-29T13:14:51.003Z'
 ---
 
 Most AI agents today are effectively black boxes.
@@ -29,7 +29,7 @@ Making an agent replayable requires capturing two pieces of state at the moment 
 
 ### What are Neon snapshots?
 
-A [snapshot](/docs/reference/glossary#snapshot) in Neon is a read-only, point-in-time copy of a root branch's schema and data. A branch gives you an isolated environment with its own connection string. A snapshot is for versioning and recovery.
+A [snapshot](/docs/reference/glossary#snapshot) in Neon is a read-only, point-in-time copy of a branch's schema and data. You can create snapshots on root branches, and on child branches if your account supports them. A branch gives you an isolated environment with its own connection string. A snapshot is for versioning and recovery.
 
 When you call Neon's Restore API with `finalize_restore`, Neon restores the snapshot to a new branch and moves your active branch's compute and name to it. The restore replaces the corrupted data while preserving the original database connection string, and Neon keeps the previous branch. For an AI application, this means you don't need to restart or reconfigure the app after rolling back: the agent can resume execution against the restored database.
 

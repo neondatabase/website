@@ -11,7 +11,7 @@ summary: >-
   connection string stable, or when you need temporary preview branches from any
   saved version. Snapshot limits and storage pricing vary by plan.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-29T13:14:51.003Z'
 ---
 
 <Admonition type="note">
@@ -58,13 +58,13 @@ The best way to understand this pattern is to see it in action:
 
 Every agent project maps to one Neon project with a designated [root branch](/docs/reference/glossary#root-branch) that serves as the production database.
 
-**Important:** Snapshots can only be created from root branches in Neon. A root branch is a branch with no parent (typically named `main` or `production`).
+**Important:** You can create snapshots on root branches. On child branches, snapshots depend on your account supporting them. A root branch is a branch with no parent (typically named `main` or `production`).
 
 **The active branch:**
 
 - Gets its data replaced during finalized rollbacks
 - Maintains a consistent database connection string through Neon's restore mechanism; see [How restore works](#how-restore-works) for details
-- Must be a root branch for snapshot creation
+- Should be a root branch, so snapshot creation works on every account
 
 **The snapshots:**
 
@@ -336,7 +336,7 @@ Proper cleanup reduces costs and keeps your project manageable:
 - [Project](/docs/reference/glossary#project): Neon project that owns branches, computes, and snapshots, and more
 - [Branch](/docs/reference/glossary#branch): An isolated database environment with its own data and schema that you can connect to and modify
 - [Snapshot](/docs/reference/glossary#snapshot): An immutable, point-in-time backup of a branch's schema and data. Read-only until restored
-- [Root branch](/docs/reference/glossary#root-branch): A branch with no parent (typically named `main` or `production`). The only type of branch from which snapshots can be created
+- [Root branch](/docs/reference/glossary#root-branch): A branch with no parent (typically named `main` or `production`). Snapshots work on root branches, and on child branches if your account supports them
 - [Operations](/docs/manage/operations#operations-and-the-neon-api): Backend operations that return operation IDs you must poll to completion
 
 ### Pattern-specific terminology
