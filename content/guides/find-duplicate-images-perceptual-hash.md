@@ -10,7 +10,7 @@ A file checksum tells you when two files are identical. It stops working as soon
 
 A perceptual hash describes what the picture looks like instead of which bytes it's made of. Two copies of one picture get hashes that differ in a few bits. Two unrelated pictures get hashes that differ in many. Postgres can store that hash in a `bit(256)` column and count the differing bits, so finding copies becomes a query.
 
-I run [MemeStack](https://memestack.ai), a search engine for memes, where the same picture arrives again and again in different sizes and formats. A hash comparison like the one in this guide is the first step of its duplicate check. The second step matters as much: a meme with a new caption is a new meme, and the hash alone can't tell.
+On a site where the same picture arrives again and again in different sizes and formats, a hash comparison like this one is the first step of a duplicate check. The second step matters as much: a meme with a new caption is a new meme, and the hash alone can't tell.
 
 In this guide you'll:
 
@@ -160,7 +160,7 @@ The `sha256` constraint rejects identical files before you compare anything. The
 
 The `usable` column handles the pictures that break this method. A blank page has no brightness differences, so its hash is all zeros. A line of black text on white isn't much better. I hashed two such images, one reading "Your order has shipped" and one reading "Error 502: bad gateway". Their hashes were 2 bits apart, which looks like a perfect match.
 
-Those hashes give themselves away because almost every bit is the same. Counting the set bits and accepting only 16 to 240 keeps them out of every comparison. On MemeStack, about 4% of images fall outside that range.
+Those hashes give themselves away because almost every bit is the same. Counting the set bits and accepting only 16 to 240 keeps them out of every comparison. In one collection of 22,000 images, about 4% fall outside that range.
 
 ## Store the images
 
@@ -213,7 +213,7 @@ To see how far apart copies are, I changed 12 photos in several ways and compare
 | Mirrored                   | 24       | 93     | 127     |
 | Two unrelated photos       | 79       | 111    | 136     |
 
-Everything that kept the picture's framing stayed at 20 bits or fewer. No two unrelated photos came closer than 79. This guide uses 24. MemeStack looks as far as 48, because its second check decides every match.
+Everything that kept the picture's framing stayed at 20 bits or fewer. No two unrelated photos came closer than 79. This guide uses 24. A larger threshold works when a second check decides every match.
 
 Twelve photos can't settle this for your collection. Before you choose a number, run the same comparison on images like yours.
 
@@ -327,7 +327,7 @@ No match
 
 The small WebP is a copy, the captioned one is flagged as an edit, and the blank page matches nothing. The crop is a real miss, covered in [What this method misses](#what-this-method-misses).
 
-The tile check is strict. A copy that's 20% brighter counts as edited, because every tile changed. That's the safer mistake if a match leads to a deletion. MemeStack's version also tries several offsets and scales before it compares, so a slightly shifted copy still lines up with its original.
+The tile check is strict. A copy that's 20% brighter counts as edited, because every tile changed. That's the safer mistake if a match leads to a deletion. You can also try several offsets and scales before you compare, so a slightly shifted copy still lines up with its original.
 
 ## List the duplicates you already have
 
@@ -347,7 +347,7 @@ The condition `b.id > a.id` lists each pair once. This compares every image with
 
 ## Add an index when you need one
 
-You may not need an index for a while. On MemeStack's Neon database, comparing one hash against 22,000 images takes about 15 ms with a sequential scan.
+You may not need an index for a while. On a table of 22,000 images, comparing one hash against every row takes about 15 ms with a sequential scan.
 
 When a scan gets too slow, add an HNSW index for Hamming distance:
 
@@ -380,6 +380,6 @@ Run `EXPLAIN ANALYZE` on your own query to confirm that Postgres chose `images_p
 
 ## What this method misses
 
-- **Crops.** Cutting 10% off each side moved the test photos 50 to 103 bits away. You can catch many of these by also storing the hash of the center 80% of each picture and comparing all four combinations. MemeStack does this.
+- **Crops.** Cutting 10% off each side moved the test photos 50 to 103 bits away. You can catch many of these by also storing the hash of the center 80% of each picture and comparing all four combinations.
 - **Mirrored and rotated copies.** Hash the flipped version of the upload as well and run the query twice.
 - **Redrawn or restyled pictures.** Those need an embedding. [Build image search over CLIP embeddings with Lakebase Search](/guides/clip-image-search) shows how to store one in the same database.
