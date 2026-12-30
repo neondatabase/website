@@ -13,6 +13,7 @@ const LANGUAGE_BY_LABEL = {
   CLI: 'bash',
   curl: 'bash',
   SDK: 'typescript',
+  'JS fetch': 'javascript',
   MCP: 'json',
   JSON: 'json',
 };

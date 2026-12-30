@@ -11,6 +11,7 @@ import ApiCodeBlock from './api-code-block';
 const LABELS = {
   cli: 'CLI',
   sdk: 'SDK',
+  fetch: 'JS fetch',
   mcp: 'MCP',
   console: 'Console',
 };
@@ -80,15 +81,21 @@ function buildMcpSnippet(operation) {
   return JSON.stringify({ tool: mcp.tool, input }, null, 2);
 }
 
-function availableExamples(operation) {
+function availableExamples(operation, liveSnippets = null, isPlayground = false) {
   const examples = [];
-  const cliCode = buildCliSnippet(operation);
+  const cliCode = isPlayground && liveSnippets ? liveSnippets.cli : buildCliSnippet(operation);
   if (cliCode) {
     examples.push({ id: 'cli', label: 'CLI', descriptor: null, code: cliCode, copyPrefix: '' });
   }
-  const sdkCode = operation.examples?.representative?.typescript ?? operation.examples?.typescript;
+  const sdkCode =
+    isPlayground && liveSnippets?.typescript
+      ? liveSnippets.typescript
+      : (operation.examples?.representative?.typescript ?? operation.examples?.typescript);
   if (sdkCode) examples.push({ id: 'sdk', label: 'SDK', descriptor: null, code: sdkCode });
-  const mcpCode = buildMcpSnippet(operation);
+  if (isPlayground && liveSnippets?.fetch) {
+    examples.push({ id: 'fetch', label: 'JS fetch', descriptor: null, code: liveSnippets.fetch });
+  }
+  const mcpCode = isPlayground && liveSnippets ? liveSnippets.mcp : buildMcpSnippet(operation);
   if (mcpCode) {
     examples.push({
       id: 'mcp',
@@ -108,15 +115,26 @@ function availableExamples(operation) {
   return examples;
 }
 
-const DocQuickStart = ({ operation, requiredLeafCount = null }) => {
-  const examples = useMemo(() => availableExamples(operation), [operation]);
+const DocQuickStart = ({
+  operation,
+  requiredLeafCount = null,
+  liveSnippets = null,
+  isPlayground = false,
+}) => {
+  const examples = useMemo(
+    () => availableExamples(operation, liveSnippets, isPlayground),
+    [operation, liveSnippets, isPlayground]
+  );
   const exampleLabels = examples.map((example) =>
     example.descriptor
       ? `${LABELS[example.id] ?? example.label} ${example.descriptor}`
       : (LABELS[example.id] ?? example.label)
   );
 
-  const restCode = operation.examples?.representative?.curl ?? operation.examples?.curl ?? '';
+  const restCode =
+    isPlayground && liveSnippets?.curl
+      ? liveSnippets.curl
+      : (operation.examples?.representative?.curl ?? operation.examples?.curl ?? '');
   const noRequired =
     requiredLeafCount === null
       ? (operation.requestBody?.requiredFields ?? []).length === 0
@@ -200,6 +218,14 @@ DocQuickStart.propTypes = {
     console: PropTypes.shape({ breadcrumb: PropTypes.string }),
   }).isRequired,
   requiredLeafCount: PropTypes.number,
+  liveSnippets: PropTypes.shape({
+    curl: PropTypes.string,
+    fetch: PropTypes.string,
+    typescript: PropTypes.string,
+    cli: PropTypes.string,
+    mcp: PropTypes.string,
+  }),
+  isPlayground: PropTypes.bool,
 };
 
 export default DocQuickStart;
