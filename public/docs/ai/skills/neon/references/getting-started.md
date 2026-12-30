@@ -1,5 +1,7 @@
 # Getting started with Neon: skills, CLI, MCP, and linking
 
+Before you run a command here with `-y` or `--yes`, a global install, or a config write, show the user the command and wait for confirmation, unless they already said to run without asking.
+
 ### Installing the Right Skill
 
 First check whether the target skill is already installed and accessible (for example, it appears in the available skills list or its `SKILL.md` is present). If it is, use it directly. If it is not installed, install it with `neon skills`:

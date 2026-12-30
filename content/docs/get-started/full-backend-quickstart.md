@@ -11,7 +11,7 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-29T19:23:24.597Z'
 redirectFrom:
   - /docs/get-started/quickstart
   - /docs/getting-started
@@ -282,7 +282,7 @@ Then add a client upload page that submits the file to a Server Action. The [Fil
 
 The action returns the object's public URL. In a real app you'd store that URL on a row, for example an `image_url` column on `posts`, so a record can reference its file. This step keeps the upload standalone to focus on the storage flow.
 
-`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows.
+`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows. For per-user files with sign-in, see [Authorize user access to files](/docs/storage/user-files).
 
 <Admonition type="note">
 `neon deploy` merges credentials into `.env.local` without discarding your own entries.

@@ -94,7 +94,7 @@ neon deploy
 neon functions get python
 ```
 
-The first command copies the [FastAPI starter](https://github.com/neondatabase/examples/tree/main/registry/python) into `functions/python/`, asks to lock its dependencies with uv, and registers the app in `neon.ts`. The second deploys it to your branch. Open the function URL from the last command in your browser. A GET request to / returns:
+The first command copies the [FastAPI starter](https://github.com/neondatabase/registry/tree/main/python) into `functions/python/`, asks to lock its dependencies with uv, and registers the app in `neon.ts`. The second deploys it to your branch. Open the function URL from the last command in your browser. A GET request to / returns:
 
 ```json
 { "message": "Hello from Neon Functions!" }

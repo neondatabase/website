@@ -9,13 +9,13 @@ summary: >-
   legacy alias for `neon login`. Vercel-Managed Integration users must
   authenticate via API key (`--api-key` or `NEON_API_KEY`) instead. The CLI
   resolves authentication in priority order: `--api-key` flag, then
-  `NEON_API_KEY` env var, then the credentials file, then triggers browser
-  login if none are found. When no terminal is attached (stdin, stdout, and
+  `--profile` flag, then `NEON_API_KEY` env var, then `NEON_PROFILE` env var,
+  then the credentials file, then triggers browser login if none are found. When no terminal is attached (stdin, stdout, and
   stderr are all piped or redirected) and `CI` is not set, as in a coding
   agent's shell or a script, commands other than `neon login` fail with a
   sign-in hint instead of starting the browser login.
 enableTableOfContents: true
-updatedOn: '2026-12-10T00:53:24.363Z'
+updatedOn: '2026-12-23T09:44:55.576Z'
 redirectFrom:
   - /docs/reference/cli-auth
   - /docs/cli/auth
@@ -44,8 +44,10 @@ Instead of running `neon login`, you can provide an API key with the global `--a
 The Neon CLI resolves authentication in this order:
 
 - The `--api-key` option, if provided.
+- The `--profile` option, if provided. Passing both `--api-key` and `--profile` is an error.
 - The `NEON_API_KEY` environment variable, if set.
-- The `credentials.json` file created by `neon login`.
+- The `NEON_PROFILE` environment variable, if set. If `NEON_API_KEY` is also set, the CLI uses the key and warns that it ignored the profile.
+- The `credentials.json` file created by `neon login`, which is the `DEFAULT` [profile](/docs/cli/profile).
 - If none are found, the CLI starts the `neon login` web authentication flow. When no terminal is attached (stdin, stdout, and stderr are all piped or redirected) and `CI` is not set, as in a coding agent's shell or a script, it exits with an error that names `neon login` and the API key options instead, and `neon login` itself still starts the web flow there. When `CI` is set, it exits with `Cannot run interactive auth in CI`. `neon me` reports that you're signed out.
 - If the saved sign-in has expired and Neon no longer accepts its refresh token, a command run in a terminal, including a coding agent's shell that has one, prints `Profile "DEFAULT" holds a session that has expired. Signing in again.`, starts the browser sign-in, and then finishes. In CI, the command exits with `Cannot run interactive auth in CI` and points to `NEON_API_KEY`. Outside CI, when stdin, stdout, and stderr are all pipes or files, it exits with `Not signed in: profile "DEFAULT" holds a session that has expired` and the same `neon login` and API key options. The expired credential stays in `credentials.json` until a new sign-in replaces it.
 

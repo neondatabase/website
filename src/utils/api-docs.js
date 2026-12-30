@@ -88,6 +88,8 @@ const getNavigationLinks = (slug, flatSidebar) => {
 const getAllChangelogs = async () => {
   const slugs = await getPostSlugs(CHANGELOG_DIR_PATH);
 
+  // Sorted newest first: glob returns files in no guaranteed order (v15 returns them oldest
+  // first), and the slug is the date as YYYY-MM-DD, so a string sort is a date sort.
   return slugs
     .map((slug) => {
       const post = getPostBySlug(slug, CHANGELOG_DIR_PATH);
@@ -114,7 +116,8 @@ const getAllChangelogs = async () => {
       };
     })
     .filter(Boolean)
-    .filter((item) => process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production' || !item.isDraft);
+    .filter((item) => process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production' || !item.isDraft)
+    .sort((a, b) => b.slug.localeCompare(a.slug));
 };
 
 module.exports = {

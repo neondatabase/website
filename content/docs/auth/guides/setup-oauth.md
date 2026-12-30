@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-21T17:54:29.100Z'
+updatedOn: '2026-12-30T08:08:26.276Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -358,6 +358,8 @@ Register an app in the [Microsoft Entra admin center](https://entra.microsoft.co
 6. Add the Client ID and Client Secret to the branch, as described in [Create OAuth apps and paste credentials into Neon](#3-create-oauth-apps-and-paste-credentials-into-neon).
 
 Microsoft client secrets expire. Create a new secret and update the provider in Neon before the old one expires.
+
+Managed Better Auth requests the `openid`, `profile`, `email`, `User.Read`, and `offline_access` scopes when a user signs in with Microsoft, and you can't change this list in the provider settings.
 
 ### Tenant
 
