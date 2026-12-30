@@ -1,5 +1,9 @@
 export const EVENT_NAME = 'Migration Assistance Form Submitted';
 
+// Contact Sales routing only accepts its own event name and reason values
+export const SALES_EVENT_NAME = 'Contact Sales Form Submitted';
+export const SALES_REASON = 'Demo/POC';
+
 export const DATABASE_SIZES = [
   { value: 'under_100gb', label: 'Under 100 GB' },
   { value: '100gb_500gb', label: '100 to 500 GB' },

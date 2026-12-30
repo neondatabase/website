@@ -19,7 +19,13 @@ import { checkBlacklistEmails } from 'utils/check-blacklist-emails';
 import { doNowOrAfterSomeTime } from 'utils/forms';
 import sendGtagEvent from 'utils/send-gtag-event';
 
-import { DATABASE_SIZES, EVENT_NAME, SOURCE_DATABASES } from './data';
+import {
+  DATABASE_SIZES,
+  EVENT_NAME,
+  SALES_EVENT_NAME,
+  SALES_REASON,
+  SOURCE_DATABASES,
+} from './data';
 
 const schema = yup
   .object({
@@ -60,6 +66,9 @@ const getSource = () => {
   }
 };
 
+const getLabel = (options, value) =>
+  options.find((option) => option.value === value)?.label || value;
+
 const MigrationForm = ({ id = 'migration-form' }) => {
   const formId = useId();
   const sourceRef = useRef('direct');
@@ -98,7 +107,26 @@ const MigrationForm = ({ id = 'migration-form' }) => {
 
     try {
       if (window.zaraz) {
+        const salesMessage = [
+          'Migration assistance request',
+          `Current database: ${getLabel(SOURCE_DATABASES, sourceDatabase)}`,
+          `Database size: ${getLabel(DATABASE_SIZES, databaseSize)}`,
+          `Submitted from: ${sourceRef.current}`,
+          message ? `\n${message}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
         await sendGtagEvent('identify', { email });
+        await sendGtagEvent(SALES_EVENT_NAME, {
+          email,
+          first_name: firstname,
+          last_name: lastname,
+          company_website: companyWebsite,
+          company_size: '',
+          reason_for_contact: SALES_REASON,
+          message: salesMessage,
+        });
         await sendGtagEvent(EVENT_NAME, {
           email,
           first_name: firstname,
