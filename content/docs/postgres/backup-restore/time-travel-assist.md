@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/time-travel-assist
-updatedOn: '2026-08-24T14:50:50.826Z'
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 To help review your data's history, Time Travel lets you connect to any selected point in time still covered by your project's **history window** (the retention configured for **instant restore**) and then run queries against that connection. Time Travel is part of Neon's **instant restore** feature, which maintains a history of changes through Write-Ahead Log (WAL) records.
@@ -137,6 +137,8 @@ Example:
 neon connection-string main@2024-04-21T00:00:00Z
 postgresql://alex:AbC123dEf@br-broad-mouse-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require&options=neon_timestamp%3A2024-04-21T00%3A00%3A00Z
 ```
+
+The connection string includes the role's password. To connect without printing it, add `--psql`, as shown next.
 
 ### Connect directly with psql
 

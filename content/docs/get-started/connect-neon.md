@@ -3,7 +3,7 @@ title: Connecting Neon to your stack
 subtitle: Learn how to integrate Neon into your application
 summary: >-
   Connecting to Neon uses a standard PostgreSQL connection string retrieved from
-  the Neon Console. Code examples cover JavaScript (Neon serverless driver,
+  the Neon Console or the Neon CLI. Code examples cover JavaScript (Neon serverless driver,
   Next.js, Drizzle, Prisma), Python (psycopg2), Go, .NET, Ruby, Rust, and psql.
   Use a pooled connection string when your application opens many concurrent
   connections; use a direct connection for migrations or session-level features.
@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-10-05T14:25:23.981Z'
+updatedOn: '2026-12-30T14:14:07.223Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -21,6 +21,8 @@ Connecting to Neon works like any Postgres database. You use a standard connecti
 Click **Connect** in the Console nav to open the **Connect to your branch** modal. Select your branch, database, and role. Your connection string appears automatically.
 
 ![Connection details modal](/docs/connect/connect_to_branch_modal.png)
+
+From a terminal, run [`neon link`](/docs/cli/link) in your project folder to write `DATABASE_URL` to your env file (`.env.local` in a new project), or [`neon connection-string`](/docs/cli/connection-string) to print it.
 
 The connection string includes everything you need to connect:
 
@@ -55,16 +57,7 @@ const users = await sql`SELECT * FROM users`;
 // Next.js example
 import postgres from 'postgres';
 
-let { PGHOST, PGDATABASE, PGUSER, PGPASSWORD } = process.env;
-
-const conn = postgres({
-  host: PGHOST,
-  database: PGDATABASE,
-  username: PGUSER,
-  password: PGPASSWORD,
-  port: 5432,
-  ssl: 'require',
-});
+const conn = postgres(process.env.DATABASE_URL, { ssl: 'require' });
 
 const users = await conn`SELECT * FROM users`;
 ```
@@ -92,7 +85,7 @@ const prisma = new PrismaClient({ adapter });
 ```
 
 ```python
-# Python example with psycopg2
+# Python example with psycopg2 (pip install psycopg2-binary)
 import os
 import psycopg2
 
@@ -219,7 +212,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
 
 ```bash
 # psql example connection string
-psql postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require
+psql "postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require"
 ```
 
 </CodeTabs>

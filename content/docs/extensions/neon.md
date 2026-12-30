@@ -12,7 +12,7 @@ summary: >-
   ANALYZE` with the `FILECACHE` and `PREFETCH` options provides per-query cache
   and prefetch metrics without requiring the extension.
 enableTableOfContents: true
-updatedOn: '2026-11-21T19:21:43.757Z'
+updatedOn: '2026-12-30T14:14:07.223Z'
 ---
 
 The `neon` extension provides functions and views designed to gather Neon-specific metrics.
@@ -65,7 +65,7 @@ CREATE EXTENSION neon;
 To connect to your database. You can find a connection string for your database on the Neon Dashboard.
 
 ```bash shouldWrap
-psql postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+psql "postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require"
 ```
 
 Issue the following query to view compute cache usage data for your compute:
