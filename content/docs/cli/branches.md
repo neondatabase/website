@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-30T01:33:48.860Z'
+updatedOn: '2026-12-30T14:27:37.403Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -306,7 +306,7 @@ Restores a branch to a specified point in time in its own or another branch's hi
 
 <CliOptions command="branches restore" />
 
-The `--preserve-under-name` option is required when restoring to `^self`. The command doesn't ask for confirmation and has no `--yes` option: it replaces the target branch's data as soon as it runs. Restoring from `^parent` or another branch without `--preserve-under-name` keeps no copy of the previous state.
+The `--preserve-under-name` option is required when restoring to `^self`. The command doesn't ask for confirmation, so there's nothing to confirm with `--yes`: it replaces the target branch's data as soon as it runs. Restoring from `^parent` or another branch without `--preserve-under-name` keeps no copy of the previous state.
 
 Restore `main` to an earlier point in its own history, saving the previous state to a backup branch named `main_restore_backup_2026-09-29`:
 
