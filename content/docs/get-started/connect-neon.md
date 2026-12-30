@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-12-30T14:14:07.223Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -85,11 +85,14 @@ const prisma = new PrismaClient({ adapter });
 ```
 
 ```python
-# Python example with psycopg2 (pip install psycopg2-binary)
+# Python example with psycopg2 (pip install psycopg2-binary python-dotenv)
 import os
 import psycopg2
+from dotenv import load_dotenv
 
-# Load the environment variable
+# Load DATABASE_URL from the env file `neon link` wrote
+load_dotenv('.env.local')  # in a new folder
+load_dotenv()              # or .env, if you already had one
 database_url = os.getenv('DATABASE_URL')
 
 # Connect to the PostgreSQL database

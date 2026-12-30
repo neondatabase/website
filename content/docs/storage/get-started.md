@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-12-30T00:57:33.060Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -73,9 +73,12 @@ neon env pull
 If you prefer to manage storage yourself, with no `neon.ts`, the Neon CLI alone is enough: create the bucket, then pull the branch's storage variables. A new project comes with a default storage credential, and `neon env pull` writes it with the endpoint and region:
 
 ```bash
+neon link --no-config   # choose the project and branch for this folder
 neon buckets create my-bucket
 neon env pull --service object-storage
 ```
+
+In a script or agent, pass `--project-id <id>` and `-y` (or `--branch <name>`) to `neon link`. See [Non-interactive mode](/docs/cli/link#non-interactive-mode).
 
 The pull fails until the branch has a bucket. To manage credentials yourself instead (for example, for CI or production deployments), follow the steps below. Replace `{project_id}` and `{branch_id}` in the API examples with your own IDs. You can find them in the Neon Console URL, or with `neon projects list` and `neon branches list`.
 
