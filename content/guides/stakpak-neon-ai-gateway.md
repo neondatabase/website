@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T12:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Stakpak](https://github.com/stakpak/agent) is an open-source DevOps agent written in Rust. You start it with the `stakpak` command in a terminal, and it reads your code and infrastructure files, edits them, and runs shell commands after you approve them. Stakpak reads each provider from a profile in its config file, and its built-in Anthropic and OpenAI providers accept a custom base URL.
@@ -26,7 +26,7 @@ The tabs below show Stakpak 0.3.88 running through the gateway on Linux.
 
 **Session** shows Stakpak writing `primes.mjs` and running it with `node` after you approve each action, then reporting the output.
 
-![Stakpak session creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/stakpak-neon-ai-gateway-session.png)
+![Stakpak session creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Stakpak 0.3.88 running through the gateway on Linux.
 
 **Approvals** shows the Approval Required prompt that Stakpak opens before it creates a file.
 
-![Stakpak Approval Required prompt for creating tui-approval.txt, with options to toggle, navigate, submit, or reject all](/docs/guides/stakpak-neon-ai-gateway-approvals.png)
+![Stakpak Approval Required prompt for creating tui-approval.txt, with options to toggle, navigate, submit, or reject all](/docs/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Stakpak 0.3.88 running through the gateway on Linux.
 
 Stakpak reads each provider's base URL from `api_endpoint` in `~/.stakpak/config.toml`, and it reads the token from environment variables that a shell function sets each time you run `stakpak`. It then sends each model request, with its tool definitions, to your branch. When the model asks for a shell command or a file change, Stakpak runs it on your machine and sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/stakpak-neon-ai-gateway-flow.svg" title="Stakpak on your machine reads provider base URLs from its profile in config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file in the ANTHROPIC_API_KEY and OPENAI_API_KEY variables. Claude requests go to your branch's Anthropic Messages endpoint, and the other models go to its Chat Completions endpoint. When the reply is a tool call, Stakpak runs the command or file change on your machine and sends the result in the next request." />
+<InlineSvg src="/docs/guides/stakpak-neon-ai-gateway/stakpak-neon-ai-gateway-flow.svg" title="Stakpak on your machine reads provider base URLs from its profile in config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file in the ANTHROPIC_API_KEY and OPENAI_API_KEY variables. Claude requests go to your branch's Anthropic Messages endpoint, and the other models go to its Chat Completions endpoint. When the reply is a tool call, Stakpak runs the command or file change on your machine and sends the result in the next request." />
 
 ## Prerequisites
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-25T10:00:00.000Z'
-updatedOn: '2026-12-28T09:49:46.957Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 To keep a copy of prompts and responses from [Neon AI Gateway](/docs/ai-gateway/overview) next to its [log lines](/docs/ai-gateway/logs), deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its archive module. You start from an example app. For the keys and teams you pick, the module saves each request body, final response text, usage, and caller as a JSON object in a private [Object Storage](/docs/storage/overview) bucket. Each record gets a row in Postgres that holds its object key, so you can search the records with SQL.
@@ -22,7 +22,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Claude Code** runs a session on Sonnet 5.5. Its proxy key belongs to a team with the archive on, so every model request in the session is saved.
 
-![Claude Code writing and running primes.mjs on Sonnet 5.5 through the AI Gateway proxy](/docs/guides/ai-gateway-proxy-request-archive-session.png)
+![Claude Code writing and running primes.mjs on Sonnet 5.5 through the AI Gateway proxy](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-session.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Record** is the session's last request, downloaded with `neon buckets object get`. It holds the prompt that Claude Code sent, the reply it streamed back, and the token usage.
 
-![The JSON record of a Claude Code request, with the caller, the agent=claude-code tag, the prompt, the response text, and the usage](/docs/guides/ai-gateway-proxy-request-archive-record.png)
+![The JSON record of a Claude Code request, with the caller, the agent=claude-code tag, the prompt, the response text, and the usage](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-record.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Search** runs a full-text query on the `archive_records` table. It finds a team's support questions by the words in them.
 
-![A neon psql query that returns three archived support questions with their key ID, model, and tags](/docs/guides/ai-gateway-proxy-request-archive-search.png)
+![A neon psql query that returns three archived support questions with their key ID, model, and tags](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-search.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 **Export** writes three archived requests to a JSONL dataset. The runner from the evals recipe then grades that dataset across three models.
 
-![The export command writing dataset.jsonl, three lines of the file, and an eval table for gpt-6-luna, claude-sonnet-5-5, and gemini-3-8-flash](/docs/guides/ai-gateway-proxy-request-archive-export.png)
+![The export command writing dataset.jsonl, three lines of the file, and an eval table for gpt-6-luna, claude-sonnet-5-5, and gemini-3-8-flash](/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-export.png)
 
 </TabItem>
 
@@ -56,7 +56,7 @@ Here's Claude Code 2.1.358 working through the proxy, then one of its archived r
 
 Here's the path a request takes. The module's `before()` hook decides whether to archive the request, based on the proxy key's metadata, the key's team, and an optional header. It also asks the base proxy to keep the response text. The proxy forwards the request and streams the reply to the caller as usual. Once the last byte reaches the caller, the module's `after()` hook runs in `waitUntil`. It rebuilds the final message from the stream, writes the record to the `ai-archive` bucket, and inserts its row into the `archive_records` table. A daily schedule trigger calls a route on the proxy that deletes records older than the retention period:
 
-<InlineSvg src="/docs/guides/ai-gateway-proxy-request-archive-flow.svg" title="Callers such as SDKs, curl, and Claude Code send requests with a proxy key, and optional x-proxy-archive and x-proxy-tags headers, to the proxy on a Neon Function. The archive module checks the key's metadata and the archive_teams table, the proxy forwards the request to Neon AI Gateway paths such as /v1/chat/completions, /openai/v1/responses, /anthropic/v1/messages, and /gemini/v1beta, and streams the reply back. After the reply ends, the module writes one JSON record to the ai-archive bucket in Object Storage and one row to the archive_records table in Postgres. A daily schedule trigger calls the proxy's retention route, which deletes old day folders and rows." />
+<InlineSvg src="/docs/guides/ai-gateway-proxy-request-archive/ai-gateway-proxy-request-archive-flow.svg" title="Callers such as SDKs, curl, and Claude Code send requests with a proxy key, and optional x-proxy-archive and x-proxy-tags headers, to the proxy on a Neon Function. The archive module checks the key's metadata and the archive_teams table, the proxy forwards the request to Neon AI Gateway paths such as /v1/chat/completions, /openai/v1/responses, /anthropic/v1/messages, and /gemini/v1beta, and streams the reply back. After the reply ends, the module writes one JSON record to the ai-archive bucket in Object Storage and one row to the archive_records table in Postgres. A daily schedule trigger calls the proxy's retention route, which deletes old day folders and rows." />
 
 ## Prerequisites
 

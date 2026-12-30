@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T12:00:00.000Z'
-updatedOn: '2026-12-24T10:38:34.573Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [AionUi](https://github.com/iOfficeAI/AionUi) is a free, open-source desktop app for working with AI agents. It runs a built-in agent and can also drive CLI agents such as Claude Code through the Agent Client Protocol (ACP). It also runs as a WebUI server that you open in a browser.
@@ -26,7 +26,7 @@ The tabs below show AionUi 2.2.2 with the built-in agent running through the gat
 
 **Session** shows Claude Sonnet 5.5 creating `primes.mjs` with a file tool, running it with a shell tool, and reporting the output.
 
-![AionUi chat showing Claude Sonnet 5.5 creating primes.mjs and reporting the first 10 prime numbers through Neon AI Gateway](/docs/guides/aionui-neon-ai-gateway-session.png)
+![AionUi chat showing Claude Sonnet 5.5 creating primes.mjs and reporting the first 10 prime numbers through Neon AI Gateway](/docs/guides/aionui-neon-ai-gateway/aionui-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show AionUi 2.2.2 with the built-in agent running through the gat
 
 **Settings** shows the Model page with the three Neon providers: Chat Completions, Anthropic Messages, and Responses.
 
-![AionUi Model settings page listing Neon AI Gateway, Neon Anthropic, and Neon Responses providers](/docs/guides/aionui-neon-ai-gateway-settings.png)
+![AionUi Model settings page listing Neon AI Gateway, Neon Anthropic, and Neon Responses providers](/docs/guides/aionui-neon-ai-gateway/aionui-neon-ai-gateway-settings.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show AionUi 2.2.2 with the built-in agent running through the gat
 
 For each message, the built-in agent sends the conversation and its tool definitions to the endpoint of the provider that the model belongs to. When the model asks for a tool, AionUi asks you to approve it, runs the tool on your machine, and sends the result in the next request. Claude Code over ACP works the same way, except that it reads the gateway settings from its own `settings.json` file. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/aionui-neon-ai-gateway-flow.svg" title="AionUi runs on your machine. Its providers hold the Neon AI Gateway token. AionUi sends chat requests, with tool definitions, to your branch's gateway host: Gemini, Kimi, GLM, and other chat models to /v1/chat/completions, Claude to /anthropic/v1/messages, and GPT to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, AionUi asks for approval and runs the tool on your machine." />
+<InlineSvg src="/docs/guides/aionui-neon-ai-gateway/aionui-neon-ai-gateway-flow.svg" title="AionUi runs on your machine. Its providers hold the Neon AI Gateway token. AionUi sends chat requests, with tool definitions, to your branch's gateway host: Gemini, Kimi, GLM, and other chat models to /v1/chat/completions, Claude to /anthropic/v1/messages, and GPT to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, AionUi asks for approval and runs the tool on your machine." />
 
 ## Prerequisites
 

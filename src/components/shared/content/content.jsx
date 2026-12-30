@@ -70,6 +70,7 @@ import RequestForm from 'components/shared/request-form';
 import SponsoredProjects from 'components/shared/sponsored-projects';
 import SqlToRestConverter from 'components/shared/sql-to-rest-converter';
 import StatBlock from 'components/shared/stat-block';
+import StatGroup from 'components/shared/stat-group';
 import SubprocessorsForm from 'components/shared/subprocessors-form';
 import getCodeProps from 'lib/rehype-code-props';
 import openDetails from 'lib/rehype-open-details';
@@ -260,6 +261,7 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   McpSetupConfigurator,
   SqlToRestConverter,
   StatBlock,
+  StatGroup,
   SponsoredProjects,
   AiGatewayModelIndex,
   ...sharedComponents,

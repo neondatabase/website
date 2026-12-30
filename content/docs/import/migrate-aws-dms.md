@@ -10,7 +10,7 @@ summary: >-
   endpoint setup, migration task configuration, table mapping, and post-migration
   verification in the Neon Console.
 enableTableOfContents: true
-updatedOn: '2026-12-04T17:32:02.335Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide outlines the steps for using the AWS Database Migration Service (DMS) to migrate data to Neon from another hosted database server. AWS DMS supports a variety of database migration sources including PostgreSQL, MySQL, Oracle, and Microsoft SQL Server. For a complete list of data migration sources supported by AWS DMS, see [Source endpoints for data migration](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.Sources.html#CHAP_Introduction.Sources.DataMigration).
@@ -156,3 +156,5 @@ This section contains notes from our experience using AWS DMS to migrate data to
   ```
 
   The replication instance, which was created in the private subnet where the source database resided, could not access the Neon database, which resides outside of the VPC. To allow the replication instance to access the Neon database, we added a NAT Gateway to the public subnet, allocated an Elastic IP address, and modified the **Route Table** associated with the private subnet to add a route via the NAT Gateway.
+
+<MigrationHelp/>

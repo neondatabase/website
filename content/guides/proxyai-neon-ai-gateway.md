@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T06:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [ProxyAI](https://tryproxy.io), formerly CodeGPT, is an AI assistant plugin for JetBrains IDEs, such as IntelliJ IDEA. It includes a Chat tab, an Agent tab that edits files and runs commands, and a Custom OpenAI provider for endpoints that speak the OpenAI Chat Completions API.
@@ -26,7 +26,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 **Agent** shows the Agent tab on Claude Sonnet 5.5. The agent writes `primes.mjs` after you accept the change, runs it with `node` after you approve the command, and reports the output.
 
-![ProxyAI Agent tab writing and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway-session.png)
+![ProxyAI Agent tab writing and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 **Agent with GPT** shows the same task on GPT-5.5, which runs through the same endpoint with reasoning turned off.
 
-![ProxyAI Agent tab writing and running gpt_primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway-agent-gpt.png)
+![ProxyAI Agent tab writing and running gpt_primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-agent-gpt.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 **Models** shows the model menu under the input box, with the Neon service listed under **Custom OpenAI**.
 
-![ProxyAI model menu with the Neon Custom OpenAI service listed as Neon (claude-sonnet-5-5)](/docs/guides/proxyai-neon-ai-gateway-models.png)
+![ProxyAI model menu with the Neon Custom OpenAI service listed as Neon (claude-sonnet-5-5)](/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 **Chat** shows the Chat tab replying to a plain prompt.
 
-![ProxyAI Chat tab replying pong to a prompt through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway-chat.png)
+![ProxyAI Chat tab replying pong to a prompt through Neon AI Gateway](/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-chat.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 **Settings** shows the Custom OpenAI provider with the gateway URL in **URL**. The API key field shows dots, and the **Headers** table sends the key in the `Authorization` header.
 
-![ProxyAI Custom OpenAI settings with the Neon AI Gateway chat completions URL and the API key hidden](/docs/guides/proxyai-neon-ai-gateway-settings.png)
+![ProxyAI Custom OpenAI settings with the Neon AI Gateway chat completions URL and the API key hidden](/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-settings.png)
 
 </TabItem>
 
@@ -68,7 +68,7 @@ The tabs below show ProxyAI on IntelliJ IDEA 2026.1.3 and the ProxyAI 3.8.1 plug
 
 ProxyAI sends each Chat and Agent request to the gateway, with the tool definitions for the Agent tab. When the model asks for a tool, such as a file edit or a shell command, ProxyAI runs it on your machine after you approve it. It then sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/proxyai-neon-ai-gateway-flow.svg" title="ProxyAI in a JetBrains IDE reads the gateway endpoint URL and a Neon AI Gateway token from its Custom OpenAI provider on your machine. It sends each Chat and Agent request, with the Agent tool definitions, to /v1/chat/completions, which routes each request to its model and streams the reply back. When the reply asks for a tool, such as a file edit or a shell command, ProxyAI runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/proxyai-neon-ai-gateway/proxyai-neon-ai-gateway-flow.svg" title="ProxyAI in a JetBrains IDE reads the gateway endpoint URL and a Neon AI Gateway token from its Custom OpenAI provider on your machine. It sends each Chat and Agent request, with the Agent tool definitions, to /v1/chat/completions, which routes each request to its model and streams the reply back. When the reply asks for a tool, such as a file edit or a shell command, ProxyAI runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

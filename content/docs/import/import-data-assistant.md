@@ -11,12 +11,14 @@ summary: >-
 enableTableOfContents: true
 tag: beta
 tagTheme: blue
-updatedOn: '2026-11-20T14:06:24.575Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 redirectFrom:
   - /docs/import/migration-assistant
 ---
 
 The **Import Data Assistant** can help you automatically import your existing database. The assistant supports databases **smaller than 10 GB**; you only need a connection string to get started.
+
+For a larger database, compare the other [migration methods](/docs/import/migrate-intro), or [request migration help](/migration-assistance) to get a migration plan for your source.
 
 <FeatureBetaProps feature_name="Import Data Assistant"/>
 

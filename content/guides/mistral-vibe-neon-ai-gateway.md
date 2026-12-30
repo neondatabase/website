@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T20:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Mistral Vibe](https://github.com/mistralai/mistral-vibe) is Mistral AI's open-source coding agent that runs in the terminal. You start it with the `vibe` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Session** shows Vibe on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/mistral-vibe-neon-ai-gateway-session.png)
+![Mistral Vibe creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the Neon models from `config.toml`, followed by Mistral Large 4, which Vibe includes by default.
 
-![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](/docs/guides/mistral-vibe-neon-ai-gateway-models.png)
+![Mistral Vibe /model picker listing claude-sonnet-5-5, gpt-5-5, and claude-haiku-5-5 above Mistral Large 4](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Vibe opens before it runs a shell command.
 
-![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](/docs/guides/mistral-vibe-neon-ai-gateway-approvals.png)
+![Mistral Vibe permission prompt asking to allow the node command once, with options to allow for the session, always allow, or deny](/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Mistral Vibe 3.2.7 running through the gateway on Linux.
 
 Vibe reads the token from the environment variable that each provider names in `api_key_env_var`. A shell function sets that variable from your keychain or a token file each time you run `vibe`. Vibe sends each model request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/mistral-vibe-neon-ai-gateway-flow.svg" title="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Kimi, GLM, and other chat models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/mistral-vibe-neon-ai-gateway/mistral-vibe-neon-ai-gateway-flow.svg" title="Mistral Vibe on your machine reads its providers from config.toml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Vibe sends each model request with its tools to your branch's gateway host: Claude, Kimi, GLM, and other chat models to /v1/chat/completions, and GPT models to /openai/v1/responses. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Vibe runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

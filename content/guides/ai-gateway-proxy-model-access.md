@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T10:00:00.000Z'
-updatedOn: '2026-12-26T22:44:58.085Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 To choose which [Neon AI Gateway](/docs/ai-gateway/overview) models each team and proxy key can call, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its model access module. The module reads allow rules, deny rules, and aliases from Neon Postgres. It checks each request before the proxy forwards it, and it filters the model lists that SDKs and coding agents read.
@@ -22,7 +22,7 @@ The tabs below show the rules at work in Claude Code 2.1.358 and Open WebUI 0.14
 
 **Alias** starts Claude Code with `claude --model fast`. The proxy resolves `fast` to Claude Haiku 5.5 on the Anthropic Messages endpoint, and Claude Code writes and runs a script.
 
-![Claude Code started with the fast alias, showing Haiku 5.5 in the header, creating primes.mjs and printing the first 10 primes](/docs/guides/ai-gateway-proxy-model-access-alias.png)
+![Claude Code started with the fast alias, showing Haiku 5.5 in the header, creating primes.mjs and printing the first 10 primes](/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-alias.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ The tabs below show the rules at work in Claude Code 2.1.358 and Open WebUI 0.14
 
 **Denied** starts Claude Code on Claude Sonnet 5.5, with a key whose team allowlist leaves Sonnet out. The proxy answers with an error that names the model and the team. The request never reaches the gateway.
 
-![Claude Code on Sonnet 5.5 showing API Error: 400 Model claude-sonnet-5-5 isn't on the allowlist for team support](/docs/guides/ai-gateway-proxy-model-access-denied.png)
+![Claude Code on Sonnet 5.5 showing API Error: 400 Model claude-sonnet-5-5 isn't on the allowlist for team support](/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-denied.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ The tabs below show the rules at work in Claude Code 2.1.358 and Open WebUI 0.14
 
 **Model list** shows Open WebUI's model selector for a key in the same team. The selector lists the aliases the team sees, including the team's rewrite of `gpt-5-5` to GPT-5.4 Mini. It also lists the five models that the key can use.
 
-![Open WebUI model selector listing fast, gpt-5-5, smart, Claude Haiku 4.5, Claude Haiku 5.5, Gemini 3.8 Flash, GPT-5.4 Mini, and Qwen3 Embedding 0.6B](/docs/guides/ai-gateway-proxy-model-access-models.png)
+![Open WebUI model selector listing fast, gpt-5-5, smart, Claude Haiku 4.5, Claude Haiku 5.5, Gemini 3.8 Flash, GPT-5.4 Mini, and Qwen3 Embedding 0.6B](/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-models.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ The tabs below show the rules at work in Claude Code 2.1.358 and Open WebUI 0.14
 
 **Rules** shows the `model_rules` table after the steps in this guide. It has deny rules for every caller, allowlists for two teams and one key, and an embeddings rule.
 
-![neon psql output of the model_rules table with global, team, and key rules](/docs/guides/ai-gateway-proxy-model-access-rules.png)
+![neon psql output of the model_rules table with global, team, and key rules](/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-rules.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ Then the module checks that model against the rules for the whole proxy, for the
 
 A blocked request gets a `400` in the caller's API format, and it doesn't reach the gateway. The module also handles the model list paths. On `GET /v1/models`, `/anthropic/v1/models`, and `/openai/v1/models`, it filters the gateway's list down to the models the key can use, and it adds the aliases:
 
-<InlineSvg src="/docs/guides/ai-gateway-proxy-model-access-flow.svg" title="SDKs, Claude Code, and Open WebUI send requests with a proxy key to the proxy, a Neon Function. The model access module resolves an alias such as fast to a model for the endpoint, checks the model against the deny rules and the global, team, and key allowlists in the model_rules table in Postgres, and returns a 400 when a rule blocks it. Allowed requests go to the Neon AI Gateway endpoints with the injected gateway token, and replies stream back. For GET /v1/models, /anthropic/v1/models, and /openai/v1/models, the module filters the gateway's list to the models the key can use and adds the aliases." />
+<InlineSvg src="/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-flow.svg" title="SDKs, Claude Code, and Open WebUI send requests with a proxy key to the proxy, a Neon Function. The model access module resolves an alias such as fast to a model for the endpoint, checks the model against the deny rules and the global, team, and key allowlists in the model_rules table in Postgres, and returns a 400 when a rule blocks it. Allowed requests go to the Neon AI Gateway endpoints with the injected gateway token, and replies stream back. For GET /v1/models, /anthropic/v1/models, and /openai/v1/models, the module filters the gateway's list to the models the key can use and adds the aliases." />
 
 ## Prerequisites
 
@@ -635,7 +635,7 @@ claude --model fast
 
 The `/model` picker shows Claude Code's own rows, with the prices that Claude Code lists for them, and then the Claude models from the proxy's filtered list:
 
-![Claude Code /model picker with Claude Code's own Default, Opus, Fable, Sonnet, and Haiku rows and prices, followed by Claude Haiku 4.5 and Claude Haiku 5.5 from the proxy's model list](/docs/guides/ai-gateway-proxy-model-access-picker.png)
+![Claude Code /model picker with Claude Code's own Default, Opus, Fable, Sonnet, and Haiku rows and prices, followed by Claude Haiku 4.5 and Claude Haiku 5.5 from the proxy's model list](/docs/guides/ai-gateway-proxy-model-access/ai-gateway-proxy-model-access-picker.png)
 
 The proxy's rules still apply to the built-in rows. Claude Code's default model is an Opus model, and the global rule blocks Opus. So start with `--model`, or set `"model": "fast"` in the settings file. If you pick a model that the key can't use, you see the proxy's message, as in the [Denied](#demo) tab:
 

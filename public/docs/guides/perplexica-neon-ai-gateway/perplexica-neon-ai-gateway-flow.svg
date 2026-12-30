@@ -1,0 +1,86 @@
+<svg viewBox="0 40 928 304" width="928" height="304" xmlns="http://www.w3.org/2000/svg" data-name="perplexica-neon-ai-gateway-flow" role="img" aria-label="Flow diagram of Vane sending search requests through Neon AI Gateway to the Chat Completions and embeddings endpoints">
+<defs><marker id="perplexica-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="perplexica-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="perplexica-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="perplexica-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .code, svg[data-name="perplexica-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="perplexica-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(38.32,70.11) scale(0.0714498)" style="fill: var(--fg)"><path fill-rule="evenodd" d="M103.0 365.5L103.0 353.0L108.8 353.0C122.2 353.0 131.5 349.8 137.2 343.1C144.6 334.4 146.0 324.7 146.0 280.9C146.0 255.1 146.3 248.4 147.6 244.0C151.7 230.3 162.0 221.9 178.5 218.9C183.7 217.9 185.0 217.3 185.0 215.8C185.0 214.8 184.1 213.9 182.8 213.6C172.0 211.4 168.7 210.4 163.7 207.7C157.1 204.3 152.2 198.9 148.9 191.5C146.7 186.7 146.6 185.1 145.9 147.0C145.1 100.0 144.4 95.5 135.8 87.3C130.3 82.0 123.8 79.7 112.8 79.2L103.0 78.7L103.0 66.4L103.0 54.0L114.8 54.0C121.2 54.0 129.6 54.7 133.5 55.5C149.2 58.8 162.0 68.1 168.0 80.4C173.9 92.5 174.2 95.2 175.0 136.5C175.8 178.8 176.1 181.3 182.4 188.7C184.4 191.0 188.1 193.6 190.9 194.9C195.9 197.0 208.6 199.3 210.2 198.4C211.6 197.5 211.0 202.0 207.7 218.0L204.5 233.5L199.7 234.2C193.0 235.1 184.7 239.4 181.7 243.3C176.2 250.5 175.7 254.3 175.0 295.5C174.2 337.3 173.9 339.3 167.5 351.9C158.8 369.3 140.7 378.0 113.4 378.0L103.0 378.0L103.0 365.5ZM303.0 376.5C280.7 371.9 268.6 360.8 262.5 339.5C261.1 334.5 260.6 326.9 260.1 295.0C259.4 258.1 259.3 256.3 257.1 250.7C252.8 239.8 244.2 234.5 228.8 233.3C219.4 232.6 219.7 234.0 224.3 213.0L227.5 198.5L233.2 197.8C245.7 196.2 253.5 190.6 257.2 180.4C259.3 174.9 259.4 172.2 260.1 136.5C260.8 95.0 261.1 92.6 267.1 80.2C273.1 67.9 285.7 58.9 301.5 55.5C305.4 54.7 313.8 54.0 320.2 54.0L332.0 54.0L332.0 66.4L332.0 78.7L322.2 79.3C303.5 80.3 295.8 85.9 291.4 101.7C290.1 106.4 289.6 115.3 289.1 147.0C288.4 185.0 288.3 186.7 286.1 191.5C281.3 202.2 271.7 209.7 259.9 212.0C256.9 212.6 253.5 213.3 252.2 213.6C249.6 214.1 249.1 218.0 251.7 218.0C254.8 218.0 266.5 221.2 270.2 223.1C275.2 225.6 280.7 230.6 283.5 235.1C288.5 242.9 289.0 247.0 289.0 280.9C289.0 325.4 290.4 334.6 298.3 343.6C303.3 349.3 310.6 352.0 322.8 352.7L332.0 353.3L332.0 365.6L332.0 378.0L320.8 377.9C314.6 377.9 306.6 377.2 303.0 376.5ZM66.7 148.6C54.7 144.3 49.0 132.1 53.9 121.5C57.8 113.2 65.0 109.0 75.5 109.0C86.7 109.0 94.3 114.0 97.5 123.5C100.2 131.6 98.1 138.2 90.8 144.4C84.4 150.0 75.1 151.5 66.7 148.6Z" style="fill: var(--fg)"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">Vane</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">search app in Docker</text>
+  <rect x="366" y="60" width="250" height="94" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/v1/embeddings</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">GPT, Kimi, Gemini</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">Embeddings</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">source ranking</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">SearxNG</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">web and paper search</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">Settings &gt; Models</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">token in a connection</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">query, sources</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <path d="M616,130 L684,223" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">search</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">results</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#perplexica-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>

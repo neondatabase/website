@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-18T10:00:00.000Z'
-updatedOn: '2026-12-28T09:49:46.957Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 To give each developer, app, and coding agent its own key for [Neon AI Gateway](/docs/ai-gateway/overview), run the proxy in this guide on a [Neon Function](/docs/compute/functions/overview). The proxy serves the gateway's own API paths. It checks each caller's proxy key against a hashed copy in Neon Postgres, then runs your policy hooks. Finally, it forwards the request with the gateway token that Neon injects into the function. A client that works with the gateway needs only a new base URL and key.
@@ -22,7 +22,7 @@ Claude Code 2.1.358 and Codex CLI 0.180.0 run through the proxy in Docker in the
 
 **Claude Code** shows Claude Haiku 5.5 writing `primes.py` and running it. Every model request goes to the proxy's `/anthropic/v1/messages` path.
 
-![Claude Code on Claude Haiku 5.5 writing primes.py, running it with python3, and printing the first 10 primes through the proxy](/docs/guides/ai-gateway-proxy-neon-functions-claude-code.png)
+![Claude Code on Claude Haiku 5.5 writing primes.py, running it with python3, and printing the first 10 primes through the proxy](/docs/guides/ai-gateway-proxy-neon-functions/ai-gateway-proxy-neon-functions-claude-code.png)
 
 </TabItem>
 
@@ -30,7 +30,7 @@ Claude Code 2.1.358 and Codex CLI 0.180.0 run through the proxy in Docker in the
 
 **Codex CLI** shows GPT-5.5 writing `primes.py` and running it. Its requests go through the proxy's `/openai/v1/responses` path.
 
-![Codex CLI on GPT-5.5 adding primes.py, running python3 primes.py, and printing the first 10 primes through the proxy](/docs/guides/ai-gateway-proxy-neon-functions-codex.png)
+![Codex CLI on GPT-5.5 adding primes.py, running python3 primes.py, and printing the first 10 primes through the proxy](/docs/guides/ai-gateway-proxy-neon-functions/ai-gateway-proxy-neon-functions-codex.png)
 
 </TabItem>
 
@@ -38,7 +38,7 @@ Claude Code 2.1.358 and Codex CLI 0.180.0 run through the proxy in Docker in the
 
 **Keys** starts with the key list. It then sends a request with Bob's key, runs the revoke command, and shows the `401` that the same key gets once the revocation reaches the proxy.
 
-![The keys.ts list command showing five proxy keys, a model list request that returns 80 models, the revoke command, and a 401 Missing, invalid, or revoked proxy key error after 30 seconds](/docs/guides/ai-gateway-proxy-neon-functions-keys.png)
+![The keys.ts list command showing five proxy keys, a model list request that returns 80 models, the revoke command, and a 401 Missing, invalid, or revoked proxy key error after 30 seconds](/docs/guides/ai-gateway-proxy-neon-functions/ai-gateway-proxy-neon-functions-keys.png)
 
 </TabItem>
 
@@ -46,7 +46,7 @@ Claude Code 2.1.358 and Codex CLI 0.180.0 run through the proxy in Docker in the
 
 **Request log** shows the `x-proxy-request-id` of an Anthropic Messages request. Below it are the three lines that the example policy logged for that request. The last line has the token usage.
 
-![A curl request that prints x-proxy-request-id, and a neon logs query that returns the before, forward, and after log lines for that request, including its token usage](/docs/guides/ai-gateway-proxy-neon-functions-request-log.png)
+![A curl request that prints x-proxy-request-id, and a neon logs query that returns the before, forward, and after log lines for that request, including its token usage](/docs/guides/ai-gateway-proxy-neon-functions/ai-gateway-proxy-neon-functions-request-log.png)
 
 </TabItem>
 
@@ -56,7 +56,7 @@ Claude Code 2.1.358 and Codex CLI 0.180.0 run through the proxy in Docker in the
 
 A caller sends a request to the same path it would use on the gateway, with a proxy key in whichever header its SDK uses. The function looks up the key's hash in Postgres and parses the request. It runs each policy's `before` hook, then sends the request to the same path on your branch's gateway host, with the injected token. The reply streams back to the caller while the proxy reads the token usage. When the reply ends, the `after` hooks run in the background with that usage:
 
-<InlineSvg src="/docs/guides/ai-gateway-proxy-neon-functions-flow.svg" title="SDKs, coding agents, and curl send requests with a proxy key to the proxy function on your branch. The function checks the key's hash in the proxy_keys table in Neon Postgres, runs the before hooks, and forwards the request with the injected gateway token to the same path on Neon AI Gateway: Chat Completions, OpenAI Responses, Anthropic Messages, Gemini, embeddings, or the model list. The gateway streams the reply from Claude, GPT, Gemini, Kimi, and other models back through the proxy, which reads the usage and runs the after hooks." />
+<InlineSvg src="/docs/guides/ai-gateway-proxy-neon-functions/ai-gateway-proxy-neon-functions-flow.svg" title="SDKs, coding agents, and curl send requests with a proxy key to the proxy function on your branch. The function checks the key's hash in the proxy_keys table in Neon Postgres, runs the before hooks, and forwards the request with the injected gateway token to the same path on Neon AI Gateway: Chat Completions, OpenAI Responses, Anthropic Messages, Gemini, embeddings, or the model list. The gateway streams the reply from Claude, GPT, Gemini, Kimi, and other models back through the proxy, which reads the usage and runs the after hooks." />
 
 ## Prerequisites
 
