@@ -29,7 +29,7 @@ jobs:
       # OIDC and point npm at the mirror before anything fetches packages.
       - name: Setup JFrog CLI with OIDC
         id: setup-jfrog
-        uses: jfrog/setup-jfrog-cli@279b1f629f43dd5bc658d8361ac4802a7ef8d2d5 # v4.9.1
+        uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5.3.7
         env:
           JF_URL: https://databricks.jfrog.io
         with:
