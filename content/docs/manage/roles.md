@@ -423,7 +423,9 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
-If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [list the branch's roles](#list-roles) and look at the role's `updated_at`. A reset sets it to the time of the reset, and the other roles keep theirs. With the CLI, run `neon roles list --branch <branch> --output json`.
+
+You can also [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Operations don't name the role, and other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
 
 </TabItem>
 

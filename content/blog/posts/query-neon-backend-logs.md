@@ -41,6 +41,10 @@ We keep expanding our [backend](https://neon.com/blog/neon-backend-is-ga) observ
 - [Neon Functions](https://neon.com/docs/compute/functions/overview) are serverless Node.js compute you deploy onto your Neon branch, so your backend code runs next to your database. They’re long-running enough for streaming agents and realtime work.
 - [Neon Object Storage](https://neon.com/docs/storage/overview) is S3-compatible object storage built into a Neon branch, so you can deploy buckets that branch with your data. Point a standard S3 SDK or tool at your branch endpoint, authenticate with a Neon credential, and you’re done.
 
+<Admonition type="important" title="Updated: Postgres, Auth, Realtime and AI Gateway logs are now available">
+The same log stream now also carries Managed Better Auth, Realtime and AI Gateway logs, plus [Postgres and PgBouncer logs](/docs/introduction/postgres-logs) (beta). See [How to debug your entire Neon backend with your agent](/blog/debug-your-neon-backend-with-your-agent).
+</Admonition>
+
 <Admonition type="note" title="Logs coming soon for Postgres compute, Managed Better Auth, and AI Gateway">
 These don’t show up in `neon logs` yet - working on it.
 </Admonition>
