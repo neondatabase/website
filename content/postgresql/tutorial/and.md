@@ -112,12 +112,12 @@ The following example uses the `AND` operator to combine true with null, which r
 SELECT true AND null AS result;
 ```
 
-Output:
+Output (Note that a blank space is there, i.e, no words are printed, since the result is `null`):
 
 ```text
  result
 --------
- null
+       
 (1 row)
 ```
 
@@ -157,12 +157,12 @@ The following example uses the `AND` operator to combine null with null, which r
 SELECT null AND null AS result;
 ```
 
-Output:
+Output (Note that a blank space is there, i.e, no words are printed, since the result is `null`):
 
 ```
  result
 --------
- null
+   
 (1 row)
 ```
 
