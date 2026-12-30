@@ -4,7 +4,7 @@ subtitle: A guide to migrating your Postgres database, user accounts, and RLS po
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-09-03T00:00:00.000Z'
-updatedOn: '2026-12-10T21:25:44.344Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 ---
 
 This guide walks you through migrating your Postgres database, user accounts, and Row-Level Security (RLS) policies from Supabase to Neon. It covers the key differences between the two, including the reassignment of `user_id` values during the auth migration, and gives steps to remap IDs, restore data integrity, and update your application code.
@@ -810,5 +810,7 @@ If your users were authenticated via OAuth providers like GitHub or Google in Su
 - [Getting started with Managed Better Auth and Next.js](/guides/neon-auth-nextjs)
 - [A simple 3-step process to migrate from Supabase Auth to Neon Auth](/blog/supabase-auth-neon-auth)
 - [Ship software faster using Neon branches as ephemeral environments](/branching)
+
+<MigrationHelpSupabase/>
 
 <NeedHelp/>

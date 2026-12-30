@@ -27,7 +27,8 @@ If you cannot run the CLI, or `neon claim --help` does not list `create`, skip t
 
 ### neon.ts
 
-Write `neon.ts` and commit it with the app. Declare the services the app needs.
+Write `neon.ts` and commit it with the app. Declare the services the app needs; for a
+Postgres-only app, `defineConfig({})` is enough.
 `neon claim create` reads this file (walks up from the current directory). After claim, the
 same file is how you add Functions, Object Storage, and the AI Gateway.
 https://neon.com/docs/reference/neon-ts.md
@@ -133,8 +134,9 @@ If the CLI created the project:
 neon claim accept --no-open
 ```
 
-Report the printed verification URL. Then run `neon claim status` until it reports
-reconciled.
+Report the printed verification URL. Then, while the human claims it, run `neon claim status`
+until it reports reconciled. The code expires in 900 seconds; run `neon claim accept --no-open`
+again for a new one.
 Tell the human that an unclaimed project is deleted 72 hours after it was created
 (`neon claim status` shows when).
 
@@ -155,7 +157,7 @@ code. Re-issue only while `project.expires_at` is still in the future.
 
 Opening `verification_uri_complete` does not freeze access.
 
-Start polling now, every `interval` seconds, with the current `access_token`:
+While the human is claiming, poll every `interval` seconds with the current `access_token`:
 
 ```http
 GET https://claimable.neon.tech/v1/projects/<project_id>/claim
@@ -176,3 +178,9 @@ At `reconciled: true`, discard the identity assertion, access tokens, and pre-cl
 `database_url`. They no longer authorize project access. Auth, the Data API, and Realtime stay
 enabled and transfer with the project if they were granted. The human owns the project. You are
 done.
+
+## Clean up
+
+To delete an unclaimed project you no longer need, ask the human first, then run
+`neon claim delete --yes`. It can't be undone, and it leaves your env file as is: remove the
+Neon variables from it by hand.
