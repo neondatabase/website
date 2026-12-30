@@ -82,6 +82,7 @@ export default {
   instantRestore: '/docs/postgres/backup-restore/branch-restore',
   manageBilling: '/docs/introduction/manage-billing',
   migrationIntro: '/docs/import/migrate-intro',
+  migrationAssistance: '/migration-assistance',
   docsExtensionsPgVector: '/docs/extensions/pgvector',
   docsExtensionsPostgisRelatedExtensions: '/docs/extensions/postgis-related-extensions',
   docsExtensionsTimescaledb: '/docs/extensions/timescaledb',
