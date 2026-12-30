@@ -36,6 +36,7 @@ const SHARED_FIELDS = [
   'family',
   'release_date',
   'last_updated',
+  'expiration_date',
   'knowledge',
   'reasoning',
   'tool_call',

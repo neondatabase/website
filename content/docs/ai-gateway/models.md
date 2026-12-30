@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:55:03.981Z'
+updatedOn: '2026-12-30T11:49:44.733Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -29,6 +29,12 @@ Every model in the catalog carries a `released` boolean. `false` marks a model l
 
 ```js
 const models = Object.values(catalog.neon.models).filter((model) => model.released);
+```
+
+Every model also carries an `expiration_date`, the day the model is scheduled to be retired, as a `YYYY-MM-DD` string, or `null` when no retirement is planned. A model with a date shows a "Retiring" badge in the catalog below and a "Retiring" line on its page. Plan a move to another model before that date:
+
+```js
+const retiring = Object.values(catalog.neon.models).filter((model) => model.expiration_date);
 ```
 
 ## Model access

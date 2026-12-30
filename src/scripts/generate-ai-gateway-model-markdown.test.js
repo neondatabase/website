@@ -52,6 +52,32 @@ describe('AI Gateway model Markdown', () => {
     expect(renderModelDetailMarkdown(row, getExamplesByMode(row.id))).toContain(content);
   });
 
+  it('detail Markdown carries the Retiring line only when a date is set; HTML parity holds', () => {
+    const build = (expiration_date) =>
+      modelRows.buildRows(
+        {
+          models: {
+            'gemini-3-5-flash': { ...modelsData.neon.models['gemini-3-5-flash'], expiration_date },
+          },
+        },
+        capabilities
+      )[0];
+    const examples = getExamplesByMode('gemini-3-5-flash');
+
+    const retiring = build('2027-01-05');
+    const markdown = renderModelDetailMarkdown(retiring, examples);
+    expect(markdown).toContain('## Released\n\nMay 2026\n\n## Retiring\n\nJan 5, 2027');
+    expect(markdown).toContain(getModelDetailPageData(retiring).content);
+
+    for (const date of [null, undefined]) {
+      const row = build(date);
+      expect(renderModelDetailMarkdown(row, examples)).not.toContain('Retiring');
+      expect(renderModelDetailMarkdown(row, examples)).toContain(
+        getModelDetailPageData(row).content
+      );
+    }
+  });
+
   it('renders Responses-compatible commands for Responses-only models', () => {
     const row = rows.find(({ id }) => id === 'gpt-5-3-codex');
     const markdown = renderModelDetailMarkdown(row, getExamplesByMode(row.id));
