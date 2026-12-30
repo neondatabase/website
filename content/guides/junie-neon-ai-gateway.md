@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T18:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Junie CLI](https://junie.jetbrains.com/docs/junie-cli.html) is JetBrains' terminal coding agent. You start it with the `junie` command, and it reads its models from profile files that you write yourself.
@@ -26,7 +26,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Session** shows Junie on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Junie CLI task result for primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/junie-neon-ai-gateway-session.png)
+![Junie CLI task result for primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Models** shows the `/model` picker on the Custom tab, with the profiles from the `models` folder and the Claude Sonnet 5.5 profile selected.
 
-![Junie CLI model picker on the Custom tab listing Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, Kimi K3, and GLM 5.3](/docs/guides/junie-neon-ai-gateway-models.png)
+![Junie CLI model picker on the Custom tab listing Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, Kimi K3, and GLM 5.3](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Approval** shows Junie asking before it runs `node primes.mjs`. The prompt offers **Allow once**, **Deny**, and a reason field.
 
-![Junie CLI asking for approval to run node primes.mjs, with Allow once and Deny options](/docs/guides/junie-neon-ai-gateway-approval.png)
+![Junie CLI asking for approval to run node primes.mjs, with Allow once and Deny options](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 **Switch** shows `/model` changing the session from Claude Sonnet 5.5 to GPT-6.1 Sol, and the next task answering from GPT-6.1 Sol through the Responses endpoint.
 
-![Junie CLI after switching from Claude Sonnet 5.5 to GPT-6.1 Sol, answering a question about the primes output](/docs/guides/junie-neon-ai-gateway-switch.png)
+![Junie CLI after switching from Claude Sonnet 5.5 to GPT-6.1 Sol, answering a question about the primes output](/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-switch.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Junie CLI 26.12.2 running through the gateway on Linux:
 
 When Junie loads a profile, it resolves the `${NEON_AI_GATEWAY_TOKEN}` reference from the environment. A shell function sets that variable from your keychain or a token file each time you run `junie`. For each model request, Junie sends the request and its tool definitions to the `baseUrl` in the profile. When the model asks for a tool, like a shell command or a file edit, Junie runs it on your machine and sends the result in the next request. Your commands never reach the gateway, which only receives model requests:
 
-<InlineSvg src="/docs/guides/junie-neon-ai-gateway-flow.svg" title="Junie CLI on your machine reads model profiles from the models folder in JUNIE_HOME. Each profile takes the Neon AI Gateway token from an environment variable, which your keychain or a token file sets before Junie starts. Junie sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Junie runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/junie-neon-ai-gateway/junie-neon-ai-gateway-flow.svg" title="Junie CLI on your machine reads model profiles from the models folder in JUNIE_HOME. Each profile takes the Neon AI Gateway token from an environment variable, which your keychain or a token file sets before Junie starts. Junie sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Junie runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
