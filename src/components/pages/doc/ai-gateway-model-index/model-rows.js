@@ -73,6 +73,16 @@ const formatDate = (iso) => {
   return `${MONTHS[monthIndex]} ${year}`;
 };
 
+// "2027-01-05" -> "Jan 5, 2027". Keeps the day (formatDate drops it) and, like formatDate, avoids
+// Intl so the server and the client always agree. Anything but a full YYYY-MM-DD date is null.
+const formatFullDate = (iso) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
+  if (!match) return null;
+  const month = MONTHS[Number(match[2]) - 1];
+  if (!month) return null;
+  return `${month} ${Number(match[3])}, ${match[1]}`;
+};
+
 // `imageGeneration` is the Responses image_generation tool (OpenAI models); `imageOutput` is a
 // model that returns the image itself (the Gemini image models).
 const isImageCapable = (capability) =>
@@ -131,6 +141,8 @@ const toRow = (model, capability) => {
     knowledge: model.knowledge || null,
     releaseDate: model.release_date || null,
     releaseLabel: formatDate(model.release_date),
+    expirationDate: model.expiration_date || null,
+    expirationLabel: formatFullDate(model.expiration_date),
     openWeights: Boolean(model.open_weights),
     license: model.open_weights ? 'Open weights' : 'Proprietary',
     endpoints: deriveEndpoints(capability),
@@ -187,6 +199,7 @@ module.exports = {
   formatContextWindow,
   formatPrice,
   formatDate,
+  formatFullDate,
   isImageCapable,
   isEmbedding,
   isDecision,

@@ -252,6 +252,50 @@ describe('ModelIndexClient', () => {
     );
   });
 
+  it('shows a Retiring badge only for rows with an expiration date', () => {
+    const retiring = (type, name, label) =>
+      createRow({
+        id: `${name}-id`,
+        name,
+        expirationDate: '2027-01-05',
+        expirationLabel: label,
+        ...type,
+      });
+    const data = [
+      retiring({}, 'Retiring chat', 'Jan 5, 2027'),
+      retiring(
+        { isEmbedding: true, inputs: [], inputsLabel: '—' },
+        'Retiring embedding',
+        'Feb 6, 2027'
+      ),
+      retiring(
+        { isDecision: true, inputs: [], inputsLabel: '—' },
+        'Retiring decision',
+        'Mar 7, 2027'
+      ),
+      createRow({
+        id: 'steady-id',
+        name: 'Steady chat',
+        expirationDate: null,
+        expirationLabel: null,
+      }),
+      createRow({ id: 'unset-id', name: 'Unset chat' }),
+    ];
+    render(<ModelIndexClient rows={data} variant="landing" />);
+
+    const rowOf = (name) => screen.getByRole('link', { name }).closest('tr');
+
+    expect(rowOf('Retiring chat')).toHaveTextContent('Retiring Jan 5, 2027');
+    expect(rowOf('Steady chat')).not.toHaveTextContent('Retiring');
+    expect(rowOf('Unset chat')).not.toHaveTextContent('Retiring');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Embeddings' }));
+    expect(rowOf('Retiring embedding')).toHaveTextContent('Retiring Feb 6, 2027');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Decisions' }));
+    expect(rowOf('Retiring decision')).toHaveTextContent('Retiring Mar 7, 2027');
+  });
+
   it('navigates to the model detail page when a row is clicked', () => {
     render(<ModelIndexClient rows={rows} variant="landing" />);
 

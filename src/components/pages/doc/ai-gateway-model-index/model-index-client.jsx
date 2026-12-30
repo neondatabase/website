@@ -16,6 +16,7 @@ import { FaAmazon } from 'react-icons/fa';
 import { SiMeta } from 'react-icons/si';
 
 import StickyTable from 'components/pages/doc/sticky-table';
+import Tag from 'components/pages/doc/tag';
 import CheckIcon from 'components/shared/code-block-wrapper/images/check.inline.svg';
 import CopyIcon from 'components/shared/code-block-wrapper/images/copy.inline.svg';
 import useCopyToClipboard from 'hooks/use-copy-to-clipboard';
@@ -707,6 +708,14 @@ const ModelIndexView = ({ rows, variant = 'docs', filters, setFilters }) => {
                       >
                         {row.name}
                       </Link>
+                      {row.expirationLabel && (
+                        <Tag
+                          className="mt-1.5 normal-case"
+                          label={`Retiring ${row.expirationLabel}`}
+                          size="xs"
+                          theme="orange-muted"
+                        />
+                      )}
                     </td>
                     <td className="py-4! pl-4! text-left!">
                       <CopyableModelId id={row.id} />

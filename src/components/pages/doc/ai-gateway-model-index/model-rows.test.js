@@ -169,4 +169,33 @@ describe('AI Gateway model rows', () => {
     expect(rows.find(({ id }) => id === 'gpt-6-3-astra').contextLabel).toBe('1,050,000');
     expect(rows.find(({ id }) => id === 'claude-opus-4-6').contextLabel).toBe('1,000,000');
   });
+
+  it('formats expirationLabel as the full date', () => {
+    const build = (expiration_date) =>
+      buildRows({ models: { m: { id: 'm', name: 'M', expiration_date } } }, { models: [] })[0];
+
+    expect(build('2027-01-05')).toMatchObject({
+      expirationDate: '2027-01-05',
+      expirationLabel: 'Jan 5, 2027',
+    });
+    expect(build('2028-02-29').expirationLabel).toBe('Feb 29, 2028');
+    expect(build('2026-12-31').expirationLabel).toBe('Dec 31, 2026');
+  });
+
+  it('is null when no date', () => {
+    const build = (over) =>
+      buildRows({ models: { m: { id: 'm', name: 'M', ...over } } }, { models: [] })[0];
+
+    for (const row of [
+      build({}),
+      build({ expiration_date: null }),
+      build({ expiration_date: '' }),
+    ]) {
+      expect(row.expirationDate).toBeNull();
+      expect(row.expirationLabel).toBeNull();
+    }
+    // A malformed date never renders half a label.
+    expect(build({ expiration_date: '2027-01' }).expirationLabel).toBeNull();
+    expect(rows.find(({ id }) => id === 'gpt-5-4').expirationLabel).toBeNull();
+  });
 });
