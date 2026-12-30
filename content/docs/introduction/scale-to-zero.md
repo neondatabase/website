@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/auto-suspend
   - /docs/introduction/autosuspend
   - /docs/guides/scale-to-zero
-updatedOn: '2026-12-30T14:47:22.882Z'
+updatedOn: '2026-12-30T15:01:16.251Z'
 ---
 
 Neon's _Scale to Zero_ feature suspends the Neon compute that runs your Postgres database after a period of inactivity, which minimizes costs for databases that aren’t always active, such as development or test environment databases, and even production databases that aren't used 24/7.
@@ -42,6 +42,7 @@ A compute scales to zero only after 5 minutes with no activity. Each of these co
 - **Queries and new connections.** This includes queries from scheduled jobs, monitoring tools, dashboards, and uptime monitors that call a health route backed by the database. A job that runs every 5 minutes or more often keeps the compute active around the clock.
 - **Keepalive queries.** An idle connection on its own doesn't keep the compute active. A connection pool or driver that sends a test query to keep its connections alive does.
 - **Open transactions.** A session that ran `BEGIN` and never committed or rolled back (state `idle in transaction`) keeps the compute active until the transaction ends.
+- **MCP servers and AI agents.** If your app runs an MCP server that queries the database, an AI client such as Claude connects to it each time you start a session, and that connection wakes the compute.
 - **Logical replication from Neon,** while subscribers are connected.
 - **Autovacuum,** while a worker is running.
 

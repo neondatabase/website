@@ -5,7 +5,7 @@ author: carlota-soto
 enableTableOfContents: true
 isDraft: false
 createdAt: '2026-11-20T00:00:00.000Z'
-updatedOn: '2026-11-20T14:59:45.761Z'
+updatedOn: '2026-12-30T15:01:16.251Z'
 ---
 
 You picked Neon because it [scales to zero](/docs/introduction/scale-to-zero), so you expected to pay only when your app is in use. Then the [monitoring page](/docs/introduction/monitoring-page) shows your compute active all day, every day. Very often the cause is one line in a scheduler: a job that runs every few minutes.
@@ -44,6 +44,7 @@ If you've fixed your cron job and the compute still doesn't scale to zero, somet
 - **Long-lived connections:** an app server or connection pool that holds connections open and runs keepalive queries can stop the compute from scaling to zero.
 - **Monitoring tools:** dashboards, uptime checks, and metrics exporters that query Postgres every few seconds or minutes work just like a cron job.
 - **Logical replication from Neon:** if Neon is the publisher, the compute stays active while subscribers are connected.
+- **MCP servers and AI agents:** if your app runs an MCP server that queries the database, an AI client such as Claude connects to it each time you start a session. Every session wakes the compute.
 
 To see what's connected, run this while the compute is active:
 
