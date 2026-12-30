@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-30T14:01:39.613Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 <InfoBlock>
@@ -58,7 +58,7 @@ A few key points to keep in mind about the restore operation:
 
 #### Automatic backups
 
-In case you need to rollback a restore, Neon preserves the branch's final state before the restore operation in an automatically created backup branch, which takes the following format:
+When you restore from the Console, Neon saves the branch's state before the restore in an automatically created backup branch, so you can roll back. The branch name takes this format:
 
 ```
 {branch_name}_old_{head_timestamp}
@@ -287,7 +287,7 @@ curl --request POST \ // [!code word:br-damp-smoke-91135977]
 </TabItem>
 </Tabs>
 
-To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it.
+To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it (if you restored from the Console or named a backup).
 
 If you need to revert your changes, use [Instant restore](/docs/postgres/backup-restore/branch-restore) again and select the backup branch as the source, since the backup is not a parent branch.
 

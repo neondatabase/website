@@ -11,7 +11,7 @@ summary: >-
   Console and API equivalents for these operations are covered on separate
   pages.
 enableTableOfContents: true
-updatedOn: '2026-12-29T17:40:16.113Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to the [Neon CLI branch commands](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
@@ -39,7 +39,7 @@ neon branches create
 Branch
 Name           br-lucky-mud-123456
 ID             br-lucky-mud-123456
-Current State  ready
+Current State  init
 Created At     2026-07-24T20:22:42Z
 
 Compute
@@ -68,7 +68,7 @@ neon branches create --name hotfix/critical-fix --parent development --project-i
 Branch
 Name           hotfix/critical-fix
 ID             br-misty-mud-123456
-Current State  ready
+Current State  init
 Created At     2026-04-23T17:04:10Z
 
 Compute
