@@ -1,4 +1,4 @@
-text: 'Neon Realtime now supports query-driven sync: build live views over large datasets without loading it all upfront'
+text: 'Skip the dashboards: let your agent debug your entire Neon backend'
 link:
-  url: 'https://neon.com/blog/neon-realtime-query-driven-sync'
+  url: 'https://neon.com/blog/debug-your-neon-backend-with-your-agent'
   target: '_blank'
