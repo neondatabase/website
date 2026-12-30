@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T14:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [fast-agent](https://github.com/evalstate/fast-agent) is an open-source framework and command-line tool for agents that use MCP servers, with support for many model providers. You start an interactive session with the `fast-agent` command. With shell access enabled, the agent can read your code, edit files, and run commands.
@@ -26,7 +26,7 @@ The tabs below show fast-agent 0.10.86 running through the gateway on Linux.
 
 **Session** shows fast-agent on Claude Sonnet 5.5 creating `primes.mjs` with its edit tool, running it with `node` through its shell tool, and reporting the output.
 
-![fast-agent creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/fast-agent-neon-ai-gateway-session.png)
+![fast-agent creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/fast-agent-neon-ai-gateway/fast-agent-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show fast-agent 0.10.86 running through the gateway on Linux.
 
 **Models** shows the `/model` panel for the session, with the selected model and its reasoning setting.
 
-![fast-agent /model panel listing anthropic.claude-sonnet-5-5 as the selected model with reasoning disabled](/docs/guides/fast-agent-neon-ai-gateway-models.png)
+![fast-agent /model panel listing anthropic.claude-sonnet-5-5 as the selected model with reasoning disabled](/docs/guides/fast-agent-neon-ai-gateway/fast-agent-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show fast-agent 0.10.86 running through the gateway on Linux.
 
 **Tools** shows the time server from `--servers time`, and Claude calling its `get_current_time` tool to answer a question about the time in Tokyo.
 
-![fast-agent calling the get_current_time tool of the time MCP server and reporting the time in Tokyo](/docs/guides/fast-agent-neon-ai-gateway-tools.png)
+![fast-agent calling the get_current_time tool of the time MCP server and reporting the time in Tokyo](/docs/guides/fast-agent-neon-ai-gateway/fast-agent-neon-ai-gateway-tools.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show fast-agent 0.10.86 running through the gateway on Linux.
 
 fast-agent reads each provider's base URL from `fast-agent.yaml` and its key from `fast-agent.secrets.yaml`, both in a `.fast-agent` folder. A shell function sets the `NEON_AI_GATEWAY_TOKEN` variable from your keychain or a token file. The function runs each time you start fast-agent, and the secrets file reads that variable. fast-agent sends each model request, with its tool definitions, to the endpoint for that model's provider. When the model asks for a shell command, a file edit, or an MCP tool, fast-agent runs it on your machine and sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/fast-agent-neon-ai-gateway-flow.svg" title="fast-agent on your machine reads its base URLs from fast-agent.yaml and its key from the NEON_AI_GATEWAY_TOKEN variable. Claude goes to the Anthropic Messages endpoint, GPT to OpenAI Responses, Gemini to the Gemini endpoint, and open models to Chat Completions, all on your branch's gateway host. Tool calls and MCP tools run on your machine, and the gateway streams each model reply back." />
+<InlineSvg src="/docs/guides/fast-agent-neon-ai-gateway/fast-agent-neon-ai-gateway-flow.svg" title="fast-agent on your machine reads its base URLs from fast-agent.yaml and its key from the NEON_AI_GATEWAY_TOKEN variable. Claude goes to the Anthropic Messages endpoint, GPT to OpenAI Responses, Gemini to the Gemini endpoint, and open models to Chat Completions, all on your branch's gateway host. Tool calls and MCP tools run on your machine, and the gateway streams each model reply back." />
 
 ## Prerequisites
 

@@ -8,7 +8,7 @@ summary: >-
   mapping, common log entries that look like a problem but aren't, and
   wiring up application instrumentation like Sentry or OpenTelemetry.
 enableTableOfContents: true
-updatedOn: '2026-12-23T12:49:30.541Z'
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug`, plus a platform-emitted `invoke begin` / `invoke end` line around each request:
@@ -20,7 +20,7 @@ Every deployed function streams its logs to the Neon Console: everything your ha
 
 ## View logs
 
-Function logs appear on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under **Observability** > **Logs**. To see one function's logs, go to the **Functions** page and select **View logs** on that function's card. To see every function's logs together, select the **Functions** source on the Logs page.
+Function logs appear on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under **Observability** > **Logs**. To see one function's logs, go to the **Functions** page and select **View logs** on that function's card. To see every function's logs together, select the **Functions** source on the Logs page. An entry can take several seconds to appear after a request.
 
 Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`.
 

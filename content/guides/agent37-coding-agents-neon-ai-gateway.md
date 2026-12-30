@@ -4,7 +4,7 @@ enableTableOfContents: true
 createdAt: '2026-11-06T00:00:00.000Z'
 title: Use Neon AI Gateway as the model provider for coding agents on Agent37
 subtitle: Run Claude Code, Codex, and OpenCode on Agent37 with one revocable Neon AI Gateway credential per instance, and reach Claude, GPT, Gemini, and open-weight models with no provider keys.
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Agent37](https://www.agent37.com) runs each coding agent on its own always-on computer, and its chat API carries your messages to that agent. The agent still needs a model provider: Claude Code expects an Anthropic key and Codex an OpenAI key, and the agent can read any key you place on its instance. [Neon AI Gateway](/docs/ai-gateway/overview) replaces those keys with one token per instance, a branch-scoped credential with the `ai_gateway:invoke` scope that reaches Claude, GPT, Gemini, and open-weight models.
@@ -36,7 +36,7 @@ The tabs below show each part of the application:
 
 **Agents** lists every coding agent with its Neon AI Gateway credential: the token id, when it was created, and whether it's active. Each card can rotate or revoke that one credential.
 
-![Agents page with a Claude Code, a Codex, and an OpenCode agent](/docs/guides/agent37-ai-gateway-agents.png)
+![Agents page with a Claude Code, a Codex, and an OpenCode agent](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-agents.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show each part of the application:
 
 **Claude Code** runs on the gateway's Anthropic Messages endpoint. The model picker maps Claude Code's `sonnet`, `opus`, `haiku`, and `fable` roles to gateway model ids.
 
-![Claude Code writing and running a script on Claude Sonnet 5.5 through the gateway](/docs/guides/agent37-ai-gateway-claude-code.png)
+![Claude Code writing and running a script on Claude Sonnet 5.5 through the gateway](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-claude-code.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show each part of the application:
 
 **Codex** runs on the gateway's OpenAI Responses endpoint, including `gpt-5-3-codex`, which only that endpoint serves.
 
-![Codex running a shell command on gpt-5-3-codex through the gateway](/docs/guides/agent37-ai-gateway-codex.png)
+![Codex running a shell command on gpt-5-3-codex through the gateway](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-codex.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show each part of the application:
 
 **OpenCode** can switch between Kimi, GLM, Qwen, gpt-oss, Claude, GPT, and Gemini between turns, all on the same agent.
 
-![OpenCode running on the open-weight Kimi K3 model through the gateway](/docs/guides/agent37-ai-gateway-opencode.png)
+![OpenCode running on the open-weight Kimi K3 model through the gateway](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-opencode.png)
 
 </TabItem>
 
@@ -68,7 +68,7 @@ The tabs below show each part of the application:
 
 **Revoked** shows an agent whose credential is revoked, so it can't call any model. The other two agents keep working, because each has its own credential.
 
-![The Claude Code agent's credential revoked while the other agents stay active](/docs/guides/agent37-ai-gateway-revoked.png)
+![The Claude Code agent's credential revoked while the other agents stay active](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-revoked.png)
 
 </TabItem>
 
@@ -321,7 +321,7 @@ Each card on the agents page can act on that agent's credential alone.
 
 **Revoke** calls `neonLib.revokeCredential(tokenId)`. The gateway rejects the token from its next request on, so the agent can't call any model, while its instance keeps running. This also holds if the agent copied the token: the gateway rejects it from any caller, including the agent's own shell.
 
-![A turn on a revoked agent refused right away](/docs/guides/agent37-ai-gateway-revoked-chat.png)
+![A turn on a revoked agent refused right away](/docs/guides/agent37-coding-agents-neon-ai-gateway/agent37-ai-gateway-revoked-chat.png)
 
 Claude Code retries a rejected token for about three minutes before it gives up with "Not logged in". So the chat route checks the credential first and refuses the turn with a clear message.
 

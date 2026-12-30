@@ -5,7 +5,7 @@ summary: >-
   Covers the usage of the `data-api` command in the Neon CLI to create, inspect,
   update, refresh, and delete the Neon Data API for a database.
 enableTableOfContents: true
-updatedOn: '2026-12-10T00:54:52.853Z'
+updatedOn: '2026-12-23T01:00:45.126Z'
 redirectFrom:
   - /docs/reference/cli-data-api
 ---
@@ -60,6 +60,8 @@ Shows the Neon Data API status and settings.
 ```bash
 neon data-api get --database neondb
 ```
+
+If the Data API isn't enabled for the database, the command fails with `ERROR: data api not found`. A database name that doesn't exist on the branch fails with a different error that lists the branch's databases. To enable the Data API, run [`neon data-api create`](#create). For the matching API responses, see [Get Data API details](/docs/data-api/manage#get-data-api-details).
 
 ## neon data-api update (#update)
 

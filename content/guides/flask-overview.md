@@ -4,7 +4,7 @@ subtitle: Build a Flask application with blueprints, migrations, and Tailwind CS
 author: bobbyiliev
 enableTableOfContents: true
 createdAt: '2024-09-14T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-30T08:19:13.797Z'
 ---
 
 Flask is a Python web framework that works for both small and large web applications.
@@ -102,6 +102,7 @@ def create_app():
     app = Flask(__name__)
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_pre_ping': True}
 
     db.init_app(app)
     migrate.init_app(app, db)
@@ -114,6 +115,8 @@ def create_app():
 ```
 
 This setup initializes Flask, SQLAlchemy, and Flask-Migrate. It loads the database URL from the environment variables and disables SQLAlchemy's modification tracking for better performance.
+
+`pool_pre_ping` checks each pooled connection before your app uses it. Neon suspends an idle compute and closes its open connections, so without the check, the first query after a quiet period can fail on a closed connection. With it, SQLAlchemy replaces the closed connection and the query runs. See [Scale to zero](/docs/introduction/scale-to-zero).
 
 Blueprints are a way to organize related routes and views in Flask applications. We will cover blueprints and routes in the next sections.
 

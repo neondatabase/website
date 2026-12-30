@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-23T13:00:00.000Z'
-updatedOn: '2026-12-24T10:38:34.573Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Open Interpreter](https://www.openinterpreter.com/docs/terminal) is a terminal coding agent and a Rust fork of OpenAI's Codex CLI. It reads providers from a config file, and each provider speaks one of three wire protocols: OpenAI Responses, Anthropic Messages, or OpenAI-compatible Chat Completions.
@@ -26,7 +26,7 @@ The tabs below show Open Interpreter 0.0.71 running through the gateway on Linux
 
 **Session** shows Open Interpreter on GPT-5.5 creating `primes.mjs` with a shell command, running it with `node`, and reporting the output. Each step is a tool call that the model streamed through the gateway, and Open Interpreter ran the command on your machine.
 
-![Open Interpreter creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/open-interpreter-neon-ai-gateway-session.png)
+![Open Interpreter creating and running primes.mjs on GPT-5.5 through Neon AI Gateway](/docs/guides/open-interpreter-neon-ai-gateway/open-interpreter-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Open Interpreter 0.0.71 running through the gateway on Linux
 
 **Harness** shows the `/harness` picker for a GPT-5.5 session, where Native is the only harness listed.
 
-![Open Interpreter harness picker in a GPT-5.5 session, listing Native as the default harness](/docs/guides/open-interpreter-neon-ai-gateway-harness.png)
+![Open Interpreter harness picker in a GPT-5.5 session, listing Native as the default harness](/docs/guides/open-interpreter-neon-ai-gateway/open-interpreter-neon-ai-gateway-harness.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Open Interpreter 0.0.71 running through the gateway on Linux
 
 **Sandbox** shows a session in `read-only` mode. The agent proposes a new file, and Open Interpreter asks for approval before it applies the edit.
 
-![Open Interpreter in read-only sandbox mode asking for approval before it writes note.txt](/docs/guides/open-interpreter-neon-ai-gateway-sandbox.png)
+![Open Interpreter in read-only sandbox mode asking for approval before it writes note.txt](/docs/guides/open-interpreter-neon-ai-gateway/open-interpreter-neon-ai-gateway-sandbox.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Open Interpreter 0.0.71 running through the gateway on Linux
 
 Open Interpreter reads the provider you select, sends each model request to the endpoint that the provider's `wire_api` names, and streams the reply back. When the reply asks for a tool, like a shell command or file edit, Open Interpreter runs it in its sandbox on your machine and sends the output back. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/open-interpreter-neon-ai-gateway-flow.svg" title="Open Interpreter reads a Neon AI Gateway token from the macOS keychain or a token file through its auth command. Open Interpreter on your machine sends each model request with its tools to one of three Neon AI Gateway endpoints, which are OpenAI Responses, Anthropic Messages, and Chat Completions, and the gateway forwards it to the model and streams the events back. When the reply asks for a tool, Open Interpreter runs it in its sandbox on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/open-interpreter-neon-ai-gateway/open-interpreter-neon-ai-gateway-flow.svg" title="Open Interpreter reads a Neon AI Gateway token from the macOS keychain or a token file through its auth command. Open Interpreter on your machine sends each model request with its tools to one of three Neon AI Gateway endpoints, which are OpenAI Responses, Anthropic Messages, and Chat Completions, and the gateway forwards it to the model and streams the events back. When the reply asks for a tool, Open Interpreter runs it in its sandbox on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
