@@ -1,12 +1,11 @@
 const templateUrl = '/functions/templates/software-factory';
-const templateSource =
-  'https://github.com/neondatabase/examples/tree/main/registry/software-factory';
+const templateSource = 'https://github.com/neondatabase/registry/tree/main/software-factory';
 const starterPromptUrl = '/docs/ai/software-factory-starter-prompt';
 const scaffoldCommand = 'neon functions new software-factory';
 
 const softwareFactoryPageContent = {
   // Update this date when the page copy changes.
-  updatedOn: '2026-12-19',
+  updatedOn: '2026-12-28',
   slug: 'software-factory',
   hero: {
     label: 'Software factory',
@@ -81,7 +80,7 @@ const softwareFactoryPageContent = {
           url: 'https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable',
           date: '2026-12-18',
           author: 'Shivam Dixit and Hans Norheim',
-          image: '/images/pages/software-factory/using-lakebase-make-lakebase-more-reliable.jpg',
+          image: '/images/pages/software-factory/using-lakebase-make-lakebase-more-reliable-v2.jpg',
         },
         {
           type: 'Blog post',
@@ -114,7 +113,7 @@ const softwareFactoryPageContent = {
           date: '2026-12-07',
           author: 'Andre Landgraf',
           image:
-            'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png',
+            'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v3.jpg',
         },
         {
           type: 'Blog post',
@@ -226,7 +225,8 @@ const softwareFactoryPageContent = {
         {
           type: 'GitHub repository',
           title: 'Software factory template source',
-          description: 'Browse the source code and README in the Neon examples repository.',
+          description:
+            'Browse the source code and README in the Neon Function Registry repository.',
           url: templateSource,
         },
         {

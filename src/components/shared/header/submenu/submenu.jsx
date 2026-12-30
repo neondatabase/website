@@ -58,7 +58,7 @@ const Submenu = ({
                 size="1920"
               >
                 <ul className="flex gap-x-[128px] pl-[195px] xl:gap-x-14 xl:pl-[143px]" role="menu">
-                  {sections.map(({ title, items, variant }, sectionIndex) => (
+                  {sections.map(({ title, items, variant, footerLink }, sectionIndex) => (
                     <li
                       key={sectionIndex}
                       className={cn(variant === 'cards' && 'flex flex-col')}
@@ -76,6 +76,7 @@ const Submenu = ({
                         <MenuFeatureCards
                           className="w-[330px] xl:w-[290px]"
                           items={items}
+                          footerLink={footerLink}
                           withMenuSemantics
                           ariaLabelledBy={
                             title ? `submenu-${index}-section-${sectionIndex}` : undefined
