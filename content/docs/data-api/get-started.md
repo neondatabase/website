@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-30T21:38:46.853Z'
+updatedOn: '2026-12-30T23:48:07.326Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -30,7 +30,7 @@ The Data API has no permission layer of its own. Every request is authorized ent
 ## Enable the Data API
 
 <Admonition type="tip" title="Enable programmatically">
-You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), declaratively in `neon.ts` with [`neon config add data-api`](/docs/cli/config#add), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool).
+You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), declaratively in `neon.ts` with [`neon config add data-api`](/docs/cli/config#add), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool). `neon data-api create --auth-provider neon_auth --add-default-grants` also enables Managed Better Auth on the branch if it isn't enabled yet, and applies the grants from step 3.
 </Admonition>
 
 ### 1. Navigate to the Data API page
@@ -374,6 +374,8 @@ curl -X POST 'https://your-data-api-endpoint/rest/v1/posts' \
   -H 'Content-Type: application/json' \
   -d '{"content": "Hello world"}'
 ```
+
+A PATCH or DELETE on a row that RLS hides from you, such as another user's row, doesn't fail. It changes nothing and returns `204`, the same as a successful write. To see which rows changed, add `-H 'Prefer: return=representation'`: the response is `200` with the changed rows, or `[]` if no row matched. A PATCH that violates a policy's `WITH CHECK`, such as setting `user_id` to another user, returns `403`.
 
 > For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://postgrest.org/en/stable/references/api.html).
 
