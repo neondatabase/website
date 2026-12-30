@@ -112,4 +112,37 @@ describe('AI Gateway model Markdown index', () => {
     expect(beforeDecision).not.toContain('### Other models');
     expect(decisionSection).toContain('| `example-decision` | OpenAI | 1K | Sep 2026 |');
   });
+
+  it('index rows append Retiring <date> only when set', () => {
+    const textRow = createRow({ id: 'text-model', inputs: ['text'], isImageCapable: false });
+    const embeddingRow = {
+      ...createRow({ id: 'embedding-model', inputs: [], isImageCapable: false }),
+      dimensions: 1024,
+      isEmbedding: true,
+    };
+    const decisionRow = {
+      ...createRow({ id: 'decision-model', inputs: [], isImageCapable: false }),
+      isDecision: true,
+    };
+    const link = (id) => `[${id}](https://neon.com/docs/ai-gateway/models/${id}.md)`;
+    const render = (over) =>
+      renderAiGatewayModelIndex([
+        { ...textRow, ...over },
+        { ...embeddingRow, ...over },
+        { ...decisionRow, ...over },
+      ]);
+
+    const retiring = render({ expirationLabel: 'Jan 5, 2027' });
+    for (const id of ['text-model', 'embedding-model', 'decision-model']) {
+      expect(retiring).toContain(`| ${link(id)} (Retiring Jan 5, 2027) |`);
+    }
+
+    for (const over of [{ expirationLabel: null }, {}]) {
+      const plain = render(over);
+      expect(plain).not.toContain('Retiring');
+      for (const id of ['text-model', 'embedding-model', 'decision-model']) {
+        expect(plain).toContain(`| ${link(id)} |`);
+      }
+    }
+  });
 });

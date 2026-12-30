@@ -139,4 +139,42 @@ describe('getModelDetailPageData', () => {
       'Input /M',
     ]);
   });
+
+  it('adds a Retiring section only when set, for all model types, with its TOC entry', () => {
+    const base = {
+      id: 'example-model',
+      name: 'Example Model',
+      labName: 'Example Lab',
+      providerName: 'Example Provider',
+      endpoints: ['chat/completions'],
+      inputsLabel: 'text',
+      contextLabel: '128K',
+      dimensions: 1024,
+      releaseLabel: 'Jul 2026',
+      costInputLabel: '$1',
+      costOutputLabel: '$2',
+    };
+    const types = { chat: {}, embedding: { isEmbedding: true }, decision: { isDecision: true } };
+
+    for (const extra of Object.values(types)) {
+      const withDate = getModelDetailPageData({
+        ...base,
+        ...extra,
+        expirationLabel: 'Jan 5, 2027',
+      });
+      expect(withDate.content).toContain('## Released\n\nJul 2026\n\n## Retiring\n\nJan 5, 2027');
+      const titles = withDate.tableOfContents.map(({ title }) => title);
+      expect(titles.indexOf('Retiring')).toBe(titles.indexOf('Released') + 1);
+      expect(withDate.tableOfContents.find(({ id }) => id === 'retiring')).toMatchObject({
+        title: 'Retiring',
+        level: 1,
+      });
+
+      for (const expirationLabel of [null, undefined]) {
+        const without = getModelDetailPageData({ ...base, ...extra, expirationLabel });
+        expect(without.content).not.toContain('Retiring');
+        expect(without.tableOfContents.map(({ id }) => id)).not.toContain('retiring');
+      }
+    }
+  });
 });

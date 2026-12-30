@@ -21,7 +21,7 @@ const getInputPrice = ({ costInputLabel }) =>
 // Embeddings has no inputs/context/output-cost to report — a fixed vector length replaces them,
 // and there is no completion to charge for.
 // A decision model has no vector length either, but it does have a context window.
-const getSections = (row) =>
+const getModelSections = (row) =>
   row.isDecision
     ? [
         { title: 'Model ID', id: 'model-id', value: row.id },
@@ -59,6 +59,15 @@ const getSections = (row) =>
               ]
             : []),
         ];
+
+// A model with an expiration date gets a Retiring section right after Released, for every
+// model type, so the page, its table of contents and the Markdown mirror all carry it.
+const getSections = (row) =>
+  getModelSections(row).flatMap((section) =>
+    section.id === 'released' && row.expirationLabel
+      ? [section, { title: 'Retiring', id: 'retiring', value: row.expirationLabel }]
+      : [section]
+  );
 
 const getModelDetailPageData = (row) => {
   const sections = getSections(row);

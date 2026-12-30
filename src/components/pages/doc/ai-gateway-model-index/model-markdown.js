@@ -38,13 +38,19 @@ const renderCodeCell = (value) => {
   return `<code>${escaped}</code>`;
 };
 
+// The model cell: the link, then the retirement date when the model has one.
+const renderModelCell = (row) => {
+  const link = `[${escapeLinkLabel(row.name)}](${BASE_URL}/docs/ai-gateway/models/${encodeURIComponent(
+    row.id
+  )}.md)`;
+  return row.expirationLabel ? `${link} (Retiring ${escapeTableCell(row.expirationLabel)})` : link;
+};
+
 const renderModelTableRows = (rows) =>
   rows
     .map((row) =>
       [
-        `[${escapeLinkLabel(row.name)}](${BASE_URL}/docs/ai-gateway/models/${encodeURIComponent(
-          row.id
-        )}.md)`,
+        renderModelCell(row),
         renderCodeCell(row.id),
         escapeTableCell(row.inputsLabel),
         escapeTableCell(row.contextLabel),
@@ -80,9 +86,7 @@ const renderEmbeddingTableRows = (rows) =>
   rows
     .map((row) =>
       [
-        `[${escapeLinkLabel(row.name)}](${BASE_URL}/docs/ai-gateway/models/${encodeURIComponent(
-          row.id
-        )}.md)`,
+        renderModelCell(row),
         renderCodeCell(row.id),
         escapeTableCell(row.labName),
         escapeTableCell(row.dimensions),
@@ -103,9 +107,7 @@ const renderDecisionTableRows = (rows) =>
   rows
     .map((row) =>
       [
-        `[${escapeLinkLabel(row.name)}](${BASE_URL}/docs/ai-gateway/models/${encodeURIComponent(
-          row.id
-        )}.md)`,
+        renderModelCell(row),
         renderCodeCell(row.id),
         escapeTableCell(row.labName),
         escapeTableCell(row.contextLabel),
