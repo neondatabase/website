@@ -9,8 +9,8 @@ summary: >-
   databases in that branch. Use it to recover from accidental data loss or
   schema changes on production, main, or child branches. Before restoring, Time Travel Assist lets you run read-only queries
   against any historical point to confirm the exact restore target. After
-  restoring, a backup branch is automatically created so you can roll back if
-  needed.
+  restoring from the Console, or when you name a backup, a backup branch is
+  created so you can roll back if needed.
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/branching-pitr
@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-30T19:40:08.881Z'
+updatedOn: '2026-12-30T21:38:55.963Z'
 ---
 
 <InfoBlock>
@@ -51,7 +51,7 @@ The default **history window** for a Neon project differs by plan. You can rever
 
 A few key points to keep in mind about the restore operation:
 
-- [Restore backups are created automatically in case you make a mistake](#automatic-backups)
+- [Restores from the Console create a backup automatically, in case you make a mistake](#automatic-backups)
 - [Current data is overwritten](#overwrite-not-a-merge)
 - [All databases on a branch are restored](#changes-apply-to-all-databases)
 - [Connections to the selected branch are temporarily interrupted](#connections-temporarily-interrupted)
@@ -111,7 +111,7 @@ Similar to the manual restore operation using the Neon Console and API described
 
 1. On initiating a restore action, Neon builds a new point-in-time branch by matching your selected timestamp to the corresponding LSN of the relevant entries in the shared WAL record.
 1. Your branch keeps its branch ID, name, and compute, so your connection string doesn't change. Its data is replaced with the data at the restore point.
-1. The pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_head_timestamp_, so you can roll back if needed.
+1. When you restore from the Console, the pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_head_timestamp_, so you can roll back if needed. From the CLI or API, a backup is kept only when you name one with `--preserve-under-name` or `preserve_under_name`.
 1. The restored branch's parent is updated to reflect where its data now comes from. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 
 </details>
