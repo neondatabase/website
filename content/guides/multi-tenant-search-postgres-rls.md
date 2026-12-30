@@ -1,0 +1,1486 @@
+---
+title: 'Build a multi-tenant search app with Postgres RLS'
+subtitle: 'Combine keyword and vector search in a Vite app with Neon Functions, and use row-level security with Managed Better Auth organizations to limit results to the signed-in user''s workspace.'
+author: dhanush-reddy
+enableTableOfContents: true
+createdAt: '2026-12-27T00:00:00.000Z'
+updatedOn: '2026-12-29T10:31:33.078Z'
+---
+
+Hybrid search combines keyword matching with vector similarity, but it ranks every row a query matches. If two workspaces store documents in the same `documents` table, a search for a shared term returns both workspaces' documents to every signed-in user. You need a filter that scopes rows to the caller's identity.
+
+Row-Level Security (RLS) does that filtering in Lakebase Postgres. When the [Neon Data API](/docs/data-api/overview) runs a query as the signed-in user from [Managed Better Auth](/docs/auth/overview), RLS policies can limit results to that user's workspace. The [Organization plugin](/docs/auth/guides/plugins/organization) in Managed Better Auth manages workspaces, memberships, and invitations for you. The signed-in user's JWT carries the active workspace ID (the Organization plugin's organization ID) in its `o` claim, and the RLS policy compares that ID to the `organization_id` column in the `documents` table.
+
+In this guide, you'll build **TenantSearch**, an authenticated Vite + React search app that:
+
+- Handles sign-up and sign-in with Managed Better Auth
+- Creates workspaces with the Organization plugin, which lets you belong to multiple workspaces
+- Embeds the search query through the [Neon AI Gateway](/docs/ai-gateway/overview) from a [Neon Function](/docs/compute/functions/overview)
+- Runs a reciprocal rank fusion (RRF) query that combines [Lakebase Search](/docs/ai/lakebase-search) vector and keyword results
+- Filters documents to the active workspace with an RLS policy
+
+<Admonition type="note" title="Beta feature">
+The Organization plugin is in beta. Workspace creation, active workspace switching, and JWT claims for organizations are supported.
+</Admonition>
+
+## How it works
+
+- **Managed Better Auth** stores users, sessions, and organizations in your database and issues a JWT for each signed-in user. Creating an organization makes it the session's active workspace, and the JWT's `o` claim carries its ID, slug, and your role ([Organization claim](/docs/auth/guides/plugins/jwt#organization-claim)).
+- **The Data API** validates the JWT and sets the Postgres role from its `role` claim. It exposes the token payload to SQL through `auth.jwt()`, so RLS policies can compare `auth.jwt() -> 'o' ->> 'id'` to `documents.organization_id`.
+- **The function** verifies the same JWT against the branch's JWKS endpoint, then calls AI Gateway to embed the search query.
+- **Lakebase Search** adds `lakebase_ann` for vector search and `lakebase_bm25` for keyword search on the `documents` table.
+
+## Prerequisites
+
+Before you begin, make sure you have the following:
+
+1. **Node.js 22 or later:** Download from [nodejs.org](https://nodejs.org/).
+2. **A Neon account with AI Gateway credits:** This guide uses the [Neon AI Gateway](/docs/ai-gateway/overview) to generate vector embeddings. The AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan, including the Free plan. Sign up at [console.neon.tech](https://console.neon.tech/signup).
+3. **The Neon CLI**, installed and authenticated:
+
+   ```bash filename="Terminal"
+   npm i -g neon@latest
+   neon login
+   ```
+
+   See the [Neon CLI quickstart](/docs/cli/quickstart) for more details.
+
+<Steps>
+
+## Set up the Vite project
+
+Create a new Vite + React app and install the dependencies:
+
+```bash filename="Terminal"
+npm create vite@latest tenantsearch -- --template react-ts
+cd tenantsearch
+npm install
+npm install @neon/neon-js openai jose drizzle-orm pg hono tailwindcss @tailwindcss/vite
+npm install -D drizzle-kit @types/pg dotenv tsx
+```
+
+[`@neon/neon-js`](https://www.npmjs.com/package/@neon/neon-js) handles Managed Better Auth sessions, Organization plugin calls, and Data API RPCs from the browser. `hono`, `openai`, and `jose` power the function that verifies JWTs and calls AI Gateway embeddings. `drizzle-orm` and `pg` define the schema and seed the database. `tailwindcss` and `@tailwindcss/vite` style the app. `drizzle-kit` generates and applies migrations, while `dotenv` and `tsx` load environment variables and run scripts.
+
+Optionally, add the [Neon agent skills](/docs/cli/skills). Coding assistants such as Claude Code and Cursor then have context for Neon, Lakebase Postgres, Managed Better Auth, the AI Gateway, and Functions:
+
+```bash filename="Terminal"
+neon skills -s neon -s neon-postgres -s neon-auth -s neon-ai-gateway -s neon-functions
+```
+
+## Create a Neon project
+
+Run `neon link` in your project root to create a Neon project and initialize a `neon.ts` configuration file:
+
+```bash filename="Terminal"
+neon link
+```
+
+Follow the prompts:
+
+1. **Organization**: Select your Neon organization.
+2. **Project**: Choose **Create new project** and name it (for example, `tenantsearch`).
+3. **Region**: Choose **AWS US East (Ohio)** (`aws-us-east-2`), **AWS US East (N. Virginia)** (`aws-us-east-1`), **AWS Europe (Frankfurt)** (`aws-eu-central-1`), or **AWS Asia Pacific (Singapore)** (`aws-ap-southeast-1`). This guide uses US East (Ohio). The AI Gateway and Functions are currently available in these regions.
+4. **Setup as code**: Accept **Manage this project's Neon setup as code**, then select **Managed Better Auth**, **Data API**, **AI Gateway**, and **Functions**. Postgres is always included.
+
+The `neon link` command generates a `.neon` context file, creates `neon.ts`, and imports your branch's environment variables into `.env.local`. It also scaffolds a placeholder function, `hello.ts`, in your project root and declares it as `functions.hello` in `neon.ts`.
+
+Delete the placeholder `hello.ts` file, as you'll be creating a new function to handle embedding queries:
+
+```bash filename="Terminal"
+rm hello.ts
+```
+
+Create a new function for embedding queries:
+
+```bash filename="Terminal"
+neon config add function embed --name "Embed query" --source ./functions/embed.ts
+```
+
+The command creates `functions/embed.ts` and adds `functions.embed` to `neon.ts`. Update the `embed` entry to pass `ALLOWED_ORIGINS` to the function, and remove `hello` from the `functions` block if it's still there. Your `neon.ts` should look like this:
+
+```ts filename="neon.ts"
+import { defineConfig } from "@neon/config/v1";
+
+export default defineConfig({
+  auth: true,
+  dataApi: true,
+  aiGateway: true,
+  functions: {
+    embed: {
+      name: "Embed query",
+      source: "./functions/embed.ts",
+      env: {
+        ALLOWED_ORIGINS: {
+          value: process.env.ALLOWED_ORIGINS ?? "http://localhost:5173,http://localhost:4173",
+          required: true,
+        },
+      },
+    },
+  },
+  branch: (branch) => {
+    if (branch.isDefault) { return {}; }
+    if (!branch.exists) { return { ttl: "7d" }; }
+    return {};
+  },
+});
+```
+
+The configuration file specifies ([neon.ts reference](/docs/reference/neon-ts)):
+
+- `auth: true`: Enables Managed Better Auth on the branch.
+- `dataApi: true`: Enables the Data API with Managed Better Auth as its identity provider.
+- `aiGateway: true`: Enables the AI Gateway for embedding requests.
+- `functions.embed`: Declares a function named **Embed query** with the handler at `functions/embed.ts`. Neon [injects the necessary Auth, JWKS, and AI Gateway variables](/docs/compute/functions/environment-variables#neon-injected-variables) into the function at runtime, so you don't need to pass them in the configuration. It also sets `ALLOWED_ORIGINS`, a comma-separated list of origins the function allows for CORS, which defaults to Vite's dev and preview ports (`http://localhost:5173` and `http://localhost:4173`). Add your production origin before deploying.
+- `branch`: Sets a 7-day TTL on new non-default branches while keeping the default branch persistent.
+
+Add `neon.ts` to the `include` array in `tsconfig.node.json` so TypeScript type-checks it with Node.js types. The Vite template's `tsconfig.node.json` only includes `vite.config.ts`, so without this change `neon.ts` reports `Cannot find name 'process'` for `process.env`:
+
+```json filename="tsconfig.node.json"
+{
+  // ...existing compilerOptions...
+  "include": ["vite.config.ts", "neon.ts"] // [!code ++]
+}
+```
+
+Run `neon deploy` to provision the branch with Managed Better Auth, the Data API, the AI Gateway, and the embed function:
+
+```bash filename="Terminal"
+neon deploy
+```
+
+The command prints the function URL and writes the branch variables to `.env.local`:
+
+```text
+Applied changes
+  + Neon Auth
+  + Data API
+  + function embed
+      env set    ALLOWED_ORIGINS
+
+Function URLs
+  • embed: https://br-cool-darkness-a1b2c3d4-embed.compute.c-10.us-east-2.aws.neon.tech/
+
+Pulled 10 Neon variables into .env.local
+```
+
+The `.env.local` file now contains `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NEON_BRANCH`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, `NEON_DATA_API_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL`.
+
+Using `NEON_BRANCH_ID` and `NEON_FUNCTION_HOST_SUFFIX`, you can derive any function's URL on the branch: `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. The app builds the embed URL from them in the browser.
+
+## Create the schema and RLS policy with Drizzle
+
+The app owns one table, `documents`, which stores each document, its workspace, its embedding, and a generated `tsvector` for BM25.
+
+The Organization plugin owns the rest. Managed Better Auth creates and maintains `neon_auth.organization`, `neon_auth.member`, and `neon_auth.invitation` in the `neon_auth` schema.
+
+Use Drizzle to define the `documents` table and its RLS policy. Then generate and apply migrations to create the table and grant the `authenticated` role access to it.
+
+### Configure Drizzle
+
+Create `drizzle.config.ts` in the project root:
+
+```ts filename="drizzle.config.ts" showLineNumbers
+import { config } from 'dotenv';
+import type { Config } from 'drizzle-kit';
+
+config({ path: '.env.local' });
+
+export default {
+  schema: './src/lib/db/schema.ts',
+  out: './drizzle',
+  dialect: 'postgresql',
+  dbCredentials: {
+    url: process.env.DATABASE_URL_UNPOOLED!,
+  },
+} satisfies Config;
+```
+
+The config points Drizzle Kit at `src/lib/db/schema.ts` and writes migrations to `drizzle/`. It loads `.env.local` and uses the unpooled connection string for migrations.
+
+### Define the documents table and RLS policy
+
+Create `src/lib/db/schema.ts`:
+
+```ts filename="src/lib/db/schema.ts" showLineNumbers
+import { sql } from 'drizzle-orm';
+import {
+  bigint,
+  customType,
+  index,
+  pgPolicy,
+  pgRole,
+  pgTable,
+  text,
+  timestamp,
+  vector,
+} from 'drizzle-orm/pg-core';
+
+const authenticatedRole = pgRole('authenticated').existing();
+
+const tsvector = customType<{ data: string }>({
+  dataType() {
+    return 'tsvector';
+  },
+});
+
+export const documents = pgTable(
+  'documents',
+  {
+    id: bigint('id', { mode: 'number' })
+      .primaryKey()
+      .generatedByDefaultAsIdentity(),
+    organizationId: text('organization_id').notNull(),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    embedding: vector('embedding', { dimensions: 1024 }),
+    bodyTsv: tsvector('body_tsv')
+      .notNull()
+      .generatedAlwaysAs(sql`to_tsvector('english', title || ' ' || body)`),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index('documents_organization_idx').on(table.organizationId),
+    pgPolicy('read access follows the active workspace', {
+      for: 'select',
+      to: authenticatedRole,
+      using: sql`${table.organizationId} = (select auth.jwt() -> 'o' ->> 'id')`,
+    }),
+  ],
+).enableRLS();
+```
+
+The schema defines the `documents` table and turns on RLS with a `SELECT` policy for the `authenticated` role. Managed Better Auth creates that role, and the Data API sets it for every signed-in user, so `.existing()` tells Drizzle not to create it.
+
+<Admonition type="warning">
+Without RLS, every signed-in user could read every row in the table. Enable RLS on every table the Data API exposes, not only `documents`. Check the Data API page in the Neon Console or run the [Data API Advisors](/docs/data-api/database-advisor) before exposing data.
+</Admonition>
+
+The policy limits reads to rows where `organization_id` matches `auth.jwt() -> 'o' ->> 'id'`, the active workspace ID from the JWT's `o` claim. Wrapping the lookup in `(SELECT ...)` makes Postgres evaluate it once per query instead of once per row. When the claim is missing, the comparison is NULL and the user sees no rows, so the policy fails closed.
+
+The policy scopes rows to the session's active workspace. A user who belongs to two workspaces sees one at a time, and the `o` claim decides which. To show every workspace a user belongs to in one query, write the policy against the membership table the plugin manages instead. Compare `documents.organization_id` to `m."organizationId"::text` in `neon_auth.member` where `m."userId" = auth.uid()`. Make sure the `authenticated` role has `USAGE` on the `neon_auth` schema and `SELECT` on `neon_auth.member`. The [neon-auth-orgs example](https://github.com/neondatabase/neon-js/tree/main/examples/neon-auth-orgs-example) shows the managed table layout.
+
+A membership policy runs a subquery for every candidate row, so profile it under load. You can't alter managed `neon_auth` tables to add indexes. If that becomes a bottleneck, prefer the `o` claim comparison, which is a single equality that Postgres evaluates once per query.
+
+The `body_tsv` column is a stored generated column. Postgres builds it from `title` and `body` as a `tsvector` for BM25 keyword search, so the app never writes to it directly.
+
+### Create the database connection
+
+Create `src/lib/db/index.ts` to export a Postgres connection pool and a Drizzle instance:
+
+```ts filename="src/lib/db/index.ts" showLineNumbers
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
+import * as schema from './schema';
+
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  max: 5,
+});
+
+pool.on('error', (error) => {
+  console.error('Unexpected Postgres pool error:', error);
+});
+
+export const db = drizzle(pool, { schema });
+```
+
+### Generate and apply migrations
+
+You'll create four migrations:
+
+- One for the Lakebase extensions
+- One for the table, index, RLS, and policy
+- One for the grants
+- One for the search indexes
+
+First, create a custom migration for the Lakebase extensions:
+
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=extensions
+```
+
+Open `drizzle/0000_extensions.sql` and add:
+
+```sql filename="drizzle/0000_extensions.sql" showLineNumbers
+CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
+CREATE EXTENSION IF NOT EXISTS lakebase_text CASCADE;
+```
+
+Next, generate the migration for the table, index, RLS, and policy:
+
+```bash filename="Terminal"
+npx drizzle-kit generate --name=init
+```
+
+Drizzle writes `drizzle/0001_init.sql`. The file creates the `documents` table, enables RLS, adds the workspace index, and creates the `SELECT` policy.
+
+Create a custom migration for the grants:
+
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=grants
+```
+
+Open `drizzle/0002_grants.sql` and add:
+
+```sql filename="drizzle/0002_grants.sql" showLineNumbers
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT ON documents TO authenticated;
+```
+
+Create a custom migration for the Lakebase search indexes:
+
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=search_indexes
+```
+
+Open `drizzle/0003_search_indexes.sql` and add:
+
+```sql filename="drizzle/0003_search_indexes.sql" showLineNumbers
+CREATE INDEX documents_embedding_idx ON documents
+USING lakebase_ann (embedding vector_cosine_ops);
+
+CREATE INDEX documents_bm25_idx ON documents
+USING lakebase_bm25 (body_tsv tsvector_bm25_ops)
+WITH (default_limit = 40, prefilter = true);
+```
+
+The BM25 index sets `prefilter = true` so Postgres evaluates the workspace filter before BM25 scoring ([prefilter](/docs/extensions/lakebase-text#prefilter)).
+
+Apply all four migrations:
+
+```bash filename="Terminal"
+npx drizzle-kit migrate
+```
+
+The command runs the migrations in order. It creates the Lakebase extensions, the `documents` table with its RLS policy and workspace index, the grants for the `authenticated` role, and the vector and BM25 search indexes.
+
+## Build the app
+
+Next, build the frontend and the embed function. The Neon client handles auth and Data API calls. The function verifies the JWT and embeds the query through AI Gateway. The search panel holds the workspace switcher and search without sending a workspace filter.
+
+### Configure Vite and Tailwind
+
+Replace `vite.config.ts` with the React, Tailwind, and environment configuration:
+
+```ts filename="vite.config.ts"
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  envPrefix: [
+    'VITE_',
+    'NEON_AUTH_BASE_URL',
+    'NEON_DATA_API_URL',
+    'NEON_BRANCH_ID',
+    'NEON_FUNCTION_HOST_SUFFIX',
+  ],
+});
+```
+
+Replace the generated `src/index.css` with the Tailwind import:
+
+```css filename="src/index.css"
+@import 'tailwindcss';
+```
+
+The `envPrefix` configuration tells Vite which environment variables to expose to the browser: the Auth and Data API URLs, `NEON_BRANCH_ID`, and `NEON_FUNCTION_HOST_SUFFIX`. This exposes only the client-side configuration the app needs, keeping sensitive values such as `NEON_AI_GATEWAY_TOKEN` and `DATABASE_URL` private.
+
+### Initialize the Neon client
+
+Create `src/vite-env.d.ts` so TypeScript knows the environment variables Vite exposes to the app:
+
+```ts filename="src/vite-env.d.ts" showLineNumbers
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly NEON_AUTH_BASE_URL: string;
+  readonly NEON_DATA_API_URL: string;
+  readonly NEON_BRANCH_ID: string;
+  readonly NEON_FUNCTION_HOST_SUFFIX: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+```
+
+Create `src/lib/client.ts`. The client reads the Auth and Data API URLs from the Vite environment and attaches the signed-in user's JWT to every query automatically.
+
+```typescript filename="src/lib/client.ts" showLineNumbers
+import { createClient } from '@neon/neon-js';
+import { BetterAuthReactAdapter } from '@neon/neon-js/auth/react/adapters';
+
+export const client = createClient({
+  auth: {
+    url: import.meta.env.NEON_AUTH_BASE_URL,
+    adapter: BetterAuthReactAdapter(),
+  },
+  dataApi: {
+    url: import.meta.env.NEON_DATA_API_URL,
+  },
+});
+```
+
+### Embed queries through a Neon Function
+
+Replace the generated `functions/embed.ts` with the following handler. The function verifies the user's JWT before calling AI Gateway, using the [AI Gateway embeddings endpoint](/docs/ai-gateway/embeddings) with the `qwen3-embedding-0-6b` model. That keeps `NEON_AI_GATEWAY_TOKEN` on the server and limits gateway usage to signed-in users.
+
+```typescript filename="functions/embed.ts" showLineNumbers collapse={17-24}
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import OpenAI from 'openai';
+
+const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL!));
+const issuer = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
+const allowedOrigins = process.env.ALLOWED_ORIGINS!.split(',');
+
+const ai = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
+
+const app = new Hono();
+
+app.use(
+  '*',
+  cors({
+    origin: allowedOrigins,
+    allowMethods: ['POST', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
+
+app.post('/', async (c) => {
+  const authHeader = c.req.header('Authorization');
+  if (!authHeader?.startsWith('Bearer ')) {
+    return c.json({ error: 'You must be signed in to search.' }, 401);
+  }
+
+  try {
+    await jwtVerify(authHeader.slice('Bearer '.length), jwks, {
+      algorithms: ['EdDSA'],
+      issuer,
+      audience: issuer,
+    });
+  } catch {
+    return c.json({ error: 'You must be signed in to search.' }, 401);
+  }
+
+  let body: { query?: unknown };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ error: 'Request body must be valid JSON.' }, 400);
+  }
+
+  const query = typeof body?.query === 'string' ? body.query.trim() : '';
+  if (!query) {
+    return c.json({ error: 'Enter a search query.' }, 400);
+  }
+
+  const { data } = await ai.embeddings.create({
+    model: 'qwen3-embedding-0-6b',
+    input: query,
+    encoding_format: 'float',
+  });
+
+  return c.json({ embedding: data[0].embedding });
+});
+
+export default app;
+```
+
+Managed Better Auth signs its JWTs with EdDSA and sets both `iss` and `aud` to the origin of your Auth URL. The verification call checks the signature against the JWKS URL and checks the algorithm, issuer, and audience against those expected values. See [Verify a Managed Better Auth JWT](/docs/auth/guides/plugins/jwt#verification-example).
+
+The function has a public URL, so it checks the token on every request. CORS limits which browser origins can read the response, and the JWT check rejects callers who are not signed in. The `ALLOWED_ORIGINS` value comes from `neon.ts`.
+
+Deploy the updated function so the branch runs this handler instead of the placeholder:
+
+```bash filename="Terminal"
+neon deploy
+```
+
+Create `src/lib/embed.ts` to call the function from the browser. It sends the session token in the `Authorization` header and returns the embedding vector:
+
+```typescript filename="src/lib/embed.ts" showLineNumbers
+const embedUrl = `https://${import.meta.env.NEON_BRANCH_ID}-embed${import.meta.env.NEON_FUNCTION_HOST_SUFFIX}`;
+
+export async function embedQuery(query: string, token: string): Promise<number[]> {
+  if (!query.trim()) {
+    throw new Error('Enter a search query.');
+  }
+
+  const response = await fetch(embedUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ query }),
+  });
+
+  const payload = (await response.json()) as { embedding?: number[]; error?: string };
+  if (!response.ok) {
+    throw new Error(payload.error ?? 'Could not embed the search query.');
+  }
+  if (!payload.embedding) {
+    throw new Error('The embed function returned no embedding.');
+  }
+
+  return payload.embedding;
+}
+```
+
+### Add the auth form
+
+Create `src/components/auth-form.tsx`. It handles both sign-up and sign-in with email and password. After authentication, `useSession()` in `App.tsx` updates and renders the search panel.
+
+<details>
+<summary>View code: src/components/auth-form.tsx</summary>
+
+```tsx filename="src/components/auth-form.tsx" showLineNumbers
+import { useState, type SubmitEvent } from 'react';
+import { client } from '../lib/client';
+
+const inputClass =
+  'mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
+
+type AuthFormProps = {
+  mode: 'sign-in' | 'sign-up';
+  onModeChange: (mode: 'sign-in' | 'sign-up') => void;
+};
+
+export function AuthForm({ mode, onModeChange }: AuthFormProps) {
+  const isSignUp = mode === 'sign-up';
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      if (isSignUp) {
+        await client.auth.signUp.email({ name, email, password });
+      } else {
+        await client.auth.signIn.email({ email, password });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-12 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-6 flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+            T
+          </span>
+          <span className="text-base font-semibold tracking-tight">TenantSearch</span>
+        </div>
+
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {isSignUp ? 'Create your account' : 'Welcome back'}
+        </h1>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          {isSignUp
+            ? 'Sign up to create a workspace and search its documents.'
+            : 'Sign in to search your workspace documents.'}
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          {isSignUp && (
+            <div>
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="Alex Lopez"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                className={inputClass}
+              />
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="alex@example.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              minLength={8}
+              placeholder="At least 8 characters"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {error && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+          >
+            {loading
+              ? isSignUp
+                ? 'Creating account...'
+                : 'Signing in...'
+              : isSignUp
+                ? 'Create account'
+                : 'Sign in'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
+          {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
+          <button
+            type="button"
+            onClick={() => onModeChange(isSignUp ? 'sign-in' : 'sign-up')}
+            className="font-medium text-zinc-900 underline underline-offset-4 hover:text-emerald-600 dark:text-zinc-100 dark:hover:text-emerald-400"
+          >
+            {isSignUp ? 'Sign in' : 'Sign up'}
+          </button>
+        </p>
+      </div>
+    </main>
+  );
+}
+```
+
+</details>
+
+### Add the workspace forms
+
+Create `src/components/workspace-form.tsx`. It renders the name and slug fields and calls `organization.create()` from the Organization plugin with `keepCurrentActiveOrganization: true`. Creating a workspace adds the creator as its owner and leaves the current active workspace in place.
+
+```tsx filename="src/components/workspace-form.tsx" showLineNumbers collapse={34-92}
+import { useState, type SubmitEvent } from 'react';
+import { client } from '../lib/client';
+
+const inputClass =
+  'mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
+
+export function WorkspaceForm({ onCreated }: { onCreated: () => void | Promise<void> }) {
+  const [name, setName] = useState('');
+  const [slug, setSlug] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      await client.auth.organization.create({
+        name,
+        slug,
+        keepCurrentActiveOrganization: true,
+      });
+      setName('');
+      setSlug('');
+      await onCreated();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the workspace.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label
+          htmlFor="workspace-name"
+          className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+        >
+          Name
+        </label>
+        <input
+          id="workspace-name"
+          name="name"
+          type="text"
+          required
+          placeholder="Acme Support"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="workspace-slug"
+          className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+        >
+          Slug
+        </label>
+        <input
+          id="workspace-slug"
+          name="slug"
+          type="text"
+          required
+          pattern="[a-z0-9]+(-[a-z0-9]+)*"
+          placeholder="acme-support"
+          value={slug}
+          onChange={(event) => setSlug(event.target.value)}
+          className={inputClass}
+        />
+        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          Lowercase letters, numbers, and hyphens.
+        </p>
+      </div>
+
+      {error && (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+          {error}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+      >
+        {loading ? 'Creating workspace...' : 'Create workspace'}
+      </button>
+    </form>
+  );
+}
+```
+
+Create `src/components/workspace-setup.tsx`. The search panel renders this page when the signed-in user belongs to no workspace.
+
+```tsx filename="src/components/workspace-setup.tsx" showLineNumbers
+import { WorkspaceForm } from './workspace-form';
+
+export function WorkspaceSetup({ onCreated }: { onCreated: () => void | Promise<void> }) {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-12 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-6 flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+            T
+          </span>
+          <span className="text-base font-semibold tracking-tight">TenantSearch</span>
+        </div>
+
+        <h1 className="text-2xl font-semibold tracking-tight">Create a workspace</h1>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          A workspace holds the documents you search. You become its owner.
+        </p>
+
+        <div className="mt-6">
+          <WorkspaceForm onCreated={onCreated} />
+        </div>
+      </div>
+    </main>
+  );
+}
+```
+
+### Add the search panel
+
+Create `src/components/search-panel.tsx`. It renders the workspace switcher, search form, and results. The search form calls the embed function to get the query embedding, then calls `hybrid_search` through [`client.rpc()`](/docs/reference/javascript-sdk#rpc) with the embedding and query text. You'll create `hybrid_search` in [Create the hybrid search function](#create-the-hybrid-search-function); it returns the top 5 results for the active workspace.
+
+```tsx filename="src/components/search-panel.tsx" showLineNumbers collapse={21-22, 44-71, 118-160, 162-291}
+import { useEffect, useState, type SubmitEvent } from 'react';
+import { embedQuery } from '../lib/embed';
+import { client } from '../lib/client';
+import { WorkspaceForm } from './workspace-form';
+import { WorkspaceSetup } from './workspace-setup';
+
+type SearchResult = {
+  id: number;
+  organization_id: string;
+  title: string;
+  body: string;
+  rrf_score: number;
+};
+
+type Workspace = {
+  id: string;
+  name: string;
+  slug: string;
+};
+
+const inputClass =
+  'block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
+
+export function SearchPanel({ email }: { email: string }) {
+  const { data: activeWorkspace } = client.auth.useActiveOrganization();
+  const [workspaces, setWorkspaces] = useState<Workspace[] | null>(null);
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  async function loadWorkspaces() {
+    const { data } = await client.auth.organization.list();
+    const list = data ?? [];
+    const { data: active } = await client.auth.organization.getFullOrganization();
+    if (list.length > 0 && !list.some((workspace) => workspace.id === active?.id)) {
+      await client.auth.organization.setActive({ organizationId: list[0].id });
+    }
+    return list;
+  }
+
+  useEffect(() => {
+    let active = true;
+
+    loadWorkspaces()
+      .then((list) => {
+        if (active) setWorkspaces(list);
+      })
+      .catch((err) => {
+        if (active) {
+          setWorkspaces([]);
+          setLoadError(err instanceof Error ? err.message : 'Could not load workspaces.');
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function refreshWorkspaces() {
+    try {
+      setLoadError(null);
+      setWorkspaces(await loadWorkspaces());
+    } catch (err) {
+      setWorkspaces([]);
+      setLoadError(err instanceof Error ? err.message : 'Could not load workspaces.');
+    }
+  }
+
+  async function handleSearch(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!query.trim()) return;
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const { data: tokenData, error: tokenError } = await client.auth.token();
+      if (tokenError) throw tokenError;
+      const token = tokenData?.token;
+      if (!token) throw new Error('You must be signed in to search.');
+
+      const embedding = await embedQuery(query, token);
+      const { data, error } = await client
+        .rpc('hybrid_search', {
+          query_text: query,
+          query_embedding: JSON.stringify(embedding),
+          match_limit: 5,
+        })
+        .setHeader('Authorization', `Bearer ${token}`);
+      if (error) throw error;
+
+      setResults((data ?? []) as SearchResult[]);
+      setSearched(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Search failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleSwitch(organizationId: string) {
+    if (!organizationId) return;
+
+    setError(null);
+    try {
+      await client.auth.organization.setActive({ organizationId });
+      setResults([]);
+      setSearched(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not switch workspaces.');
+    }
+  }
+
+  async function handleWorkspaceCreated() {
+    setError(null);
+    await refreshWorkspaces();
+    setResults([]);
+    setSearched(false);
+  }
+
+  async function handleSignOut() {
+    try {
+      await client.auth.signOut();
+      setResults([]);
+      setSearched(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not sign out.');
+    }
+  }
+
+  if (workspaces === null) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
+        Loading...
+      </main>
+    );
+  }
+
+  if (workspaces.length === 0 && loadError) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-zinc-50 px-4 text-center font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+        <p className="text-sm text-red-700 dark:text-red-300">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => refreshWorkspaces()}
+          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+        >
+          Retry
+        </button>
+      </main>
+    );
+  }
+
+  if (workspaces.length === 0) {
+    return <WorkspaceSetup onCreated={refreshWorkspaces} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-zinc-50 font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <nav className="sticky top-0 z-10 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/80">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              T
+            </span>
+            <span className="text-sm font-semibold tracking-tight">TenantSearch</span>
+            <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 sm:inline-block dark:text-emerald-300">
+              RLS filtered
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <select
+              aria-label="Active workspace"
+              value={activeWorkspace?.id ?? workspaces[0]?.id ?? ''}
+              onChange={(event) => handleSwitch(event.target.value)}
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+            >
+              {workspaces.map((workspace) => (
+                <option key={workspace.id} value={workspace.id}>
+                  {workspace.name}
+                </option>
+              ))}
+            </select>
+            <span className="hidden max-w-[160px] truncate text-xs text-zinc-600 sm:inline dark:text-zinc-400">
+              {email}
+            </span>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main className="mx-auto max-w-3xl px-6 py-10">
+        <header className="mb-8">
+          <h1 className="text-2xl font-semibold tracking-tight">Search documents</h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Hybrid keyword and vector search in {activeWorkspace?.name ?? 'your workspace'}.
+          </p>
+        </header>
+
+        <form
+          onSubmit={handleSearch}
+          className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+        >
+          <label
+            htmlFor="query"
+            className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+          >
+            Query
+          </label>
+          <div className="mt-2 flex gap-2">
+            <input
+              id="query"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Try E1042 refund"
+              className={`flex-1 ${inputClass}`}
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+            >
+              {loading ? 'Searching...' : 'Search'}
+            </button>
+          </div>
+
+          {error && (
+            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+              {error}
+            </div>
+          )}
+        </form>
+
+        {searched && results.length === 0 && (
+          <div className="mt-6 rounded-2xl border border-dashed border-zinc-300 bg-white/60 px-6 py-10 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
+            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              No matching documents
+            </p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              Results are limited to your active workspace. Select a workspace in the header, then
+              search again.
+            </p>
+          </div>
+        )}
+
+        {results.length > 0 && (
+          <section className="mt-6 space-y-3">
+            <h2 className="text-base font-semibold tracking-tight">Results</h2>
+            <ul className="space-y-3">
+              {results.map((result) => (
+                <li
+                  key={result.id}
+                  className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      {result.title}
+                    </h3>
+                    <span className="shrink-0 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">
+                      RRF {result.rrf_score.toFixed(4)}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{result.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <details className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+          <summary className="cursor-pointer text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Create another workspace
+          </summary>
+          <div className="mt-4">
+            <WorkspaceForm onCreated={handleWorkspaceCreated} />
+          </div>
+        </details>
+      </main>
+    </div>
+  );
+}
+```
+
+The panel never sends a workspace filter. It sends the user's JWT to the embed function and to the Data API, so the RLS policy scopes every query to the active workspace.
+
+The session needs an active workspace to match rows. Signing in starts a session with no active workspace, so `loadWorkspaces()` checks the active workspace with `organization.getFullOrganization()` and selects the first one when none is set.
+
+Switching workspaces calls `organization.setActive()`, which updates the server-side session. `getSession()` returns a cached session, so its `session.token` can still carry the old workspace. The panel calls `client.auth.token()` before each search to request a fresh JWT whose `o` claim reflects the active workspace. `client.rpc()` normally attaches the cached session token, so the panel overrides the `Authorization` header with `.setHeader()` to make the Data API use the fresh token as well.
+
+### Add the app entry point
+
+Replace `src/App.tsx` with the following component. It renders the auth form for signed-out visitors and the search panel for signed-in users. The search panel shows the workspace setup form until the user creates a workspace.
+
+```tsx filename="src/App.tsx" showLineNumbers
+import { useState } from 'react';
+import { AuthForm } from './components/auth-form';
+import { SearchPanel } from './components/search-panel';
+import { client } from './lib/client';
+
+export default function Home() {
+  const { data: session, isPending } = client.auth.useSession();
+  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
+
+  if (isPending) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
+        Loading...
+      </main>
+    );
+  }
+
+  if (!session?.user) {
+    return <AuthForm mode={mode} onModeChange={setMode} />;
+  }
+
+  return <SearchPanel email={session.user.email} />;
+}
+```
+
+Update the `<title>` in `index.html` so the browser tab shows the app's name:
+
+```html filename="index.html"
+<title>TenantSearch</title>
+```
+
+Run lint and a production build to confirm the app compiles:
+
+```bash filename="Terminal"
+npm run lint && npm run build
+```
+
+## Start the app and create three workspaces
+
+Start the development server:
+
+```bash filename="Terminal"
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) and set up the test users and their workspaces:
+
+1. Sign up `alice@example.com` with any password.
+2. The app shows the workspace setup form. Create a workspace named **Acme Support** with slug `acme-support`. Creating it makes Acme Support the active workspace for Alice's session.
+3. Sign out, then sign up `bob@example.com` with any password.
+4. Create a workspace named **Globex Support** with slug `globex-support`.
+5. Expand **Create another workspace** and create **Globex Labs** with slug `globex-labs`. Creating a second workspace adds it to the switcher without changing Bob's active workspace.
+
+Use a private browser window or sign out between accounts so each user gets a separate session. The seed script looks up all three workspaces by slug in `neon_auth.organization`, so create them with these exact slugs before running it.
+
+![TenantSearch sign-up form with name, email, and password fields](/docs/guides/tenantsearch-sign-up.png)
+
+![TenantSearch workspace setup form with name and slug fields](/docs/guides/tenantsearch-create-workspace.png)
+
+## Seed documents
+
+Create `scripts/seed.ts`. The script finds all three workspaces by slug, embeds five documents through AI Gateway, inserts them with Drizzle, and rebuilds the vector and BM25 indexes. The script uses the `qwen3-embedding-0-6b` model for embeddings:
+
+```typescript filename="scripts/seed.ts" showLineNumbers collapse={13-39}
+import OpenAI from 'openai';
+import { sql } from 'drizzle-orm';
+import { db, pool } from '../src/lib/db';
+import { documents } from '../src/lib/db/schema';
+
+const ai = new OpenAI({
+  apiKey: process.env.NEON_AI_GATEWAY_TOKEN,
+  baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
+});
+
+const workspaceSlugs = ['acme-support', 'globex-support', 'globex-labs'];
+
+const docs = [
+  {
+    workspace: 'acme-support',
+    title: 'Acme refund policy',
+    body: 'Acme refunds go back to the original payment card within five business days. Error code E1042 means the bank declined the card.',
+  },
+  {
+    workspace: 'acme-support',
+    title: 'Acme password reset',
+    body: 'To reset your Acme password, open Settings and choose Security.',
+  },
+  {
+    workspace: 'globex-support',
+    title: 'Globex refund policy',
+    body: 'Globex refunds are issued as store credit within ten business days. Error code E1042 means the bank declined the card.',
+  },
+  {
+    workspace: 'globex-support',
+    title: 'Globex two-factor authentication',
+    body: 'Globex requires two-factor authentication when you sign in from a new device.',
+  },
+  {
+    workspace: 'globex-labs',
+    title: 'Globex Labs refund policy',
+    body: 'Globex Labs refunds are issued as store credit within three business days. Error code E1042 means the bank declined the card.',
+  },
+];
+
+async function seed() {
+  const { rows: workspaces } = await pool.query<{ id: string; slug: string }>(
+    'SELECT id, slug FROM neon_auth.organization WHERE slug = ANY($1)',
+    [workspaceSlugs],
+  );
+  const workspaceIds = new Map(workspaces.map((workspace) => [workspace.slug, workspace.id]));
+
+  for (const slug of workspaceSlugs) {
+    if (!workspaceIds.has(slug)) {
+      throw new Error(`Create the ${slug} workspace in the app before running this script.`);
+    }
+  }
+
+  await db.execute(sql`TRUNCATE documents RESTART IDENTITY`);
+
+  for (const doc of docs) {
+    const { data } = await ai.embeddings.create({
+      model: 'qwen3-embedding-0-6b',
+      input: `${doc.title}\n${doc.body}`,
+      encoding_format: 'float',
+    });
+
+    await db.insert(documents).values({
+      organizationId: workspaceIds.get(doc.workspace)!,
+      title: doc.title,
+      body: doc.body,
+      embedding: data[0].embedding,
+    });
+  }
+
+  await db.execute(sql`REINDEX INDEX documents_embedding_idx`);
+  await db.execute(sql`REINDEX INDEX documents_bm25_idx`);
+
+  console.log('Seeded documents.');
+}
+
+seed()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await pool.end();
+  });
+```
+
+Run the script with `.env.local` loaded:
+
+```bash filename="Terminal"
+npx tsx --env-file=.env.local scripts/seed.ts
+```
+
+The migrations create both search indexes. After inserting the rows, the seed script rebuilds them with `REINDEX` so `lakebase_bm25` computes corpus-wide statistics from the seeded data and `lakebase_ann` indexes it ([keep the index accurate](/docs/extensions/lakebase-text#keep-the-index-accurate)).
+
+## Create the hybrid search function
+
+Create a custom migration for the function with the RRF query from [Hybrid search in Postgres](/guides/hybrid-search-postgres-bm25-vector-rrf).
+
+```bash filename="Terminal"
+npx drizzle-kit generate --custom --name=hybrid_search
+```
+
+Open `drizzle/0004_hybrid_search.sql` and add:
+
+```sql filename="drizzle/0004_hybrid_search.sql" showLineNumbers
+CREATE OR REPLACE FUNCTION hybrid_search(
+  query_text text,
+  query_embedding text,
+  match_limit int DEFAULT 10
+)
+RETURNS TABLE (
+  id bigint,
+  organization_id text,
+  title text,
+  body text,
+  rrf_score double precision
+)
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public
+AS $$
+  WITH vector_ranked AS (
+    SELECT id, RANK() OVER (ORDER BY dist) AS rank
+    FROM (
+      SELECT id, embedding <=> query_embedding::vector(1024) AS dist
+      FROM documents
+      WHERE embedding IS NOT NULL
+      ORDER BY dist
+      FETCH FIRST 40 ROWS WITH TIES
+    ) v
+  ),
+  keyword_ranked AS (
+    SELECT id, RANK() OVER (ORDER BY score) AS rank
+    FROM (
+      SELECT id, score
+      FROM (
+        SELECT id, body_tsv <@> to_bm25query(
+          to_tsvector('english', query_text), 'documents_bm25_idx'
+        ) AS score
+        FROM documents
+      ) AS scored
+      WHERE score < 0
+      ORDER BY score, id
+      LIMIT 40
+    ) k
+  )
+  SELECT d.id, d.organization_id, d.title, d.body,
+    COALESCE(1.0 / (60 + v.rank), 0) + COALESCE(1.0 / (60 + k.rank), 0) AS rrf_score
+  FROM documents d
+  LEFT JOIN vector_ranked v ON d.id = v.id
+  LEFT JOIN keyword_ranked k ON d.id = k.id
+  WHERE v.id IS NOT NULL OR k.id IS NOT NULL
+  ORDER BY rrf_score DESC, d.id
+  LIMIT LEAST(match_limit, 50);
+$$;
+
+REVOKE ALL ON FUNCTION hybrid_search(text, text, int) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION hybrid_search(text, text, int) TO authenticated;
+```
+
+Apply the migration:
+
+```bash filename="Terminal"
+npx drizzle-kit migrate
+```
+
+`SECURITY INVOKER` runs the function as the `authenticated` role, so the RLS policy on `documents` applies inside both CTEs. A `SECURITY DEFINER` function would run as its owner and bypass RLS unless you added checks yourself. RLS also runs before `RANK()` and `LIMIT`, so rows from another workspace never reach the ranking CTEs.
+
+RLS filters every `documents` scan, including both CTEs. If you also filter by tenant, owner, or status in SQL, apply the condition in both `vector_ranked` and `keyword_ranked` before each branch caps its candidates. Filtering after fusion lets excluded rows take candidate slots. With `lakebase_ann.prefilter` off, the vector index chooses candidates before the RLS policy runs, so a strict policy on a large table can reduce recall. The candidates may include rows the policy removes. If recall drops, enable `lakebase_ann.prefilter` or raise `lakebase_ann.probes` ([vector prefilter](/docs/extensions/lakebase-vector#prefilter)).
+
+The `query_embedding` parameter is `text` so the Data API can send it as a JSON string. The function casts it to `vector(1024)` for the vector distance operator `<=>`. The embedding is 1024 floats, so the cast fails if the JSON array has a different length.
+
+Refresh the Data API schema cache so it sees the new function:
+
+```bash filename="Terminal"
+neon data-api refresh-schema --database neondb
+```
+
+Learn more about [refresh schema cache](/docs/data-api/get-started#refresh-schema-cache).
+
+## Test workspace isolation
+
+1. Sign in as `alice@example.com` and search for `E1042 refund`.
+2. Sign in as `bob@example.com` in a separate browser session and search for `E1042 refund`.
+
+Alice gets only documents from **Acme Support**, and Bob gets only documents from **Globex Support**. The top result is each workspace's own refund policy:
+
+| User  | Workspace      | Top result           | RRF score |
+| ----- | -------------- | -------------------- | --------- |
+| Alice | Acme Support   | Acme refund policy   | 0.0328    |
+| Bob   | Globex Support | Globex refund policy | 0.0328    |
+
+![TenantSearch results for alice@example.com showing only Acme Support documents](/docs/guides/tenantsearch-alice-results.png)
+
+![TenantSearch results for bob@example.com showing only Globex Support documents](/docs/guides/tenantsearch-bob-results.png)
+
+All three workspaces have a document with the same error code `E1042`, but the RLS policy filters out rows from other workspaces. The same query returns different results for each user because the database enforces the boundary.
+
+## Switch the active workspace
+
+Bob belongs to two workspaces. Watch the results follow the active one:
+
+1. As Bob, select **Globex Labs** in the workspace switcher and search for `E1042 refund` again.
+2. Select **Globex Support** in the switcher and search again.
+
+In Globex Labs, Bob gets only the **Globex Labs refund policy**. Back in Globex Support, the same query returns the **Globex refund policy** and **Globex two-factor authentication** again. Each switch calls `organization.setActive()`, so the next search requests a fresh JWT whose `o` claim points at the new workspace. The panel sends that token to both the embed function and the Data API, and the policy follows the active workspace.
+
+![TenantSearch results for bob@example.com after switching to Globex Labs, showing only the Globex Labs document](/docs/guides/tenantsearch-switch-workspace.png)
+
+## Verify that RLS is the boundary
+
+<Admonition type="warning">
+Disabling RLS on an exposed table removes the only per-row permission check for that table. Turn it back on immediately after testing.
+</Admonition>
+
+To see the policy doing the filtering, disable RLS on `documents` and run the same search as Alice:
+
+```bash filename="Terminal"
+neon psql main -- -c "ALTER TABLE documents DISABLE ROW LEVEL SECURITY;"
+```
+
+Alice now gets documents from all three workspaces, because `hybrid_search` runs as the `authenticated` role with no policy left to filter the table:
+
+![TenantSearch results for alice@example.com after disabling RLS, showing documents from Acme Support, Globex Support, and Globex Labs](/docs/guides/tenantsearch-rls-disabled.png)
+
+Re-enable RLS before you continue:
+
+```bash filename="Terminal"
+neon psql main -- -c "ALTER TABLE documents ENABLE ROW LEVEL SECURITY;"
+```
+
+You can also inspect the seeded rows from your terminal:
+
+```bash filename="Terminal"
+neon psql main -- -c "SELECT o.name, count(d.id) AS documents FROM neon_auth.organization o LEFT JOIN documents d ON d.organization_id = o.id::text GROUP BY o.name ORDER BY o.name;"
+```
+
+The `neon psql` connection uses the table owner, so it can inspect every workspace. It shows two documents for Acme Support, two for Globex Support, and one for Globex Labs.
+
+</Steps>
+
+## Deploy to production
+
+You can deploy the app to any host that supports Vite. The app needs to call the embed function and the Data API, so configure the production environment with the following steps.
+
+1. **Allow your production origin to call the embed function:** Add it to `ALLOWED_ORIGINS` in `.env.local` and redeploy. Include localhost origins only for local testing.
+
+   ```env filename=".env.local"
+   # other existing variables...
+   ALLOWED_ORIGINS="http://localhost:5173,http://localhost:4173,https://app.example.com"
+   ```
+
+   ```bash filename="Terminal"
+   neon deploy --env .env.local
+   ```
+
+2. **Register your production origin and review auth settings:** Add your production origin as a trusted domain so Managed Better Auth accepts production sign-up and sign-in requests. Then review the [Auth production checklist](/docs/auth/production-checklist) for custom SMTP and email verification:
+
+   ```bash filename="Terminal"
+   neon neon-auth domain add https://app.example.com --branch main
+   ```
+
+You can use [Branching](/docs/introduction/branching) to create a staging or preview environment. Run `neon checkout staging --create && neon deploy`. Each branch has its own Auth, Data API, and function URLs, so update the build variables and rebuild the corresponding frontend for each branch.
+
+## Source code
+
+The complete source code for this example is available on GitHub.
+
+<DetailIconCards>
+<a href="https://github.com/dhanushreddy291/multi-tenant-search-postgres-rls" description="Complete source code for the TenantSearch example built with Managed Better Auth organizations, RLS, Neon Functions, and the Neon Data API." icon="github">TenantSearch example</a>
+</DetailIconCards>
+
+## Resources
+
+- [Hybrid search in Postgres: combine BM25 and vector search with RRF](/guides/hybrid-search-postgres-bm25-vector-rrf)
+- [Lakebase Search](/docs/ai/lakebase-search)
+- [Managed Better Auth Organization plugin](/docs/auth/guides/plugins/organization)
+- [Neon Data API](/docs/data-api/overview)
+- [Neon Functions overview](/docs/compute/functions/overview)
+
+<NeedHelp/>
