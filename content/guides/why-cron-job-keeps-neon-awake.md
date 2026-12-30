@@ -5,7 +5,7 @@ author: carlota-soto
 enableTableOfContents: true
 isDraft: false
 createdAt: '2026-11-20T00:00:00.000Z'
-updatedOn: '2026-12-30T16:05:46.455Z'
+updatedOn: '2026-12-30T16:09:41.594Z'
 ---
 
 You picked Neon because it [scales to zero](/docs/introduction/scale-to-zero), so you expected to pay only when your app is in use. Then the [monitoring page](/docs/introduction/monitoring-page) shows your compute active all day, every day. Very often the cause is one line in a scheduler: a job that runs every few minutes.
@@ -47,16 +47,7 @@ If you've fixed your cron job and the compute still doesn't scale to zero, somet
 - **MCP servers and AI agents:** if your app runs an MCP server that queries the database, an AI client such as Claude connects to it each time you start a session. Every session wakes the compute.
 - **Open transactions:** a session that ran `BEGIN` and never committed or rolled back (state `idle in transaction`) keeps the compute active until the transaction ends.
 
-To see what's connected, run this while the compute is active:
-
-```sql
-SELECT application_name, client_addr, state, backend_start, state_change
-FROM pg_stat_activity
-WHERE datname = current_database()
-  AND pid <> pg_backend_pid();
-```
-
-Look for connections that have been open for hours (`backend_start`) but were last active a few seconds ago (`state_change`). Those are probably what's keeping your compute on.
+To find the client, see [What keeps a compute active](/docs/introduction/scale-to-zero#what-keeps-a-compute-active). It has one query for clients that hold a connection open, such as pools and open transactions, and one for clients that connect and disconnect, such as jobs, uptime monitors, and MCP servers.
 
 ### What about pg_cron
 
