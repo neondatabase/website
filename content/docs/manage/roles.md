@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-30T01:33:32.409Z'
+updatedOn: '2026-12-30T18:39:16.630Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -514,7 +514,16 @@ Replace `--access read_write` with `--access read_only` for read-only table acce
 2. Resets the role's password through the Neon API to a generated SCRAM verifier.
 3. Waits for the compute to apply the configuration (`apply_config`), then enables `LOGIN` and prints the new password.
 
-If your application needs narrower access (for example, specific tables or columns), adjust the role's grants afterward with `REVOKE` and `GRANT` statements, or create the role directly with [SQL](#manage-roles-with-sql).
+`--access read_only` and `--access read_write` apply to every table in the schema, including tables the database owner creates later. For narrower access, such as a login that can read one table, create the role with [SQL](#manage-roles-with-sql) and grant that table directly:
+
+```sql
+CREATE ROLE reporting_user NOLOGIN PASSWORD '<temporary_password>';
+GRANT CONNECT ON DATABASE <database> TO reporting_user;
+GRANT USAGE ON SCHEMA <schema> TO reporting_user;
+GRANT SELECT ON <schema>.<table> TO reporting_user;
+```
+
+Run it in psql as step 1 of [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password), then follow that section's steps 2 and 3 to set a password and turn on `LOGIN`.
 
 ## Manage roles with SQL
 
