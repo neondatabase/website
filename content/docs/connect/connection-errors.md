@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/how-to-guides/connectivity-issues
   - /docs/connect/connectivity-issues
-updatedOn: '2026-12-22T21:05:40.940Z'
+updatedOn: '2026-12-28T15:53:50.164Z'
 ---
 
 This topic describes how to resolve connection errors you may encounter when using Neon. The errors covered include:
@@ -167,6 +167,8 @@ For clients or applications that require specifying connection parameters such a
 - **Hostname**: `ep-white-morning-123456.us-east-2.aws.neon.tech`
 - **Port number**: `5432` (Neon uses default Postgres port, `5432`, and is therefore not included in the connection string)
 - **Database name**: `neondb` (`neondb` is the ready-to-use database created with each Neon project. Your database name may differ.)
+
+You get the same error when the endpoint ID in your hostname doesn't exist, for example because of a typo. Neon doesn't tell you the endpoint is unknown, so the error looks like a wrong password. Before you reset your password, check the endpoint ID, the first part of the hostname (`ep-white-morning-123456` in the example above). Copy the connection string from the **Connect to your branch** modal instead of typing it. Characters such as `0` and `o`, or `1` and `l`, are easy to mix up.
 
 If you find that your connection string is defined correctly, see the instructions regarding SNI support outlined in the preceding section: [The endpoint ID is not specified](#the-endpoint-id-is-not-specified).
 

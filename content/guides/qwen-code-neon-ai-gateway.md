@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T08:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Qwen Code](https://github.com/QwenLM/qwen-code) is an open-source coding agent from the Qwen team at Alibaba, and it runs in the terminal. You start it with the `qwen` command, and it reads your code, edits files, and runs commands. Its README says it started from Google's Gemini CLI.
@@ -26,7 +26,7 @@ The tabs below show Qwen Code 0.30.6 running through the gateway on Linux.
 
 **Session** shows Qwen Code on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve each action, and reporting the output.
 
-![Qwen Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/qwen-code-neon-ai-gateway-session.png)
+![Qwen Code creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/qwen-code-neon-ai-gateway/qwen-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Qwen Code 0.30.6 running through the gateway on Linux.
 
 **Models** shows the `/model` picker. Each entry carries the protocol in brackets, such as `[anthropic]` and `[openai-responses]`, and the picker shows the base URL of the selected entry.
 
-![Qwen Code /model picker listing Kimi K3, GPT-5.5, Claude Sonnet 5.5, and Gemini 3.8 Flash with their protocols](/docs/guides/qwen-code-neon-ai-gateway-models.png)
+![Qwen Code /model picker listing Kimi K3, GPT-5.5, Claude Sonnet 5.5, and Gemini 3.8 Flash with their protocols](/docs/guides/qwen-code-neon-ai-gateway/qwen-code-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Qwen Code 0.30.6 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Qwen Code opens before it writes a file in the default approval mode.
 
-![Qwen Code permission prompt asking to apply a WriteFile change to primes.mjs, with options to allow once, allow always, or suggest changes](/docs/guides/qwen-code-neon-ai-gateway-approvals.png)
+![Qwen Code permission prompt asking to apply a WriteFile change to primes.mjs, with options to allow once, allow always, or suggest changes](/docs/guides/qwen-code-neon-ai-gateway/qwen-code-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Qwen Code 0.30.6 running through the gateway on Linux.
 
 Qwen Code reads the token from the environment variable that each provider names in `envKey`. A shell function sets that variable from your keychain or a token file each time you run `qwen`. Qwen Code sends each model request with its tool definitions to the endpoint of that model's provider. When the model asks for a tool, such as a shell command or a file edit, Qwen Code runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/qwen-code-neon-ai-gateway-flow.svg" title="Qwen Code on your machine reads its providers from settings.json. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Qwen Code sends each model request with its tools to your branch's gateway host: Claude to /anthropic, GPT to /openai/v1 Responses, Gemini to /gemini, and Kimi and other chat models to /v1 Chat Completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Qwen Code runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/qwen-code-neon-ai-gateway/qwen-code-neon-ai-gateway-flow.svg" title="Qwen Code on your machine reads its providers from settings.json. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Qwen Code sends each model request with its tools to your branch's gateway host: Claude to /anthropic, GPT to /openai/v1 Responses, Gemini to /gemini, and Kimi and other chat models to /v1 Chat Completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Qwen Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

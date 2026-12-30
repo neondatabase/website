@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T09:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [fx](https://fx.sh/) is an open-source coding agent for the terminal. You start it with the `fx` command, and it reads your code, edits files, and runs commands.
@@ -28,7 +28,7 @@ The tabs below show fx 0.0.21 running through the gateway on Linux.
 
 **Session** shows fx on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![fx creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/fx-neon-ai-gateway-session.png)
+![fx creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/fx-neon-ai-gateway/fx-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show fx 0.0.21 running through the gateway on Linux.
 
 **Models** shows the `/model` picker for the `neon-anthropic` connection, with Claude Haiku 5.5 and Claude Opus 5.5 added under `model_metadata`.
 
-![fx /model picker listing claude-sonnet-5-5, claude-haiku-5-5, and claude-opus-5-5 with their context and output sizes](/docs/guides/fx-neon-ai-gateway-models.png)
+![fx /model picker listing claude-sonnet-5-5, claude-haiku-5-5, and claude-opus-5-5 with their context and output sizes](/docs/guides/fx-neon-ai-gateway/fx-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show fx 0.0.21 running through the gateway on Linux.
 
 **Effort** shows the `/effort` picker with the levels that the `reasoning_efforts` entry for Claude Sonnet 5.5 declares.
 
-![fx /effort picker listing default, low, medium, high, xhigh, and max for claude-sonnet-5-5](/docs/guides/fx-neon-ai-gateway-effort.png)
+![fx /effort picker listing default, low, medium, high, xhigh, and max for claude-sonnet-5-5](/docs/guides/fx-neon-ai-gateway/fx-neon-ai-gateway-effort.png)
 
 </TabItem>
 
@@ -54,7 +54,7 @@ The tabs below show fx 0.0.21 running through the gateway on Linux.
 
 fx reads the token from the environment variable that each connection names, and a shell function sets that variable from your keychain or a token file for each run. fx sends each model request with its tool definitions to the endpoint of the connection that the model uses. When the model asks for a tool, such as a shell command or a file edit, fx runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/fx-neon-ai-gateway-flow.svg" title="fx on your machine reads its connections from settings.json. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. fx sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, Grok, Llama, and gpt-oss models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, fx runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/fx-neon-ai-gateway/fx-neon-ai-gateway-flow.svg" title="fx on your machine reads its connections from settings.json. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. fx sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, Grok, Llama, and gpt-oss models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, fx runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

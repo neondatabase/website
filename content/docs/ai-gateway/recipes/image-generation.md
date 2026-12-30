@@ -6,7 +6,7 @@ summary: >-
   models. Covers OpenAI's image generation tool on the Responses API, Gemini
   image models, image sizes, pricing, and saving images to Neon Object Storage.
 enableTableOfContents: true
-updatedOn: '2026-12-22T16:52:26.615Z'
+updatedOn: '2026-12-27T11:02:39.034Z'
 ---
 
 You have two ways to generate images on Neon AI Gateway. With OpenAI, a chat model on the [Responses API](/docs/ai-gateway/openai-responses) calls an image generation tool and streams back the image. With Gemini, an image model returns the image directly on the [Gemini](/docs/ai-gateway/gemini) or [chat completions](/docs/ai-gateway/chat-completions) endpoint.
@@ -391,9 +391,9 @@ console.log('Stored', (await download.arrayBuffer()).byteLength, 'bytes');
 
 ## Models, sizes, and pricing
 
-The [model catalog](https://neon.com/ai-gateway#models) lists per-model rates. [Image output pricing](/docs/ai-gateway/models#image-output-pricing) covers the Gemini image models: `gemini-3-1-flash-image`, `gemini-3-pro-image`, and `gemini-nano-banana-2-1` bill each image as image output tokens, and the cost depends on `imageConfig.imageSize`.
+The [model catalog](https://neon.com/ai-gateway#models) lists per-model rates. [Image output pricing](/docs/ai-gateway/models#image-output-pricing) covers the Gemini image models: `gemini-3-1-flash-image`, `gemini-3-pro-image`, `gemini-nano-banana-2-1`, and `gemini-nano-banana-3` bill each image as image output tokens, and the cost depends on `imageConfig.imageSize`.
 
-At the default `1K` size, an image from `gemini-3-1-flash-image` costs about $0.067, one from `gemini-3-pro-image` about $0.134, and one from `gemini-nano-banana-2-1` about $0.034. `gemini-nano-banana-3` is currently free. Requests that don't set `imageConfig.imageSize`, including every chat completions request, generate a `1K` image.
+At the default `1K` size, an image from `gemini-3-1-flash-image` costs about $0.067, one from `gemini-3-pro-image` about $0.134, and one from `gemini-nano-banana-2-1` or `gemini-nano-banana-3` about $0.034. Requests that don't set `imageConfig.imageSize`, including every chat completions request, generate a `1K` image.
 
 ## Next steps
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T04:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Continue](https://continue.dev) is an open-source coding agent, and the Continue CLI (`cn`) runs it in your terminal. `cn` reads its models from `~/.continue/config.yaml`, where each model has its own provider and base URL.
@@ -26,7 +26,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Session** shows `cn` on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node`, and reporting the output.
 
-![Continue CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/continue-neon-ai-gateway-session.png)
+![Continue CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Models** shows the `/model` picker with Claude, GPT, Gemini, and Kimi models added to `config.yaml`.
 
-![Continue CLI model picker listing Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.5, GPT-6 Sol, Gemini 3.1 Pro, and Kimi K3](/docs/guides/continue-neon-ai-gateway-models.png)
+![Continue CLI model picker listing Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.5, GPT-6 Sol, Gemini 3.1 Pro, and Kimi K3](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 **Model switch** shows the same session after a switch to GPT-6 Sol, which edits `primes.mjs` to print 20 primes and runs it.
 
-![Continue CLI on GPT-6 Sol editing primes.mjs after a model switch](/docs/guides/continue-neon-ai-gateway-switch.png)
+![Continue CLI on GPT-6 Sol editing primes.mjs after a model switch](/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-switch.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Continue CLI 1.5.47 (`cn`) running through the gateway on Li
 
 `cn` sends each model request, with its tool definitions, to the gateway endpoint set for that model in `config.yaml`. When the model asks for a tool, like a shell command or a file edit, `cn` runs it on your machine and sends the result in the next request, so the gateway only sees model requests. The token comes from a Continue secret in `~/.continue/.env`:
 
-<InlineSvg src="/docs/guides/continue-neon-ai-gateway-flow.svg" title="Continue CLI reads the gateway base URLs from config.yaml and a Neon AI Gateway token from the .env file in ~/.continue. It sends Claude requests through its anthropic provider to /anthropic/v1/messages, GPT-5 requests through its openai provider to /openai/v1/responses, and GPT-6, Gemini, and open-weight requests through its azure provider to /v1/chat/completions. The gateway streams each reply back. When the reply is a tool call, such as a shell command or a file edit, Continue runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/continue-neon-ai-gateway/continue-neon-ai-gateway-flow.svg" title="Continue CLI reads the gateway base URLs from config.yaml and a Neon AI Gateway token from the .env file in ~/.continue. It sends Claude requests through its anthropic provider to /anthropic/v1/messages, GPT-5 requests through its openai provider to /openai/v1/responses, and GPT-6, Gemini, and open-weight requests through its azure provider to /v1/chat/completions. The gateway streams each reply back. When the reply is a tool call, such as a shell command or a file edit, Continue runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

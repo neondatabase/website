@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T03:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Strix](https://github.com/usestrix/strix) is an open-source security testing agent. It runs a Docker sandbox with scanning tools, and an LLM plans and runs the tests against an app or a code folder you point it at.
@@ -28,7 +28,7 @@ The tabs below show Strix 1.8.0 running through the gateway on Linux.
 
 **Session** shows Strix's terminal interface running a black-box scan of the demo app, with validation agents working in parallel.
 
-![Strix terminal interface running a black-box scan with validation agents against a demo app through Neon AI Gateway](/docs/guides/strix-neon-ai-gateway-session.png)
+![Strix terminal interface running a black-box scan with validation agents against a demo app through Neon AI Gateway](/docs/guides/strix-neon-ai-gateway/strix-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -36,7 +36,7 @@ The tabs below show Strix 1.8.0 running through the gateway on Linux.
 
 **Models** shows the home screen after Strix checks the connection to `claude-haiku-5-5` through the gateway.
 
-![Strix home screen showing claude-haiku-5-5 from anthropic and the message Model connection verified](/docs/guides/strix-neon-ai-gateway-models.png)
+![Strix home screen showing claude-haiku-5-5 from anthropic and the message Model connection verified](/docs/guides/strix-neon-ai-gateway/strix-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -44,7 +44,7 @@ The tabs below show Strix 1.8.0 running through the gateway on Linux.
 
 **Report** shows the summary of a finished headless scan, with one high and one medium finding.
 
-![Strix summary panel reporting Penetration test completed with HIGH 1 and MEDIUM 1 vulnerabilities for the demo app](/docs/guides/strix-neon-ai-gateway-report.png)
+![Strix summary panel reporting Penetration test completed with HIGH 1 and MEDIUM 1 vulnerabilities for the demo app](/docs/guides/strix-neon-ai-gateway/strix-neon-ai-gateway-report.png)
 
 </TabItem>
 
@@ -54,7 +54,7 @@ The tabs below show Strix 1.8.0 running through the gateway on Linux.
 
 Strix runs as a process on your machine or in a container, and for each model call it sends the prompt and its tool definitions to the endpoint that matches the model family. The model returns tool calls, which Strix runs either in its sandbox container or on the host before sending the results back in the next call. The sandbox holds the scanning tools and reaches the target over HTTP or the local folder it mounts:
 
-<InlineSvg src="/docs/guides/strix-neon-ai-gateway-flow.svg" title="Strix runs in a container with the Docker socket mounted. It reads the Neon AI Gateway token from an environment variable and sends model requests with tool definitions to your branch's gateway host. Claude goes to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and other chat models go to /v1/chat/completions. Strix starts a Docker sandbox for its scanning tools, and the tools test the target you choose." />
+<InlineSvg src="/docs/guides/strix-neon-ai-gateway/strix-neon-ai-gateway-flow.svg" title="Strix runs in a container with the Docker socket mounted. It reads the Neon AI Gateway token from an environment variable and sends model requests with tool definitions to your branch's gateway host. Claude goes to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and other chat models go to /v1/chat/completions. Strix starts a Docker sandbox for its scanning tools, and the tools test the target you choose." />
 
 ## Prerequisites
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T10:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [omp](https://omp.sh) is an open-source coding agent that runs in your terminal, and you'll find its source in the [oh-my-pi repository](https://github.com/can1357/oh-my-pi). It started as a fork of [Pi](https://pi.dev).
@@ -26,7 +26,7 @@ The tabs below show omp 19.8.6 running through the gateway on Linux.
 
 **Session** shows omp on Claude Sonnet 5.5 writing `primes.mjs` with its `write` tool, running it with its `bash` tool, and reporting the output. The footer shows the model, the directory, and the cost of the session so far.
 
-![omp on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/omp-neon-ai-gateway-session.png)
+![omp on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/omp-neon-ai-gateway/omp-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show omp 19.8.6 running through the gateway on Linux.
 
 **Models** shows the `/model` picker filtered to the `neon` provider. Each row shows the context window and the price per million tokens.
 
-![omp /model picker listing the Neon AI Gateway models](/docs/guides/omp-neon-ai-gateway-models.png)
+![omp /model picker listing the Neon AI Gateway models](/docs/guides/omp-neon-ai-gateway/omp-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show omp 19.8.6 running through the gateway on Linux.
 
 **Subagents** shows the `task` tool starting a subagent. The subagent card reports its own requests and cost, and the main reply reports the subagent's answer.
 
-![omp task tool showing a subagent that replied ok through Neon AI Gateway](/docs/guides/omp-neon-ai-gateway-subagents.png)
+![omp task tool showing a subagent that replied ok through Neon AI Gateway](/docs/guides/omp-neon-ai-gateway/omp-neon-ai-gateway-subagents.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show omp 19.8.6 running through the gateway on Linux.
 
 omp reads `models.yml`, which names the gateway's models and the endpoint for each one. omp runs the key command in that file to read the token from your keychain or a token file. Each request carries omp's system prompt, its tool definitions, and the conversation. The gateway streams the reply back. When the model calls a tool, such as `bash`, `edit`, or `write`, omp runs it on your machine and sends the output in the next request. The gateway receives only the model requests:
 
-<InlineSvg src="/docs/guides/omp-neon-ai-gateway-flow.svg" title="omp on your machine gets a Neon AI Gateway token by running the key command in models.yml, which reads your keychain or a token file. It sends each model request to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, and GLM models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as bash, edit, or write, omp runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/omp-neon-ai-gateway/omp-neon-ai-gateway-flow.svg" title="omp on your machine gets a Neon AI Gateway token by running the key command in models.yml, which reads your keychain or a token file. It sends each model request to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, and GLM models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as bash, edit, or write, omp runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

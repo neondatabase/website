@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T22:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [OpenHands](https://github.com/OpenHands/OpenHands) is an open-source coding agent. Its local app, Agent Canvas, runs in your browser and works in folders you open on your machine. The [OpenHands CLI](https://github.com/OpenHands/OpenHands-CLI) runs the same agent in a terminal.
@@ -26,7 +26,7 @@ The tabs below show Agent Canvas 1.57.0, run in Docker on macOS, and OpenHands C
 
 **Session** shows Agent Canvas on Claude Sonnet 5.5 creating `primes.mjs`, running it with `node`, and reporting the first 10 primes.
 
-![Agent Canvas creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/openhands-neon-ai-gateway-session.png)
+![Agent Canvas creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/openhands-neon-ai-gateway/openhands-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Agent Canvas 1.57.0, run in Docker on macOS, and OpenHands C
 
 **Settings** shows the LLM step of the Agent Canvas setup, with the Advanced tab set to the Claude Sonnet 5.5 model and the gateway's Anthropic Messages URL. The API key is masked.
 
-![Agent Canvas Set up your LLM step with Custom Model anthropic/claude-sonnet-5-5, the Neon gateway base URL, and a masked API key](/docs/guides/openhands-neon-ai-gateway-llm.png)
+![Agent Canvas Set up your LLM step with Custom Model anthropic/claude-sonnet-5-5, the Neon gateway base URL, and a masked API key](/docs/guides/openhands-neon-ai-gateway/openhands-neon-ai-gateway-llm.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Agent Canvas 1.57.0, run in Docker on macOS, and OpenHands C
 
 **CLI** shows the OpenHands CLI in headless mode on Claude Sonnet 5.5. The task is passed with `-t`, and the summary at the end shows the agent's reply with the primes.
 
-![OpenHands CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/openhands-neon-ai-gateway-cli.png)
+![OpenHands CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/openhands-neon-ai-gateway/openhands-neon-ai-gateway-cli.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Agent Canvas 1.57.0, run in Docker on macOS, and OpenHands C
 
 Agent Canvas stores your LLM profile on the machine that runs it, with the API key encrypted. The CLI reads the same kind of settings from `~/.openhands/agent_settings.json`, or from environment variables. Each model request carries the agent's tool definitions and the conversation so far. When the model asks for a tool, such as a shell command or a file edit, OpenHands runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/openhands-neon-ai-gateway-flow.svg" title="OpenHands on your machine reads its LLM settings from agent_settings.json, or from environment variables, and gets the Neon AI Gateway token from your keychain or a token file. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, Qwen, Grok, and gpt-oss models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, OpenHands runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/openhands-neon-ai-gateway/openhands-neon-ai-gateway-flow.svg" title="OpenHands on your machine reads its LLM settings from agent_settings.json, or from environment variables, and gets the Neon AI Gateway token from your keychain or a token file. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Kimi, GLM, Qwen, Grok, and gpt-oss models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, OpenHands runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

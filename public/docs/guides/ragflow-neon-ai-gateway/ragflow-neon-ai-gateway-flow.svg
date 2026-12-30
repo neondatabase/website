@@ -1,0 +1,100 @@
+<svg viewBox="0 40 928 366" width="928" height="366" xmlns="http://www.w3.org/2000/svg" data-name="ragflow-neon-ai-gateway-flow" role="img" aria-label="Flow diagram of RAGFlow sending requests through Neon AI Gateway to the Anthropic Messages, Chat Completions, and embeddings endpoints">
+<defs><marker id="ragflow-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="ragflow-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="ragflow-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="ragflow-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .code, svg[data-name="ragflow-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="ragflow-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1.14286)" style="fill: var(--fg)"><path d="M2.25116 12.9625C2.72247 13.4334 2.72246 14.1968 2.25114 14.6676L2.22701 14.6917C1.75569 15.1626 0.991534 15.1626 0.520226 14.6917C0.0489157 14.2208 0.048923 13.4575 0.520242 12.9866L0.54438 12.9625C1.0157 12.4916 1.77985 12.4917 2.25116 12.9625Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M8.01036 13.2954C8.4858 13.7714 8.48442 14.5417 8.00721 15.0159L4.62883 18.3737C4.15167 18.848 3.37944 18.8466 2.90401 18.3706C2.42857 17.8947 2.42997 17.1243 2.90712 16.6501L6.28552 13.2923C6.7627 12.818 7.53492 12.8194 8.01036 13.2954Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M12.615 19.0513C12.9858 18.4906 13.7371 18.3391 14.2933 18.7129L14.3659 18.7617C14.922 19.1355 15.0723 19.8931 14.7015 20.4539C14.3308 21.0146 13.5794 21.1662 13.0233 20.7923L12.9507 20.7435C12.3945 20.3697 12.2443 19.6121 12.615 19.0513Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M20.6416 12.8694C21.1181 13.3412 21.1181 14.1062 20.6416 14.5779L18.9821 16.2209C18.5055 16.6927 17.7329 16.6927 17.2563 16.2209C16.7798 15.7492 16.7798 14.9842 17.2563 14.5124L18.9159 12.8694C19.3924 12.3977 20.1651 12.3977 20.6416 12.8694Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M20.6423 6.74578C21.1181 7.21939 21.1181 7.98723 20.6423 8.46078L8.39646 20.6483C7.92062 21.1219 7.14913 21.1219 6.67329 20.6483C6.19744 20.1747 6.19744 19.4069 6.67329 18.9333L18.9191 6.74578C19.3949 6.27224 20.1664 6.27224 20.6423 6.74578Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M18.3712 3.00296C18.8469 3.47567 18.8469 4.24207 18.3712 4.71477L11.3323 11.7111C10.8567 12.1838 10.0857 12.1838 9.6101 11.7111C9.13452 11.2383 9.13452 10.472 9.6101 9.99925L16.649 3.00296C17.1246 2.53026 17.8956 2.53026 18.3712 3.00296Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M14.657 0.674056C15.1346 1.14616 15.1351 1.9121 14.6582 2.38484L5.57783 11.3851C5.10089 11.8578 4.32708 11.8583 3.8495 11.3862C3.37191 10.9141 3.37139 10.1482 3.84834 9.67544L12.9286 0.675201C13.4056 0.202465 14.1794 0.20195 14.657 0.674056Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M5.62844 3.54484C6.10355 4.02013 6.10223 4.78941 5.62547 5.26307L2.079 8.78648C1.60224 9.26015 0.830593 9.25886 0.355473 8.78353C-0.119647 8.30825 -0.118319 7.53896 0.358439 7.06529L3.90491 3.54188C4.38167 3.06822 5.15331 3.06954 5.62844 3.54484Z" fill-rule="evenodd" style="fill: var(--fg)"/>
+<path d="M7.81221 0C8.4854 0 9.03115 0.542316 9.03115 1.21129V1.33242C9.03115 2.0014 8.4854 2.54372 7.81221 2.54372C7.13901 2.54372 6.59326 2.0014 6.59326 1.33242V1.21129C6.59326 0.542316 7.13901 0 7.81221 0Z" fill-rule="evenodd" style="fill: var(--fg)"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">RAGFlow</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">RAG engine in Docker</text>
+  <rect x="366" y="60" width="250" height="114" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <text x="416" y="150.5" class="code" text-anchor="start">/v1/embeddings</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">Kimi</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="688" y="312" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,326.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="342.5" class="label" text-anchor="start">Embeddings</text>
+  <text x="738" y="362.5" class="code" text-anchor="start">chunk parsing</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Knowledge base</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">chunks, retrieval</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">Settings &gt; Models</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">token per provider</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">question, chunks</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <path d="M616,123.5 L684,223" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <path d="M616,150 L684,349" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">index</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">retrieve</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#ragflow-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>
