@@ -610,6 +610,24 @@ const componentHandlers = {
   },
 
   /**
+   * StatGroup -> its title as a bold line, then each StatBlock
+   * <StatGroup title="Cost on Lakebase">...</StatGroup>
+   */
+  StatGroup(node) {
+    const title = getAttr(node, 'title');
+    const children = node.children || [];
+    if (!title) return children;
+
+    return [
+      {
+        type: 'paragraph',
+        children: [{ type: 'strong', children: [{ type: 'text', value: title }] }],
+      },
+      ...children,
+    ];
+  },
+
+  /**
    * StatBlock -> the figure inlined as one sentence
    * <StatBlock value="59%">of companies saw a failure.</StatBlock>
    * -> **59%** of companies saw a failure.
@@ -618,6 +636,15 @@ const componentHandlers = {
    */
   StatBlock(node) {
     const value = getAttr(node, 'value');
+    const linkText = getAttr(node, 'linkText');
+    const linkUrl = getAttr(node, 'linkUrl');
+    const link =
+      linkText && linkUrl
+        ? [
+            { type: 'text', value: ' ' },
+            { type: 'link', url: linkUrl, children: [{ type: 'text', value: linkText }] },
+          ]
+        : [];
     const children = node.children || [];
     if (!value) return children;
 
@@ -629,14 +656,17 @@ const componentHandlers = {
       return [
         {
           ...first,
-          children: [valueNode, { type: 'text', value: ' ' }, ...(first.children || [])],
+          children: [valueNode, { type: 'text', value: ' ' }, ...(first.children || []), ...link],
         },
         ...rest,
       ];
     }
 
     return [
-      { type: 'paragraph', children: [valueNode, { type: 'text', value: ' ' }, ...children] },
+      {
+        type: 'paragraph',
+        children: [valueNode, { type: 'text', value: ' ' }, ...children, ...link],
+      },
     ];
   },
 

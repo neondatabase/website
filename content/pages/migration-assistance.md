@@ -1,13 +1,6 @@
 ---
 title: 'Migrate your production Postgres to Neon'
 subtitle: Moving a large or business-critical database? Tell us about it, and we'll help you get it to Neon with minimal downtime.
-hero:
-  label: Migration assistance
-  image: /images/pages/migration-assistance/hero.svg
-  alt: A source Postgres database replicating into Neon, with copy, replicate, and cut over steps on a timeline
-  buttonText: Get migration help
-  buttonUrl: '#migration-form'
-  buttonTagName: Migration Assistance Hero
 summary: >-
   Neon helps teams move production Postgres databases to Lakebase Postgres
   from Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure,
@@ -24,22 +17,20 @@ seo:
     Migrate a large or business-critical Postgres database from RDS, Aurora,
     Supabase, Heroku, or Cloud SQL to Neon. Get a migration plan and help with
     a near-zero downtime cutover.
-image: '/images/social-previews/use-cases/large-databases-hero.jpg'
+image: '/images/social-previews/migration-assistance.jpg'
 ---
 
-The Neon team has helped hundreds of companies move production Postgres to Neon and to [Lakebase Postgres](/lakebase) on Databricks, including multi-terabyte databases, with near-zero downtime. Whether you're on Amazon RDS, Aurora, Supabase, Heroku, Google Cloud SQL, AlloyDB, Azure, or self-hosted Postgres, we've run that migration before, and we're happy to help with yours.
-
-<MigrationForm />
+## Customer results
 
 | Customer | Result |
 | --- | --- |
-| [Ibotta](https://www.databricks.com/customers/ibotta/lakebase) | Serves ML recommendations and a client analytics API across a network that reaches 200M+ consumers; outages that happened about every other week dropped to zero after migrating to Lakebase |
-| [Afresh](https://www.databricks.com/customers/afresh/lakebase) | Replaced Azure-hosted Postgres with Lakebase behind its store-level product suite, which serves 12,500+ grocery departments from one instance |
-| [Retool](https://www.databricks.com/customers/retool/lakebase) | Runs more than 1 million Lakebase databases at 80% lower annual operating cost, with zero engineers working full-time on database upkeep |
-| [PRADA Group](https://www.databricks.com/customers/pradagroup/lakebase) | Serves thousands of KPIs from Lakebase to stores, e-commerce, and dashboards about 130x faster, from about 2 seconds to 15 ms |
-| [Novo Nordisk](https://www.databricks.com/customers/novo-nordisk/lakebase) | Replaced self-hosted Postgres silos with Lakebase and ingests clinical trial data 30x faster |
-| [DEV](/blog/dev-from-heroku-to-neon) | Moved its 1.2 TB production database from Heroku to Neon |
-| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, cutting database costs by 80% |
+| [Ibotta](https://www.databricks.com/customers/ibotta/lakebase) | Serves ML recommendations and a client analytics API across a network that reaches **200M+ consumers**; outages that happened about every other week dropped to zero after migrating to Lakebase |
+| [Afresh](https://www.databricks.com/customers/afresh/lakebase) | Replaced Azure-hosted Postgres with Lakebase behind its store-level product suite, which serves **12,500+ grocery departments** from one instance |
+| [Retool](https://www.databricks.com/customers/retool/lakebase) | Runs more than 1 million Lakebase databases at **80% lower annual operating cost**, with zero engineers working full-time on database upkeep |
+| [PRADA Group](https://www.databricks.com/customers/pradagroup/lakebase) | Serves thousands of KPIs from Lakebase to stores, e-commerce, and dashboards about **130x faster**, from about 2 seconds to 15 ms |
+| [Novo Nordisk](https://www.databricks.com/customers/novo-nordisk/lakebase) | Replaced self-hosted Postgres silos with Lakebase and ingests clinical trial data **30x faster** |
+| [DEV](/blog/dev-from-heroku-to-neon) | Moved its **1.2 TB production database** from Heroku to Neon |
+| [Invenco](/blog/why-invenco-migrated-from-aurora-serverless-v2-to-neon) | Moved services from Aurora Serverless v2 one at a time with logical replication and minimal downtime, **cutting database costs by 80%** |
 
 ## When to request migration assistance
 
@@ -96,7 +87,7 @@ The path we recommend depends mostly on how large your database is and how much 
 
 ## Frequently asked questions
 
-<Faq>
+<Faq className="faq-lined">
 
 <FaqItem question="Does Neon offer migration assistance?">
 Yes. Teams moving a large or business-critical Postgres database can [request migration assistance](#migration-form) on this page. The Neon team helps you choose a migration path for your source and, for larger migrations, works through replication setup and the cutover with you. Qualifying migrations can get credits toward the cost of running both databases during the move. Requesting help doesn't commit you to anything.

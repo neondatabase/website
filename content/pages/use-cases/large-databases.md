@@ -4,6 +4,12 @@ subtitle: Restore a multi-TB database in seconds, isolate analytics from product
 hero:
   label: Use cases
   image: /images/pages/use-cases/large-databases.svg
+  imageWidth: 576
+  imageHeight: 300
+  panel: true
+  panelPaddingY: 67
+  minHeight: 736
+  animation: large-databases
   alt: A restore point selected in the history of a multi-terabyte Postgres database
   buttonText: Get started
   buttonUrl: 'https://console.neon.tech/signup'
@@ -38,15 +44,14 @@ DEV moved its 1.2 TB production database from Heroku to Neon. The same database 
 | [Procore on Databricks](https://www.databricks.com/customers/procore/lakebase)            | Kept point lookups at 3 to 4 ms while scaling test data to 100M records on the smallest tier, at about 8,000 queries per second with no errors         |
 | [Afresh on Databricks](https://www.databricks.com/customers/afresh/lakebase)              | Replaced Azure-hosted Postgres, where one version upgrade cut IOPS for several days, and serves 12,500+ grocery departments from one Lakebase instance |
 
-<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
-  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Lakebase Postgres in production</p>
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
-    <StatBlock value="1M+">databases run on Lakebase for Retool Database, one per customer organization. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
-    <StatBlock value="200M+">consumers reached through Ibotta's ML recommendations and analytics API, served from Lakebase. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
-    <StatBlock value="12,500+">grocery departments served by Afresh's store-level product suite from one Lakebase instance. [Afresh case study](https://www.databricks.com/customers/afresh/lakebase)</StatBlock>
-    <StatBlock value="1.2 TB">production database DEV moved from Heroku to Neon, and it's growing steadily. [DEV case study](/blog/dev-from-heroku-to-neon)</StatBlock>
-  </div>
-</div>
+<StatGroup title="Lakebase Postgres in production">
+
+<StatBlock value="1M+" linkText="Retool case study" linkUrl="https://www.databricks.com/customers/retool/lakebase">databases run on Lakebase for Retool Database, one per customer organization.</StatBlock>
+<StatBlock value="200M+" linkText="Ibotta case study" linkUrl="https://www.databricks.com/customers/ibotta/lakebase">consumers reached through Ibotta's ML recommendations and analytics API, served from Lakebase.</StatBlock>
+<StatBlock value="12,500+" linkText="Afresh case study" linkUrl="https://www.databricks.com/customers/afresh/lakebase">grocery departments served by Afresh's store-level product suite from one Lakebase instance.</StatBlock>
+<StatBlock value="1.2 TB" linkText="DEV case study" linkUrl="/blog/dev-from-heroku-to-neon">production database DEV moved from Heroku to Neon, and it's growing steadily.</StatBlock>
+
+</StatGroup>
 
 <QuoteBlock quote="A million databases in on Lakebase, we run at 80% lower cost with zero engineers keeping it alive and our customers never think about the database layer. They just ship." author={{ name: 'Ryan Wong', company: 'VP of Engineering at Retool' }} link="https://www.databricks.com/customers/retool/lakebase" />
 
@@ -140,13 +145,12 @@ Neon can restart or reschedule compute without a dedicated standby. Your applica
 
 Maintenance is where many teams feel the difference first. Before Lakebase, Retool's earlier database vendors sometimes gave only 48 hours' notice before maintenance windows that forced it to warn customers about downtime.
 
-<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
-  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Reliability on Lakebase</p>
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
-    <StatBlock value="0 outages">for Ibotta since migrating to Lakebase, down from about one every other week on its previous serving system. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
-    <StatBlock value="0 engineers">working full-time on database upkeep at Retool, across more than 1 million Lakebase databases. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
-  </div>
-</div>
+<StatGroup title="Reliability on Lakebase">
+
+<StatBlock value="0 outages" linkText="Ibotta case study" linkUrl="https://www.databricks.com/customers/ibotta/lakebase">for Ibotta since migrating to Lakebase, down from about one every other week on its previous serving system.</StatBlock>
+<StatBlock value="0 engineers" linkText="Retool case study" linkUrl="https://www.databricks.com/customers/retool/lakebase">working full-time on database upkeep at Retool, across more than 1 million Lakebase databases.</StatBlock>
+
+</StatGroup>
 
 <QuoteBlock quote="We used to have an outage every other week where we had to restart everything. We haven't had any incidents for a few months now." author={{ name: 'Dennis Johnson', company: 'Staff Software Engineer at Ibotta' }} link="https://www.databricks.com/customers/ibotta/lakebase" />
 
@@ -154,15 +158,14 @@ Maintenance is where many teams feel the difference first. Before Lakebase, Reto
 
 A large database needs room to grow and a way to keep heavy reads off the primary. On Neon, compute [autoscales](/docs/introduction/autoscaling) up to 16 CU (about 64 GB of RAM) while queries keep running, and the Scale plan offers fixed sizes up to 56 CU. Resizing doesn't move data, so it doesn't need a maintenance window.
 
-<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
-  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Performance on Lakebase</p>
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: '2rem' }}>
-    <StatBlock value="~130x">faster KPI delivery at PRADA Group, from about 2 seconds to 15 ms, across stores, e-commerce, and dashboards. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
-    <StatBlock value="3–4 ms">point lookups at 100M+ records on the smallest Lakebase tier in Procore's stress test, against a 300 ms target. [Procore case study](https://www.databricks.com/customers/procore/lakebase)</StatBlock>
-    <StatBlock value="3–10x">lower latency for Ibotta's ML recommendation serving after moving to Lakebase. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
-    <StatBlock value="30x">faster clinical trial data ingestion at Novo Nordisk, after replacing self-hosted Postgres silos. [Novo Nordisk case study](https://www.databricks.com/customers/novo-nordisk/lakebase)</StatBlock>
-  </div>
-</div>
+<StatGroup title="Performance on Lakebase">
+
+<StatBlock value="~130x" linkText="PRADA Group case study" linkUrl="https://www.databricks.com/customers/pradagroup/lakebase">faster KPI delivery at PRADA Group, from about 2 seconds to 15 ms, across stores, e-commerce, and dashboards.</StatBlock>
+<StatBlock value="3–4 ms" linkText="Procore case study" linkUrl="https://www.databricks.com/customers/procore/lakebase">point lookups at 100M+ records on the smallest Lakebase tier in Procore's stress test, against a 300 ms target.</StatBlock>
+<StatBlock value="3–10x" linkText="Ibotta case study" linkUrl="https://www.databricks.com/customers/ibotta/lakebase">lower latency for Ibotta's ML recommendation serving after moving to Lakebase.</StatBlock>
+<StatBlock value="30x" linkText="Novo Nordisk case study" linkUrl="https://www.databricks.com/customers/novo-nordisk/lakebase">faster clinical trial data ingestion at Novo Nordisk, after replacing self-hosted Postgres silos.</StatBlock>
+
+</StatGroup>
 
 <QuoteBlock quote="Lakebase allowed us to move from traditional query-based KPI delivery to a low-latency serving layer where every metric is exposed as an API in milliseconds." author={{ name: 'Michele Piunti', company: 'Data Platform Manager at PRADA Group' }} link="https://www.databricks.com/customers/pradagroup/lakebase" />
 
@@ -197,22 +200,19 @@ For example, 5,000 GB of Postgres data on Launch or Scale costs **$1,750 per mon
 - **[Snapshots](/docs/introduction/plans#snapshots)** cost $0.09 per GB-month, and scheduled snapshots after the first are billed incrementally
 - **[Compute](/docs/introduction/plans#compute)** bills by CU-hour used, $0.106 on Launch and $0.222 on Scale, and idle non-production branches scale to zero
 
-<div style={{ margin: '2.5rem 0', borderLeft: '3px solid #00E599', borderRadius: '0.25rem', background: 'rgba(0, 229, 153, 0.07)', padding: '1.5rem 2rem 0.5rem' }}>
-  <p style={{ margin: 0, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6 }}>Cost on Lakebase</p>
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', columnGap: '1.5rem' }}>
-    <StatBlock value="80%">lower annual operating costs at Retool, as idle databases stopped billing. [Retool case study](https://www.databricks.com/customers/retool/lakebase)</StatBlock>
-    <StatBlock value="90%">lower serving compute cost for Ibotta's ML recommendation engines. [Ibotta case study](https://www.databricks.com/customers/ibotta/lakebase)</StatBlock>
-    <StatBlock value="~50%">lower infrastructure costs at PRADA Group after leaving always-on serving clusters. [PRADA Group case study](https://www.databricks.com/customers/pradagroup/lakebase)</StatBlock>
-  </div>
-</div>
+<StatGroup title="Cost on Lakebase">
+
+<StatBlock value="80%" linkText="Retool case study" linkUrl="https://www.databricks.com/customers/retool/lakebase">lower annual operating costs at Retool, as idle databases stopped billing.</StatBlock>
+<StatBlock value="90%" linkText="Ibotta case study" linkUrl="https://www.databricks.com/customers/ibotta/lakebase">lower serving compute cost for Ibotta's ML recommendation engines.</StatBlock>
+<StatBlock value="~50%" linkText="PRADA Group case study" linkUrl="https://www.databricks.com/customers/pradagroup/lakebase">lower infrastructure costs at PRADA Group after leaving always-on serving clusters.</StatBlock>
+
+</StatGroup>
 
 <QuoteBlock quote="Our workload ingests hundreds of data points per second and our RDS costs were increasing, especially since we had multiple regions and environments. With Neon, we found a way to scale our setup more efficiently, using branching instead of duplicating instances and autoscaling to match our actual load." author="thorsten-riess" role="Software Architect at traconiq" link="/blog/why-traconiq-migrated-from-aws-rds-to-neon" />
 
 ## Migrating a multi-TB database to Neon
 
 Most large migrations use Postgres [logical replication](/docs/guides/logical-replication-guide). Neon copies the existing data, then streams changes from the source until you cut over, so production keeps running during the copy. DEV moved its 1.2 TB database from Heroku this way, and traconiq moved a multi-TB dataset from Amazon RDS.
-
-With [migration assistance](/migration-assistance), you tell us your current database and its size and get a migration plan for it. For larger migrations, the Neon team helps you plan the cutover and can offer credits toward migration costs.
 
 <MigrationHelp/>
 
@@ -227,7 +227,7 @@ Either way, your contract is with Databricks, Inc. Read the [Neon case studies](
 
 ## Frequently asked questions
 
-<Faq>
+<Faq className="faq-lined">
 
 <FaqItem question="Is Neon suitable for large enterprise databases?">
 Yes. Neon's database, Lakebase Postgres, restores a multi-TB database in seconds, replicates storage across availability zones, and offers a 99.95% uptime SLA, SOC 2, ISO, GDPR, and HIPAA on the Scale plan. The same database runs on Databricks as Lakebase, where enterprises such as Retool, Ibotta, PRADA Group, Procore, and Novo Nordisk have published production results. See [Does Neon have enterprise customers?](/faqs/does-neon-have-enterprise-customers)

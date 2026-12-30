@@ -73,34 +73,20 @@ const Submenu = ({
                         </span>
                       )}
                       {variant === 'cards' ? (
-                        <>
-                          <MenuFeatureCards
-                            className="w-[330px] xl:w-[290px]"
-                            items={items}
-                            withMenuSemantics
-                            ariaLabelledBy={
-                              title ? `submenu-${index}-section-${sectionIndex}` : undefined
-                            }
-                            linkProps={{
-                              className: submenuLinkClassName,
-                              tabIndex: isActive ? 0 : -1,
-                              onKeyDown: handleSubmenuNavigation(index),
-                            }}
-                          />
-                          {footerLink && (
-                            <Link
-                              className={`${submenuLinkClassName} mt-4 w-fit text-[13px] leading-tight tracking-extra-tight text-gray-new-40 transition-colors duration-200 hover:text-black-pure dark:text-gray-new-60 dark:hover:text-white`}
-                              to={footerLink.to}
-                              tagName="Navigation"
-                              tagText={footerLink.text}
-                              role="menuitem"
-                              tabIndex={isActive ? 0 : -1}
-                              onKeyDown={handleSubmenuNavigation(index)}
-                            >
-                              {footerLink.text} &rarr;
-                            </Link>
-                          )}
-                        </>
+                        <MenuFeatureCards
+                          className="w-[330px] xl:w-[290px]"
+                          items={items}
+                          footerLink={footerLink}
+                          withMenuSemantics
+                          ariaLabelledBy={
+                            title ? `submenu-${index}-section-${sectionIndex}` : undefined
+                          }
+                          linkProps={{
+                            className: submenuLinkClassName,
+                            tabIndex: isActive ? 0 : -1,
+                            onKeyDown: handleSubmenuNavigation(index),
+                          }}
+                        />
                       ) : (
                         <ul
                           className="flex flex-col gap-y-6"

@@ -1,6 +1,7 @@
 'use client';
 
 import { yupResolver } from '@hookform/resolvers/yup';
+import Image from 'next/image';
 import PropTypes from 'prop-types';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -8,11 +9,12 @@ import * as yup from 'yup';
 
 import Button from 'components/shared/button';
 import Field from 'components/shared/field';
+import FormErrorMessage from 'components/shared/form-error-message';
 import Link from 'components/shared/link';
 import SelectField from 'components/shared/select-field';
 import { FORM_STATES } from 'constants/forms';
 import LINKS from 'constants/links';
-import CheckIcon from 'icons/check.inline.svg';
+import formPattern from 'images/pages/contact-sales/form-pattern.png';
 import { checkBlacklistEmails } from 'utils/check-blacklist-emails';
 import { doNowOrAfterSomeTime } from 'utils/forms';
 import sendGtagEvent from 'utils/send-gtag-event';
@@ -35,9 +37,15 @@ const schema = yup
   })
   .required();
 
-const labelClassName = 'text-sm !text-gray-new-30 dark:!text-gray-new-90';
+const labelClassName = 'text-[15px] leading-snug tracking-tight text-gray-new-90 md:text-sm';
 const inputClassName =
-  'mt-3 rounded-none border-gray-new-80 bg-black-new placeholder:text-gray-new-50 dark:border-gray-new-20';
+  'mt-2 h-11 rounded-none border-gray-new-20 bg-black-pure! px-4 text-base leading-snug tracking-tight text-white placeholder:text-gray-new-50 focus:border-white';
+
+const selectClassName = `${inputClassName} h-auto min-h-11 gap-1 px-3 py-2 text-[15px] [&>span]:whitespace-normal`;
+
+const optionsClassName = 'max-h-64! md:[&_[role=option]]:min-h-11';
+const headingClassName =
+  'text-2xl leading-snug font-medium tracking-extra-tight text-balance text-white xs:text-[22px]';
 
 // Where the visitor came from on neon.com, so each callout can be measured.
 const getSource = () => {
@@ -64,12 +72,17 @@ const MigrationForm = ({ id = 'migration-form' }) => {
   const {
     register,
     control,
+    reset,
     handleSubmit,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schema),
     mode: 'onSubmit',
     defaultValues: {
+      firstname: '',
+      lastname: '',
+      email: '',
+      companyWebsite: '',
       databaseSize: 'hidden',
       sourceDatabase: 'hidden',
       message: '',
@@ -99,6 +112,7 @@ const MigrationForm = ({ id = 'migration-form' }) => {
       }
 
       doNowOrAfterSomeTime(() => {
+        reset();
         setFormState(FORM_STATES.SUCCESS);
       }, loadingAnimationStartedTime);
     } catch (error) {
@@ -110,179 +124,152 @@ const MigrationForm = ({ id = 'migration-form' }) => {
     }
   };
 
-  const isDisabled = formState === FORM_STATES.LOADING;
+  const isSent = formState === FORM_STATES.SUCCESS;
+  const isDisabled = formState === FORM_STATES.LOADING || isSent;
+  const submitLabel = formState === FORM_STATES.LOADING ? 'Submitting...' : 'Get migration help';
+  const fieldProps = {
+    theme: 'transparent',
+    errorTheme: 'inline',
+    errorClassName: '-mb-3 lt:-mb-2 md:-mb-3',
+    labelClassName,
+    inputClassName,
+    isDisabled,
+  };
 
   return (
     <figure
-      className="doc-cta not-prose relative mt-9 mb-[22px] scroll-mt-20 border border-gray-new-80 px-7 py-6 dark:border-gray-new-20 dark:shadow-contact lg:scroll-mt-5 sm:p-6"
+      className="relative isolate scroll-mt-24 border border-gray-new-20 bg-black-pure px-8 py-6 text-white xl:px-7 md:p-5"
       id={id}
       data-test="migration-form"
     >
-      <h2 className="p-0 text-2xl leading-snug font-medium tracking-extra-tight text-gray-new-8 dark:text-white">
-        Tell us about your migration
-      </h2>
-      <p className="mt-2 mb-0 text-lg leading-normal tracking-tight text-gray-new-40 dark:text-gray-new-70">
+      <Image
+        className="pointer-events-none absolute right-0 bottom-0 -z-10"
+        src={formPattern}
+        alt=""
+        width={576}
+        height={228}
+      />
+      <h2 className={headingClassName}>Tell us about your migration</h2>
+      <p className="mt-2 text-base leading-normal tracking-tight text-gray-new-70">
         Share a few details about your database and we&apos;ll be in touch to help with the move.
       </p>
-      {formState !== FORM_STATES.SUCCESS ? (
-        <form
-          className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-1"
-          noValidate
-          onSubmit={handleSubmit(onSubmit)}
-        >
-          <Field
-            theme="transparent"
-            errorTheme="tooltip"
-            name="firstname"
-            id={`${formId}-firstname`}
-            label="First name *"
-            autoComplete="given-name"
-            placeholder="Marques"
-            labelClassName={labelClassName}
-            inputClassName={inputClassName}
-            error={errors.firstname?.message}
-            isDisabled={isDisabled}
-            {...register('firstname')}
-          />
-          <Field
-            theme="transparent"
-            errorTheme="tooltip"
-            name="lastname"
-            id={`${formId}-lastname`}
-            label="Last name *"
-            autoComplete="family-name"
-            placeholder="Hansen"
-            labelClassName={labelClassName}
-            inputClassName={inputClassName}
-            error={errors.lastname?.message}
-            isDisabled={isDisabled}
-            {...register('lastname')}
-          />
-          <Field
-            theme="transparent"
-            errorTheme="tooltip"
-            name="email"
-            id={`${formId}-email`}
-            label="Work email *"
-            type="email"
-            autoComplete="email"
-            placeholder="info@acme.com"
-            labelClassName={labelClassName}
-            inputClassName={inputClassName}
-            error={errors.email?.message}
-            isDisabled={isDisabled}
-            {...register('email')}
-          />
-          <Field
-            theme="transparent"
-            errorTheme="tooltip"
-            name="companyWebsite"
-            id={`${formId}-company-website`}
-            label="Company website"
-            placeholder="acme.com"
-            labelClassName={labelClassName}
-            inputClassName={inputClassName}
-            isDisabled={isDisabled}
-            {...register('companyWebsite')}
-          />
-          <Controller
-            name="sourceDatabase"
-            control={control}
-            render={({ field }) => (
-              <SelectField
-                {...field}
-                theme="transparent"
-                errorTheme="tooltip"
-                label="Current database *"
-                placeholder="Select your current database"
-                options={SOURCE_DATABASES}
-                labelClassName={labelClassName}
-                inputClassName={inputClassName}
-                isDisabled={isDisabled}
-                error={errors.sourceDatabase?.message}
-              />
-            )}
-          />
-          <Controller
-            name="databaseSize"
-            control={control}
-            render={({ field }) => (
-              <SelectField
-                {...field}
-                theme="transparent"
-                errorTheme="tooltip"
-                label="Database size *"
-                placeholder="Select database size"
-                options={DATABASE_SIZES}
-                labelClassName={labelClassName}
-                inputClassName={inputClassName}
-                isDisabled={isDisabled}
-                error={errors.databaseSize?.message}
-              />
-            )}
-          />
-          <Field
-            className="col-span-full"
-            theme="transparent"
-            name="message"
-            id={`${formId}-message`}
-            label="Anything else we should know?"
-            tag="textarea"
-            placeholder="Downtime window, extensions, timeline, compliance requirements..."
-            labelClassName={labelClassName}
-            inputClassName={`${inputClassName} !h-auto min-h-[112px] py-2.5`}
-            isDisabled={isDisabled}
-            {...register('message')}
-          />
-          <div className="col-span-full flex items-end justify-between gap-6 sm:flex-col sm:items-start sm:gap-4">
-            <p className="max-w-[320px] text-sm leading-normal tracking-tight text-gray-new-40 dark:text-gray-new-60 sm:max-w-full">
-              By submitting you agree to the{' '}
-              <Link
-                className="decoration-dashed"
-                to={LINKS.websiteTerms}
-                theme="grey-85-underlined"
-              >
-                Terms of Use
-              </Link>{' '}
-              and acknowledge the{' '}
-              <Link
-                className="decoration-dashed"
-                to={LINKS.privacyPolicy}
-                theme="grey-85-underlined"
-              >
-                Privacy Notice
-              </Link>
-              .
-            </p>
-            <Button
-              className="h-12 min-w-[200px] px-6 text-base leading-none font-medium sm:w-full"
-              type="submit"
-              theme="white-filled-multi"
-              disabled={isDisabled}
-            >
-              {formState === FORM_STATES.LOADING ? 'Submitting...' : 'Get migration help'}
-            </Button>
-          </div>
-          {formState === FORM_STATES.ERROR && (
-            <p className="col-span-full text-sm text-secondary-1" role="alert">
-              Something went wrong. Email{' '}
-              <Link to="mailto:atli@neon.tech" theme="green">
-                atli@neon.tech
-              </Link>{' '}
-              and we&apos;ll pick it up from there.
-            </p>
+      <form
+        className="mt-5 grid grid-cols-2 gap-5 lt:gap-y-4 md:grid-cols-1 md:gap-y-5"
+        inert={formState === FORM_STATES.ERROR}
+        noValidate
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <Field
+          {...fieldProps}
+          name="firstname"
+          id={`${formId}-firstname`}
+          label="First name *"
+          autoComplete="given-name"
+          placeholder="Marques"
+          error={errors.firstname?.message}
+          {...register('firstname')}
+        />
+        <Field
+          {...fieldProps}
+          name="lastname"
+          id={`${formId}-lastname`}
+          label="Last name *"
+          autoComplete="family-name"
+          placeholder="Hansen"
+          error={errors.lastname?.message}
+          {...register('lastname')}
+        />
+        <Field
+          {...fieldProps}
+          name="email"
+          id={`${formId}-email`}
+          label="Work email *"
+          type="email"
+          autoComplete="email"
+          placeholder="info@acme.com"
+          error={errors.email?.message}
+          {...register('email')}
+        />
+        <Field
+          {...fieldProps}
+          name="companyWebsite"
+          id={`${formId}-company-website`}
+          label="Company website"
+          placeholder="acme.com"
+          {...register('companyWebsite')}
+        />
+        <Controller
+          name="sourceDatabase"
+          control={control}
+          render={({ field }) => (
+            <SelectField
+              {...field}
+              className="min-w-0"
+              wrapperClassName="flex flex-1"
+              {...fieldProps}
+              optionsClassName={optionsClassName}
+              label="Current database *"
+              placeholder="Select database"
+              options={SOURCE_DATABASES}
+              inputClassName={selectClassName}
+              error={errors.sourceDatabase?.message}
+            />
           )}
-        </form>
-      ) : (
-        <div
-          className="mt-6 flex min-h-10 items-center gap-2 sm:min-h-0"
-          data-test="success-message"
-        >
-          <CheckIcon className="size-4 shrink-0 text-green-45" aria-hidden />
-          <p className="text-[17px] font-light">
-            Thanks. Check your inbox for a migration plan for your database.
+        />
+        <Controller
+          name="databaseSize"
+          control={control}
+          render={({ field }) => (
+            <SelectField
+              {...field}
+              className="min-w-0"
+              wrapperClassName="flex flex-1"
+              {...fieldProps}
+              optionsClassName={optionsClassName}
+              label="Database size *"
+              placeholder="Select size"
+              options={DATABASE_SIZES}
+              inputClassName={selectClassName}
+              error={errors.databaseSize?.message}
+            />
+          )}
+        />
+        <Field
+          className="col-span-full"
+          {...fieldProps}
+          name="message"
+          id={`${formId}-message`}
+          label="Anything else we should know?"
+          tag="textarea"
+          placeholder="Downtime window, extensions, timeline, compliance requirements..."
+          inputClassName={`${inputClassName} h-auto! min-h-[104px] py-2.5`}
+          {...register('message')}
+        />
+        <div className="col-span-full flex items-center justify-between gap-6 xl:gap-4 sm:flex-col sm:items-start">
+          <p className="max-w-[320px] text-sm leading-normal tracking-tight text-gray-new-60 lt:leading-snug sm:max-w-full">
+            By submitting you agree to the{' '}
+            <Link to={LINKS.websiteTerms} theme="white-dashed">
+              Terms of Use
+            </Link>{' '}
+            and acknowledge the{' '}
+            <Link to={LINKS.privacyPolicy} theme="white-dashed">
+              Privacy Notice
+            </Link>
+            .
           </p>
+          <Button
+            className="h-12 min-w-[200px] shrink-0 px-6 text-base leading-none font-medium xl:min-w-[180px] xl:px-5 sm:w-full"
+            type="submit"
+            theme="white-filled"
+            aria-live="polite"
+            disabled={isDisabled}
+          >
+            {isSent ? 'Sent!' : submitLabel}
+          </Button>
         </div>
+      </form>
+      {formState === FORM_STATES.ERROR && (
+        <FormErrorMessage onClose={() => setFormState(FORM_STATES.DEFAULT)} />
       )}
     </figure>
   );

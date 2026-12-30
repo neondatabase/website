@@ -61,13 +61,13 @@ const Programs = () => (
             'first:border-l-0 first:pl-6 last:border-r-0 last:pr-6',
             'lg:border-r-0 lg:border-l-0 lg:odd:border-r lg:odd:pl-6 lg:even:pr-6',
             'lg:[&:nth-child(n+3)]:border-t',
-            'md:border-t md:border-r-0 md:first:border-t-0 md:odd:border-r-0'
+            'md:border-t md:border-r-0 md:px-6 md:first:border-t-0 md:odd:border-r-0'
           )}
         >
           <span className="font-mono text-sm leading-none font-medium text-gray-new-60 uppercase">
             {type}
           </span>
-          <div className="mt-10 flex flex-col gap-1.5">
+          <div className="mt-10 mb-5 flex flex-col gap-1.5">
             <h3 className="text-xl leading-snug font-normal tracking-extra-tight text-white">
               {title}
             </h3>
@@ -77,7 +77,7 @@ const Programs = () => (
           </div>
           <Link
             className={cn(
-              'mt-5 gap-2 text-base leading-none font-medium tracking-extra-tight',
+              'mt-auto gap-2 text-base leading-none font-medium tracking-extra-tight',
               'text-gray-new-80 transition-colors hover:text-white',
               '[&_svg]:text-gray-new-60',
               'lg:gap-1.5 lg:text-[15px]'

@@ -9,7 +9,7 @@ summary: >-
   in the RDS security group, schema preparation, and application cutover.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-12-17T15:00:11.995Z'
+updatedOn: '2026-12-22T10:20:46.968Z'
 ---
 
 <MigrationAssistant/>
@@ -30,9 +30,9 @@ Neon's logical replication feature allows you to replicate data from Amazon RDS 
 - Read the [important notices about logical replication in Neon](/docs/guides/logical-replication-neon#important-notices) before you begin.
 - Review our [logical replication tips](/docs/guides/logical-replication-tips), based on real-world customer data migration experiences.
 
-<Steps>
-
 <MigrationHelp/>
+
+<Steps>
 
 ## Prepare your source database
 
