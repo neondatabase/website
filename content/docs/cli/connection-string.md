@@ -9,7 +9,7 @@ summary: >-
   pooling (--pooled), read-only replicas (--endpoint-type read_only), or
   time-travel queries targeting a specific timestamp or LSN.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:32:11.857Z'
+updatedOn: '2026-12-29T21:26:10.953Z'
 redirectFrom:
   - /docs/reference/cli-connection-string
   - /docs/cli/cs
@@ -44,6 +44,8 @@ neon connection-string mybranch
 ```text filename="Output" shouldWrap
 postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
 ```
+
+The string contains `&`, so quote it in any file you load with `source`, for example `DATABASE_URL='postgresql://...'`. Unquoted, zsh stops with a parse error and bash silently leaves the variable empty. [`neon env pull`](/docs/cli/env) writes quoted values for you.
 
 - Get a pooled connection string. The `--pooled` option adds a `-pooler` suffix to the host name, which enables connection pooling for clients that use this connection string.
 
