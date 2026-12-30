@@ -45,7 +45,7 @@ The `ID` column is what you pass to `neon functions new`.
 
 Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. Versions before 9.4.0 don't list new templates, so [update the CLI](/docs/cli/install#upgrade) to get them. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
 
-Read the template's README before you install it. Open **Template source** on the template's page, or browse [`neondatabase/registry`](https://github.com/neondatabase/registry). The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
+Read the template's README before you install it. Open **Source code** on the template's page, or browse [`neondatabase/registry`](https://github.com/neondatabase/registry). The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
 
 <Steps>
 
