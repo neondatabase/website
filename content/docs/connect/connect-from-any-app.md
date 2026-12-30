@@ -12,7 +12,7 @@ redirectFrom:
   - /docs/connect/connection-string
   - /docs/introduction/connection-string
   - /docs/connect/connection-details
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 <InfoBlock>
@@ -84,7 +84,7 @@ DATABASE_URL="postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-ea
 **Command-line**
 
 ```bash shouldWrap
-psql postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+psql "postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require"
 ```
 
 <Admonition type="note">
@@ -100,6 +100,13 @@ neon connection-string
 ```
 
 Pass a branch name as a positional argument, and use `--database-name`, `--role-name`, or `--pooled` to control the output. This is handy when you want to assign the result to an environment variable such as `DATABASE_URL` in a script.
+
+No project yet? Create one, then write its `DATABASE_URL` to `.env.local` (or to `.env` if you already have one). `--no-secrets` keeps the connection string out of the terminal output. Use the project ID that the first command prints:
+
+```bash
+neon projects create --name my-project --no-secrets
+neon env pull -e DATABASE_URL --project-id <project-id>
+```
 
 ## Connect with the Neon VS Code extension
 

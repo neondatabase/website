@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-22T17:37:43.931Z'
+updatedOn: '2026-12-22T21:18:05.968Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -144,9 +144,9 @@ Turn on **auto-reload** to keep your balance from running out. When your balance
 drops below a threshold you set, Neon buys a fixed amount of credits with the
 payment card on file, with no action needed from you.
 
-Auto-reload is available on every plan, including the Free plan. Only
-organization admins can set it up, and the organization must be billed directly
-by payment card.
+Auto-reload is available on paid plans. It isn't available on the Free plan
+yet. Only organization admins can set it up, and the organization must be billed
+directly by payment card.
 
 To set up auto-reload:
 
@@ -213,7 +213,7 @@ Yes, by a small amount. Usage can exceed your remaining balance before it's dete
 </FaqItem>
 
 <FaqItem question="Can I top up credits automatically?">
-Yes, on every plan, including the Free plan. Organization admins can turn it on from the **AI gateway credits** card on the **Billing** page. When your balance drops below the threshold you set, Neon buys the amount you chose with the payment card on file. See [Automatic top-up](#automatic-top-up).
+Yes, on paid plans. It isn't available on the Free plan yet. Organization admins can turn it on from the **AI gateway credits** card on the **Billing** page. When your balance drops below the threshold you set, Neon buys the amount you chose with the payment card on file. See [Automatic top-up](#automatic-top-up).
 </FaqItem>
 
 <FaqItem question="Do credits expire?">

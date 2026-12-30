@@ -16,7 +16,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/build-your-python-backend-on-neon/cover.jpg
   alt: 'Build your Python backend on Neon: a Python logo next to a terminal running neon functions new python, neon deploy, and neon functions get python'
-isFeatured: false
+isFeatured: true
 seo:
   title: Neon Functions now supports Python - Neon
   description: >-
@@ -94,7 +94,7 @@ neon deploy
 neon functions get python
 ```
 
-The first command copies the [FastAPI starter](https://github.com/neondatabase/examples/tree/main/registry/python) into `functions/python/`, asks to lock its dependencies with uv, and registers the app in `neon.ts`. The second deploys it to your branch. Open the function URL from the last command in your browser. A GET request to / returns:
+The first command copies the [FastAPI starter](https://github.com/neondatabase/registry/tree/main/python) into `functions/python/`, asks to lock its dependencies with uv, and registers the app in `neon.ts`. The second deploys it to your branch. Open the function URL from the last command in your browser. A GET request to / returns:
 
 ```json
 { "message": "Hello from Neon Functions!" }

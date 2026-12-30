@@ -4,7 +4,7 @@ subtitle: Copy Stripe, QuickBooks, Xero, or Paddle billing data into Neon tables
 author: ilshaad
 enableTableOfContents: true
 createdAt: '2026-12-03T00:00:00.000Z'
-updatedOn: '2026-12-22T13:48:42.715Z'
+updatedOn: '2026-12-27T09:03:39.057Z'
 ---
 
 [Codeless Sync](https://codelesssync.com) copies data from Stripe, QuickBooks, Xero, and Paddle into tables in your own Postgres database, and can keep those tables up to date on a schedule. With the data in Neon, you can join it with your app's tables and query it with any Postgres client.
@@ -51,7 +51,7 @@ In Codeless Sync, create a new sync configuration:
 4. Let Codeless Sync create the `stripe_customers` table in your Neon database. You can also copy its SQL template and run it yourself.
 5. Name the configuration and save it.
 
-![The Codeless Sync database step with Neon selected as the database platform](/guides/images/codeless-sync/database-step.png)
+![The Codeless Sync database step with Neon selected as the database platform](https://cdn.neonapi.io/public/guides/images/codeless-sync/database-step.png)
 
 If the connection test reports `Database authentication failed - check username and password`, part of the password was not copied. Copy the connection string from the Neon Console again and paste it again.
 
@@ -59,7 +59,7 @@ If the connection test reports `Database authentication failed - check username 
 
 Start a manual sync of the new configuration. Codeless Sync shows the rows processed as each batch is written.
 
-![A completed Codeless Sync run showing the rows processed](/guides/images/codeless-sync/first-sync.png)
+![A completed Codeless Sync run showing the rows processed](https://cdn.neonapi.io/public/guides/images/codeless-sync/first-sync.png)
 
 If the compute was suspended, the first connection wakes it. See [Scheduled syncs and scale to zero](#scheduled-syncs-and-scale-to-zero).
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.22.5",
+  "neonctlVersion": "9.23.0",
   "binaries": [
     "neonctl",
     "neon"
@@ -1346,7 +1346,7 @@
             },
             "update-existing": {
               "type": "boolean",
-              "describe": "Override branch settings that differ from neon.ts without asking",
+              "describe": "Override branch settings without asking and resend declared Auth secrets that Neon masks",
               "default": false
             },
             "wait": {
@@ -1356,7 +1356,7 @@
             },
             "yes": {
               "type": "boolean",
-              "describe": "Answer yes to every confirmation: --update-existing and --allow-protected",
+              "describe": "Approve overrides and protected branch changes without forcing a resend of masked Auth secrets",
               "default": false,
               "alias": "y"
             }
@@ -1892,7 +1892,7 @@
         },
         "update-existing": {
           "type": "boolean",
-          "describe": "Override branch settings that differ from neon.ts without asking",
+          "describe": "Override branch settings without asking and resend declared Auth secrets that Neon masks",
           "default": false
         },
         "wait": {
@@ -1902,7 +1902,7 @@
         },
         "yes": {
           "type": "boolean",
-          "describe": "Answer yes to every confirmation: --update-existing and --allow-protected",
+          "describe": "Approve overrides and protected branch changes without forcing a resend of masked Auth secrets",
           "default": false,
           "alias": "y"
         }

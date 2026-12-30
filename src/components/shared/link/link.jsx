@@ -44,6 +44,8 @@ const styles = {
     'gray-30': 'text-gray-new-30 transition-colors duration-200 hover:text-green-45',
     'white-underlined':
       'underline decoration-white/40 hover:decoration-white/100 text-white transition-colors duration-200',
+    'white-dashed':
+      'text-white font-normal underline decoration-dashed decoration-1 decoration-white/40 underline-offset-4 transition-colors duration-200 hover:decoration-white/70',
     'gray-50': 'text-gray-new-50 transition-colors duration-200 hover:text-green-45',
     'gray-70':
       'text-gray-new-70 dark:text-gray-new-70 transition-colors duration-200 hover:text-green-45',

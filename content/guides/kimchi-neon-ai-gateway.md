@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T15:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Kimchi](https://kimchi.dev) is a terminal coding agent. You start it with the `kimchi` command, and it reads your code, edits files, and runs commands. Kimchi reads custom model providers from a `models.json` file, so you can point it at a gateway that speaks one of its API styles.
@@ -26,7 +26,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Session** shows Kimchi writing `primes.mjs` on Claude Sonnet 5.5, running it with `node`, and reporting the output.
 
-![Kimchi finishing the primes task on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kimchi-neon-ai-gateway-session.png)
+![Kimchi finishing the primes task on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the models from the `models.json` providers. Each row names the provider that serves it.
 
-![Kimchi model picker listing Neon AI Gateway models with their provider names](/docs/guides/kimchi-neon-ai-gateway-models.png)
+![Kimchi model picker listing Neon AI Gateway models with their provider names](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Kimchi opens before it writes a file in the default permission mode.
 
-![Kimchi asking to allow a write to primes.mjs, with options to allow the call once, allow for the session, or tell the assistant what to do differently](/docs/guides/kimchi-neon-ai-gateway-approvals.png)
+![Kimchi asking to allow a write to primes.mjs, with options to allow the call once, allow for the session, or tell the assistant what to do differently](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 **Subagents** shows the agents menu. Two custom agents each list the model they run on, and the built-in agents inherit the session model.
 
-![Kimchi agent types menu with two custom agents that show claude-opus-5-5 and gemini-3-8-flash](/docs/guides/kimchi-neon-ai-gateway-agents.png)
+![Kimchi agent types menu with two custom agents that show claude-opus-5-5 and gemini-3-8-flash](/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-agents.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Kimchi 1.70.0 running through the gateway on Linux.
 
 Kimchi reads its providers from `models.json` in its harness folder, and each provider has a base URL, an API style, and an API key from the `NEON_AI_GATEWAY_TOKEN` environment variable. When you pick a model, Kimchi sends the request and its tool definitions to that provider's base URL. When the reply asks for a shell command or a file edit, Kimchi runs it on your machine and sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/kimchi-neon-ai-gateway-flow.svg" title="Kimchi on your machine reads its providers from models.json and gets the Neon AI Gateway token from the NEON_AI_GATEWAY_TOKEN variable, which a shell function sets from your keychain or a token file. Kimchi sends model requests with their tools to the Anthropic, Responses, Gemini, or Chat Completions endpoint of your branch, depending on the model family. When a reply is a tool call, Kimchi runs the command or edit on your machine and sends the output back in the next request." />
+<InlineSvg src="/docs/guides/kimchi-neon-ai-gateway/kimchi-neon-ai-gateway-flow.svg" title="Kimchi on your machine reads its providers from models.json and gets the Neon AI Gateway token from the NEON_AI_GATEWAY_TOKEN variable, which a shell function sets from your keychain or a token file. Kimchi sends model requests with their tools to the Anthropic, Responses, Gemini, or Chat Completions endpoint of your branch, depending on the model family. When a reply is a tool call, Kimchi runs the command or edit on your machine and sends the output back in the next request." />
 
 ## Prerequisites
 

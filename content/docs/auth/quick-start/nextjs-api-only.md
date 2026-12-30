@@ -32,7 +32,7 @@ In the Neon Console, open the **Better Auth** page and click **enable it yoursel
 
 **Console path:** **Settings** > **Better Auth** > **Project Info**
 
-To enable it from a terminal instead, in a directory linked to your project with `neon link` or `neon init`, set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth).
+To enable it from a terminal instead, in a directory linked to your project with `neon link` or `neon init`, set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth), then `neon env pull`.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block label="Console">
@@ -45,7 +45,7 @@ To enable it from a terminal instead, in a directory linked to your project with
 <TwoColumnLayout.Step title="Install the Neon SDK">
 <TwoColumnLayout.Block>
 
-Install the Neon SDK into your Next.js app.
+Install the Neon SDK into your Next.js app. `@neon/auth` needs Next.js 16 or later; on an earlier version, upgrade with `npm install next@16` first.
 
 <details>
 <summary>_If you don't have a Next.js project_</summary>

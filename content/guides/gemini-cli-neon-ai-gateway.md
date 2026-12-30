@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T02:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Gemini CLI](https://github.com/google-gemini/gemini-cli) is Google's open-source coding agent for the terminal. You start it with the `gemini` command, and it reads your code, edits files, and runs commands. It speaks only the Gemini API, so this guide covers Gemini models only.
@@ -26,7 +26,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Session** shows Gemini CLI writing `primes.mjs`, running it with `node` after you approve each action, and reporting the output.
 
-![Gemini CLI creating and running primes.mjs on Gemini 3.8 Flash through Neon AI Gateway](/docs/guides/gemini-cli-neon-ai-gateway-session.png)
+![Gemini CLI creating and running primes.mjs on Gemini 3.8 Flash through Neon AI Gateway](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Models** shows the startup screen for a session started with `-m gemini-3-8-flash`. The footer names the model that the session uses.
 
-![Gemini CLI startup screen with the footer showing gemini-3-8-flash and the Authenticated with gateway banner](/docs/guides/gemini-cli-neon-ai-gateway-models.png)
+![Gemini CLI startup screen with the footer showing gemini-3-8-flash and the Authenticated with gateway banner](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 **Approvals** shows the prompt that Gemini CLI opens before it writes a file in the default approval mode.
 
-![Gemini CLI asking to apply a WriteFile change to primes.mjs, with options to allow once, allow for this session, or suggest changes](/docs/guides/gemini-cli-neon-ai-gateway-approvals.png)
+![Gemini CLI asking to apply a WriteFile change to primes.mjs, with options to allow once, allow for this session, or suggest changes](/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Gemini CLI 0.74.1 running through the gateway on Linux.
 
 Gemini CLI reads the base URL from `GOOGLE_GEMINI_BASE_URL` and the token from the `GEMINI_CLI_CUSTOM_HEADERS` variable, which holds an `Authorization` header. A shell function sets that header from your keychain or a token file each time you run `gemini`. Gemini CLI sends each model request, with its tool definitions, to the Gemini endpoint of your branch. When the model asks for a shell command or a file edit, Gemini CLI runs it on your machine and sends the result in the next request. The gateway only receives model requests.
 
-<InlineSvg src="/docs/guides/gemini-cli-neon-ai-gateway-flow.svg" title="Gemini CLI on your machine reads its base URL from GOOGLE_GEMINI_BASE_URL. A shell function passes the Neon AI Gateway token from your keychain or a token file in the GEMINI_CLI_CUSTOM_HEADERS variable. Gemini CLI sends each model request with its tools to your branch's /gemini endpoint, and the gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Gemini CLI runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/gemini-cli-neon-ai-gateway/gemini-cli-neon-ai-gateway-flow.svg" title="Gemini CLI on your machine reads its base URL from GOOGLE_GEMINI_BASE_URL. A shell function passes the Neon AI Gateway token from your keychain or a token file in the GEMINI_CLI_CUSTOM_HEADERS variable. Gemini CLI sends each model request with its tools to your branch's /gemini endpoint, and the gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Gemini CLI runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

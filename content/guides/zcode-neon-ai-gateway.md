@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T23:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [ZCode](https://zcode.z.ai/en) is the agentic development environment from Z.ai, a desktop app that reads your project, edits files, and runs commands in a terminal.
@@ -26,7 +26,7 @@ The tabs below show ZCode 4.2.1 running through the gateway on Linux.
 
 **Session** shows ZCode on GLM 5.3 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![ZCode creating and running primes.mjs on GLM 5.3 through Neon AI Gateway](/docs/guides/zcode-neon-ai-gateway-session.png)
+![ZCode creating and running primes.mjs on GLM 5.3 through Neon AI Gateway](/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show ZCode 4.2.1 running through the gateway on Linux.
 
 **Models** shows the model picker with the Neon AI Gateway provider. Each model is listed under the provider name.
 
-![ZCode model picker listing kimi-k3 and grok-4-7 under Neon AI Gateway](/docs/guides/zcode-neon-ai-gateway-models.png)
+![ZCode model picker listing kimi-k3 and grok-4-7 under Neon AI Gateway](/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show ZCode 4.2.1 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that ZCode opens before it changes a file.
 
-![ZCode permission prompt asking to allow the edit to primes.mjs, with options to allow once, always allow in this project, or deny](/docs/guides/zcode-neon-ai-gateway-approval.png)
+![ZCode permission prompt asking to allow the edit to primes.mjs, with options to allow once, always allow in this project, or deny](/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show ZCode 4.2.1 running through the gateway on Linux.
 
 **Add model** shows the dialog for adding a model to a custom provider in Model settings.
 
-![ZCode Add model dialog with Model ID, Context window, and Max output tokens fields](/docs/guides/zcode-neon-ai-gateway-add-model.png)
+![ZCode Add model dialog with Model ID, Context window, and Max output tokens fields](/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-add-model.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show ZCode 4.2.1 running through the gateway on Linux.
 
 ZCode reads the token from the `apiKey` field in `config.json`. The token is stored in that file, which only your user can read. ZCode sends each model request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a shell command or a file edit, ZCode runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/zcode-neon-ai-gateway-flow.svg" title="ZCode on your machine reads its custom provider from config.json, which holds the Neon AI Gateway token in a file. It sends each model request with its tools to your branch's gateway host: GPT models to /openai/v1/responses, and GLM and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, ZCode runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-flow.svg" title="ZCode on your machine reads its custom provider from config.json, which holds the Neon AI Gateway token in a file. It sends each model request with its tools to your branch's gateway host: GPT models to /openai/v1/responses, and GLM and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, ZCode runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -273,7 +273,7 @@ nak_live_9e8d7c6b5a4938271605f4e3d2c1b0a9  zcode                              us
 
 Open the model picker in the chat, which lists the models of the provider you're on. Select the arrow next to the provider name to switch between **Neon AI Gateway** (the Chat Completions models) and **Neon AI Gateway (Responses)** (GPT).
 
-![ZCode Model settings page for Neon AI Gateway showing the base URL, the Chat completions API format, the API key, and the model list](/docs/guides/zcode-neon-ai-gateway-settings.png)
+![ZCode Model settings page for Neon AI Gateway showing the base URL, the Chat completions API format, the API key, and the model list](/docs/guides/zcode-neon-ai-gateway/zcode-neon-ai-gateway-settings.png)
 
 These model families work with tool calls through the gateway. Copy each model ID from the [model catalog](/docs/ai-gateway/overview#available-models):
 

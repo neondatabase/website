@@ -6,10 +6,10 @@ summary: >-
   template.json and registry.json fields, layouts, categories, features, limits, local
   testing with NEON_FUNCTION_REGISTRY_DIR, and the review checklist.
 enableTableOfContents: true
-updatedOn: '2026-12-14T17:19:13.072Z'
+updatedOn: '2026-12-29T02:56:26.880Z'
 ---
 
-The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
+The Function Registry is the public catalog behind [`neon functions new`](/docs/cli/functions#new). Each template is a folder in [`neondatabase/registry`](https://github.com/neondatabase/registry). To add one, you open a pull request with the template folder and an index entry. Neon reviews it, and after it merges to `main`, the template shows up in the CLI and on [neon.com/functions/templates](/functions/templates) within about an hour. You don't publish anything yourself.
 
 Merged files get copied straight into people's projects, so every template goes through review before it lands. To use a template rather than publish one, see [Use function templates](/docs/compute/functions/templates).
 
@@ -28,7 +28,7 @@ registry/
         └── <operation>.ts   # one module per operation
 ```
 
-The CLI lists templates from `registry.json`, and installing one copies the files in `registry/<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
+The CLI lists templates from `registry.json`, and installing one copies the files in `<id>/` into the project. Every path is relative and must stay inside the registry: no absolute paths, no `..`, no backslashes, and no symlinks that lead outside it.
 
 <Steps>
 
@@ -101,7 +101,7 @@ Append the template to `templates` in `registry.json`:
 
 ## Test it and open a pull request
 
-Run the [local test](#test-your-template-locally), go through the [review checklist](#review-checklist), then open a pull request on [`neondatabase/examples`](https://github.com/neondatabase/examples) with one template folder and one index entry.
+Run the [local test](#test-your-template-locally), go through the [review checklist](#review-checklist), then open a pull request on [`neondatabase/registry`](https://github.com/neondatabase/registry) with one template folder and one index entry.
 
 </Steps>
 
@@ -172,7 +172,7 @@ Add at least one topical label to `template.json`, even though the schema doesn'
 | `bots`              | Chat or messaging bots.                           |
 | `mcp`               | Model Context Protocol servers.                   |
 
-To add a new topical category, use it in your `template.json` and add a row to the categories table in the registry [README](https://github.com/neondatabase/examples/blob/main/registry/README.md).
+To add a new topical category, use it in your `template.json` and add a row to the categories table in the registry [README](https://github.com/neondatabase/registry/blob/main/README.md).
 
 ## Features
 
@@ -214,7 +214,7 @@ Write each feature as its id, and list each one once. For Function Triggers, you
 Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`. In this mode, the CLI reads `registry.json` and the templates from that folder.
 
 ```bash
-export NEON_FUNCTION_REGISTRY_DIR=/path/to/examples/registry
+export NEON_FUNCTION_REGISTRY_DIR=/path/to/registry
 
 # Your template should be listed. If it isn't, its index entry failed validation.
 neon functions templates list
@@ -239,18 +239,20 @@ The last command prints a `neon dev --source …` line for each function it crea
 
 ## Where the catalog is served
 
-The CLI reads the catalog from neon.com, which proxies `registry/` on the `main` branch of `neondatabase/examples`. If neon.com is unreachable, the CLI falls back to [the same files on GitHub](https://raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json).
+Neon CLI 9.4.0 and later read the catalog index and the template files from the `main` branch of `neondatabase/registry` on GitHub. neon.com serves the schemas, and each template's metadata and README, from the same branch. Its copies can be about an hour old.
 
 | File              | URL                                                                                                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Catalog index     | [https://neon.com/functions/registry/registry.json](https://neon.com/functions/registry/registry.json)                                                           |
+| Catalog index     | [https://raw.githubusercontent.com/neondatabase/registry/main/registry.json](https://raw.githubusercontent.com/neondatabase/registry/main/registry.json)         |
 | Catalog schema    | [https://neon.com/functions/registry/schemas/registry.schema.json](https://neon.com/functions/registry/schemas/registry.schema.json)                             |
 | Template schema   | [https://neon.com/functions/registry/schemas/template.schema.json](https://neon.com/functions/registry/schemas/template.schema.json)                             |
 | Template metadata | `https://neon.com/functions/registry/<path>`, for example [upload-alt-text/template.json](https://neon.com/functions/registry/upload-alt-text/template.json)     |
 | Template README   | `https://neon.com/functions/registry/<folder>/README.md`, for example [upload-alt-text/README.md](https://neon.com/functions/registry/upload-alt-text/README.md) |
 
-Each template in the index is also served next to the index: its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there. `neon functions new` still downloads template files from GitHub.
+For each template in the index, neon.com serves its `template.json` at the entry's `path`, and its `README.md` in the same folder. Templates with their own `source` aren't served there.
 
-The CLI's parser and these schemas define the format together. If your template needs a field the parser doesn't know yet, see "Changing the schema" in [CONTRIBUTING.md](https://github.com/neondatabase/examples/blob/main/registry/CONTRIBUTING.md) before you use it.
+Neon CLI 8.11.0 to 9.3.2 read an older index at `https://neon.com/functions/registry/registry.json`. They also download template files from an older copy. New templates and fixes don't reach either, so [update the CLI](/docs/cli/install#upgrade) to get them.
+
+The CLI's parser and these schemas define the format together. If your template needs a field the parser doesn't know yet, see "Changing the schema" in [CONTRIBUTING.md](https://github.com/neondatabase/registry/blob/main/CONTRIBUTING.md) before you use it.
 
 <NeedHelp/>

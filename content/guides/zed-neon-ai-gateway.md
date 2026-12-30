@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T13:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Zed](https://zed.dev/) is a code editor with an Agent Panel, where an AI agent reads your project, edits files, and runs terminal commands. The Zed Agent reads its models from the `language_models` section of `settings.json`.
@@ -26,7 +26,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Session** shows the Agent Panel creating `primes.mjs`, running it with `node` after you approve the command, and printing the output.
 
-![Zed Agent Panel creating primes.mjs, running it with node, and printing the first 10 primes](/docs/guides/zed-neon-ai-gateway-session.png)
+![Zed Agent Panel creating primes.mjs, running it with node, and printing the first 10 primes](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Models** shows the model picker with the Kimi K3 and Gemini 3.8 Flash models from the `neon-ai-gateway` provider.
 
-![Zed model picker listing Kimi K3 and Gemini 3.8 Flash under the neon-ai-gateway provider](/docs/guides/zed-neon-ai-gateway-models.png)
+![Zed model picker listing Kimi K3 and Gemini 3.8 Flash under the neon-ai-gateway provider](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 **Approval** shows the confirmation card that Zed opens before it runs a terminal command, with **Allow**, **Deny**, and **Only this time**.
 
-![Zed confirmation card asking to allow the node primes.mjs command, with Allow, Deny, and Only this time options](/docs/guides/zed-neon-ai-gateway-approval.png)
+![Zed confirmation card asking to allow the node primes.mjs command, with Allow, Deny, and Only this time options](/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Zed 1.33.0 running through the gateway on Linux.
 
 When Zed starts, it reads each provider's key from the environment variable that the provider names. Your shell sets those variables from your keychain or a token file. For each model request, Zed sends the request and its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/zed-neon-ai-gateway-flow.svg" title="Zed on your machine reads the Neon AI Gateway key from an environment variable, which your shell sets from your keychain or a token file, and its settings.json names each provider. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/zed-neon-ai-gateway/zed-neon-ai-gateway-flow.svg" title="Zed on your machine reads the Neon AI Gateway key from an environment variable, which your shell sets from your keychain or a token file, and its settings.json names each provider. It sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini and Kimi models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a terminal command or a file edit, Zed runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
