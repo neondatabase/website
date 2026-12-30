@@ -14,6 +14,7 @@
         "provider": "databricks",
         "family": "claude-fable",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -51,6 +52,7 @@
         "provider": "databricks",
         "family": "claude-fable",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -88,6 +90,7 @@
         "provider": "databricks",
         "family": "claude-haiku",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -129,6 +132,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -170,6 +174,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -211,6 +216,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -252,6 +258,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -292,6 +299,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -332,6 +340,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -372,6 +381,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -409,6 +419,7 @@
         "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -450,6 +461,7 @@
         "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -491,6 +503,7 @@
         "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -531,6 +544,7 @@
         "provider": "databricks",
         "family": "gpt-oss",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -565,6 +579,7 @@
         "provider": "databricks",
         "family": "gpt-oss",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -599,6 +614,7 @@
         "provider": "databricks",
         "family": "gpt",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -636,6 +652,7 @@
         "provider": "databricks",
         "family": "gpt",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -673,6 +690,7 @@
         "provider": "databricks",
         "family": "gpt-codex",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -710,6 +728,7 @@
         "provider": "databricks",
         "family": "gpt",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -763,6 +782,7 @@
         "provider": "databricks",
         "family": "gpt-mini",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -800,6 +820,7 @@
         "provider": "databricks",
         "family": "gpt-nano",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -837,6 +858,7 @@
         "provider": "databricks",
         "family": "gpt",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -890,6 +912,7 @@
         "provider": "databricks",
         "family": "gpt-pro",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -940,6 +963,7 @@
         "provider": "databricks",
         "family": "gpt-luna",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -996,6 +1020,7 @@
         "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1052,6 +1077,7 @@
         "provider": "databricks",
         "family": "gpt-terra",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1108,6 +1134,7 @@
         "provider": "databricks",
         "family": "gpt-astra",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1164,6 +1191,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1201,6 +1229,7 @@
         "provider": "databricks",
         "family": "gemini-flash-lite",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1238,6 +1267,7 @@
         "provider": "databricks",
         "family": "gemini-pro",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1290,6 +1320,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1327,6 +1358,7 @@
         "provider": "databricks",
         "family": "gemini-flash-lite",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1363,6 +1395,7 @@
         "provider": "databricks",
         "family": "gemma",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": false,
         "tool_call": true,
@@ -1392,6 +1425,7 @@
         "provider": "databricks",
         "family": "llama",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": false,
         "tool_call": true,
@@ -1421,6 +1455,7 @@
         "provider": "databricks",
         "family": "llama",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": false,
         "tool_call": true,
@@ -1450,6 +1485,7 @@
         "provider": "databricks",
         "family": "llama",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": false,
         "tool_call": true,
@@ -1479,6 +1515,7 @@
         "provider": "databricks",
         "family": "qwen",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": false,
         "tool_call": true,
@@ -1508,6 +1545,7 @@
         "provider": "databricks",
         "family": "qwen",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -1542,6 +1580,7 @@
         "provider": "databricks",
         "family": "glm",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -1580,6 +1619,7 @@
         "provider": "databricks",
         "family": "glm-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1615,6 +1655,7 @@
         "provider": "databricks",
         "family": "kimi-k3",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1653,6 +1694,7 @@
         "provider": "databricks",
         "family": "grok",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1705,6 +1747,7 @@
         "provider": "databricks",
         "family": "text-embedding",
         "released": true,
+        "expiration_date": null,
         "type": "embedding",
         "dimensions": 1024,
         "open_weights": true,
@@ -1721,6 +1764,7 @@
         "provider": "databricks",
         "family": "text-embedding",
         "released": true,
+        "expiration_date": null,
         "type": "embedding",
         "dimensions": 1024,
         "open_weights": true,
@@ -1737,6 +1781,7 @@
         "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1776,6 +1821,7 @@
         "provider": "databricks",
         "family": "claude-haiku",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1834,6 +1880,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1869,6 +1916,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1904,6 +1952,7 @@
         "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -1959,6 +2008,7 @@
         "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2014,6 +2064,7 @@
         "provider": "databricks",
         "family": "gpt-terra",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2070,6 +2121,7 @@
         "provider": "databricks",
         "family": "gpt-luna",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2125,6 +2177,7 @@
         "provider": "databricks",
         "family": "text-embedding",
         "released": true,
+        "expiration_date": null,
         "type": "embedding",
         "dimensions": 1024,
         "open_weights": true,
@@ -2141,6 +2194,7 @@
         "provider": "databricks",
         "family": "grok",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -2192,6 +2246,7 @@
         "provider": "databricks",
         "family": "glm",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
@@ -2227,6 +2282,7 @@
         "provider": "databricks",
         "family": "openjev",
         "released": true,
+        "expiration_date": null,
         "type": "decision",
         "open_weights": true,
         "release_date": "2026-10-01",
@@ -2245,6 +2301,7 @@
         "provider": "typesafe",
         "family": "jev",
         "released": true,
+        "expiration_date": null,
         "type": "decision",
         "open_weights": false,
         "release_date": "2026-10-15",
@@ -2263,6 +2320,7 @@
         "provider": "databricks",
         "family": "gemini",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2299,6 +2357,7 @@
         "provider": "databricks",
         "family": "kimi-k3-1",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2337,6 +2396,7 @@
         "provider": "databricks",
         "family": "claude-fable",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2374,6 +2434,7 @@
         "provider": "databricks",
         "family": "gemini",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2409,6 +2470,7 @@
         "provider": "databricks",
         "family": "gemini-pro",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2448,6 +2510,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2484,6 +2547,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "tool_call": true,
@@ -2514,6 +2578,7 @@
         "provider": "databricks",
         "family": "gemini",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "tool_call": true,
@@ -2545,6 +2610,7 @@
         "provider": "databricks",
         "family": "gemini",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "tool_call": true,
@@ -2575,6 +2641,7 @@
         "provider": "databricks",
         "family": "gemini-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "tool_call": false,
@@ -2605,6 +2672,7 @@
         "provider": "databricks",
         "family": "gemini",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "tool_call": true,
@@ -2634,6 +2702,7 @@
         "provider": "databricks",
         "family": "kimi-k3-1",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2672,6 +2741,7 @@
         "provider": "databricks",
         "family": "glm",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2707,6 +2777,7 @@
         "provider": "databricks",
         "family": "deepseek-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2745,6 +2816,7 @@
         "provider": "databricks",
         "family": "deepseek-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2783,6 +2855,7 @@
         "provider": "databricks",
         "family": "deepseek-flash",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2821,6 +2894,7 @@
         "provider": "databricks",
         "family": "gpt-astra",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2877,6 +2951,7 @@
         "provider": "databricks",
         "family": "gpt-sol",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2932,6 +3007,7 @@
         "provider": "databricks",
         "family": "gpt-astra",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -2988,6 +3064,7 @@
         "provider": "databricks",
         "family": "claude-opus",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -3025,6 +3102,7 @@
         "provider": "databricks",
         "family": "claude-sonnet",
         "released": true,
+        "expiration_date": null,
         "attachment": true,
         "reasoning": true,
         "reasoning_options": [
@@ -3062,6 +3140,7 @@
         "provider": "typesafe",
         "family": "jev",
         "released": true,
+        "expiration_date": null,
         "type": "decision",
         "open_weights": false,
         "release_date": "2026-12-16",
@@ -3077,6 +3156,7 @@
         "provider": "databricks",
         "family": "ergo",
         "released": true,
+        "expiration_date": null,
         "attachment": false,
         "reasoning": true,
         "reasoning_options": [
