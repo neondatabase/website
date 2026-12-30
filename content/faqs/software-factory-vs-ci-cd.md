@@ -2,7 +2,7 @@
 title: 'What is the difference between a software factory and CI/CD?'
 subtitle: 'CI/CD tests and deploys code that already exists, while a software factory decides what to build and has coding agents write it. Its pull requests then go through your CI/CD, and the Neon software factory template runs as a scheduled Function with its jobs in Postgres.'
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T21:49:09.341Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 isDraft: false
 previousLink:
   title: 'What is the simplest way to generate embeddings and store them in Postgres?'
@@ -29,7 +29,7 @@ In the [factories Neon teams run](/blog/building-a-software-factory-on-neon), an
 
 ## Do I need to replace my CI/CD pipeline?
 
-No. The factory's output is a branch and a pull request, so your existing checks run on it. In the Neon template, the factory commits an agent's changes through the GitHub API and opens the pull request, which starts any workflows that run on `push` or `pull_request`. Those workflows run the agent's code with your secrets, so keep secrets out of them and set their `permissions` to read-only ([template security notes](https://github.com/neondatabase/examples/tree/main/registry/software-factory#software-factory)).
+No. The factory's output is a branch and a pull request, so your existing checks run on it. In the Neon template, the factory commits an agent's changes through the GitHub API and opens the pull request, which starts any workflows that run on `push` or `pull_request`. Those workflows run the agent's code with your secrets, so keep secrets out of them and set their `permissions` to read-only ([template security notes](https://github.com/neondatabase/registry/tree/main/software-factory#software-factory)).
 
 The database works the same way in both. CI can [create a Neon branch for each pull request](/faqs/best-postgres-platforms-automatic-database-creation-ci-pipeline), and a factory can create one for each request, so agents test migrations on an isolated copy of production ([branch per request](/faqs/copy-production-database-for-coding-agents)).
 
@@ -37,7 +37,7 @@ The database works the same way in both. CI can [create a Neon branch for each p
 
 Yes, for simple flows. [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) turns an issue into a pull request from an `@claude` mention, and GitHub's concurrency controls cap how many runs happen at once. GitHub disables scheduled workflows in public repositories after 60 days without repository activity ([Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)). In eligible private and internal repositories, [GitHub Copilot automations](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent) run a task on a schedule or on repository events, and Copilot sessions on GitHub Actions stop after 59 minutes.
 
-A factory with several stages needs state that outlives a single run: which requests are in progress, what each one attempted, and who still has to approve it. The Neon template keeps its jobs in a Postgres `jobs` table, where each request's key is the primary key, so a request starts one job however often the factory sees it, and it caps how many jobs run at once ([how it works](https://github.com/neondatabase/examples/tree/main/registry/software-factory#how-it-works)). The [starter prompt](/docs/ai/software-factory-starter-prompt) design adds attempt counts and approval waits to that state.
+A factory with several stages needs state that outlives a single run: which requests are in progress, what each one attempted, and who still has to approve it. The Neon template keeps its jobs in a Postgres `jobs` table, where each request's key is the primary key, so a request starts one job however often the factory sees it, and it caps how many jobs run at once ([how it works](https://github.com/neondatabase/registry/tree/main/software-factory#how-it-works)). The [starter prompt](/docs/ai/software-factory-starter-prompt) design adds attempt counts and approval waits to that state.
 
 Vendor details verified on 2026-12-16 against the linked pages.
 

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T04:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Cherry Studio](https://github.com/CherryHQ/cherry-studio) is a desktop AI client for Windows, macOS, and Linux that sends each chat request to the endpoint of the model provider you configure.
@@ -26,7 +26,7 @@ The tabs below show Cherry Studio 2.2.10 running through the gateway on Linux.
 
 **Session** shows Claude Sonnet 5.5 replying with the first 10 prime numbers through Neon AI Gateway.
 
-![Cherry Studio chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](/docs/guides/cherry-studio-neon-ai-gateway-session.png)
+![Cherry Studio chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](/docs/guides/cherry-studio-neon-ai-gateway/cherry-studio-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Cherry Studio 2.2.10 running through the gateway on Linux.
 
 **Models** shows the model picker in the chat composer. The Neon AI Gateway section lists the models that you added to the provider.
 
-![Cherry Studio model picker under Neon AI Gateway, listing Claude Sonnet 5.5, GPT-5.5, and Kimi K3 among other models, with capability badges](/docs/guides/cherry-studio-neon-ai-gateway-models.png)
+![Cherry Studio model picker under Neon AI Gateway, listing Claude Sonnet 5.5, GPT-5.5, and Kimi K3 among other models, with capability badges](/docs/guides/cherry-studio-neon-ai-gateway/cherry-studio-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Cherry Studio 2.2.10 running through the gateway on Linux.
 
 **Endpoints** shows the provider form with the OpenAI, Anthropic, and OpenAI Responses base URLs for the branch.
 
-![Cherry Studio Neon AI Gateway provider form with the OpenAI, Anthropic, and OpenAI Responses base URLs](/docs/guides/cherry-studio-neon-ai-gateway-endpoints.png)
+![Cherry Studio Neon AI Gateway provider form with the OpenAI, Anthropic, and OpenAI Responses base URLs](/docs/guides/cherry-studio-neon-ai-gateway/cherry-studio-neon-ai-gateway-endpoints.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Cherry Studio 2.2.10 running through the gateway on Linux.
 
 **Chat protocol** shows the Edit Model panel for Claude Sonnet 5.5, with the chat protocol set to Anthropic.
 
-![Cherry Studio Edit Model panel for Claude Sonnet 5.5 with the Chat protocol set to Anthropic](/docs/guides/cherry-studio-neon-ai-gateway-protocol.png)
+![Cherry Studio Edit Model panel for Claude Sonnet 5.5 with the Chat protocol set to Anthropic](/docs/guides/cherry-studio-neon-ai-gateway/cherry-studio-neon-ai-gateway-protocol.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Cherry Studio 2.2.10 running through the gateway on Linux.
 
 Cherry Studio keeps the gateway host and the API key in its provider settings. It loads the model list from the gateway's `/v1/models` path. For each chat, it sends the messages and tool definitions to the endpoint that the model's chat protocol selects, and the gateway streams the reply back:
 
-<InlineSvg src="/docs/guides/cherry-studio-neon-ai-gateway-flow.svg" title="Cherry Studio on your machine reads the Neon AI Gateway host and a Neon token from its provider settings. Cherry Studio sends each chat request with its tool definitions to your branch's gateway host. Claude models go to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and Kimi, GLM, Qwen, Grok, gpt-oss, and Gemini go to /v1/chat/completions. The gateway streams the reply back to Cherry Studio." />
+<InlineSvg src="/docs/guides/cherry-studio-neon-ai-gateway/cherry-studio-neon-ai-gateway-flow.svg" title="Cherry Studio on your machine reads the Neon AI Gateway host and a Neon token from its provider settings. Cherry Studio sends each chat request with its tool definitions to your branch's gateway host. Claude models go to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and Kimi, GLM, Qwen, Grok, gpt-oss, and Gemini go to /v1/chat/completions. The gateway streams the reply back to Cherry Studio." />
 
 ## Prerequisites
 

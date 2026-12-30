@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T08:00:00.000Z'
-updatedOn: '2026-12-22T18:56:30.333Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Aider](https://aider.chat) is an open-source AI pair programmer for your terminal. It edits the files in your git repository and commits each change.
@@ -26,7 +26,7 @@ The tabs below show Aider 0.86.2 using the gateway, and the steps in this guide 
 
 **Session** shows Aider on GPT-6.1 Sol, started with `--model`, writing `primes.mjs` as a SEARCH/REPLACE edit, committing the file, and running `node primes.mjs` after you approve the command. The `Tokens` line shows Aider's cost estimate, which uses the gateway prices from [Add the gateway's models to Aider](#add-the-gateways-models-to-aider).
 
-![Aider creating, committing, and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/aider-neon-ai-gateway-session.png)
+![Aider creating, committing, and running primes.mjs on GPT-6.1 Sol through Neon AI Gateway](/docs/guides/aider-neon-ai-gateway/aider-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Aider 0.86.2 using the gateway, and the steps in this guide 
 
 **Models** shows `/models openai/claude`, which lists the gateway's Claude models, and `/model` switching the session to Kimi K3.
 
-![Aider /models listing the Claude models of Neon AI Gateway, then /model switching to Kimi K3](/docs/guides/aider-neon-ai-gateway-models.png)
+![Aider /models listing the Claude models of Neon AI Gateway, then /model switching to Kimi K3](/docs/guides/aider-neon-ai-gateway/aider-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Aider 0.86.2 using the gateway, and the steps in this guide 
 
 **Architect** shows architect mode, with Claude Opus 5.5 planning a change and Claude Sonnet 5.5 writing the edit.
 
-![Aider architect mode with Claude Opus 5.5 as the architect and Claude Sonnet 5.5 as the editor](/docs/guides/aider-neon-ai-gateway-architect.png)
+![Aider architect mode with Claude Opus 5.5 as the architect and Claude Sonnet 5.5 as the editor](/docs/guides/aider-neon-ai-gateway/aider-neon-ai-gateway-architect.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Aider 0.86.2 using the gateway, and the steps in this guide 
 
 **Caching** shows Claude Sonnet 5.5 on the gateway's Anthropic Messages endpoint. The first request writes to the prompt cache, and the second request reads from it.
 
-![Aider on Claude Sonnet 5.5 with prompt caching, showing a cache write and then a cache hit](/docs/guides/aider-neon-ai-gateway-caching.png)
+![Aider on Claude Sonnet 5.5 with prompt caching, showing a cache write and then a cache hit](/docs/guides/aider-neon-ai-gateway/aider-neon-ai-gateway-caching.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Aider 0.86.2 using the gateway, and the steps in this guide 
 
 When you start Aider, a shell function reads the token from your keychain or a token file and passes it to Aider. Each request carries Aider's instructions, a map of your repository, the files in the chat, and the conversation so far. Requests for `openai/` model names go to the Chat Completions endpoint, and `anthropic/` names go to the Anthropic Messages endpoint. The model replies with edit blocks instead of tool calls. Aider applies them to the files on your machine and commits the change, so the gateway only receives the model requests:
 
-<InlineSvg src="/docs/guides/aider-neon-ai-gateway-flow.svg" title="Aider on your machine starts through a shell function that reads a Neon AI Gateway token from your keychain or a token file. Aider reads the files in your repo and sends the repository map, the files in the chat, and the conversation to your branch's gateway host: openai/ model names go to /v1/chat/completions, for any chat model, and anthropic/ names go to /anthropic/v1/messages, for Claude with prompt caching. The gateway streams back the reply with edit blocks, and Aider applies the edits to your files and commits them." />
+<InlineSvg src="/docs/guides/aider-neon-ai-gateway/aider-neon-ai-gateway-flow.svg" title="Aider on your machine starts through a shell function that reads a Neon AI Gateway token from your keychain or a token file. Aider reads the files in your repo and sends the repository map, the files in the chat, and the conversation to your branch's gateway host: openai/ model names go to /v1/chat/completions, for any chat model, and anthropic/ names go to /anthropic/v1/messages, for Claude with prompt caching. The gateway streams back the reply with edit blocks, and Aider applies the edits to your files and commits them." />
 
 ## Prerequisites
 

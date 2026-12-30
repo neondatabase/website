@@ -8,7 +8,7 @@ summary: >-
   gets its own isolated auth environment, so you can test sign-up, login, and
   OAuth flows in preview or CI branches without touching production.
 enableTableOfContents: true
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-28T16:49:12.547Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/auth/migrate/from-stack-auth
@@ -55,6 +55,8 @@ Choose your framework to get started:
 <a href="/docs/auth/quick-start/tanstack-router" title="TanStack Router" description="With UI components" icon="tanstack"></a>
 
 </TechCards>
+
+Calling Auth from a script or a server without one of these frameworks? Use the REST API directly and send an `Origin` header; see the [example in Troubleshooting](/docs/auth/troubleshooting#origin-errors).
 
 ## Explore Managed Better Auth
 

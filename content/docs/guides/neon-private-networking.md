@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-private-access
-updatedOn: '2026-12-22T00:58:22.551Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 <Admonition type="info" title="Private Networking availability">
@@ -304,7 +304,7 @@ To configure Neon Private Networking, perform the following steps:
 
     <TabItem>
 
-    To block access via the Neon API, use the [Update project](/docs/reference/api/projects/update-project) endpoint with the `block_public_connections` settings object attribute.
+    To block access via the Neon API, use the [Update project](/docs/reference/api/projects/update-project) endpoint with the `block_public_connections` settings object attribute. Use an organization Admin's personal API key or an organization API key. A project-scoped key gets `404 Not Found`. See [Network access settings](/docs/manage/user-permissions#network-access-settings).
 
     ```bash
     curl --request PATCH \

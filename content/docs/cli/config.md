@@ -14,7 +14,7 @@ summary: >-
   evaluating it, and --allow-protected, --update-existing, or -y to answer
   the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-26T05:31:39.177Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -162,6 +162,8 @@ Updated neon.ts: set preview.realtime to { allowedOrigins: ["https://app.example
 Next: `neon config plan` to preview, `neon config apply` to provision.
 ```
 
+If `allowedOrigins` is [a function of the branch](/docs/reference/neon-ts#realtime), `--allowed-origin` stops without changing the file. Edit the function instead.
+
 ### neon config add function (#add-function)
 
 Declares a [Neon Function](/docs/cli/functions) and creates its handler file. The handler defaults to `functions/<slug>.ts` (`.js` for a JavaScript config). A slug is 1 to 20 lowercase letters and digits, with no hyphens. Pass `--name` to set a display name (it defaults to the slug), or `--source` to register an existing handler relative to `neon.ts` without overwriting it. To start from a [Function Registry template](/functions/templates) instead of the starter handler, use [`neon functions new`](/docs/cli/functions#new).
@@ -296,3 +298,7 @@ Without a terminal, there's no prompt. This covers CI, runs with no TTY, and `-o
 ```bash
 neon config apply --branch feature/auth -y
 ```
+
+When `neon.ts` declares [Managed Better Auth settings](/docs/reference/neon-ts), Neon masks the OAuth client secrets and may hide the SMTP password, so a plan can't tell when you've rotated one. Pass `--update-existing` explicitly to resend every declared secret, even when `neon config plan` shows no changes. `-y` approves the same overrides without forcing that resend.
+
+If an Auth step fails after earlier changes were applied, `apply` prints the changes it made before the failure (an `applied` array with `-o json` or `-o yaml`), so you can review the rest with `neon config plan` and run it again.

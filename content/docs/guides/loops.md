@@ -10,7 +10,7 @@ summary: >-
   Includes a quick start with the loops-email Function template and explains
   why Managed Better Auth custom SMTP doesn't work with Loops.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:47:33.627Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 ---
 
 [Loops](https://loops.so) is an email platform for SaaS products. It sends transactional emails, marketing campaigns, and [workflows](https://loops.so/docs/workflows): email sequences that start when a contact is added or an event arrives. You design emails in the Loops editor and send them through the Loops API.
@@ -76,7 +76,7 @@ LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID=your-transactional-id
 LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID: { value: process.env.LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID, required: false },
 ```
 
-Do the same for `LOOPS_FUNCTION_TOKEN`, which only the template's optional `/send-event` route uses. The [template README](https://github.com/neondatabase/examples/tree/main/registry/loops-email) describes each variable.
+Do the same for `LOOPS_FUNCTION_TOKEN`, which only the template's optional `/send-event` route uses. The [template README](https://github.com/neondatabase/registry/tree/main/loops-email) describes each variable.
 
 ## Deploy the function
 
@@ -97,7 +97,7 @@ Once you subscribe to `send.otp` or `send.magic_link`, Neon stops sending those 
 
 ## Test it
 
-Sign in to your app with an email code or magic link. Managed Better Auth doesn't send test events, so test it with an actual sign-in. The send appears on the Loops [Transactional](https://app.loops.so/transactional) page. If nothing arrives, check the function logs in the Neon Console under **Monitoring** > **Functions**. Each failure is logged as `[loops-email] <status>: <reason>`.
+Sign in to your app with an email code or magic link. Managed Better Auth doesn't send test events, so test it with an actual sign-in. The send appears on the Loops [Transactional](https://app.loops.so/transactional) page. If nothing arrives, check the function logs in the Neon Console under **Observability** > **Logs**, with the **Functions** source selected. Each failure is logged as `[loops-email] <status>: <reason>`.
 
 </Steps>
 

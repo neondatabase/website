@@ -26,18 +26,10 @@ vi.mock('next/server', () => ({
   },
 }));
 
-vi.mock('app/actions', () => ({
-  checkCookie: vi.fn(() => Promise.resolve(false)),
-  getReferer: vi.fn(() => Promise.resolve('')),
-}));
-
 // Mock fetch globally — default returns a safe no-op response so
 // the LLM beacon never throws or consumes
 // the targeted mockResolvedValueOnce set up by individual tests.
 global.fetch = vi.fn(() => Promise.resolve({ ok: true, status: 200 }));
-
-// Ensure SITE_URL is defined so the error-fallback redirect doesn't throw
-process.env.NEXT_PUBLIC_DEFAULT_SITE_URL = 'https://neon.com';
 
 // Now import middleware after all mocks are set up
 let middleware;
@@ -1533,14 +1525,11 @@ describe('Middleware - AI Agent Integration Tests', () => {
     });
 
     it('does not count people browsing marketing pages (the browser script does)', async () => {
-      const { checkCookie } = await import('app/actions');
       const response = await middleware(
         withClone(createBrowserRequest('/security', BROWSER, 'text/html'))
       );
       expect(response.type).toBe('next');
       expect(global.fetch).not.toHaveBeenCalled();
-      // The login cookie only drives / and /home.
-      expect(checkCookie).not.toHaveBeenCalled();
     });
 
     it('counts a person opening a docs .md in a browser tab as a human pageview', async () => {
@@ -1697,14 +1686,24 @@ describe('Middleware - AI Agent Integration Tests', () => {
       expect(global.fetch.mock.calls[0][0]).toBe('https://neon.com/index.md');
     });
 
-    it('does NOT serve markdown for / to a real browser (falls through to next)', async () => {
-      // Browser: text/html Accept, Mozilla UA -> not an agent -> no markdown fetch
-      const req = createMockRequest('/', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+    it('serves the homepage to browsers with the old login indicator', async () => {
+      const req = createBrowserRequest('/', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+      req.headers.set('cookie', 'neon_login_indicator=');
       const res = await middleware(req);
 
-      // Not the markdown branch: either a NextResponse.next() ({type:'next'}) or
-      // the logged-in redirect. Crucially, Content-Type is not markdown.
-      expect(res.headers.get?.('Content-Type')).not.toBe('text/markdown; charset=utf-8');
+      expect(res.type).toBe('next');
+      expect(res.headers.get('Vary')).toContain('Accept');
+    });
+
+    it('redirects browsers from /home to the homepage on the request origin', async () => {
+      const req = createBrowserRequest('/home', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+      req.url = 'http://localhost:3000/home';
+      req.nextUrl = new URL(req.url);
+      req.headers.set('cookie', 'neon_login_indicator=');
+      const res = await middleware(req);
+
+      expect(res.status).toBe(307);
+      expect(res.headers.get('location')).toBe('http://localhost:3000/');
     });
   });
 

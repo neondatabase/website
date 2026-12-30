@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T13:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 The [Poolside Agent CLI](https://docs.poolside.ai/cli/pool) is Poolside's coding agent for the terminal. You start it with the `pool` command, and it reads your code, edits files, and runs commands. It can also run as an [ACP](https://agentclientprotocol.com/) server inside editors, and as a non-interactive command for scripts.
@@ -26,7 +26,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Session** shows pool writing `primes.mjs` with Claude Sonnet 5.5, running it with `node` after you approve each action, and reporting the output.
 
-![Poolside Agent CLI writing primes.mjs with Claude Sonnet 5.5 through Neon AI Gateway, then reporting the first 10 primes](/docs/guides/poolside-neon-ai-gateway-session.png)
+![Poolside Agent CLI writing primes.mjs with Claude Sonnet 5.5 through Neon AI Gateway, then reporting the first 10 primes](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Models** shows the model picker with Claude models from the gateway and `claude-sonnet-5-5` selected.
 
-![Poolside Agent CLI model picker listing Claude models from Neon AI Gateway, with claude-sonnet-5-5 selected](/docs/guides/poolside-neon-ai-gateway-models.png)
+![Poolside Agent CLI model picker listing Claude models from Neon AI Gateway, with claude-sonnet-5-5 selected](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 **Approvals** shows the prompt that pool opens before it writes a file in the default approval mode.
 
-![Poolside Agent CLI asking to allow a write to primes.mjs, with options to allow once, accept edits for this session, or reject](/docs/guides/poolside-neon-ai-gateway-approvals.png)
+![Poolside Agent CLI asking to allow a write to primes.mjs, with options to allow once, accept edits for this session, or reject](/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Poolside Agent CLI 1.0.16 running through the gateway on Lin
 
 Pool reads its endpoint from `POOLSIDE_STANDALONE_BASE_URL` and its token from `POOLSIDE_API_KEY`. A shell function sets the token from your keychain or a token file each time you run `pool`. Pool sends each model request, with its tool definitions, to the Chat Completions endpoint of your branch. When the model asks for a shell command or a file edit, pool runs it on your machine and sends the result in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/poolside-neon-ai-gateway-flow.svg" title="Poolside Agent CLI on your machine reads its endpoint from POOLSIDE_STANDALONE_BASE_URL. A shell function passes the Neon AI Gateway token from your keychain or a token file in POOLSIDE_API_KEY. Pool sends each model request with its tools to your branch's Chat Completions endpoint, and the gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, pool runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/poolside-neon-ai-gateway/poolside-neon-ai-gateway-flow.svg" title="Poolside Agent CLI on your machine reads its endpoint from POOLSIDE_STANDALONE_BASE_URL. A shell function passes the Neon AI Gateway token from your keychain or a token file in POOLSIDE_API_KEY. Pool sends each model request with its tools to your branch's Chat Completions endpoint, and the gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, pool runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
