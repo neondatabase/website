@@ -7,7 +7,7 @@ summary: >-
   BM25 full-text index, and running vector and keyword searches from a
   TypeScript application using @neondatabase/serverless and the Vercel AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:46:43.398Z'
+updatedOn: '2026-12-30T18:39:18.494Z'
 ---
 
 This guide sets up Lakebase Search on a Neon project: enabling both extensions, creating a schema that supports vector and full-text search, inserting documents with embeddings, and querying from TypeScript.
@@ -26,7 +26,7 @@ This guide sets up Lakebase Search on a Neon project: enabling both extensions, 
 
 ## Enable the extensions
 
-You can install both extensions with SQL or the Neon CLI. To use SQL, run these statements in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or any connected Postgres client:
+You can install both extensions with SQL or the Neon CLI. To use SQL, run these statements in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor), with `neon psql`, or in any connected Postgres client:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;
@@ -45,6 +45,8 @@ neon config apply
 The CLI uses the branch's only database. If the branch has multiple databases, it uses `neondb`, and refuses when none is named `neondb`.
 
 ## Create a table
+
+Run this SQL the same way:
 
 ```sql
 CREATE TABLE documents (
@@ -71,13 +73,13 @@ npm install @neondatabase/serverless @neon/ai-sdk-provider@1.1.0 ai@7.0.133 dote
 
 This guide uses Neon's provider with the Vercel AI SDK for embeddings and Jev. The provider reads your AI Gateway credentials automatically. Keep the SDK versions pinned while `experimental_decide` is experimental.
 
-Create a `.env` file with your Neon connection string and AI Gateway credentials. See [Get started with AI Gateway](/docs/ai-gateway/get-started) for how to obtain the gateway values:
+Pull your connection string and AI Gateway credentials into a `.env` file, which `search.ts` reads. Replace `<project-id>` with your project ID:
 
-```ini filename=".env"
-DATABASE_URL=postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=require
-NEON_AI_GATEWAY_TOKEN=nt_live_...
-NEON_AI_GATEWAY_BASE_URL=https://[branch-host]
+```bash
+neon env pull --project-id <project-id> --file .env
 ```
+
+This writes `DATABASE_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL`, among other Neon variables, and keeps any other lines in the file. `--file .env` matters in a new folder: without it, the command writes `.env.local`, which the demo doesn't read. For more about the gateway values, see [Get started with AI Gateway](/docs/ai-gateway/get-started).
 
 ## Run the demo
 
