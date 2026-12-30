@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/auto-suspend
   - /docs/introduction/autosuspend
   - /docs/guides/scale-to-zero
-updatedOn: '2026-12-30T15:01:16.251Z'
+updatedOn: '2026-12-30T16:02:48.660Z'
 ---
 
 Neon's _Scale to Zero_ feature suspends the Neon compute that runs your Postgres database after a period of inactivity, which minimizes costs for databases that aren’t always active, such as development or test environment databases, and even production databases that aren't used 24/7.
@@ -37,9 +37,9 @@ You can enable or disable the scale-to-zero setting by editing your compute sett
 
 ## What keeps a compute active
 
-A compute scales to zero only after 5 minutes with no activity. Each of these counts as activity and restarts that timer:
+A compute scales to zero only after its scale-to-zero delay passes with no activity. The delay is 5 minutes on the Free plan, where it can't be changed. On paid plans you can change it or turn scale to zero off (see [Configuring scale to zero](/docs/guides/scale-to-zero-guide)). Each of these counts as activity and restarts the timer:
 
-- **Queries and new connections.** This includes queries from scheduled jobs, monitoring tools, dashboards, and uptime monitors that call a health route backed by the database. A job that runs every 5 minutes or more often keeps the compute active around the clock.
+- **Queries and new connections.** This includes queries from scheduled jobs, monitoring tools, dashboards, and uptime monitors that call a health route backed by the database. A job that runs more often than the delay, such as every 5 minutes on the Free plan, keeps the compute active around the clock.
 - **Keepalive queries.** An idle connection on its own doesn't keep the compute active. A connection pool or driver that sends a test query to keep its connections alive does.
 - **Open transactions.** A session that ran `BEGIN` and never committed or rolled back (state `idle in transaction`) keeps the compute active until the transaction ends.
 - **MCP servers and AI agents.** If your app runs an MCP server that queries the database, an AI client such as Claude connects to it each time you start a session, and that connection wakes the compute.
