@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-22T23:29:29.937Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -70,6 +70,7 @@ Returns an `auth` object with:
 - `handler()` - Creates API route handlers
 - `middleware()` - Creates Next.js middleware for route protection
 - `getSession()` - Retrieves current session
+- [`token()`](#auth-token) - Retrieves a JWT for the signed-in user
 - All Better Auth server methods (signIn, signUp, signOut, etc.)
 
 ### Parameters
@@ -306,6 +307,30 @@ export async function GET() {
 ```
 
 </CodeTabs>
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Item>
+
+<TwoColumnLayout.Item title="auth.token()" method="auth.token()" id="auth-token">
+<TwoColumnLayout.Block>
+
+Call `auth.token()` when your Next.js server needs to call another service on behalf of the signed-in user. The method reads the session cookie from the current request and returns `{ data, error }`. On success, `data.token` is a JWT string.
+
+If TypeScript reports `auth.token` as `unknown` with `@neon/auth` 0.8.2, [upgrade to 0.9.0 or later](#installation).
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+```typescript filename="lib/auth/get-jwt.ts"
+import 'server-only';
+import { auth } from '@/lib/auth/server';
+
+export async function getJwt(): Promise<string> {
+  const { data, error } = await auth.token();
+  if (error) throw new Error(error.message);
+  return data.token;
+}
+```
+
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 
@@ -552,17 +577,12 @@ const { data, error } = await auth.sendVerificationEmail({
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 
-<TwoColumnLayout.Item title="auth.deleteUser()" method="auth.deleteUser()" id="auth-deleteuser">
+<TwoColumnLayout.Item title="Account deletion" id="auth-deleteuser">
 <TwoColumnLayout.Block>
 
-Delete the current user account. This action is irreversible.
+Managed Better Auth doesn't support self-service account deletion. The SDK exposes `auth.deleteUser()`, but the managed service returns HTTP 404 and leaves the account in place.
 
-</TwoColumnLayout.Block>
-<TwoColumnLayout.Block>
-
-```typescript
-const { data, error } = await auth.deleteUser();
-```
+A project administrator can delete a user with the [Neon API](/docs/auth/guides/manage-auth-api#related-auth-endpoints) or the [Neon CLI](/docs/cli/neon-auth#user-delete). Confirm the project, branch, and user ID before deleting the account.
 
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
@@ -643,25 +663,33 @@ const { data, error } = await auth.listSessions();
 <TwoColumnLayout.Item title="auth.revokeSession()" method="auth.revokeSession(options)" id="auth-revokesession">
 <TwoColumnLayout.Block>
 
-Revoke a specific session by ID.
+Revoke a session using its token. If your UI sends a session ID, look up the matching session on the server with `auth.listSessions()`. Keep the token on the server.
 
 ### Parameters (#parameters-12)
 
 <details>
 <summary>View parameters</summary>
 
-| Parameter          | Type   | Required |
-| ------------------ | ------ | -------- |
-| <tt>sessionId</tt> | string | ✓        |
+| Parameter      | Type   | Required |
+| -------------- | ------ | -------- |
+| <tt>token</tt> | string | ✓        |
 
 </details>
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
 
+In this example, `selectedSessionId` is the ID of the session the signed-in user selected.
+
 ```typescript
+const { data: sessions, error: listError } = await auth.listSessions();
+if (listError) throw listError;
+
+const session = sessions.find((s) => s.id === selectedSessionId);
+if (!session) throw new Error('Session not found');
+
 const { data, error } = await auth.revokeSession({
-  sessionId: 'session-id',
+  token: session.token,
 });
 ```
 
@@ -696,7 +724,7 @@ Create a new organization. Available when the organizations plugin is enabled.
 | Parameter     | Type   | Required |
 | ------------- | ------ | -------- |
 | <tt>name</tt> | string | ✓        |
-| <tt>slug</tt> | string |          |
+| <tt>slug</tt> | string | ✓        |
 
 </details>
 
@@ -742,7 +770,7 @@ Invite a member to an organization.
 | ----------------------- | ------ | -------- |
 | <tt>organizationId</tt> | string | ✓        |
 | <tt>email</tt>          | string | ✓        |
-| <tt>role</tt>           | string |          |
+| <tt>role</tt>           | string | ✓        |
 
 </details>
 

@@ -10,7 +10,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/using-api-keys
   - /docs/get-started/api-keys
-updatedOn: '2026-11-25T22:25:17.085Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 Most actions performed in the Neon Console can also be performed using the [Neon API](/docs/reference/api). You'll need an API key to validate your requests. Each key is a random token, a `napi_` prefix followed by 64 characters, that you must include when calling Neon API methods. All keys remain valid until deliberately revoked.
@@ -115,7 +115,7 @@ To view the API documentation for this method, refer to the [Neon API Reference]
 
 Organization API keys provide admin-level access to all organization resources. Only organization admins can create these keys. To create an organization API key, you must use your personal API key and be an administrator in the organization. Neon will verify your admin status before allowing the key creation.
 
-For more detail about organization-related methods, see [Organization API Keys](/docs/manage/orgs-api#api-keys).
+For more detail about organization-related methods, see [Organization API Keys](/docs/manage/orgs-api#create-api-keys).
 
 <Tabs labels={["Console", "CLI", "API"]}>
 
@@ -182,6 +182,7 @@ Project-scoped API keys have [**Editor** access](/docs/manage/user-permissions#p
 
 - Can only access and manage the specified project
 - Cannot perform organization-related actions or create new projects
+- Cannot change the project's IP allowlist or block public internet or VPC connections. See [Network access settings](/docs/manage/user-permissions#network-access-settings)
 - Will stop working if the project is transferred out of the organization
 
 <Tabs labels={["Console", "CLI", "API"]}>

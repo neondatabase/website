@@ -89,5 +89,5 @@ Pick whichever of these fits where you are:
 
 - Browse every template on [neon.com/functions/templates](/functions/templates) and add one to a project you already have.
 - Read [Use function templates](/docs/compute/functions/templates) for the full setup, including services and environment variables.
-- Publish your own template with a pull request on [`neondatabase/examples`](https://github.com/neondatabase/examples), following [Contribute a function template](/docs/compute/functions/registry).
+- Publish your own template with a pull request on [`neondatabase/registry`](https://github.com/neondatabase/registry), following [Contribute a function template](/docs/compute/functions/registry).
 - Tell us which template you want next in the [Neon Discord](https://neon.com/discord).

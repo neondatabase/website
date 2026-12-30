@@ -8,7 +8,7 @@ summary: >-
   mapping, common log entries that look like a problem but aren't, and
   wiring up application instrumentation like Sentry or OpenTelemetry.
 enableTableOfContents: true
-updatedOn: '2026-11-06T22:09:40.723Z'
+updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
 Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug`, plus a platform-emitted `invoke begin` / `invoke end` line around each request:
@@ -20,7 +20,7 @@ Every deployed function streams its logs to the Neon Console: everything your ha
 
 ## View logs
 
-Function logs live on the branch's [Monitoring page, in the **Functions** tab](/docs/introduction/monitor-logs). To jump straight to one function's logs, open the **Functions** list, open that function's menu, and select **View logs**. Or go to **Monitoring** and open the **Functions** tab to see every function's logs together.
+Function logs appear on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under **Observability** > **Logs**. To see one function's logs, go to the **Functions** page and select **View logs** on that function's card. To see every function's logs together, select the **Functions** source on the Logs page.
 
 Expand a row to see its full context: `timestamp`, `severity`, `entity_type`, `scope_name`, and `service_name`.
 
@@ -42,7 +42,9 @@ A function's log level comes from the `console` method used to emit it:
 
 `NOTICE` and `FATAL` also appear as filters in the log viewer but aren't currently emitted by Functions; they're part of the console's shared log-level set.
 
-Only those `console` methods reach your logs. Output written straight to `process.stdout` or `process.stderr`, including from a logger configured to write to a stream, is discarded. Point your logger at `console`, or use a [monitoring SDK](#application-instrumentation).
+In a Node.js function, only those `console` methods reach your logs. Output written straight to `process.stdout` or `process.stderr`, including from a logger configured to write to a stream, is discarded. Point your logger at `console`, or use a [monitoring SDK](#application-instrumentation).
+
+In a Python function, stdout, stderr, and the `logging` module all reach your logs. See [Python functions](/docs/compute/functions/python#logs) for how their levels map.
 
 ## Common log entries
 

@@ -11,7 +11,9 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-12-07T16:39:37.826Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
+redirectFrom:
+  - /docs/data-api/authentication
 ---
 
 <InfoBlock>

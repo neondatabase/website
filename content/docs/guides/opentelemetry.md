@@ -247,7 +247,7 @@ Your Neon data should start appearing in your observability platform within a fe
    neon_connection_counts
    ```
 
-3. **Create dashboards**: You can visualize using [Grafana Drilldown apps](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/) or use the dashboard JSON from [Grafana Cloud Documentation](/docs/guides/grafana-cloud#import-the-neon-dashboard)
+3. **Create dashboards**: You can visualize using [Grafana Drilldown apps](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/) or use the dashboard JSON from [Grafana Cloud Documentation](/docs/guides/grafana-cloud#import-the-neon-dashboard)
 
 ### For New Relic users
 

@@ -70,7 +70,7 @@ const renderModelDetailMarkdown = (row, examplesByMode) => {
     : row.isEmbedding
       ? `Neon AI Gateway provides ${row.name} by ${row.labName}. It returns ${row.dimensions}-dimensional embeddings on \`POST /v1/embeddings\`.`
       : row.hasMeasuredCapabilities
-        ? `Neon AI Gateway provides ${row.name} by ${row.labName}. The model supports ${row.inputsLabel} inputs and a ${row.contextLabel} context window.`
+        ? `Neon AI Gateway provides ${row.name} by ${row.labName}. The model supports ${row.inputsLabel} inputs and a ${row.contextLabel}-token context window.`
         : `${row.name} is listed in the Neon AI Gateway model catalog. Verified availability and code examples are not currently available for this model.`;
   const primaryMode = row.isEmbedding ? 'embeddings' : row.isDecision ? 'decisions' : 'text';
   const commands = [renderCommandSection(examplesByMode, primaryMode)];

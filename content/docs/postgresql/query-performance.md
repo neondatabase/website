@@ -289,7 +289,7 @@ A "Check indexes" recommendation appears similar to the following:
 The number of index scans has to exceed the number of sequential scans before the missing index check will report "OK" instead of "Check indexes". So, if you add a missing index and rerun a query, don't expect the recommendation to change immediately.
 </Admonition>
 
-The `PgHero` utility also supports identifying missing indexes. See [PgHero](/docs/introduction/monitoring#pghero).
+The `PgHero` utility also supports identifying missing indexes. See [PgHero](/docs/introduction/monitor-pghero).
 
 ### Use efficient data types
 

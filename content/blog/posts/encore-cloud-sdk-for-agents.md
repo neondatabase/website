@@ -17,7 +17,7 @@ authors:
   - carlota-soto
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg
-  alt: Encore todo.ts file declaring a SQLDatabase, next to a Neon branches panel with one branch per pull request
+  alt: Encore todo.ts file declaring a Postgres database, next to a Neon branches panel with one branch per pull request
 isFeatured: false
 seo:
   title: Encore just shipped its Cloud SDK for agents - Neon
@@ -33,14 +33,14 @@ seo:
   image: https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/social.jpg
 ---
 
-![An Encore todo.ts file declaring a SQLDatabase, next to a Neon branches panel with a staging branch and one branch per pull request, pr-128 to pr-131, provisioned by Encore](https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg)
+![An Encore todo.ts file declaring a Postgres database, next to a Neon branches panel with a staging branch and one branch per pull request, pr-128 to pr-131, provisioned by Encore](https://cdn.neonapi.io/public/images/pages/blog/encore-cloud-sdk-for-agents/cover.jpg)
 
 Today Encore launched [a new open-source Cloud SDK](https://encore.dev/blog/introducing-cloud-sdk) and a new direction for the Encore Platform. The goal is to give AI agents the infrastructure, feedback loops, and engineering guardrails they need to take code to production on their own.
 
 <EmbedTweet url="https://twitter.com/encoredotdev/status/2130650931968573753?ref_src=twsrc%5Etfw" />
 
 <Admonition type="note" title="Encore and Neon">
-We have been partners with Encore for over two years. Encore added full Neon support during [its first Launch Week on May 8, 2024](https://encore.dev/blog/neon-serverless-postgres); since then, any Encore environment can use a Neon database, and Encore's preview environments use Neon branching to start every PR with real data.
+We have been partners with Encore for over two years. Encore added full Neon support during [its first Launch Week on May 8, 2024](https://encore.dev/blog/neon-serverless-postgres); since then, any Encore environment can use a Neon database, and teams can seed preview environments with branches of a Neon database.
 </Admonition>
 
 ## Encore's new Cloud SDK takes infrastructure work off the agent
@@ -79,7 +79,7 @@ The database lives in your Neon account, and Encore runs your migrations on ever
 
 ### Every pull request gets its own branch of your data
 
-In Encore's preview environments, [each pull request gets its own copy of the database from an environment you choose](https://encore.dev/docs/platform/infrastructure/neon#use-neon-for-preview-environments), e.g. staging. An agent's change gets tested against the same data your team tests against, not an empty schema.
+For GitHub-connected apps on Pro and Enterprise, enable [preview environments](https://encore.dev/docs/platform/deploy/preview-environments) and [select a Neon-backed source environment](https://encore.dev/docs/platform/infrastructure/neon#use-neon-for-preview-environments). Each eligible pull request gets a branch of that database. Choose a source with data that's safe for testing.
 
 ### Branches copy nothing up front and never touch the parent
 

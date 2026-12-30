@@ -8,7 +8,7 @@ summary: >-
   gets its own isolated auth environment, so you can test sign-up, login, and
   OAuth flows in preview or CI branches without touching production.
 enableTableOfContents: true
-updatedOn: '2026-12-11T00:55:51.647Z'
+updatedOn: '2026-12-19T12:53:16.885Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/auth/migrate/from-stack-auth
@@ -16,6 +16,7 @@ redirectFrom:
   - /docs/neon-auth/claim-project
   - /docs/neon-auth/create-users
   - /docs/guides/neon-auth-claim-project
+  - /docs/guides/neon-auth-tutorial
 layout: wide
 hideCopyPage: true
 ---

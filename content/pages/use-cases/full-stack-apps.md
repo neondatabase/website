@@ -4,6 +4,11 @@ subtitle: One backend your coding agent can set up from a prompt, with Postgres,
 hero:
   label: Use cases
   image: /images/pages/use-cases/full-stack-apps.svg
+  minHeight: 736
+  animation: full-stack-apps
+  titleLines:
+    - Build Full-Stack Apps
+    - with Coding Agents
   alt: Postgres, auth, storage, functions, AI Gateway, and Realtime connected in one Neon project
   buttonText: Get started
   buttonUrl: 'https://console.neon.tech/signup'

@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-09T16:34:20.004Z'
+updatedOn: '2026-12-21T17:54:29.100Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -146,6 +146,8 @@ const handleDiscordSignIn = async () => {
 ```
 
 </CodeTabs>
+
+You can't set Google's `prompt` parameter, so you can't force Google's account chooser with `prompt=select_account`. Managed Better Auth doesn't send `prompt` to Google, and it ignores a `prompt` value in the `signIn.social()` request. Google sign-in uses Google's default behavior. This applies with shared keys and with your own Google credentials.
 
 ## Handle the callback
 

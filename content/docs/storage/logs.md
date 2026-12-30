@@ -7,7 +7,7 @@ summary: >-
   levels derived from HTTP status. Covers scope_name values and common
   patterns that look like a problem but aren't.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:12:42.513Z'
+updatedOn: '2026-12-23T12:49:30.541Z'
 ---
 
 Every S3 request that reaches one of your buckets streams a log line to the Neon Console. So does any bucket or object change made through the Console or Neon API (creating a bucket, deleting a bucket, deleting an object or prefix):
@@ -31,7 +31,7 @@ Two kinds of requests don't appear. S3 requests rejected before they reach your 
 
 ## View logs
 
-Bucket logs live on the branch's [Monitoring page, in the **Storage** tab](/docs/introduction/monitor-logs). To jump straight to one bucket's logs, open the bucket list, open that bucket's menu, and select **View logs**. Or go to **Monitoring** and open the **Storage** tab to see every bucket's logs together.
+Bucket logs appear on the branch's [Logs page](/docs/introduction/monitor-logs#logs-page), under **Observability** > **Logs**. To see one bucket's logs, open the bucket list, open that bucket's menu, and select **View logs**. To see every bucket's logs together, select the **Object storage** source on the Logs page.
 
 Expand a row to see its full context: `timestamp`, `severity`, `entity_type` (`storage`), `scope_name`, and `service_name` (`neon-storage/<bucket>`). The message body carries per-request detail: `operation` (the HTTP method), `object_key`, `http_status`, `bytes`, `duration_ms`, `request_id`, and `remote_ip`. The access key ID that made the request isn't shown in the Console or returned by `neon logs`.
 

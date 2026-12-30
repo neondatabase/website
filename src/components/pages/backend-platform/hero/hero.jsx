@@ -94,17 +94,19 @@ const Hero = ({
 
         <div className={cn('mt-12 md:mt-10', illustrationClassName)}>{illustration}</div>
 
-        <div
-          className={cn('mt-14 select-none lg:mt-12 md:mt-10', logosClassName)}
-          data-figma-node-id={logosDataFigmaNodeId}
-        >
-          <Logos
-            className="max-w-full p-0!"
-            logos={logos}
-            size="md"
-            staticDesktop={logosStaticDesktop}
-          />
-        </div>
+        {logos.length > 0 && (
+          <div
+            className={cn('mt-14 select-none lg:mt-12 md:mt-10', logosClassName)}
+            data-figma-node-id={logosDataFigmaNodeId}
+          >
+            <Logos
+              className="max-w-full p-0!"
+              logos={logos}
+              size="md"
+              staticDesktop={logosStaticDesktop}
+            />
+          </div>
+        )}
       </Container>
     </section>
   );

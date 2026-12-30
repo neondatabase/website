@@ -2645,7 +2645,11 @@ function buildNavigationFooter(slug, navMap) {
   const lines = ['\n---\n', `## Related docs (${entry.sectionName})\n`];
 
   for (const sibling of entry.siblings) {
-    const url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    // Nav entries can link outside the section's prefix with an absolute URL
+    // (https://neon.com/guides/...) or a root-relative path (/guides/...).
+    let url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    if (/^https?:\/\//.test(sibling.slug)) url = sibling.slug;
+    else if (sibling.slug.startsWith('/')) url = `${BASE_URL}${sibling.slug}`;
     lines.push(`- [${sibling.title}](${url})`);
   }
 
@@ -2912,6 +2916,35 @@ const throwIfProcessingErrors = () => {
 };
 
 /**
+ * Convert single MDX pages outside CONTENT_ROUTES to public/md/<route>.md.
+ * @param {Object<string, string>} pages - Map of public route to source path
+ * @param {string} rootDir - Project root directory
+ * @returns {Promise<string[]>} Paths of the files written
+ */
+async function processStandalonePages(pages, rootDir) {
+  if (!navigationMap) {
+    navigationMap = buildNavigationMap(rootDir);
+  }
+
+  const outputDir = path.join(rootDir, 'public/md');
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const written = [];
+  for (const [route, srcPath] of Object.entries(pages)) {
+    const relativePath = `${route}.md`;
+    const outputPath = path.join(outputDir, relativePath);
+    const { content } = await processFile(
+      path.join(rootDir, srcPath),
+      `${BASE_URL}/${route}`,
+      rootDir
+    );
+    await fs.writeFile(outputPath, addNavigationContext(content, relativePath, navigationMap));
+    written.push(outputPath);
+  }
+  return written;
+}
+
+/**
  * Process all content routes (sequential mode)
  */
 async function processAllContent(contentRoutes, rootDir) {
@@ -3009,6 +3042,7 @@ async function processAllContentParallel(contentRoutes, rootDir, options = {}) {
 module.exports = {
   processFile,
   processDirectory,
+  processStandalonePages,
   processAllContent,
   processAllContentParallel,
   processContentRoute,

@@ -10,7 +10,7 @@ summary: >-
   its 7-day recovery window. Projects created via the CLI default to Postgres
   18; use `--pg-version` to select a different major version.
 enableTableOfContents: true
-updatedOn: '2026-12-07T15:49:10.555Z'
+updatedOn: '2026-12-18T16:20:53.686Z'
 redirectFrom:
   - /docs/reference/cli-projects
   - /docs/cli/project
@@ -28,7 +28,7 @@ Lists projects that belong to your Neon account, as well as any projects that we
 
 <CliOptions command="projects list" />
 
-- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one.
+- List projects in your [default organization](/docs/reference/glossary#default-organization). If no organization context is set, the CLI prompts you to select one. Without an interactive terminal, with `--output json` or `--output yaml`, or when the `CI` environment variable is set, it uses your only organization, or fails and lists the IDs to pass with `--org-id`.
 
   ```bash
   neon projects list

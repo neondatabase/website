@@ -46,7 +46,7 @@ Common signals:
 - You want protected branches to guard production against accidental deletes and resets.
 
 <Admonition type="tip" title="Estimate before you upgrade">
-See [how usage is calculated](/docs/introduction/usage-calculations) to work out what your workload would cost on the Launch or Scale plan. After you upgrade, set up [spending notifications](/docs/introduction/spending-notifications) to get an email as your bill approaches a threshold.
+See [how usage is calculated](/docs/introduction/usage-calculations) to work out what your workload would cost on the Launch or Scale plan. After you upgrade, set up [spending notifications](/docs/introduction/spending-limits) to get an email as your bill approaches a threshold.
 </Admonition>
 
 ## How this compares to other Postgres providers

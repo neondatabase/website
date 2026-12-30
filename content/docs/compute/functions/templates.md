@@ -8,7 +8,7 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-12-16T21:23:33.353Z'
+updatedOn: '2026-12-29T02:56:26.880Z'
 ---
 
 Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for [software factories](/software-factory), REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
@@ -43,9 +43,9 @@ The `ID` column is what you pass to `neon functions new`.
 
 ## Before you start
 
-Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
+Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. Versions before 9.4.0 don't list new templates, so [update the CLI](/docs/cli/install#upgrade) to get them. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
 
-Read the template's README before you install it. Open **Template source** on the template's page, or browse [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
+Read the template's README before you install it. Open **Template source** on the template's page, or browse [`neondatabase/registry`](https://github.com/neondatabase/registry). The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
 
 <Steps>
 
@@ -114,6 +114,8 @@ curl -X POST http://localhost:8787/ \
   -d '{"prompt":"An astronaut drinking coffee in a neon-lit cafe"}'
 ```
 
+`neon dev` doesn't run [Python templates](/docs/compute/functions/python#start-from-a-template) yet. Deploy one to a branch to try it.
+
 ## Deploy
 
 When it works locally, deploy it to your branch:
@@ -146,6 +148,6 @@ Use a function template to add a capability to a project you already have. Use a
 
 ## Contribute a template
 
-Anyone can propose a template by opening a pull request on `neondatabase/examples`. Neon reviews each one before it's published. See [Contribute a function template](/docs/compute/functions/registry).
+Anyone can propose a template by opening a pull request on `neondatabase/registry`. Neon reviews each one before it's published. See [Contribute a function template](/docs/compute/functions/registry).
 
 <NeedHelp/>

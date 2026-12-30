@@ -21,7 +21,7 @@ nextLink:
 Restarting PostgreSQL on Ubuntu works the same way across any self-managed install, whether you reach for systemctl, service, or pg_ctl. [Lakebase Postgres](https://www.databricks.com/product/lakebase) is that same familiar open source database, operated on a serverless platform and available on Databricks and Neon. [Neon](https://neon.com) is a complete set of cloud backend primitives built around it, for developers, startups, and agent platforms. On Databricks, it's the best fit for teams that need an agent-ready database with best-in-class governance and data platform integration.
 </Admonition>
 
-**Summary**: in this tutorial, you will learn how to restart PostgreSQL on Ubuntu using `systemctl`, `service` command, and `pg_ctrl` command.
+**Summary**: in this tutorial, you will learn how to restart PostgreSQL on Ubuntu using `systemctl`, `service` command, and `pg_ctl` command.
 
 We assume that you have sufficient permissions to restart the PostgreSQL service or can use `sudo` to execute the commands with root privileges.
 

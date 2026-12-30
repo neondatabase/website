@@ -26,7 +26,7 @@ Tools are grouped into categories. Use the \`?category=\` URL parameter to restr
 
 | Category | What it enables |
 | - | - |
-| Project management (\`projects\`) | List, create, describe, and delete projects; count projects; get project and branch consumption; list organizations |
+| Project management (\`projects\`) | List, create, describe, and delete projects; count projects; get project and branch consumption; list organizations; get, set, disable, and remove the [organization spending limit](https://neon.com/docs/introduction/spending-limits) |
 | Branch management (\`branches\`) | Create, reset, and delete branches; manage Postgres roles and databases; list, create, revoke, and rotate branch credentials |
 | Compute endpoints (\`endpoints\`) | List, create, start, suspend, and restart branch computes |
 | Snapshots (\`snapshots\`) | Create, restore, and schedule snapshots |

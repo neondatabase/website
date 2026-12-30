@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 112" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke-opacity=".4" stroke-dasharray="3 5" stroke-width="1">
+    <path d="M96 6v100"/>
+    <path d="m2 79 42-21 42 21-42 21zM106 79l42-21 42 21-42 21z"/>
+  </g>
+  <g fill="#0c0d0d">
+    <path d="m16 32 28-14 28 14v32L44 78 16 64z"/>
+    <path d="m120 32 28-14 28 14v32l-28 14-28-14z"/>
+  </g>
+  <path fill="#e4f1eb" fill-opacity=".1" d="m16 32 28-14 28 14-28 14zM120 32l28-14 28 14-28 14z"/>
+  <path d="M44 46v32m104-32v32"/>
+  <path stroke-opacity=".35" stroke-width="1" d="M50 49v20m5-22.5v20m5-22.5v20m5-22.5v20M154 49v20m5-22.5v20m5-22.5v20m5-22.5v20"/>
+</svg>

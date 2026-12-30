@@ -13,7 +13,7 @@ summary: >-
   phone_number.verified, use EdDSA Ed25519 detached JWS signatures for
   verification, and retry blocking events within a global timeout.
 enableTableOfContents: true
-updatedOn: '2026-12-14T12:18:14.460Z'
+updatedOn: '2026-12-27T14:26:50.718Z'
 ---
 
 Managed Better Auth webhooks send HTTP POST requests to your server when authentication events occur.
@@ -262,6 +262,14 @@ These events fire only when a new user record is created in the database. They d
 
 If sign-up metadata is present and passes validation, it is included as `event_data.signup_metadata`. To limit payload size and prevent oversized egress, Managed Better Auth only includes `signup_metadata` when it is a plain object, serializes to at most 10 KiB of UTF-8 JSON, and is nested no more than 5 levels deep. Oversized, too-deep, array, or primitive metadata is dropped from the webhook payload.
 
+### Populating signup_metadata from the client
+
+Client-supplied `signup_metadata` is not currently supported for email/password signup. The `signUp.email()` method accepts only `email`, `password`, `name`, `image`, `callbackURL`, and `rememberMe`. Any extra fields are ignored and will not appear in the webhook payload.
+
+For invitation-code validation at the `user.before_create` stage, validate the code on your server before calling `signUp.email()`.
+
+For OAuth signup (`signIn.social`), `auth_provider` in `user.before_create` currently reports `"credential"` regardless of the OAuth provider used.
+
 ### `phone_number.verified` event data
 
 Fires non-blocking after a user successfully verifies a phone number via the [Phone Number plugin](/docs/auth/guides/plugins/phone-number). The `user` object includes the full user context, including `phone_number` and `phone_number_verified`.
@@ -431,11 +439,23 @@ export async function POST(request) {
 In production, cache the JWKS response and refresh it when you encounter an unknown key ID. Rate-limit refresh attempts to avoid excessive requests to the JWKS endpoint.
 </Admonition>
 
+### Request the JWKS before the first sign-up
+
+On a new branch, the webhook for the first email and password sign-up can fail verification: your receiver's `verifyWebhook` helper throws `Key <kid> not found in JWKS`. A `401` from your receiver [isn't retried](#retry-behavior), and retries after a `5xx` fail the same way, so the user never gets the first code or link. With `user.before_create`, the sign-up is rejected.
+
+To avoid this, request the JWKS once per branch, after you enable Managed Better Auth and before the first sign-up. For example, add this to your deploy script, with `NEON_AUTH_BASE_URL` set to the value `neon env pull` writes for your branch:
+
+```bash filename="Terminal" shouldWrap
+curl -fsS "$NEON_AUTH_BASE_URL/.well-known/jwks.json" > /dev/null
+```
+
+If the first code was already lost, request a new one for the same address. If the sign-up was rejected, sign up again.
+
 ### Use a Neon Function as the receiver
 
 A [Neon Function](/docs/compute/functions/overview) on the same branch can receive webhooks. Configure the function's invocation URL (`https://br-<branch>-<slug>.compute.c-<N>.<region>.aws.neon.tech/<path>`, shown by `neon functions get <slug>`) as the webhook URL. It is the only Neon-hosted URL the [URL rules](#webhook-url-requirements) accept.
 
-Neon strips `X-Neon-*` request headers before they reach a function, so the function sees only the `Neon-Better-Auth-*` set. When Managed Better Auth is enabled on the branch, the function also gets `NEON_AUTH_BASE_URL` injected at runtime (see [Functions environment variables](/docs/compute/functions/environment-variables)), which is the variable `verifyWebhook` reads for the JWKS fetch. Nothing else needs configuring.
+Neon strips `X-Neon-*` request headers before they reach a function, so the function sees only the `Neon-Better-Auth-*` set. When Managed Better Auth is enabled on the branch, the function also gets `NEON_AUTH_BASE_URL` injected at runtime (see [Functions environment variables](/docs/compute/functions/environment-variables)), which is the variable `verifyWebhook` reads for the JWKS fetch. Before the first sign-up, [request the JWKS once](#request-the-jwks-before-the-first-sign-up). Nothing else needs configuring.
 
 Save the [Node.js example](#nodejs-example) as `functions/verify-webhook.js` next to the handler. `neon functions deploy` bundles the import with esbuild.
 

@@ -2,7 +2,6 @@ import {
   REGISTRY_PUBLIC_PATHS,
   getRegistryTemplateFilePaths,
   registryFetchInit,
-  registrySourceUrl,
   resolveRegistryPath,
   resolveRegistryTemplateFilePath,
 } from 'utils/function-registry';
@@ -51,7 +50,7 @@ export async function GET(_request, { params }) {
   if (!resolved) return notFound();
 
   try {
-    const response = await fetch(registrySourceUrl(resolved.path), registryFetchInit());
+    const response = await fetch(resolved.sourceUrl, registryFetchInit());
     // A template file the index lists but GitHub doesn't have is missing, not an outage.
     if (response.status === 404 && !catalogFile) return notFound();
     if (!response.ok) return unavailable();

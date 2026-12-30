@@ -4,7 +4,11 @@ subtitle: Give each generated app its own Postgres database in about a second. A
 hero:
   label: Use cases
   image: /images/pages/use-cases/ai-agents.svg
-  alt: A coding agent creates a calendar app, a storefront, and a dashboard, each with its own backend
+  animation: ai-agents
+  imageWidth: 656
+  imageHeight: 544
+  minHeight: 736
+  alt: A generated app calls the Neon API, which creates a Neon project with Postgres, auth, files, functions, and models in about a second
   buttonText: Explore the Agent Plan
   buttonUrl: '/programs/agents'
 summary: >-

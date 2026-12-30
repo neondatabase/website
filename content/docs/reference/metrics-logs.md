@@ -11,7 +11,7 @@ summary: >-
   suspended by Scale to Zero, which can cause gaps; log export also counts
   toward your plan's public network transfer allowance.
 enableTableOfContents: true
-updatedOn: '2026-12-11T00:55:51.647Z'
+updatedOn: '2026-12-23T14:46:20.654Z'
 ---
 
 This page provides a comprehensive reference for all metrics and log fields that Neon exports to observability platforms through integrations like [Datadog](/docs/guides/datadog), [Grafana Cloud](/docs/guides/grafana-cloud), and [OpenTelemetry](/docs/guides/opentelemetry).
@@ -84,6 +84,8 @@ In Datadog, metric labels are referred to as `tags.` See [Getting Started with T
 
 Neon can export Postgres logs to observability platforms, providing visibility into database activity, errors, and performance. When log export is enabled, Postgres sends its standard server log output to the integration, so what you receive is controlled by the Postgres [logging parameters](https://www.postgresql.org/docs/current/runtime-config-logging.html).
 
+Export is separate from the Postgres logs on the [Logs page](/docs/introduction/postgres-logs) in the Neon Console, which shows only a fixed set of Postgres errors and warnings, with names redacted, and needs no integration.
+
 <Admonition type="note">
 Postgres logs are exported as emitted by Postgres, without Neon-side SQL parameter redaction guarantees. The Scale plan enables log export and does not add parameter redaction or scrubbing to exported logs.
 </Admonition>
@@ -133,6 +135,8 @@ curl --request PATCH \
 <Admonition type="warning">
 Slow-query log lines include the full statement text, including any literal values in the query. If your queries contain sensitive data, consider what you send to your observability platform before you turn this on.
 </Admonition>
+
+The request replaces the compute's whole `pg_settings` object, so include any other compute parameters you've already set, such as timeouts. See [Configure Postgres parameters for a compute](/docs/reference/compatibility#configure-postgres-parameters-for-a-compute).
 
 The other statement logging parameters, such as `log_statement` and `log_lock_waits`, can't be changed. You can't set any of them with `SET` or `ALTER DATABASE`, because they require superuser privileges.
 

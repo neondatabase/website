@@ -1,8 +1,8 @@
 import clsx from 'clsx';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import PropTypes from 'prop-types';
 
+import HeroAnimation from 'components/pages/use-cases/hero-animation';
 import Button from 'components/shared/button';
 import Container from 'components/shared/container';
 import SectionLabel from 'components/shared/section-label';
@@ -11,12 +11,6 @@ import SectionLabel from 'components/shared/section-label';
 const PANEL_WIDTH = 656;
 // Default top and bottom padding of the panel, in design pixels; a page can override it
 const PANEL_PADDING_Y = 32;
-
-// Animated illustrations, by the `animation` key in the page's `hero` frontmatter. Each one takes
-// the place of the static image.
-const HERO_ANIMATIONS = {
-  'large-databases': dynamic(() => import('./hero-animations/large-databases')),
-};
 
 const toPercent = (px) => `${((px / PANEL_WIDTH) * 100).toFixed(3)}%`;
 
@@ -34,11 +28,11 @@ const IllustratedHero = ({ title, subtitle, hero }) => {
     panelPaddingY = PANEL_PADDING_Y,
     minHeight,
     animation,
+    titleLines,
   } = hero;
-  const HeroAnimation = HERO_ANIMATIONS[animation];
 
-  const illustration = HeroAnimation ? (
-    <HeroAnimation alt={alt} />
+  const illustration = animation ? (
+    <HeroAnimation name={animation} alt={alt} />
   ) : (
     <Image
       className={clsx('h-auto w-full', !panel && 'md:mx-auto md:max-w-[480px]')}
@@ -73,7 +67,14 @@ const IllustratedHero = ({ title, subtitle, hero }) => {
             className="mt-7 text-[clamp(2.5rem,4.35vw,3.875rem)] leading-[1.06] tracking-tighter text-balance first:mt-0 md:mt-5 sm:text-[2.25rem] xs:text-[2rem]"
             id="page-title"
           >
-            {title}
+            {titleLines
+              ? titleLines.map((line, index) => (
+                  <span className="block xl:inline" key={line}>
+                    {index > 0 && ' '}
+                    {line}
+                  </span>
+                ))
+              : title}
           </h1>
           {subtitle && (
             <p className="mt-6 max-w-[530px] text-xl leading-normal tracking-extra-tight text-pretty text-gray-new-70 lg:text-lg md:mt-4 sm:text-base">
@@ -81,12 +82,12 @@ const IllustratedHero = ({ title, subtitle, hero }) => {
             </p>
           )}
           <Button
-            className={clsx('mt-8 text-black-pure lg:h-11 md:mt-6', !panel && 'gap-2')}
+            className={clsx('mt-8 text-black-pure lg:h-11 md:mt-6', !animation && 'gap-2')}
             theme="white-filled"
             size="new"
             to={buttonUrl}
             tagName={buttonTagName}
-            withArrow={!panel}
+            withArrow={!animation}
           >
             {buttonText}
           </Button>
@@ -117,9 +118,9 @@ IllustratedHero.propTypes = {
   subtitle: PropTypes.string,
   hero: PropTypes.shape({
     label: PropTypes.string,
-    buttonTagName: PropTypes.string,
     buttonText: PropTypes.string.isRequired,
     buttonUrl: PropTypes.string.isRequired,
+    buttonTagName: PropTypes.string,
     image: PropTypes.string.isRequired,
     alt: PropTypes.string.isRequired,
     imageWidth: PropTypes.number,
@@ -127,7 +128,10 @@ IllustratedHero.propTypes = {
     panel: PropTypes.bool,
     panelPaddingY: PropTypes.number,
     minHeight: PropTypes.number,
+    // Name of an animated illustration that replaces the image
     animation: PropTypes.string,
+    // The title split into lines, for a heading with fixed line breaks on desktop
+    titleLines: PropTypes.arrayOf(PropTypes.string),
   }).isRequired,
 };
 
