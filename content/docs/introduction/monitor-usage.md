@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/billing
   - /docs/introduction/consumption-metrics
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-24T13:07:07.801Z'
 ---
 
 You can monitor usage and costs in the Neon Console or programmatically with the Neon API. For what each metric means and how it maps to your invoice, see [Usage metrics](/docs/introduction/plans#usage-metrics) and [Invoice metrics](/docs/introduction/plans#invoice-metrics) on the Plans page.
@@ -31,6 +31,25 @@ To open the Billing page:
 1. Navigate to the Neon Console.
 1. Select your organization from the profile menu in the top-right of the console.
 1. Select **Billing**.
+
+### Usage page
+
+<EarlyAccessProps feature_name="The Usage page" />
+
+The **Usage** page (Organization → **Usage**) charts your organization's usage over time and shows an estimated cost for each service. Billed amounts and plan allowances stay on the **Billing** page.
+
+The page needs a usage-based plan with no usage cap, so it isn't available on the Free plan. Admins, Editors, and Viewers can open it. Collaborators can't.
+
+The **Overview** tab shows each service's share of the estimated cost and your highest-cost projects. Each service also has its own tab:
+
+- **Postgres**: compute, storage, instant restore, network transfer, snapshots, and extra branches
+- **Functions**: invocations, active and waiting hours, and data transfer
+- **Object storage**: storage and data transfer
+- **AI Gateway**: input, output, and total tokens
+
+The **Functions** and **Object storage** tabs appear only when those services are enabled for your organization. The **AI Gateway** tab doesn't appear for Vercel-managed organizations.
+
+You can filter by project and branch. The time ranges are **Current billing period**, **Last 7 days** (charted by hour), **Last 60 days** (charted by day), and **Last year** (charted by billing period).
 
 ### Projects page
 
