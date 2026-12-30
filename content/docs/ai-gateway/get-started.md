@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-30T01:32:58.855Z'
+updatedOn: '2026-12-30T13:59:26.931Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -248,7 +248,7 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-Run it with the env file loaded: `node --env-file=.env index.mjs`. For embeddings, see [Embeddings](/docs/ai-gateway/embeddings#use-with-the-vercel-ai-sdk); for tool calling, structured output, and more, see the [recipes](/docs/ai-gateway/recipes).
+Run it with the env file loaded: `node --env-file=.env index.mjs`, or `node --env-file=.env.local index.mjs` if `neon deploy` wrote your credentials there. For embeddings, see [Embeddings](/docs/ai-gateway/embeddings#use-with-the-vercel-ai-sdk); for tool calling, structured output, and more, see the [recipes](/docs/ai-gateway/recipes).
 
 Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The AI SDK sends a plain model string such as `'openai/gpt-5-4-mini'` to Vercel's own AI Gateway, which is a separate product with its own credentials and billing.
 

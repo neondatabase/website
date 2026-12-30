@@ -14,7 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/backend-beta
   - /docs/get-started/platform-private-preview
-updatedOn: '2026-12-30T00:57:33.060Z'
+updatedOn: '2026-12-30T13:59:26.931Z'
 ---
 
 On Neon, a single [`neon.ts`](/docs/reference/neon-ts) file declares your whole backend: a **Postgres database**, S3-compatible **Object Storage**, long-running **Functions**, an **AI Gateway** for calling LLMs through one credential, managed **Auth**, and the **Data API**. Each capability is a toggle, or on by default for Postgres, plus [`neon deploy`](/docs/cli/deploy), which provisions it and injects standard environment variables into your app. Branch your project and the whole backend follows it through service-specific lifecycle mechanics.
@@ -344,7 +344,7 @@ A fast sanity check after deploy; each capability's get-started has the real tes
 
 | Capability     | Quick check                                                                                                                                          |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres       | `grep DATABASE_URL .env .env.local` returns a value and a `select` from `notes` returns rows                                                         |
+| Postgres       | `grep -s DATABASE_URL .env .env.local` returns a value and a `select` from `notes` returns rows                                                      |
 | Object Storage | `AWS_ENDPOINT_URL_S3` is in your env file and a short-lived URL opens an attachment                                                                  |
 | Functions      | `neon dev`'s local URL and the deployed `chat` URL both respond                                                                                      |
 | AI Gateway     | a `chat` call returns a streamed answer; a `401` means a bad token, and a `403` right after deploy means the credential is still propagating (retry) |
