@@ -12,7 +12,7 @@ summary: >-
   replication and CSV import as alternatives for larger datasets or
   minimal-downtime requirements.
 enableTableOfContents: true
-updatedOn: '2026-10-09T10:14:56.146Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide describes how to migrate a database from Railway to Lakebase Postgres using the `pg_dump` and `pg_restore` utilities, which are part of the Postgres client toolset. `pg_dump` works by dumping both the schema and data in a custom format that is compressed and suitable for input into `pg_restore` to rebuild the database.
@@ -190,5 +190,7 @@ For more information on the Postgres utilities used in this guide, refer to the 
 - [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 - [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
 - [Migrating data to Neon](/docs/import/migrate-from-postgres)
+
+<MigrationHelp/>
 
 <NeedHelp/>

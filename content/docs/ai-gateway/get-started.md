@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:44:24.361Z'
+updatedOn: '2026-12-30T01:32:58.855Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -47,7 +47,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
 ```
 
 <Callout title="Using neon.ts?">
-If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your local `.env` automatically, with no manual creation step. See [Authentication](/docs/ai-gateway/authentication) for details.
+If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your env file automatically, with no manual creation step: each `envFiles` entry in `neon.ts`, otherwise an existing `.env`, otherwise `.env.local` (`.env` in a Nuxt app). The examples below read `.env`, so load `.env.local` too if that's where they landed, for example with `dotenv.config({ path: ['.env.local', '.env'] })` in place of `import 'dotenv/config'`. See [Authentication](/docs/ai-gateway/authentication) for details.
 </Callout>
 
 If you didn't use `neon env pull`, store the credential as an environment variable:
@@ -246,6 +246,7 @@ Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The 
 - [Models](/docs/ai-gateway/models): full model catalog and which endpoint to use per provider
 - [Chat completions](/docs/ai-gateway/chat-completions): detailed reference for the unified endpoint
 - [Tool calling](/docs/ai-gateway/chat-completions#tool-calling): let the model call your functions
+- [Embeddings](/docs/ai-gateway/embeddings): generate vectors with models such as `qwen3-embedding-0-6b`
 - [Authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and rotation
 - [Coding agents](/docs/ai-gateway/coding-agents): run Claude Code, Codex CLI, and other coding agents on the gateway
 

@@ -8,7 +8,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/storage/quickstart
-updatedOn: '2026-12-16T01:46:41.831Z'
+updatedOn: '2026-12-29T19:23:24.597Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -45,6 +45,8 @@ export default defineConfig({
   },
 });
 ```
+
+Each key under `buckets` is the bucket's S3 name, with no branch or project prefix.
 
 To declare a bucket without editing `neon.ts` by hand, run `neon config add bucket my-bucket` (add `--access public_read` for anonymous reads). See [`neon config add`](/docs/cli/config#add).
 
@@ -325,6 +327,7 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 - [Buckets](/docs/storage/buckets): access levels, bucket branching, and the Console UI
 - [Objects](/docs/storage/objects): list, delete, multipart uploads, and presigned URLs
 - [Authentication](/docs/storage/authentication): credential scopes, branch binding, and rotation
+- [Authorize user access to files](/docs/storage/user-files): private files for signed-in users
 - [with-files-sdk](https://github.com/neondatabase/examples/tree/main/with-files-sdk): working example showing how to upload files to a branch-scoped bucket using the Files SDK and its `neon` adapter
 
 <NeedHelp/>

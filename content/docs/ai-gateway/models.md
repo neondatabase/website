@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-27T11:02:39.034Z'
+updatedOn: '2026-12-29T19:55:03.981Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -54,7 +54,7 @@ If you hit a limit, you'll receive a `429 Too Many Requests` response. The messa
 
 Each TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits).
+These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits). `x-ratelimit-*` headers, when present, come from the upstream provider, not from these limits.
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day for unverified accounts and $500 per day for verified accounts, and it can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
@@ -166,6 +166,7 @@ All paths below are appended to your branch's bare AI Gateway host (`NEON_AI_GAT
 | Google Gemini 4 Hydrogen, Gemini Helium | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
 | Google Gemma 3 12B                      | `/v1/chat/completions`   | Chat completions only. Doesn't support the Gemini SDK endpoint                                                                                   |
 | Meta, Zhipu AI, Moonshot AI, DeepSeek   | `/v1/chat/completions`   | Chat completions only, except `kimi-k3-1-pro-fast`, which also works on `/anthropic/v1/messages`                                                 |
+| Amazon Ergo 1.0                         | `/v1/chat/completions`   | Also works on `/anthropic/v1/messages` and `/openai/v1/responses`. Reasoning counts toward `max_tokens`, so a low limit can return no text       |
 | Alibaba (chat models)                   | `/v1/chat/completions`   | Chat completions only                                                                                                                            |
 | Alibaba, BAAI (embedding models)        | `/v1/embeddings`         | No chat completions. Returns a vector, not text                                                                                                  |
 | TypeSafe AI (decision models)           | `/typesafe/v1/systemone` | No chat completions. Returns answers to questions, not text. See [Decisions](/docs/ai-gateway/decisions)                                         |
@@ -286,7 +287,8 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
 The response returns one object per model. Key fields:
 
 - `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog. See [Model access](#model-access) for details.
-- `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request.
+- `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request. The `model` field of a response can differ, for example `system.ai.gpt-5-4-nano`, so don't expect an exact match.
+- `supported_parameters` lists the request parameters the model accepts. Models that support tool calling include `tools` and `tool_choice`.
 - `canonical_slug`, `architecture`, and `top_provider` are OpenRouter-compatible descriptive fields.
 - `pricing` holds each rate in USD per token, as a string: `prompt` (input), `completion` (output), the cache rates where the model has them, `image_output` for the Gemini image models, and `overrides` for long-context tiers. Multiply by 1,000,000 for the per-million price in the [model catalog](/docs/ai-gateway/overview#available-models). See [Image output pricing](#image-output-pricing).
 - `per_request_limits` is currently always `null`.
@@ -300,6 +302,8 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   | jq -r '.data[] | select(.enabled) | .id'
 ```
+
+To list the models that support tool calling, filter on `supported_parameters` instead: `jq -r '.data[] | select(.supported_parameters | index("tools")) | .id'`.
 
 ## Provider terms
 
@@ -315,10 +319,18 @@ Review a model's provider terms before you use it. You're responsible for comply
 
 Jev is hosted by TypeSafe AI, Inc. and served through Neon AI Gateway. Neon provides access, authentication, and routing, and TypeSafe AI operates the environment the model runs in. OpenJev, the open-weight decision model, is hosted by Databricks. See [Decisions](/docs/ai-gateway/decisions#models).
 
-<Admonition type="important">
-Use of AI Gateway is subject to our Terms of Service. Access is not available to users, organizations, or entities located in or operating from regions restricted by Anthropic's [Supported Regions Policy](https://www.anthropic.com/supported-countries). This restriction also applies to entities that are majority owned, directly or indirectly, by companies headquartered in unsupported regions.
-</Admonition>
-
 For what Databricks and model providers retain, see [Data retention](/docs/ai-gateway/data-retention).
+
+## Regional availability
+
+AI Gateway access is restricted in some countries and regions. Use of AI Gateway is subject to the [Neon Product Specific Schedule](https://neon.com/platform-terms) and the [Databricks Master Cloud Services Agreement](https://www.databricks.com/legal/mcsa), including Section 10.3 (Export Controls; Trade Sanctions).
+
+Model providers also set the countries and regions where their models are available. Depending on your location, some models may not be available to you. Check each provider's policy:
+
+- Anthropic: [Supported countries and regions](https://www.anthropic.com/supported-countries)
+- OpenAI: [Supported countries and territories](https://platform.openai.com/docs/supported-countries)
+- Google: [Available regions for the Gemini API](https://ai.google.dev/gemini-api/docs/available-regions)
+
+Restrictions can also apply to organizations owned or controlled by entities in a restricted region. For the full terms, see the [provider terms](#provider-terms) for each model you use.
 
 <NeedHelp/>

@@ -4,7 +4,7 @@ subtitle: 'Full-stack example app using Realtime with Next.js.'
 summary: >-
   Build a per-user todo app with Next.js, Drizzle and Managed Better Auth on Neon Realtime: read and seal live queries in a Server Component, renew them through a Route Handler, and settle optimistic server action writes by txid.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:58:34.171Z'
+updatedOn: '2026-12-23T11:01:58.831Z'
 ---
 
 This example shows how to use Neon Realtime with [Next.js](https://nextjs.org), [Drizzle ORM](https://orm.drizzle.team) and Neon's [Managed Better Auth](/docs/auth/overview), with support for [auth](#authorize-with-the-session), [SSR](#server-side-rendering), [client-side reactivity](#client-side-reactivity) and [optimistic mutations](#optimistic-mutations).
@@ -49,7 +49,7 @@ export default defineConfig({
 })
 ```
 
-`allowedOrigins` lists the browser origins that can connect to Realtime. A missing origin doesn't raise an error: the subscription stays `connecting`, so add your app's origin when you deploy it. Each `neon config add realtime` run replaces the list, so pass `--allowed-origin` once for every origin you keep. Once Realtime is enabled, deploy a changed list with `neon deploy --update-existing`, because plain `neon deploy` stops when the branch's settings differ from `neon.ts`. The [`neon.ts` reference](/docs/reference/neon-ts) covers the options.
+`allowedOrigins` lists the browser origins that can connect to Realtime. A missing origin doesn't raise an error: the subscription stays `connecting`, so add your app's origin when you deploy it. A `neon config add realtime` run with `--allowed-origin` replaces the list, so pass the flag once for every origin you keep. A run without the flag keeps the current list. Once Realtime is enabled, deploy a changed list with `neon deploy --update-existing`, because plain `neon deploy` stops when the branch's settings differ from `neon.ts`. The [`neon.ts` reference](/docs/reference/neon-ts) covers the options.
 
 Deploy the config to your branch:
 
