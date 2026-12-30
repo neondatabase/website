@@ -1,0 +1,79 @@
+<svg viewBox="0 50 880 254" width="880" height="254" xmlns="http://www.w3.org/2000/svg" data-name="jog-neon-branch-per-pull-request-lifecycle" role="img" aria-label="On a pull request&#x27;s first run, create-branch-action creates preview/pr-N from main, and the migrations and tests run on it. On each new commit, reset-branch-action puts main&#x27;s data back first. When the pull request closes, delete-branch-action deletes the branch.">
+<defs><marker id="jog-neon-branch-per-pull-request-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="jog-neon-branch-per-pull-request-lifecycle-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="jog-neon-branch-per-pull-request-lifecycle"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .code, svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .green { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .code.ok { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .pill.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .mark.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .mark.no { stroke: var(--no); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .ln.green { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .tick { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="jog-neon-branch-per-pull-request-lifecycle"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="70" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(40,84.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="100.5" class="label" text-anchor="start">main</text>
+  <text x="74" y="120.5" class="code" text-anchor="start">your test data</text>
+  <path d="M134,144 L134,206" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-lifecycle-g)"/>
+  <text x="144" y="182" class="small" text-anchor="start">create or reset</text>
+  <rect x="24" y="210" width="220" height="74" rx="10" class="box accent"/>
+  <g transform="translate(40,224.5) scale(0.9167)" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+  <text x="74" y="240.5" class="label" text-anchor="start">preview/pr-N</text>
+  <text x="74" y="260.5" class="code" text-anchor="start">migrations, tests</text>
+  <path d="M244,247 L330,247" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-lifecycle-g)"/>
+  <rect x="334" y="70" width="522" height="214" rx="10" class="box"/>
+  <text x="354" y="100" class="title" text-anchor="start">preview/pr-N across a pull request</text>
+  <text x="354" y="132" class="lane" text-anchor="start">Pull request</text>
+  <text x="530" y="132" class="lane" text-anchor="start">Step</text>
+  <text x="836" y="132" class="lane" text-anchor="end">Branch</text>
+  <path d="M354 146 H836" class="rule"/>
+  <text x="354" y="171" class="small" text-anchor="start">opened</text>
+  <text x="530" y="171" class="small code" text-anchor="start">create-branch-action</text>
+  <text x="836" y="171" class="small" text-anchor="end">created from main</text>
+  <path d="M354 186 H836" class="rule"/>
+  <text x="354" y="211" class="small green" text-anchor="start">new commit</text>
+  <text x="530" y="211" class="code ok" text-anchor="start">reset-branch-action</text>
+  <text x="836" y="211" class="small green" text-anchor="end">reset to main&#x27;s data</text>
+  <path d="M354 226 H836" class="rule"/>
+  <text x="354" y="251" class="small" text-anchor="start">closed</text>
+  <text x="530" y="251" class="small code" text-anchor="start">delete-branch-action</text>
+  <text x="836" y="251" class="small" text-anchor="end">deleted</text>
+</svg>

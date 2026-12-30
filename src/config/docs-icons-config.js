@@ -551,6 +551,11 @@ const ICONS_CONFIG = {
     lightIconPath: '/images/technology-logos/javascript.svg',
     darkIconPath: null,
   },
+  jog: {
+    name: 'jog',
+    lightIconPath: '/images/technology-logos/jog.svg',
+    darkIconPath: '/images/technology-logos/jog-dark.svg',
+  },
   jules: {
     name: 'jules',
     lightIconPath: '/images/technology-logos/jules.svg',
