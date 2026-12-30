@@ -62,8 +62,8 @@ const Quotes = ({ items }) => {
   }, [isVisible, items.length]);
 
   return (
-    <div ref={ref} className="relative w-full md:h-40">
-      {items.map(({ text, highlight, author, post }, index) => {
+    <div ref={ref} className="relative w-full md:grid md:min-h-56">
+      {items.map(({ text, highlight, author, post, source }, index) => {
         const isActive = index === currentIndex;
 
         return (
@@ -72,7 +72,7 @@ const Quotes = ({ items }) => {
               {isActive && (
                 <m.figure
                   className={cn(
-                    'absolute inset-x-0 bottom-0 -mx-1 mt-auto overflow-hidden px-1',
+                    'absolute inset-x-0 bottom-0 -mx-1 mt-auto overflow-hidden px-1 md:col-start-1 md:row-start-1 md:mt-0',
                     'font-mono tracking-extra-tight',
                     !isActive && 'pointer-events-none'
                   )}
@@ -86,7 +86,10 @@ const Quotes = ({ items }) => {
                     transition: { duration: FADE_DURATION, ease: [0.17, 0.17, 0.83, 0.83] },
                   }}
                 >
-                  <blockquote className="text-xl leading-snug text-pretty xl:text-lg lg:text-[15px]">
+                  <blockquote
+                    className="text-xl leading-snug text-pretty xl:text-lg lg:text-[15px]"
+                    cite={source}
+                  >
                     <AnimatedText text={text} highlight={highlight} />
                   </blockquote>
                   <figcaption className="mt-5 block text-base leading-normal text-gray-new-15 not-italic xl:text-sm md:text-[13px]">
@@ -109,6 +112,7 @@ Quotes.propTypes = {
       highlight: PropTypes.string.isRequired,
       author: PropTypes.string.isRequired,
       post: PropTypes.string.isRequired,
+      source: PropTypes.string,
     })
   ).isRequired,
 };

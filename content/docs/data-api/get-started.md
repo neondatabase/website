@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:45.507Z'
+updatedOn: '2026-12-30T16:06:20.275Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -41,7 +41,7 @@ In the Neon Console, select your project and select **Postgres database** > **Da
 
 ### 2. Configure authentication
 
-The Data API uses JWTs for access control. Configure a provider now or later from the **Settings** tab. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
+The Data API uses JWTs for access control. Configure a provider now or later: click **Configure Data API** on the **Data API** page. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
 
 - **Managed Better Auth**: Check the **Use Neon Auth** checkbox to enable [Managed Better Auth](/docs/auth/overview) as your provider. Managed Better Auth manages sign-up, login, and account access, issuing the JWTs required for API requests.
 - **Other providers**: Leave the checkbox unchecked and configure your provider (such as Auth0, Clerk, or Firebase Auth) later. See [Custom authentication providers](/docs/data-api/custom-authentication-providers) for setup instructions.
@@ -91,7 +91,7 @@ On the **API** tab, you'll see:
 If you have tables without RLS enabled, you'll see a warning that authenticated users can view all rows in those tables. We'll show you how to add RLS in the next step.
 </Admonition>
 
-For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, see the **Settings** tab or refer to [Managing the Data API](/docs/data-api/manage).
+For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, click **Configure Data API** on the **Data API** page, or see [Managing the Data API](/docs/data-api/manage).
 
 Next, you'll create a table with **Row-Level Security (RLS)** policies to define which rows users can access.
 

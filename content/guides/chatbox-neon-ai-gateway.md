@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T19:00:00.000Z'
-updatedOn: '2026-12-22T09:17:27.842Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Chatbox](https://chatboxai.app/) is a desktop chat client that sends each chat request to the endpoint of the model provider you add in its settings.
@@ -26,7 +26,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Session** shows Chatbox replying to a prompt from Claude Sonnet 5.5 through Neon AI Gateway.
 
-![Chatbox chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](/docs/guides/chatbox-neon-ai-gateway-session.png)
+![Chatbox chat reply from Claude Sonnet 5.5 through Neon AI Gateway, listing the first 10 prime numbers](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Models** shows the Models dialog after you click **Fetch** and search for `embedding`. Qwen3 Embedding 0.6B has the EMBEDDING badge.
 
-![Chatbox Models dialog searched for embedding, showing Qwen3 Embedding 0.6B with the EMBEDDING badge](/docs/guides/chatbox-neon-ai-gateway-models.png)
+![Chatbox Models dialog searched for embedding, showing Qwen3 Embedding 0.6B with the EMBEDDING badge](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Endpoints** shows the Neon AI Gateway provider with the Claude and OpenAI Responses endpoints added next to the default Chat Completions host.
 
-![Chatbox Neon AI Gateway provider settings with an OpenAI Responses endpoint and a Claude endpoint, each with its own host](/docs/guides/chatbox-neon-ai-gateway-endpoints.png)
+![Chatbox Neon AI Gateway provider settings with an OpenAI Responses endpoint and a Claude endpoint, each with its own host](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-endpoints.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 **Model settings** shows the Edit Model dialog for Claude Haiku 5.5, with the API Mode set to Claude and the Vision and Tool use capabilities turned on.
 
-![Chatbox Edit Model dialog for claude-haiku-5-5 with API Mode set to Claude, Vision checked, and Tool use checked](/docs/guides/chatbox-neon-ai-gateway-model-edit.png)
+![Chatbox Edit Model dialog for claude-haiku-5-5 with API Mode set to Claude, Vision checked, and Tool use checked](/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-model-edit.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Chatbox 1.25.1 running through the gateway on Linux.
 
 Chatbox stores the gateway host and the API key in its provider settings. It loads the model list from the gateway's `/v1/models` path, and it sends each chat request to the endpoint that the model's API mode selects. The gateway only receives model requests, and Chatbox sends its built-in memory tools with them:
 
-<InlineSvg src="/docs/guides/chatbox-neon-ai-gateway-flow.svg" title="Chatbox on your machine reads the Neon AI Gateway host and a Neon token from its provider settings. Chatbox sends each chat request with its tool definitions to your branch's gateway host. Claude models go to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and Kimi, GLM, and Gemini go to /v1/chat/completions. The gateway streams the reply back to Chatbox." />
+<InlineSvg src="/docs/guides/chatbox-neon-ai-gateway/chatbox-neon-ai-gateway-flow.svg" title="Chatbox on your machine reads the Neon AI Gateway host and a Neon token from its provider settings. Chatbox sends each chat request with its tool definitions to your branch's gateway host. Claude models go to /anthropic/v1/messages, GPT models go to /openai/v1/responses, and Kimi, GLM, and Gemini go to /v1/chat/completions. The gateway streams the reply back to Chatbox." />
 
 ## Prerequisites
 

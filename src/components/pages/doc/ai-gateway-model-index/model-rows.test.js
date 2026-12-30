@@ -162,6 +162,11 @@ describe('AI Gateway model rows', () => {
     const row = rows.find(({ id }) => id === 'typesafeai-jev-1-14-0');
 
     expect(row.costInputLabel).toBe('$0.042');
-    expect(row.contextLabel).toBe('66K');
+    expect(row.contextLabel).toBe('65,536');
+  });
+
+  it('formats context windows without rounding', () => {
+    expect(rows.find(({ id }) => id === 'gpt-6-3-astra').contextLabel).toBe('1,050,000');
+    expect(rows.find(({ id }) => id === 'claude-opus-4-6').contextLabel).toBe('1,000,000');
   });
 });

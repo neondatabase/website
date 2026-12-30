@@ -2,7 +2,7 @@
 title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
 subtitle: 'Deploy the Neon software factory template. A scheduled Neon Function picks up open GitHub issues from people with push access, runs a coding agent in a sandbox for each one, and opens a pull request for you to review.'
 createdAt: '2026-12-16T00:00:00.000Z'
-updatedOn: '2026-12-16T21:49:09.341Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 isDraft: false
 previousLink:
   title: 'How do I track model costs per request in a software factory?'
@@ -12,17 +12,17 @@ nextLink:
   slug: use-clerk-auth0-firebase-jwt-postgres-rls
 ---
 
-Deploy the [software factory template](/functions/templates/software-factory) on Neon. It's one [Neon Function](/docs/compute/functions/overview) that a [scheduled Function Trigger](/docs/compute/functions/triggers/schedule) runs every minute. Each run checks your repository for open issues, records a job for each one in Postgres, and starts a coding agent in its own sandbox. When the agent finishes, the factory opens a pull request that closes the issue, and you review it like any other ([template README](https://github.com/neondatabase/examples/tree/main/registry/software-factory)). The scheduler, the job history, and model access through [AI Gateway](/docs/ai-gateway/overview) all live in one Neon project, so there's no server or queue to run.
+Deploy the [software factory template](/functions/templates/software-factory) on Neon. It's one [Neon Function](/docs/compute/functions/overview) that a [scheduled Function Trigger](/docs/compute/functions/triggers/schedule) runs every minute. Each run checks your repository for open issues, records a job for each one in Postgres, and starts a coding agent in its own sandbox. When the agent finishes, the factory opens a pull request that closes the issue, and you review it like any other ([template README](https://github.com/neondatabase/registry/tree/main/software-factory)). The scheduler, the job history, and model access through [AI Gateway](/docs/ai-gateway/overview) all live in one Neon project, so there's no server or queue to run.
 
 ## How does the template turn an issue into a pull request?
 
-Each issue goes through three steps, all driven by the same function ([how it works](https://github.com/neondatabase/examples/tree/main/registry/software-factory#how-it-works)):
+Each issue goes through three steps, all driven by the same function ([how it works](https://github.com/neondatabase/registry/tree/main/software-factory#how-it-works)):
 
 1. **Claim.** Every minute, the function lists open issues and inserts a job keyed `issue:<number>` into a `jobs` table. The key is the table's primary key, so an issue starts one job however many times the function sees it.
 2. **Implement.** The job boots a [Freestyle](https://freestyle.sh) VM, clones the repository, and starts the coding agent there. The agent calls models through AI Gateway.
 3. **Publish.** A later run reads the agent's changes, commits them to a new `factory/` branch through the GitHub API, and opens the pull request. Then it deletes the VM.
 
-The same factory also reviews pull requests with three agents and fixes [Sentry errors](/faqs/fix-sentry-errors-automatically-ai-coding-agents). To start a job without filing an issue, call `start_task` on the factory's [MCP server](https://github.com/neondatabase/examples/tree/main/registry/software-factory#mcp-server) from your coding agent.
+The same factory also reviews pull requests with three agents and fixes [Sentry errors](/faqs/fix-sentry-errors-automatically-ai-coding-agents). To start a job without filing an issue, call `start_task` on the factory's [MCP server](https://github.com/neondatabase/registry/tree/main/software-factory#mcp-server) from your coding agent.
 
 ## How do I set up the software factory template?
 
@@ -32,17 +32,17 @@ With the Neon CLI, scaffold the template into your project:
 neon functions new software-factory
 ```
 
-Then follow the [setup steps](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) to add the repository name, a fine-grained GitHub token for that repository, a Freestyle API key, a token for the MCP server, and your Sentry details, and deploy. The function won't load with a variable missing, so if you don't use Sentry, remove the Sentry signal and its variables as the README describes ([make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own)). The project must be in a region with both [Functions](/docs/compute/functions/overview) and AI Gateway, and AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan.
+Then follow the [setup steps](https://github.com/neondatabase/registry/tree/main/software-factory#scaffold-it) to add the repository name, a fine-grained GitHub token for that repository, a Freestyle API key, a token for the MCP server, and your Sentry details, and deploy. The function won't load with a variable missing, so if you don't use Sentry, remove the Sentry signal and its variables as the README describes ([make it your own](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own)). The project must be in a region with both [Functions](/docs/compute/functions/overview) and AI Gateway, and AI Gateway needs [prepaid credits](/docs/ai-gateway/prepaid-credits), which you can buy on any plan.
 
 On the first deploy, every open issue from someone with push access starts a job, three at a time. Close the issues you don't want implemented first, or try it on a test repository.
 
 ## Who can start a job, and how do I keep the repository safe?
 
-Only issues opened by people who can push to the repository start jobs. Inside the sandbox, the GitHub token is used only for the clone, which exits before the agent starts. The factory's branches land in your repository, though, and workflows that run on `push` or `pull_request` run that branch's code with your secrets. Keep secrets out of those workflows and set their `permissions` to read-only, or put them behind an environment with required reviewers ([security notes](https://github.com/neondatabase/examples/tree/main/registry/software-factory#software-factory)).
+Only issues opened by people who can push to the repository start jobs. Inside the sandbox, the GitHub token is used only for the clone, which exits before the agent starts. The factory's branches land in your repository, though, and workflows that run on `push` or `pull_request` run that branch's code with your secrets. Keep secrets out of those workflows and set their `permissions` to read-only, or put them behind an environment with required reviewers ([security notes](https://github.com/neondatabase/registry/tree/main/software-factory#software-factory)).
 
 ## Can I use Claude Code, Codex, or Cursor instead of the default agent?
 
-Yes. The template runs the [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) coding agent by default, but any harness that runs headless works with its own key, including Claude Code, Codex, and the Cursor CLI. Change the install and agent commands in `script()`, swap the `models` config for that harness's config, and pass its key to the job ([make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own)).
+Yes. The template runs the [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) coding agent by default, but any harness that runs headless works with its own key, including Claude Code, Codex, and the Cursor CLI. Change the install and agent commands in `script()`, swap the `models` config for that harness's config, and pass its key to the job ([make it your own](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own)).
 
 ## What if the agents need to test against app data?
 

@@ -10,7 +10,7 @@ summary: >-
   failed, error, and cancelled for unsuccessful completion.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-29T23:19:06.385Z'
+updatedOn: '2026-12-28T09:21:20.201Z'
 ---
 
 An operation is an action performed by the Neon Control Plane on a Neon object or resource. Operations are typically initiated by user actions, such as creating a branch or deleting a database. Other operations may be initiated by the Neon Control Plane, such as suspending a [compute](/docs/reference/glossary#compute) after a period of inactivity or checking its availability. You can monitor operations to keep an eye on the overall health of your Neon project or to check the status of specific operations. When working with the Neon API, you can poll the status of operations to ensure that an API request is completed before issuing the next API request. For more information, see [Poll operation status](#poll-operation-status).
@@ -360,7 +360,7 @@ Following [Poll operation status](#poll-operation-status) limits conflicts from 
 
 ### Retry with exponential backoff
 
-If the API returns **`423 Locked`**, retry the same request after a short wait, increasing the delay between attempts (exponential backoff), and stop after a maximum number of tries. The example below restarts a compute. It starts at 0.1 seconds, doubles the wait on each attempt, and makes up to eight attempts, which is about 13 seconds of waiting in total. A restart can hold the lock for a few seconds, so fewer attempts can fail while the first restart is still running.
+If the API returns **`423 Locked`**, retry the same request after a short wait, increasing the delay between attempts (exponential backoff), and stop after a maximum number of tries. The example below restarts a compute. It starts at 0.1 seconds, doubles the wait on each attempt, and makes up to eight attempts, which is about 25 seconds of waiting in total. A restart can hold the lock for a few seconds, so fewer attempts can fail while the first restart is still running.
 
 ```bash
 #!/usr/bin/env bash
