@@ -1,6 +1,7 @@
 import Connections from 'components/pages/about/connections';
 import Developers from 'components/pages/about/developers';
 import Hero from 'components/pages/about/hero';
+import Team from 'components/pages/about/team';
 import Timeline from 'components/pages/about/timeline';
 import Vision from 'components/pages/about/vision';
 import CTANew from 'components/shared/cta-new';
@@ -17,6 +18,7 @@ const AboutUsPage = () => (
     <Timeline />
     <Vision />
     <Developers />
+    <Team />
     <Connections />
     <CTANew
       className="mt-0"
