@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import SectionLabel from 'components/shared/section-label';
 import { functionsPageContent } from 'constants/backend-platform-page-content';
 import aiAgentsIcon from 'icons/functions/backend-compute/ai-agents.svg';
@@ -81,22 +82,44 @@ const BackendCompute = () => (
           </p>
 
           <ul className="flex max-w-[416px] flex-wrap gap-3.5 lg:max-w-none">
-            {WORKLOADS.map(({ label, icon, nodeId }) => (
-              <li
-                className="relative flex h-10 items-center gap-2 px-3.5 font-mono text-[15px] leading-none font-medium text-gray-new-70 uppercase after:pointer-events-none after:absolute after:inset-0 after:border after:border-gray-new-20 md:h-9 md:px-3 md:text-xs"
-                key={label}
-              >
-                <span
-                  className="flex size-4 shrink-0 items-center justify-center overflow-hidden"
-                  data-figma-node-id={nodeId}
+            {WORKLOADS.map(({ label, icon, nodeId, url }) => (
+              <li key={label}>
+                <Link
+                  className="flex h-10 items-center gap-2 border border-gray-new-20 px-3.5 font-mono text-[15px] leading-none font-medium text-gray-new-70 uppercase hover:border-gray-new-50 hover:text-white md:h-9 md:px-3 md:text-xs"
+                  to={url}
                 >
-                  <Image className="max-h-full max-w-full" src={icon} alt="" />
-                </span>
-                {label}
+                  <span
+                    className="flex size-4 shrink-0 items-center justify-center overflow-hidden"
+                    data-figma-node-id={nodeId}
+                  >
+                    <Image className="max-h-full max-w-full" src={icon} alt="" />
+                  </span>
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
+
+        <ul className="col-span-2 col-start-2 mt-10 grid grid-cols-2 gap-4 lg:col-span-1 lg:col-start-1 md:mt-8 md:grid-cols-1">
+          {backendComputeContent.triggers.map(({ title, description, url }) => (
+            <li className="relative border border-gray-new-20 bg-gray-new-8 p-6 md:p-5" key={url}>
+              <h3 className="text-xl tracking-extra-tight md:text-lg">
+                <Link
+                  className="gap-2 after:absolute after:inset-0"
+                  to={url}
+                  theme="green"
+                  withArrow
+                >
+                  {title}
+                </Link>
+              </h3>
+              <p className="mt-2 leading-normal tracking-extra-tight text-gray-new-60">
+                {description}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </Container>
   </section>

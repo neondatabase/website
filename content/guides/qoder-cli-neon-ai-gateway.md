@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T10:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Qoder CLI](https://docs.qoder.com/cli/overview) is the terminal coding agent from Qoder. You start it with the `qodercli` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Session** shows Qoder CLI on Claude Sonnet 5.5 writing `primes.mjs`, running it with `node` after you approve the command, and reporting the output.
 
-![Qoder CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/qoder-cli-neon-ai-gateway-session.png)
+![Qoder CLI creating and running primes.mjs on Claude Sonnet 5.5 through Neon AI Gateway](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Models** shows the Custom tab of `/model`, with the models that you added from the gateway.
 
-![Qoder CLI /model Custom tab listing claude-haiku-5-5 and claude-sonnet-5-5 as local endpoints](/docs/guides/qoder-cli-neon-ai-gateway-models.png)
+![Qoder CLI /model Custom tab listing claude-haiku-5-5 and claude-sonnet-5-5 as local endpoints](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 **Approvals** shows the permission prompt that Qoder CLI opens before it writes a file. The prompt shows a diff and five options, including allow once and allow for this session.
 
-![Qoder CLI permission prompt asking to apply a change to primes.mjs, with options to allow once, allow for this session, modify with an external editor, reject and type something, or answer no](/docs/guides/qoder-cli-neon-ai-gateway-approvals.png)
+![Qoder CLI permission prompt asking to apply a change to primes.mjs, with options to allow once, allow for this session, modify with an external editor, reject and type something, or answer no](/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-approvals.png)
 
 </TabItem>
 
@@ -52,7 +52,7 @@ The tabs below show Qoder CLI 1.2.2 running through the gateway on Linux.
 
 Qoder CLI reads the API key from the value you enter in the wizard, and it resolves an environment variable reference when that variable is set. Qoder CLI sends each model request with its tool definitions to the endpoint for that model's API style. When the model asks for a tool, Qoder CLI runs it on your machine and sends the output in the next request. The gateway only receives model requests:
 
-<InlineSvg src="/docs/guides/qoder-cli-neon-ai-gateway-flow.svg" title="Qoder CLI on your machine adds custom models from a /model wizard. It sends the Neon AI Gateway token, read from an environment variable, to your branch's gateway host. Claude goes to /anthropic/v1/messages, GPT goes to /openai/v1/responses, and Kimi goes to /v1/chat/completions. The gateway streams each reply back. When the reply is a tool call, such as a shell command or a file edit, Qoder CLI runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/qoder-cli-neon-ai-gateway/qoder-cli-neon-ai-gateway-flow.svg" title="Qoder CLI on your machine adds custom models from a /model wizard. It sends the Neon AI Gateway token, read from an environment variable, to your branch's gateway host. Claude goes to /anthropic/v1/messages, GPT goes to /openai/v1/responses, and Kimi goes to /v1/chat/completions. The gateway streams each reply back. When the reply is a tool call, such as a shell command or a file edit, Qoder CLI runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-22T14:07:19.158Z'
+updatedOn: '2026-12-29T12:38:47.774Z'
 ---
 
 ## Authentication errors
@@ -87,6 +87,8 @@ On your project's **AI Gateway** page, a locked model shows a padlock. Hover ove
 | **This model is not available to your account.**               | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                                                                                                               |
 
 Only organization admins can add a card or buy credits. After you buy credits, models unlock once Neon confirms access, usually within a few seconds. Reload the page if a model still shows as locked.
+
+Some models may be unavailable in your country or region. See [Regional availability](/docs/ai-gateway/models#regional-availability).
 
 ---
 

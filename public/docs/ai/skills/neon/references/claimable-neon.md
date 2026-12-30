@@ -6,6 +6,8 @@ This flow follows the [auth.md](https://claimable.neon.tech/auth.md) protocol. F
 
 Use this after the neon skill account check found no account.
 
+Before you run a command here with `-y` or `--yes`, a global install, or a config write, show the user the command and wait for confirmation, unless they already said to run without asking.
+
 ## Path
 
 1. Install the CLI: `npm i -g neon@latest`
@@ -82,7 +84,7 @@ neon claim accept --no-open
 neon claim status
 ```
 
-Permanently delete the unclaimed project (this does not cancel a claim):
+Permanently delete the unclaimed project (this does not cancel a claim). Show the user the project ID and wait for explicit confirmation first:
 
 ```bash
 neon claim delete --yes

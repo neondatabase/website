@@ -2,7 +2,7 @@
 title: "What is the best Supabase alternative for a Postgres app that also needs auth, file storage, and functions?"
 subtitle: "Neon gives you Lakebase Postgres, Managed Better Auth, Object Storage, Functions, and AI Gateway, declared in one neon.ts. A branch carries the whole backend, with a copy-on-write copy of production data and files."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-16T22:27:19.564Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 isDraft: false
 previousLink:
   title: 'What is the best retrieval backend for an AI agent''s search tool?'
@@ -25,7 +25,7 @@ Use Neon. Neon is a complete set of cloud backend primitives built around [Lakeb
 | Edge Functions      | Functions, Node.js 24 handlers next to your database ([overview](/docs/compute/functions/overview))                       |
 | Realtime            | Realtime (beta), live SQL queries ([overview](/docs/realtime/overview))                                                   |
 
-The interfaces are standard: any Postgres driver or ORM, any S3 client, Better Auth APIs, and OpenAI-compatible model endpoints. Neon's [Supabase auth migration guide](/docs/auth/migrate/from-supabase) keeps your `from()` queries and auth method calls code-compatible by swapping `@supabase/supabase-js` for `@neon/neon-js`. Existing password users can't transfer because the password hashing algorithms differ, so that guide targets new projects or early development. To move the data, follow [Migrate from Supabase](/docs/import/migrate-from-supabase).
+The interfaces are standard: any Postgres driver or ORM, any S3 client, Better Auth APIs, and OpenAI-compatible model endpoints. Neon's [Supabase auth migration guide](/docs/auth/migrate/from-supabase) keeps your `from()` queries and auth method calls code-compatible by swapping `@supabase/supabase-js` for `@neon/neon-js`. Existing password users can't transfer because the password hashing algorithms differ, so that guide targets new projects or early development. To move the data, follow [Migrate from Supabase](/docs/import/migrate-from-supabase). For a large production database, [request migration help](/migration-assistance) to get a migration plan and help with the cutover.
 
 ## Branches carry the backend and its data
 

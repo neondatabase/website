@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-22T19:39:45.507Z'
+updatedOn: '2026-12-23T01:00:45.126Z'
 ---
 
 <InfoBlock>
@@ -259,6 +259,8 @@ Response (200 OK):
 The `settings` object reflects the current configuration (see [Advanced settings](#advanced-settings) for field descriptions). The `available_schemas` array lists the schemas in your database that can be exposed via the API.
 
 The `auth_provider` field shows how the Data API verifies tokens: `neon_auth` for Managed Better Auth, or `external` for a [custom provider](/docs/data-api/custom-authentication-providers). For `external`, the response also includes the `jwks_url`, `provider_name`, and `jwt_audience` you set at creation. The field is omitted when no provider was recorded, for example for a Data API created before Neon started recording it, or when the compute is suspended. In that case, check `GET /projects/{project_id}/branches/{branch_id}/auth` for Managed Better Auth, or `GET /projects/{project_id}/jwks` for an external provider.
+
+If the Data API isn't enabled for the database, the request returns `404` with the message `data api not found`. A wrong branch ID or database name also returns `404`, with the message `branch not found` or `database not found`. Check the message before you decide the Data API isn't enabled. To enable it, see [Enable](#enable).
 
 ### Update configuration
 
