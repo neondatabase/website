@@ -18,7 +18,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/neon-realtime-query-driven-sync/cover.jpg
   alt: 'Neon Realtime now supports query-driven sync: loading the full result upfront sends 100,000 rows, while an on-demand load sends 20 live rows'
-isFeatured: false
+isFeatured: true
 seo:
   title: Query-driven sync in Neon Realtime - Neon
   description: >-
