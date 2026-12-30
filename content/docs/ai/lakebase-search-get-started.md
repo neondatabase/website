@@ -7,7 +7,7 @@ summary: >-
   BM25 full-text index, and running vector and keyword searches from a
   TypeScript application using @neondatabase/serverless and the Vercel AI SDK.
 enableTableOfContents: true
-updatedOn: '2026-12-30T18:39:18.494Z'
+updatedOn: '2026-12-30T21:38:53.380Z'
 ---
 
 This guide sets up Lakebase Search on a Neon project: enabling both extensions, creating a schema that supports vector and full-text search, inserting documents with embeddings, and querying from TypeScript.
@@ -18,7 +18,7 @@ This guide sets up Lakebase Search on a Neon project: enabling both extensions, 
 - Postgres 16 or later (Lakebase Search requires PG16+)
 - Node.js 22 or later
 - Choose an embedding provider to turn text into vectors:
-  - **Neon AI Gateway** (this guide's default): set `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` (see [Get started](/docs/ai-gateway/get-started)) and use the [`qwen3-embedding-0-6b`](/docs/ai-gateway/embeddings) model (1024 dimensions). Requires [prepaid AI Gateway credits](/docs/ai-gateway/prepaid-credits), available on any plan, and a project in a [Neon AI Gateway region](/docs/ai-gateway/overview).
+  - **Neon AI Gateway** (this guide's default): the [`neon env pull` step](#set-up-your-project) below writes `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` and use the [`qwen3-embedding-0-6b`](/docs/ai-gateway/embeddings) model (1024 dimensions). Requires [prepaid AI Gateway credits](/docs/ai-gateway/prepaid-credits), available on any plan, and a project in a [Neon AI Gateway region](/docs/ai-gateway/overview).
   - **OpenAI directly**: install `@ai-sdk/openai`, set `OPENAI_API_KEY`, and use `openai.embeddingModel('text-embedding-3-small')` from that provider (1536 dimensions).
   - **Any other provider**: generate the vector with its SDK and match the `VECTOR` column to its dimensions.
 
