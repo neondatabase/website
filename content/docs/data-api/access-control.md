@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-24T18:26:41.727Z'
 redirectFrom:
   - /docs/data-api/authentication
 ---
@@ -67,13 +67,13 @@ const { data, error } = await client.from('public_items').select('*');
 
 **With a third-party provider:** Check whether your provider supports issuing anonymous or guest tokens. If it does, obtain the token using your provider's method and include it in the `Authorization: Bearer <token>` header on each request.
 
-- By default, this role has **no permissions**.
+- By default, this role has **no table permissions**. It can still call functions, because Postgres lets every role run a new function. See [Function access](#function-access).
 - You can explicitly `GRANT` SELECT permissions to this role to expose public data (for example, a product list or public blog posts) without requiring users to log in.
 - Typically, you'd only `GRANT SELECT` to this role, not write permissions. The syntax follows the same pattern as for the `authenticated` role. See [Configure schema access](/docs/data-api/get-started#3-configure-schema-access-optional) for an example.
 
 ### 3. Custom roles
 
-`authenticated` and `anonymous` are the two roles Neon sets up for you, but the `role` claim can name any Postgres role. This is the general rule behind both roles above: the API always runs `SET ROLE` to whatever the claim says. If you issue tokens with a different role (for example, `"role": "admin"`), the API switches to a role named `admin`. For this to work, the role must exist in your database, be granted to the `authenticator` role (the role the Data API connects as), and hold the privileges the request needs:
+`authenticated` and `anonymous` are the two roles Neon sets up for you and grants to `authenticator`, but the `role` claim can name any Postgres role. This is the general rule behind both roles above: the API always runs `SET ROLE` to whatever the claim says. If you issue tokens with a different role (for example, `"role": "admin"`), the API switches to a role named `admin`. For this to work, the role must exist in your database, be granted to the `authenticator` role (the role the Data API connects as), and hold the privileges the request needs:
 
 ```sql
 CREATE ROLE admin NOLOGIN;
@@ -125,6 +125,23 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 <Admonition type="info" title="Permission denied errors?">
 If you encounter a "permission denied" error immediately after creating a new table, it is likely because the `authenticated` role hasn't been granted privileges on it. Running the `GRANT` commands above usually resolves this.
 </Admonition>
+
+### Function access
+
+Postgres grants `EXECUTE` on every new function to `PUBLIC`, so any role can call it, including `anonymous`. So a request with only an anonymous token can call a function in an exposed schema through the Data API (for example, with `client.rpc()`). To limit who can call a function, revoke the default and grant it to the roles that need it:
+
+```sql
+REVOKE EXECUTE ON FUNCTION create_invoice(integer, numeric) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION create_invoice(integer, numeric) TO authenticated;
+```
+
+To keep functions you create later from getting the default, run this as the role that creates them:
+
+```sql
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+```
+
+Each Data API request runs in a single transaction. If a function you call raises an error, none of its writes are kept.
 
 ## Layer 2: Row-Level Security (RLS)
 
