@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GET } from './route';
 
-const RAW_BASE = 'https://raw.githubusercontent.com/neondatabase/examples/main/registry/';
+const RAW_BASE = 'https://raw.githubusercontent.com/neondatabase/registry/main/';
+const FROZEN_INDEX_URL =
+  'https://raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json';
 
 const index = {
   templates: [
@@ -123,12 +125,29 @@ describe('Function Registry files', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
-  it('still serves the catalog', async () => {
-    githubServes({ 'registry.json': () => jsonResponse(index) });
+  it('serves the frozen index as registry.json, for CLIs that download files from that copy', async () => {
+    const frozenIndex = { templates: [{ ...index.templates[0], id: 'frozen' }] };
+    githubServes({
+      'registry.json': () => jsonResponse(index),
+      [FROZEN_INDEX_URL]: () => jsonResponse(frozenIndex),
+    });
 
     const response = await get('registry.json');
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual(index);
+    expect(await response.json()).toEqual(frozenIndex);
   });
+
+  it.each(['schemas/registry.schema.json', 'schemas/template.schema.json'])(
+    'serves %s from neondatabase/registry',
+    async (path) => {
+      const schema = { $id: path };
+      githubServes({ [path]: () => jsonResponse(schema) });
+
+      const response = await get(path);
+
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual(schema);
+    }
+  );
 });

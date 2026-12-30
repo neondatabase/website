@@ -14,7 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/backend-beta
   - /docs/get-started/platform-private-preview
-updatedOn: '2026-11-05T23:41:12.000Z'
+updatedOn: '2026-12-29T19:23:24.597Z'
 ---
 
 On Neon, a single [`neon.ts`](/docs/reference/neon-ts) file declares your whole backend: a **Postgres database**, S3-compatible **Object Storage**, long-running **Functions**, an **AI Gateway** for calling LLMs through one credential, managed **Auth**, and the **Data API**. Each capability is a toggle, or on by default for Postgres, plus [`neon deploy`](/docs/cli/deploy), which provisions it and injects standard environment variables into your app. Branch your project and the whole backend follows it through service-specific lifecycle mechanics.
@@ -149,7 +149,7 @@ Declare an `attachments` bucket (private by default) and deploy. `neon deploy` p
 buckets: { attachments: {} },
 ```
 
-Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev):
+Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev) (install it with its `@aws-sdk/*` peer packages, as [Storage get-started](/docs/storage/get-started#install-dependencies) shows):
 
 ```typescript filename="lib/storage.ts"
 import { Files } from "files-sdk";
@@ -257,7 +257,7 @@ Enable it and deploy; `neon deploy` injects the auth base URL and JWKS URL:
 auth: true,
 ```
 
-Managed Better Auth needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
+The `@neon/auth` server SDK needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
 
 ```bash
 openssl rand -base64 32   # paste the output as NEON_AUTH_COOKIE_SECRET

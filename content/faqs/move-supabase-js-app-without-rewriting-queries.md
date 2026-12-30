@@ -2,11 +2,11 @@
 title: "How do I move a supabase-js app to another backend without rewriting my queries?"
 subtitle: "On Neon, swap @supabase/supabase-js for the Supabase-compatible client in @neon/neon-js. Your from() queries and most auth calls stay the same, backed by the Data API and Managed Better Auth on Lakebase Postgres."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-08T17:49:43.959Z'
+updatedOn: '2026-12-17T15:00:16.401Z'
 isDraft: false
 previousLink:
-  title: 'How do I migrate from Electric to Neon Realtime?'
-  slug: migrate-from-electric-sql
+  title: 'How do I migrate a multi-terabyte Postgres database to Neon with minimal downtime?'
+  slug: migrate-multi-terabyte-postgres-to-neon-minimal-downtime
 nextLink:
   title: 'Who is my contract with when I use Neon, now that Databricks owns it?'
   slug: neon-contract-with-databricks
@@ -39,7 +39,7 @@ The client takes one base URL, the host and database name from your Neon connect
 
 - **Queries.** `client.from('posts').select('*')`, filters like `.eq()`, and `.single()` work unchanged. Query methods are the same across all of the SDK's auth adapters ([TypeScript SDK](/docs/reference/javascript-sdk)).
 - **Auth calls.** `signUp`, `signInWithPassword`, `signInWithOAuth`, `getUser`, `getSession`, and `signOut` keep their parameters and response shapes.
-- **Your data.** Move the database with `pg_dump` and `pg_restore` using `--no-owner` and `--no-acl`, since Supabase ties ownership and grants to its own system ([migrate data from Supabase](/docs/import/migrate-from-supabase)). Then re-apply your `GRANT`s for the Data API roles.
+- **Your data.** Move the database with `pg_dump` and `pg_restore` using `--no-owner` and `--no-acl`, since Supabase ties ownership and grants to its own system ([migrate data from Supabase](/docs/import/migrate-from-supabase)). Then re-apply your `GRANT`s for the Data API roles. For a large production database, [request migration help](/migration-assistance).
 - **RLS policies.** Neon provides `auth.uid()`, which returns the JWT `sub` claim as a UUID, alongside `auth.user_id()`, which returns it as text. Policies written around `auth.uid()` keep the same shape. Review them against [Data API access control](/docs/data-api/access-control) before going live, because the Data API authorizes every request through `GRANT`s and RLS alone.
 
 ## What doesn't carry over

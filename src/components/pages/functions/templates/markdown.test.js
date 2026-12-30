@@ -17,8 +17,8 @@ const template = {
 
 const readme = (markdown) => ({
   markdown,
-  imageBase: 'https://raw.githubusercontent.com/neondatabase/examples/main/registry/demo/',
-  linkBase: 'https://github.com/neondatabase/examples/blob/main/registry/demo/',
+  imageBase: 'https://raw.githubusercontent.com/neondatabase/registry/main/demo/',
+  linkBase: 'https://github.com/neondatabase/registry/blob/main/demo/',
 });
 
 const section = (markdown, heading) => {
@@ -66,7 +66,7 @@ describe('function template Markdown', () => {
     const about = section(markdown, '## About this template');
     expect(about).not.toContain('# Demo function');
     expect(about).toContain(
-      '[relative link](https://github.com/neondatabase/examples/blob/main/registry/demo/src/index.ts)'
+      '[relative link](https://github.com/neondatabase/registry/blob/main/demo/src/index.ts)'
     );
     expect(about).toContain('### Configure');
     expect(about).toContain('#### Deep heading');
@@ -128,13 +128,13 @@ describe('function template Markdown', () => {
 
     const about = section(markdown, '## About this template');
     expect(about).toContain(
-      '![Diagram](https://raw.githubusercontent.com/neondatabase/examples/main/registry/demo/diagram.png)'
+      '![Diagram](https://raw.githubusercontent.com/neondatabase/registry/main/demo/diagram.png)'
     );
     expect(about).not.toContain('pixel.gif');
     expect(about).toContain('Click me');
     expect(about).not.toContain('javascript:');
     expect(about).toContain(
-      '[Ref link](https://github.com/neondatabase/examples/blob/main/registry/demo/docs/guide.md)'
+      '[Ref link](https://github.com/neondatabase/registry/blob/main/demo/docs/guide.md)'
     );
     expect(about).toContain('Centered text');
     expect(about).not.toContain('<div');

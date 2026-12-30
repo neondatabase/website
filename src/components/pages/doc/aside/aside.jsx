@@ -14,6 +14,7 @@ const Aside = ({
   enableTableOfContents,
   tableOfContents,
   gitHubPath,
+  editAction,
   className,
   authors = [],
 }) => {
@@ -40,6 +41,7 @@ const Aside = ({
         {!isChangelog && (
           <Actions
             gitHubPath={gitHubPath}
+            editAction={editAction}
             isTemplate={isTemplate}
             withBorder={enableTableOfContents}
           />
@@ -106,6 +108,7 @@ Aside.propTypes = {
   enableTableOfContents: PropTypes.bool,
   tableOfContents: PropTypes.array,
   gitHubPath: PropTypes.string,
+  editAction: PropTypes.node,
   className: PropTypes.string,
   authors: PropTypes.arrayOf(
     PropTypes.shape({
