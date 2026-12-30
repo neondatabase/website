@@ -2,51 +2,21 @@
 
 import { yupResolver } from '@hookform/resolvers/yup';
 import Image from 'next/image';
-import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import * as yup from 'yup';
 
 import Button from 'components/shared/button';
 import Field from 'components/shared/field';
+import FormErrorMessage from 'components/shared/form-error-message';
 import Link from 'components/shared/link';
 import SelectField from 'components/shared/select-field';
 import { FORM_STATES } from 'constants/forms';
 import LINKS from 'constants/links';
-import CloseIcon from 'icons/close.inline.svg';
 import formPattern from 'images/pages/contact-sales/form-pattern.png';
 import { checkBlacklistEmails } from 'utils/check-blacklist-emails';
 import { doNowOrAfterSomeTime } from 'utils/forms';
 import sendGtagEvent from 'utils/send-gtag-event';
-
-const ErrorMessage = ({ onClose }) => (
-  <div className="absolute inset-0 flex items-center justify-center p-5" data-test="error-message">
-    <div className="relative z-10 flex max-w-sm flex-col items-center text-center">
-      <h3 className="font-title text-[32px] leading-none font-medium tracking-extra-tight sm:text-[28px]">
-        Oops, looks like there&apos;s a technical problem
-      </h3>
-      <p className="mt-3.5 max-w-[236px] leading-tight tracking-extra-tight text-gray-new-70">
-        Please reach out to us directly at{' '}
-        <Link
-          className="border-b border-green-45/40 hover:border-green-45"
-          theme="green"
-          to="mailto:atli@neon.tech"
-        >
-          atli@neon.tech
-        </Link>
-      </p>
-    </div>
-    <button className="absolute top-4 right-4 z-20" type="button" onClick={onClose}>
-      <CloseIcon className="size-4 text-white opacity-50 transition-opacity duration-300 hover:opacity-100" />
-      <span className="sr-only">Close error message</span>
-    </button>
-    <span className="absolute inset-0 bg-[#0E0E11]/40 backdrop-blur-md" />
-  </div>
-);
-
-ErrorMessage.propTypes = {
-  onClose: PropTypes.func.isRequired,
-};
 
 const schema = yup
   .object({
@@ -312,7 +282,7 @@ const ContactForm = () => {
         height={228}
         priority
       />
-      {isBroken && <ErrorMessage onClose={() => setIsBroken(false)} />}
+      {isBroken && <FormErrorMessage onClose={() => setIsBroken(false)} />}
     </form>
   );
 };

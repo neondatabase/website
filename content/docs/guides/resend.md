@@ -9,7 +9,7 @@ summary: >-
   Resend webhook ingester, answer inbound email with an AI agent, and send
   scheduled digests with Function Triggers and Batch Sending.
 enableTableOfContents: true
-updatedOn: '2026-12-14T18:47:33.627Z'
+updatedOn: '2026-12-29T02:46:28.252Z'
 ---
 
 [Resend](https://resend.com) is a developer-focused email API and delivery platform. You can send email with its API, SDKs, or SMTP, and design emails with [React Email](https://react.email) or [Templates](https://resend.com/docs/dashboard/templates/introduction). Resend can also receive email on your own domain or a Resend address, and it sends a [webhook](https://resend.com/docs/webhooks/introduction) for each delivery, bounce, and received email.
@@ -124,7 +124,7 @@ Use the token from `.env.local`. The function returns the Resend email `id`, and
 
 </Steps>
 
-The body takes `html`, `text`, or both, `to` can be one address or up to 50, and `replyTo` is optional. The [template README](https://github.com/neondatabase/examples/tree/main/registry/resend-email) lists every field and error. To start from a complete project instead, clone Resend's [Neon Functions example](https://github.com/resend/resend-examples/tree/main/neon-resend-examples/functions), which is the same template.
+The body takes `html`, `text`, or both, `to` can be one address or up to 50, and `replyTo` is optional. The [template README](https://github.com/neondatabase/registry/tree/main/resend-email) lists every field and error. To start from a complete project instead, clone Resend's [Neon Functions example](https://github.com/resend/resend-examples/tree/main/neon-resend-examples/functions), which is the same template.
 
 ## Store Resend email events in Lakebase Postgres
 

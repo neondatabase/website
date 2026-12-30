@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-22T19:08:05.154Z'
+updatedOn: '2026-12-30T01:33:32.409Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -44,7 +44,7 @@ Roles created in the Neon Console or API, roles created with `neon roles create`
 
 - `CREATEDB`: Provides the ability to create databases.
 - `CREATEROLE`: Provides the ability to create new roles, and to alter and drop roles. On Postgres 16 and later, altering or dropping a role also needs the `ADMIN` option on it, which your role gets on the roles it creates with SQL. See [Change LOGIN on Postgres 16 and later](#change-login-on-postgres-16-and-later).
-- `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15).
+- `BYPASSRLS`: Provides the ability to bypass row-level security (RLS) policies. This attribute is only included in `neon_superuser` roles in projects created after the [August 15, 2023 release](/docs/changelog/2023-08-15). On Postgres 16 and later, these roles can also give `BYPASSRLS` to roles they create with SQL. See [Create a migration role that bypasses RLS](#create-a-migration-role-that-bypasses-rls).
 - `NOLOGIN`: The role cannot be used to log in to the Postgres server. Neon is a managed Postgres service, so you cannot access the host operating system directly.
 - `pg_read_all_data`: A predefined Postgres role provides the ability to read all data (tables, views, sequences), as if having `SELECT` rights on those objects, and `USAGE` rights on all schemas.
 - `pg_write_all_data`: A predefined Postgres role that provides the ability to write all data (tables, views, sequences), as if having `INSERT`, `UPDATE`, and `DELETE` rights on those objects, and `USAGE` rights on all schemas.
@@ -67,7 +67,7 @@ Creating a database with the `neon_superuser` role, altering a database to have 
 Roles with `neon_superuser` privileges also can't grant or revoke `EXECUTE` on built-in `pg_catalog` functions. See [Built-in function privileges](/docs/manage/database-access#built-in-function-privileges).
 </Admonition>
 
-You may also see internal roles Neon uses to operate your project, such as `neon_service`. They act on your behalf (which is why they can appear with `neon_superuser` membership); their credentials are managed by Neon, and they are not intended for you to use or modify.
+You may also see internal roles Neon uses to operate your project, such as `neon_service`. They act on your behalf (which is why they can appear with `neon_superuser` membership); their credentials are managed by Neon, and they are not intended for you to use or modify. New projects have a `neon_service` role that can log in (`rolcanlogin` is `true` in `pg_roles`), but the role lists from the Neon CLI and API don't include it.
 
 In `pg_auth_members`, the roles listed above that get `neon_superuser` membership show `cloud_admin` as the grantor. This includes your project's role. Neon grants that membership for you, so a `cloud_admin` grantor doesn't make the role an internal Neon role. You can't revoke the membership with SQL, because your roles don't have the `ADMIN` option on `neon_superuser`. `REVOKE neon_superuser FROM <role>` fails with `permission denied to revoke role "neon_superuser"`. To delete one of these roles, [delete it](#delete-a-role) in the Console, CLI, or API.
 
@@ -423,7 +423,9 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
-If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [list the branch's roles](#list-roles) and look at the role's `updated_at`. A reset sets it to the time of the reset, and the other roles keep theirs. With the CLI, run `neon roles list --branch <branch> --output json`.
+
+You can also [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Operations don't name the role, and other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
 
 </TabItem>
 
@@ -664,6 +666,37 @@ REVOKE app_user FROM neondb_owner GRANTED BY cloud_admin;
 The error's SQLSTATE is `42501`. A plain `REVOKE app_user FROM neondb_owner` removes only grants your role made itself, such as `GRANT app_user TO CURRENT_USER`, and leaves this one in place. The grant goes away when you [drop the role](#delete-a-role-with-sql). This is how Postgres 16 and later treat a role that has `CREATEROLE` but isn't a superuser (see [Role attributes](https://www.postgresql.org/docs/16/role-attributes.html)). It's separate from `neon_superuser` membership.
 
 If two roles must not be members of each other, don't create one from the other. On Postgres 16 and later, a role with `CREATEROLE` becomes a member of every role it creates. Create both roles from a third role instead, such as `neondb_owner` or a role you use only for provisioning. Neither one is then a member of the other.
+
+### Create a migration role that bypasses RLS
+
+On Postgres 16 and later, a role with `CREATEROLE` and `BYPASSRLS`, such as `neondb_owner`, can create another role with `BYPASSRLS`. Use this to split migrations from app traffic: a migration role owns the schema and skips [row-level security](/docs/guides/row-level-security), and the app role stays subject to it.
+
+```sql
+CREATE ROLE migrator NOLOGIN BYPASSRLS;
+CREATE ROLE app_user NOLOGIN;
+
+-- Let your role switch to migrator without inheriting its privileges
+GRANT migrator TO neondb_owner WITH SET TRUE, INHERIT FALSE;
+GRANT CREATE ON DATABASE neondb TO migrator; -- use your database name
+
+SET ROLE migrator;
+CREATE SCHEMA app;
+CREATE TABLE app.items (tenant text, value int);
+ALTER TABLE app.items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app.items FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_a ON app.items USING (tenant = 'a');
+GRANT USAGE ON SCHEMA app TO app_user;
+GRANT SELECT ON app.items TO app_user;
+RESET ROLE;
+```
+
+`migrator` owns the `app` schema and reads every row. `app_user` reads only the rows its policies allow. A login role that's a member of `app_user` can't switch to `migrator`: `SET ROLE migrator` fails with `permission denied to set role "migrator"`. Run migrations with `SET ROLE migrator` from `neondb_owner`. To check the attribute, run `SELECT rolbypassrls FROM pg_roles WHERE rolname = 'migrator';`.
+
+<Admonition type="warning">
+A `SECURITY DEFINER` function runs with its owner's privileges. If `migrator` owns one, its queries skip RLS for anyone who can run it, including `app_user`. New functions are executable by `PUBLIC` by default, so not granting `EXECUTE` to `app_user` isn't enough. Have a role without `BYPASSRLS` own these functions, or run `REVOKE EXECUTE ON FUNCTION <function> FROM PUBLIC` and grant `EXECUTE` only to the roles that need it.
+</Admonition>
+
+On Postgres 14 and 15, only a superuser can create a role with `BYPASSRLS`, so `CREATE ROLE migrator NOLOGIN BYPASSRLS` fails with `must be superuser to create bypassrls users`. The `WITH SET TRUE, INHERIT FALSE` grant options are also Postgres 16 syntax.
 
 ### Delete a role with SQL
 
