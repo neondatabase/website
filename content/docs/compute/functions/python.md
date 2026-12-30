@@ -6,7 +6,7 @@ summary: >-
   Function. Declare it in neon.ts with runtime python314, and the Neon CLI packages your
   uv project for the runtime and deploys it next to your Postgres data.
 enableTableOfContents: true
-updatedOn: '2026-12-24T01:23:41.705Z'
+updatedOn: '2026-12-24T12:50:16.490Z'
 ---
 
 A Python function is an [ASGI](https://asgi.readthedocs.io) app in a [uv](https://docs.astral.sh/uv/) project. It runs on Python 3.14 on the same platform as Node.js functions, at the same branch-specific URLs, with `DATABASE_URL` and the other [Neon variables](/docs/compute/functions/environment-variables) injected, and you can invoke it on a schedule with [Function Triggers](/docs/compute/functions/triggers/overview).
@@ -131,9 +131,26 @@ For each Python function, the CLI:
 
 ### Dependencies with compiled code
 
-The runtime is Linux on arm64. Every dependency must be pure Python or ship a manylinux wheel for arm64 (`aarch64`). A package that only publishes a source distribution with compiled code can't be built for the runtime on your machine, so the deploy fails and names it.
+The runtime uses Python 3.14 on Linux arm64 (`aarch64`). Each dependency must be pure Python or have a compatible `manylinux` wheel. If `uv.lock` lists a compatible wheel, uv selects it automatically during deployment.
 
-If a dependency links a system library the runtime doesn't provide, the deploy also fails and names it. For OpenCV, use `opencv-python-headless` instead of `opencv-python`.
+If a dependency links against a system library the runtime doesn't provide, the CLI stops the deploy and names the missing library. For OpenCV, use `opencv-python-headless` instead of `opencv-python`.
+
+#### Use a prebuilt wheel
+
+A local build can produce a wheel tagged `linux_aarch64`. That tag doesn't specify a minimum glibc version, so the CLI rejects it. If you build the package yourself, use a [manylinux arm64 image](https://github.com/pypa/manylinux) with CPython 3.14 and run [`auditwheel repair`](https://github.com/pypa/auditwheel) on the wheel.
+
+If the native package belongs to the same uv workspace as your function, add its directory to [`exclude`](https://docs.astral.sh/uv/concepts/projects/workspaces/#getting-started) under `[tool.uv.workspace]` first. uv requires workspace dependencies to point to directories.
+
+For the `api/` example above, put the compatible wheel in a `wheels/` directory next to `api/`. From the repository root, run these commands with your wheel's filename.
+
+```bash
+uv add --project api --no-sync ./wheels/wheel_demo-0.1.0-cp314-cp314-manylinux_2_28_aarch64.whl
+neon deploy
+```
+
+`uv add --no-sync` updates `pyproject.toml` and `uv.lock` without installing the Linux wheel locally. Keep the wheel at the same relative path wherever you deploy, including CI.
+
+On other platforms, `uv sync` can't install the Linux wheel. If you run the app or its `build` command locally, use [platform-specific sources](https://docs.astral.sh/uv/concepts/projects/dependencies/#platform-specific-sources) to select a compatible local build.
 
 ### Bundle limits
 
