@@ -40,7 +40,7 @@ seo:
 
 In August, we [made backend logs queryable outside the Console](https://neon.com/blog/query-neon-backend-logs): you could pull Functions and Object Storage logs from the CLI (`neon logs`), the MCP server or the Logs API. The same stream now also carries Managed Better Auth, Realtime and AI Gateway logs, and with this launch, [Postgres joins it too](https://neon.com/docs/introduction/postgres-logs) (in beta): Postgres and PgBouncer logs sit next to every other service, so one query covers your whole backend on a branch.
 
-This makes debugging much easier. When something breaks, you describe the error to your agent, and it follows the failure through every service involved, from the first request down to the database error behind it.
+We're building Neon observability agent-first, because we think agents will be the main readers of observability data. When something breaks, you describe the error to your agent, and it follows the failure through every service involved, from the first request down to the database error behind it.
 
 ## Your whole backend lives on one branch
 
@@ -64,26 +64,13 @@ The key is that this isn't a full copy. Neon storage is copy-on-write: the branc
 
 Of course, these days you want your agent handling all these workflows. Neon is built with agents as a first-class interface - you can deploy and manage entire branch environments via the API, [CLI](https://neon.com/docs/cli), SDK and [MCP server](https://neon.com/docs/ai/neon-mcp-server). And debugging should work the same way - now that your whole backend is on one branch, your agent should be able to debug failures on its own by reading logs from every service. That's what you can do on Neon now.
 
-## Your agent can read metrics and logs from every Neon service on a branch
+## Your agent can read logs from every Neon service on a branch
 
-Every service on a branch reports what it does in two ways: metrics and logs. Both are scoped to the branch, so you always know which copy of the backend you're looking at.
+Every service on a branch logs what it does, and the logs are scoped to the branch, so you always know which copy of the backend you're looking at.
 
 <Admonition type="note" title="Reminder">
 On Neon, [creating an environment that's a full copy of production takes seconds](https://neon.com/docs/concepts/branch-your-backend), so you'll often move between branches, like `production`, `dev` or a `test` branch for each pull request.
 </Admonition>
-
-### Metrics
-
-Metrics answer "how much" and "how fast." There are two kinds:
-
-- **Postgres metrics:** the [Monitoring dashboard](https://neon.com/docs/introduction/monitoring-page) graphs RAM, CPU, connections, database size, deadlocks, row changes, replication delay and cache hit rate. [Query performance](https://neon.com/docs/introduction/monitor-query-performance) shows which statements take the most time.
-- **Usage metrics across services:** the [consumption API](https://neon.com/docs/guides/consumption-metrics) reports Functions, Object Storage and AI Gateway usage per project and per branch.
-
-<Admonition type="tip" title="Observability tools">
-You can also [export Neon metrics and Postgres logs](https://neon.com/docs/reference/metrics-logs) to Datadog, Grafana Cloud or any OpenTelemetry backend.
-</Admonition>
-
-### Logs
 
 Logs answer "what happened, in what order." Every service on a branch writes to the same log stream, and every record has the same shape:
 
@@ -115,7 +102,7 @@ Here's what that looks like. These are two records from the demo we'll be using 
 
 ## Skip the dashboards and ask your agent
 
-You'll look at metrics and logs for two reasons: to keep an eye on things, like how busy your database is or how many uploads came in today, and to debug when something breaks. You can do both in the [Neon Console](https://neon.com/docs/introduction/monitoring-page), which has a Monitoring page for every branch. You can also [export them](https://neon.com/docs/reference/metrics-logs) to the observability tool you already use, such as Datadog, Grafana Cloud or any OpenTelemetry backend.
+You'll look at logs for two reasons: to keep an eye on things, like how many uploads came in today, and to debug when something breaks. You can do both in the [Neon Console](https://neon.com/docs/introduction/monitor-logs), which has a Logs page for every branch. You can also [export Postgres logs](https://neon.com/docs/reference/metrics-logs) to the observability tool you already use, such as Datadog, Grafana Cloud or any OpenTelemetry backend.
 
 But there's an easier way: give your agent access and ask in plain language. This is how we now debug on the Neon team. Setting it up takes two quick steps:
 
@@ -134,8 +121,10 @@ Why are uploads succeeding but avatars not updating?
 Behind each answer, the agent uses the same tools you could use yourself:
 
 - [CLI](https://neon.com/docs/cli): `neon logs query` reads a branch's logs over a time window, filtered by source, service, severity or text. `neon logs loki` speaks LogQL for counts over time
-- [MCP server](https://neon.com/docs/ai/neon-mcp-server): `query_logs`, `query_loki_logs`, `list_log_fields` and `list_log_field_values` read logs. `list_slow_queries` and `explain_sql_statement` dig into Postgres performance, and `get_branch_consumption` reads usage
+- [MCP server](https://neon.com/docs/ai/neon-mcp-server): `query_logs`, `query_loki_logs`, `list_log_fields` and `list_log_field_values` read logs. `list_slow_queries` and `explain_sql_statement` dig into Postgres performance
 - [API](https://neon.com/docs/reference/api) and [SDK](https://neon.com/docs/reference/typescript-sdk): the Logs API and `@neon/sdk` cover the same queries from code
+
+These logs are built for agents to query. They speak [LogQL](https://grafana.com/docs/loki/latest/query/), the standard query language for logs, through a [Loki-compatible API](https://neon.com/docs/cli/logs#loki-read-api), so your agent queries them in a language it already knows instead of one made up for Neon. And they stay fast at volume, because they run on Databricks infrastructure: logs stream in through [Zerobus Ingest](https://www.databricks.com/product/data-engineering/lakeflow-connect/zerobus-ingest), land in Delta tables and are queried with [Lakehouse//RT](https://www.databricks.com/product/lakehouse/real-time-lakehouse). An agent can run query after query while it investigates without waiting on each one.
 
 ## Example: watch our agent trace a failed upload down to a Postgres timeout
 
@@ -164,7 +153,7 @@ To investigate what's behind this, we give our coding agent (which is all set wi
 Users say uploading a profile picture succeeds but their avatar never updates. Check the logs on the production branch and find out why. Test any fix on a branch before touching production.
 ```
 
-### The agent goes through metrics and logs for the entire branch
+### The agent goes through the logs for the entire branch
 
 Our agent then starts looking for the problem within the whole branch, not one service. Behind the scenes, our agent runs this query:
 
