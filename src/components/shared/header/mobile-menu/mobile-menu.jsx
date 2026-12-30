@@ -63,7 +63,7 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                 className="flex gap-x-3.5 md:flex-col md:gap-y-9"
               >
                 <ul className="grid w-full grid-cols-2 gap-x-8 gap-y-9 pt-3 md:grid-cols-1 sm:grid-cols-2 xs:grid-cols-1">
-                  {sections.map(({ title, items, variant }, index) => (
+                  {sections.map(({ title, items, variant, footerLink }, index) => (
                     <li
                       key={index}
                       className={cn(variant === 'cards' && 'flex flex-col md:col-span-full')}
@@ -76,6 +76,7 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                       {variant === 'cards' ? (
                         <MenuFeatureCards
                           items={items}
+                          footerLink={footerLink}
                           className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
                           linkProps={{ tagName: 'MobileMenu' }}
                         />

@@ -246,6 +246,7 @@ Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The 
 - [Models](/docs/ai-gateway/models): full model catalog and which endpoint to use per provider
 - [Chat completions](/docs/ai-gateway/chat-completions): detailed reference for the unified endpoint
 - [Tool calling](/docs/ai-gateway/chat-completions#tool-calling): let the model call your functions
+- [Embeddings](/docs/ai-gateway/embeddings): generate vectors with models such as `qwen3-embedding-0-6b`
 - [Authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and rotation
 - [Coding agents](/docs/ai-gateway/coding-agents): run Claude Code, Codex CLI, and other coding agents on the gateway
 
