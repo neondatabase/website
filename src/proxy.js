@@ -636,6 +636,7 @@ export const config = {
     '/autoscaling-report',
     '/faster',
     '/hipaa-contractors',
+    '/migration-assistance',
     '/platform-terms',
     '/platforms',
     '/storage',
