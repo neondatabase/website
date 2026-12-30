@@ -10,7 +10,7 @@ summary: >-
   URIs, and `error=invalid_code` when the OAuth token exchange fails. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-23T18:57:11.592Z'
+updatedOn: '2026-12-30T13:57:29.302Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -71,13 +71,13 @@ See [Upstream fetch errors](/docs/auth/reference/nextjs-server#upstream-fetch-er
 
 ## Origin errors from scripts and server-side calls (#origin-errors)
 
-Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
+Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Sign-up always needs it; sign-in and sign-out need it when the request sends cookies, such as a session. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, these requests fail. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
 
-| Response                       | Cause                                                         |
-| ------------------------------ | ------------------------------------------------------------- |
-| `403` `MISSING_OR_NULL_ORIGIN` | No `Origin` header (or `Origin: null`) on sign-in or sign-out |
-| `400` `MISSING_ORIGIN`         | No `Origin` header on sign-up                                 |
-| `403` `INVALID_ORIGIN`         | The `Origin` isn't a trusted domain                           |
+| Response                       | Cause                                                                 |
+| ------------------------------ | --------------------------------------------------------------------- |
+| `403` `MISSING_OR_NULL_ORIGIN` | `Origin: null`, or no `Origin` header on a request that sends cookies |
+| `400` `MISSING_ORIGIN`         | No `Origin` header on sign-up                                         |
+| `403` `INVALID_ORIGIN`         | The `Origin` isn't a trusted domain                                   |
 
 Set `Origin` to a trusted domain:
 
