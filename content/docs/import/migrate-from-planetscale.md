@@ -14,7 +14,7 @@ summary: >-
   pgloader workaround.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide provides step-by-step instructions for migrating a PlanetScale MySQL database to Lakebase Postgres using the `pgloader` utility. `pgloader` is an open-source tool that facilitates data migration from various sources to Postgres, including MySQL databases like PlanetScale. It handles schema creation, data type mapping, and data transfer efficiently, making it a popular choice for MySQL to Postgres migrations.
@@ -173,5 +173,7 @@ This example casts MySQL's `DATETIME` type to Postgres `TIMESTAMP` while droppin
 - [Pgloader Tutorial: Migrating from MySQL to PostgreSQL](https://pgloader.readthedocs.io/en/latest/tutorial/tutorial.html#migrating-from-mysql-to-postgresql)
 - [Pgloader MySQL to Postgres Guide](https://pgloader.readthedocs.io/en/latest/ref/mysql.html)
 - [Pgloader MySQL Database Casting Rules](https://pgloader.readthedocs.io/en/latest/ref/mysql.html#mysql-database-casting-rules)
+
+<MigrationHelp/>
 
 <NeedHelp/>

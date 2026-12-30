@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/reference/neon-ts
-updatedOn: '2026-12-24T01:23:38.451Z'
+updatedOn: '2026-12-27T14:26:45.320Z'
 ---
 
 `neon.ts` is a TypeScript config file you commit to your repository. It declares which Neon services exist on your project and how each branch is configured.
@@ -82,7 +82,7 @@ To add any of these to an existing `neon.ts` without editing the file by hand, u
 | ------------------ | -------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `true`, `false`, [`AuthConfig`](#auth)             | `false` | [Managed Better Auth](/docs/auth/overview). Injects `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                                                                                                                                           |
 | `dataApi`          | `true`, `false`, [`DataApiConfig`](#dataapi)       | `false` | [Neon Data API](/docs/data-api/overview). Injects `NEON_DATA_API_URL`                                                                                                                                                                                    |
-| `search`           | `true`, `false`                                    | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
+| `search`           | `true`, `false`, `{ enabled: bool }`               | (none)  | [Lakebase Search](#search) on Postgres 16 or later                                                                                                                                                                                                       |
 | `aiGateway`        | `true`, `false`, `{ enabled: bool }`               | `false` | [Neon AI Gateway](/docs/ai-gateway/overview). Injects `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`                                                                                                                                                |
 | `functions`        | Record of slug → [function def](#functions)        | (none)  | [Neon Functions](/docs/compute/functions/overview). Long-running Node.js or Python compute. The branch's service variables (`DATABASE_URL` and more) are injected at runtime; see [Environment variables](/docs/compute/functions/environment-variables) |
 | `buckets`          | Record of name → [bucket def](#buckets)            | (none)  | [Neon Object Storage](/docs/storage/overview). S3-compatible object storage, branched with your database. Injects `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`                                                      |
@@ -308,7 +308,8 @@ Enables [Neon Realtime](/docs/realtime/overview) on the branch, so clients can s
 ```ts
 preview: {
   realtime: {
-    allowedOrigins?: string[],  // "*", or http(s) origins with no path; max 16
+    // "*", or http(s) origins with no path; max 16
+    allowedOrigins?: string[] | ((branch: BranchTarget) => string[]),
   },
 },
 ```
@@ -322,9 +323,26 @@ Each origin must be `*` or an `http` or `https` origin with no path, query, or f
 | `false`              | Disables Realtime                                                 |
 | omitted              | Leaves Realtime unmanaged: whatever the branch has stays as it is |
 
-Realtime is a static field, so the `branch` closure can't set it per branch.
+The `branch` closure can't change Realtime. To use a different list per branch, for example one for production and one for previews, make `allowedOrigins` a function:
 
-On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
+```ts filename="neon.ts"
+import { defineConfig } from "@neon/config/v1";
+
+export default defineConfig({
+  preview: {
+    realtime: {
+      allowedOrigins: (branch) =>
+        branch.isDefault ? ["https://app.example.com"] : ["*"],
+    },
+  },
+});
+```
+
+The function receives the same [`BranchTarget`](#branchtarget-fields) as the `branch` closure. It must return a list for every branch and can't be async. A branch created with `neon checkout` gets its own list right away, instead of keeping its parent's. `neon config plan`, `neon deploy`, and `neon checkout` call the function. `neon dev` and `neon env pull` don't.
+
+The function form requires `@neon/config` 1.20.0 and Neon CLI 9.25.0 or later. Earlier versions stop with `preview.realtime: Invalid input` before they change anything.
+
+On `neon deploy`, a branch without Realtime gets it enabled. Changing `allowedOrigins` on a branch that already has Realtime, or setting `realtime: false` to disable it, is reported as a conflict unless you pass `--update-existing`. With a function, that includes a branch you created in the Console, with the API, or with `neon branches create`, because it starts with its parent's list. Omitting the key leaves the branch's Realtime as it is. To add it without editing the file by hand, use [`neon config add realtime`](/docs/cli/config#add-realtime); to stream a query from the terminal, use [`neon realtime subscribe`](/docs/cli/realtime#subscribe).
 
 ## Branch policy
 
@@ -418,7 +436,7 @@ When `neon checkout` creates a new branch, the closure runs with `branch.exists 
 | `ttl`                                            | `string \| number`                           | Branch lifetime: `"7d"`, `"2h"`, or seconds as a number. Maximum 30 days, checked at deploy time. A string needs a unit: TypeScript rejects `"7"`                                                                                                                                             |
 | `postgres.computeSettings.autoscalingLimitMinCu` | `ComputeUnit`                                | Minimum compute units. Any size Neon offers: 0.25, 0.5, every integer 1 to 16, and even sizes 18 to 56                                                                                                                                                                                        |
 | `postgres.computeSettings.autoscalingLimitMaxCu` | `ComputeUnit`                                | Maximum compute units. For an autoscaling range, keep both bounds at 16 or below and no more than 8 CU apart; sizes above 16 are fixed-size (`min` equals `max`)                                                                                                                              |
-| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number`                  | Idle suspend timeout. `false` disables suspend                                                                                                                                                                                                                                                |
+| `postgres.computeSettings.suspendTimeout`        | `false \| string \| number`                  | Idle suspend timeout: a duration such as `"5m"` or seconds, from 60 to 604800 seconds (1 week). `false` or `-1` never suspends; `0` uses the default                                                                                                                                          |
 | `functions`                                      | `Record<slug, { runtime?, customDomains? }>` | Per-function tuning, keyed by a declared function slug. `customDomains` replaces the static list for this branch, and `[]` registers none. Without it, the default branch keeps the static list and other branches get none. `runtime` can restate the function's runtime but can't change it |
 | `preview.functions`                              | `Record<slug, { runtime?, customDomains? }>` | Same as `functions`, under the deprecated `preview` key. Setting both in one closure is a validation error                                                                                                                                                                                    |
 

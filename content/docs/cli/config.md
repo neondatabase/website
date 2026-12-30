@@ -14,7 +14,7 @@ summary: >-
   evaluating it, and --allow-protected, --update-existing, or -y to answer
   the apply confirmation prompts in non-interactive use.
 enableTableOfContents: true
-updatedOn: '2026-12-23T16:32:58.108Z'
+updatedOn: '2026-12-26T05:31:39.177Z'
 ---
 
 The `config` command manages a branch declaratively with a `neon.ts` policy file: scaffold a starter config, inspect the branch's live state, preview what an apply would change, and apply the policy. For the `neon.ts` file format, see the [neon.ts reference](/docs/reference/neon-ts).
@@ -161,6 +161,8 @@ neon config add realtime --allowed-origin https://app.example.com
 Updated neon.ts: set preview.realtime to { allowedOrigins: ["https://app.example.com"] }.
 Next: `neon config plan` to preview, `neon config apply` to provision.
 ```
+
+If `allowedOrigins` is [a function of the branch](/docs/reference/neon-ts#realtime), `--allowed-origin` stops without changing the file. Edit the function instead.
 
 ### neon config add function (#add-function)
 

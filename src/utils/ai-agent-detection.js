@@ -436,9 +436,8 @@ export function getExamplesMarkdownPath(normalizedPath) {
 export function getMarkdownPath(pathname) {
   const path = pathname.slice(1).replace(/\/$/, ''); // Remove leading and trailing slashes
 
-  // Homepage: '/' and '/home' both render the marketing homepage; serve the
-  // hand-written public/index.md. (getMarkdownPath('/index.md') also lands here
-  // via the CONTENT_ROUTES miss below returning null, so serve it explicitly.)
+  // Map the homepage and its legacy /home alias to the hand-written public/index.md
+  // for Markdown requests.
   if (path === '' || path === 'home' || path === 'index.md') return '/index.md';
 
   // Early return for excluded routes and files
