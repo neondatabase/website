@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/auto-suspend
   - /docs/introduction/autosuspend
   - /docs/guides/scale-to-zero
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-30T14:47:22.882Z'
 ---
 
 Neon's _Scale to Zero_ feature suspends the Neon compute that runs your Postgres database after a period of inactivity, which minimizes costs for databases that aren’t always active, such as development or test environment databases, and even production databases that aren't used 24/7.
@@ -34,3 +34,25 @@ Scale to zero is only available for computes up to 16 CU in size. Computes large
 You can enable or disable the scale-to-zero setting by editing your compute settings. For detailed instructions, see [Configuring scale to zero for Neon computes](/docs/guides/scale-to-zero-guide).
 
 [Logical replication](/docs/guides/logical-replication-guide) **from** Neon keeps compute active while subscribers are connected, so the database does not scale to zero. See [Logical replication in Neon](/docs/guides/logical-replication-neon#important-notices) for details.
+
+## What keeps a compute active
+
+A compute scales to zero only after 5 minutes with no activity. Each of these counts as activity and restarts that timer:
+
+- **Queries and new connections.** This includes queries from scheduled jobs, monitoring tools, dashboards, and uptime monitors that call a health route backed by the database. A job that runs every 5 minutes or more often keeps the compute active around the clock.
+- **Keepalive queries.** An idle connection on its own doesn't keep the compute active. A connection pool or driver that sends a test query to keep its connections alive does.
+- **Open transactions.** A session that ran `BEGIN` and never committed or rolled back (state `idle in transaction`) keeps the compute active until the transaction ends.
+- **Logical replication from Neon,** while subscribers are connected.
+- **Autovacuum,** while a worker is running.
+
+To see what's connected, run this while the compute should be idle, or right after it wakes:
+
+```sql
+SELECT pid, usename, application_name, client_addr, state, state_change
+FROM pg_stat_activity
+WHERE backend_type = 'client backend';
+```
+
+`application_name` and `client_addr` identify the client. A session in the `idle in transaction` state points to code that opens a transaction without closing it.
+
+For ways to stop a scheduled job or another client from keeping your compute awake, see [Why your cron job keeps Neon awake](/guides/why-cron-job-keeps-neon-awake).
