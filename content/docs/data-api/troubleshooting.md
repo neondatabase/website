@@ -9,7 +9,7 @@ summary: >-
   rows, stale schema cache hiding new tables, and OpenAPI spec "Could not find
   the table" errors.
 enableTableOfContents: true
-updatedOn: '2026-12-24T21:34:20.810Z'
+updatedOn: '2026-12-30T15:59:39.480Z'
 ---
 
 <InfoBlock>
@@ -217,9 +217,9 @@ The Data API returns this error when its **OpenAPI specification** setting is **
 
 ### Fix (#fix-6)
 
-1. Go to **Postgres database** > **Data API** in the Neon Console
-2. Open the **Settings** tab
-3. Under **Advanced settings**, set **OpenAPI specification** to **Ignore privileges**
+1. Go to **Postgres database** > **Data API** in the Neon Console and click **Configure Data API**. This opens **Settings** > **Postgres**
+2. In the Data API section, turn on **Show advanced**
+3. Set **OpenAPI specification** to **Ignore privileges**
 4. Click **Save**
 5. Try your request again
 
