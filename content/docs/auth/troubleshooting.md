@@ -10,7 +10,7 @@ summary: >-
   URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-29T21:26:10.953Z'
+updatedOn: '2026-12-30T14:14:07.223Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -110,8 +110,6 @@ const sessionRes = await fetch(`${process.env.NEON_AUTH_BASE_URL}/get-session`, 
 });
 const data = await sessionRes.json(); // { session, user }, or null without a valid cookie
 ```
-
-`getSetCookie()` needs Node.js 20 or later.
 
 ## Cookies blocked in iframe or cross-site embeds
 

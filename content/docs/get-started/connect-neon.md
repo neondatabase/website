@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-10-05T14:25:23.981Z'
+updatedOn: '2026-12-30T14:14:07.223Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -219,7 +219,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
 
 ```bash
 # psql example connection string
-psql postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require
+psql "postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require"
 ```
 
 </CodeTabs>
