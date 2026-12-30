@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-30T18:39:16.630Z'
+updatedOn: '2026-12-30T21:38:49.844Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -514,7 +514,7 @@ Replace `--access read_write` with `--access read_only` for read-only table acce
 2. Resets the role's password through the Neon API to a generated SCRAM verifier.
 3. Waits for the compute to apply the configuration (`apply_config`), then enables `LOGIN` and prints the new password.
 
-`--access read_only` and `--access read_write` apply to every table in the schema, including tables the database owner creates later. For narrower access, such as a login that can read one table, create the role with [SQL](#manage-roles-with-sql) and grant that table directly:
+`--access read_only` and `--access read_write` apply to the tables the database owner owns in the schema, including ones it creates later. For narrower access, such as a login that can read one table, create the role with [SQL](#manage-roles-with-sql) and grant that table directly:
 
 ```sql
 CREATE ROLE reporting_user NOLOGIN PASSWORD '<temporary_password>';
