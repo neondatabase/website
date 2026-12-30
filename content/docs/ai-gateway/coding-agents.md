@@ -178,8 +178,6 @@ These guides run Claude Code, Codex, OpenCode, and other agents on hosted machin
 
 <a href="/guides/boxd-coding-agents-neon-ai-gateway" description="Run Claude Code, Codex, and OpenCode on boxd machines that hold only a placeholder for the gateway token." icon="boxd">Coding agents on boxd</a>
 
-<a href="/guides/jog-coding-agents-neon-ai-gateway" description="Review pull requests with Claude Code, Codex, and OpenCode on Jog runners, with one gateway credential." icon="jog">Coding agents on Jog</a>
-
 <a href="/guides/upstash-box-neon-ai-gateway" description="Turn a GitHub issue into a pull request with OpenCode in a disposable sandbox." icon="upstash">OpenCode in Upstash Box</a>
 
 <a href="/guides/mastra-upstash-box-neon" description="Answer Slack questions with a Mastra agent whose tools run in a fresh sandbox, with a Neon branch for each session." icon="mastra">Mastra agent with Upstash Box</a>
