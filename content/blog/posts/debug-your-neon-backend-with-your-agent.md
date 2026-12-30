@@ -18,7 +18,7 @@ authors:
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/debug-your-neon-backend-with-your-agent/cover.jpg
   alt: An agent traces a failed avatar update to a Postgres statement timeout in Neon logs
-isFeatured: false
+isFeatured: true
 seo:
   title: Debug your Neon backend with Postgres logs - Neon
   description: >-
