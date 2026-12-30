@@ -4,6 +4,7 @@ import DocsHeader from 'components/pages/doc/docs-header';
 import Container from 'components/shared/container';
 import Logo from 'components/shared/logo';
 
+import DatabricksLogo from './databricks-logo';
 import HeaderWrapper from './header-wrapper';
 import MobileMenu from './mobile-menu';
 import Navigation from './navigation';
@@ -20,6 +21,7 @@ const Header = ({
   docsBasePath = null,
   customType = null,
   isClient = false,
+  logoVariant = 'neon',
 }) => (
   <>
     <HeaderWrapper
@@ -42,7 +44,11 @@ const Header = ({
           size="1920"
         >
           <div className="flex items-center gap-x-[92px] xl:gap-x-10">
-            <Logo width={102} height={28} priority isHeader />
+            {logoVariant === 'databricks' ? (
+              <DatabricksLogo />
+            ) : (
+              <Logo width={102} height={28} priority isHeader />
+            )}
             <Navigation />
           </div>
           <Sidebar isClient={isClient} />
@@ -72,6 +78,7 @@ Header.propTypes = {
     link: PropTypes.string,
   }),
   isClient: PropTypes.bool,
+  logoVariant: PropTypes.oneOf(['neon', 'databricks']),
 };
 
 export default Header;
