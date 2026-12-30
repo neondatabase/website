@@ -135,6 +135,7 @@ Output:
 ```
 
 The following example uses the `OR` operator to combine `false` with `null`, which returns `null`:
+(Note that it may print blank space in the command prompt, if the result is null. It will not print any word in such a case.) 
 
 ```sql
 SELECT false OR null AS result;
@@ -145,10 +146,11 @@ Output:
 ```text
  result
 --------
- null
+ 
 (1 row)
 ```
 
+A blank space being printed after result, is equivalent to 'Null' output.
 The following example uses the `OR` operator to combine `null` with `null`, which returns `null`:
 
 ```sql
