@@ -4,7 +4,7 @@ subtitle: Learn how to develop applications locally with Neon
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2024-11-05T00:00:00.000Z'
-updatedOn: '2026-12-17T18:17:38.001Z'
+updatedOn: '2026-12-30T01:34:29.940Z'
 ---
 
 This guide covers two ways to set up a development environment for an app that uses Neon: a database branch per developer, or a local Postgres instance you reach through the same driver.
@@ -389,6 +389,8 @@ Driver adapters are generally available in current Prisma versions. The `driverA
    ```
 
 4. **Configure the connection**
+
+   `PrismaNeonHttp` is the export name in Prisma 7. In `@prisma/adapter-neon` 6.x, it's `PrismaNeonHTTP`.
 
    ```typescript
    import { neonConfig } from '@neondatabase/serverless';
