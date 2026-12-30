@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T12:52:05.351Z'
+updatedOn: '2026-12-29T19:55:03.981Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -54,7 +54,7 @@ If you hit a limit, you'll receive a `429 Too Many Requests` response. The messa
 
 Each TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
 
-These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits).
+These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits). `x-ratelimit-*` headers, when present, come from the upstream provider, not from these limits.
 
 A separate account-level daily spend limit also applies and can block AI Gateway requests with a `429` / `REQUEST_LIMIT_EXCEEDED`. It's $20 per day for unverified accounts and $500 per day for verified accounts, and it can vary by account. See [Pricing](#pricing) for details, or [Troubleshooting](/docs/ai-gateway/troubleshooting#429-account-quota-exceeded) if you hit it.
 
@@ -287,7 +287,8 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
 The response returns one object per model. Key fields:
 
 - `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog. See [Model access](#model-access) for details.
-- `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request.
+- `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request. The `model` field of a response can differ, for example `system.ai.gpt-5-4-nano`, so don't expect an exact match.
+- `supported_parameters` lists the request parameters the model accepts. Models that support tool calling include `tools` and `tool_choice`.
 - `canonical_slug`, `architecture`, and `top_provider` are OpenRouter-compatible descriptive fields.
 - `pricing` holds each rate in USD per token, as a string: `prompt` (input), `completion` (output), the cache rates where the model has them, `image_output` for the Gemini image models, and `overrides` for long-context tiers. Multiply by 1,000,000 for the per-million price in the [model catalog](/docs/ai-gateway/overview#available-models). See [Image output pricing](#image-output-pricing).
 - `per_request_limits` is currently always `null`.
@@ -301,6 +302,8 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
   -H "Authorization: Bearer $NEON_AI_GATEWAY_TOKEN" \
   | jq -r '.data[] | select(.enabled) | .id'
 ```
+
+To list the models that support tool calling, filter on `supported_parameters` instead: `jq -r '.data[] | select(.supported_parameters | index("tools")) | .id'`.
 
 ## Provider terms
 
