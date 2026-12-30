@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-15T21:25:48.581Z'
+updatedOn: '2026-12-23T13:38:58.540Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -456,7 +456,7 @@ Created At     2026-09-30T12:22:12Z
 
 ## neon branches set-expiration (#set-expiration)
 
-Sets or updates the expiration date for a branch. When the expiration time is reached, the branch and its compute endpoints are permanently deleted.
+Sets or updates the expiration date for a branch. When the expiration time is reached, Neon deletes the branch and its compute endpoints. See [Branch expiration](/docs/guides/branch-expiration) for when Neon removes an expired branch permanently.
 
 <CliUsage command="branches set-expiration" />
 
