@@ -11,7 +11,7 @@ summary: >-
   levels INFO, WARN, or ERROR, and are accessible via the Neon Console or the
   REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-07T16:31:41.173Z'
+updatedOn: '2026-12-30T09:01:11.385Z'
 ---
 
 The Data API Advisors analyze your database schema and configuration to detect security and performance issues for tables and objects exposed by the [Data API](/docs/data-api/overview) feature. They run a set of checks against your database and report issues with severity levels and recommended fixes.
@@ -603,7 +603,7 @@ CREATE POLICY access_policy ON documents
   USING ((SELECT auth.uid()) = user_id);
 ```
 
-This applies to `auth.uid()`, `auth.role()`, `auth.jwt()`, `auth.email()`, and `current_setting()` calls in RLS policies.
+This applies to `auth.uid()`, `auth.user_id()`, `auth.jwt()`, `auth.session()`, and `current_setting()` calls in RLS policies.
 
 </details>
 
