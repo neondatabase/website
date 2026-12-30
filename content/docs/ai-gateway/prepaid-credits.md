@@ -6,7 +6,7 @@ summary: >-
   credits, how to set up automatic top-up, how to check your balance, and how
   usage limits and metering affect access.
 enableTableOfContents: true
-updatedOn: '2026-12-22T21:18:05.968Z'
+updatedOn: '2026-12-30T13:04:36.979Z'
 ---
 
 The Neon AI Gateway is billed with **prepaid credits**. You buy credits up front,
@@ -175,6 +175,30 @@ organization no longer qualifies, such as after a downgrade to Free or removing
 your payment card. When this happens, an alert on the **AI gateway credits** card
 and in the **Auto-reload** dialog explains why. To resume, fix the issue and turn
 auto-reload back on.
+
+## Claim the starter credit
+
+<EarlyAccessProps feature_name="The AI Gateway starter credit" />
+
+If your organization is on a paid plan, an admin can claim a one-time AI Gateway
+starter credit at no charge. Neon adds it to your organization's AI Gateway
+credit balance. You claim it in the Neon Console, which shows the amount.
+
+You can claim the starter credit when all of these are true:
+
+- You're an organization admin. Other members can't claim it.
+- Your organization is on a paid plan that Neon bills. On the Free plan, upgrade
+  first. Trial and sponsored accounts can't claim it.
+- Your organization's billing account isn't deactivated or deleted.
+- Your organization's billing country is the United States, Canada, the
+  United Kingdom, Australia, New Zealand, Switzerland, Norway, Iceland,
+  Liechtenstein, Andorra, Monaco, San Marino, Vatican City, or a European Union
+  member state.
+
+Each organization can claim the starter credit **once**. If your organization
+downgrades and later upgrades again, it can't claim the credit a second time. If
+you're an admin of several organizations, each eligible organization can claim
+its own.
 
 ## Availability
 
