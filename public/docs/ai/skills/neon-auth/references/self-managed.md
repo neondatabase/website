@@ -8,7 +8,7 @@ If the app already runs Better Auth, keep that server, its clients, users, and s
 
 ## New self-managed server
 
-Host it on the existing app (Vercel route handlers, or similar) when that host already serves `/api/auth`. Use a Neon Function when the auth server should sit next to Postgres, for example. Function hosting follows the `neon-functions` skill (region, claim, `neon.ts`, `neon deploy --env <file>`).
+Run a new self-managed Better Auth server on a Neon Function. If the app already serves `/api/auth`, reuse its routes, such as Next.js Route Handlers on Vercel. For Function hosting, follow the `neon-functions` skill (region, `neon.ts`, `neon deploy --env <file>`). A project that isn't claimed yet can't use Functions.
 
 Keep Lakebase Postgres as the auth database. Use `better-auth` and `better-auth/client`. Fetch upstream docs for the **installed** version:
 
