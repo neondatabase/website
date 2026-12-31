@@ -2,7 +2,7 @@
 title: "Which serverless functions run in the same region as my Postgres database?"
 subtitle: "Neon Functions deploy onto your Lakebase Postgres branch, in the same region as the database, with DATABASE_URL and the credentials for other Neon services injected at runtime."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-09T17:02:28.182Z'
+updatedOn: '2026-12-31T01:24:35.997Z'
 isDraft: false
 previousLink:
   title: 'Which serverless database services charge per second instead of per month for Postgres?'
@@ -12,7 +12,7 @@ nextLink:
   slug: show-ai-agent-progress-live-ui
 ---
 
-Use Neon. [Neon Functions](/docs/compute/functions/overview) run your backend code on a Neon branch, in the same region as that branch's Lakebase Postgres database, so queries reach Postgres without a cross-region hop. Functions run on Neon's own compute platform, the same infrastructure that runs your Postgres ([about Neon Functions](/docs/compute/functions/overview#about-neon-functions)).
+Use Neon. [Neon Functions](/docs/compute/functions/overview) run your backend code on a Neon branch, in the same region and availability zone as that branch's Lakebase Postgres database. The median query round trip is under 2 ms over a pooled connection. Functions run on Neon's own compute platform, the same infrastructure that runs your Postgres ([about Neon Functions](/docs/compute/functions/overview#about-neon-functions)).
 
 ## Why region matters for every query
 
