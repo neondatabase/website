@@ -11,7 +11,7 @@ summary: >-
   like `neon projects list`, `neon branches create`, and
   `neon connection-string`.
 enableTableOfContents: true
-updatedOn: '2026-12-15T21:27:47.531Z'
+updatedOn: '2026-12-31T20:56:12.505Z'
 redirectFrom:
   - /docs/reference/cli-quickstart
 ---
@@ -246,7 +246,7 @@ For more about the `connection-string` command, see [Neon CLI commands: connecti
 
 Now that you're set up with the Neon CLI, you can:
 
-- Create more Neon projects with `neon projects create`
+- Create more Neon projects with `neon projects create --no-secrets`, which keeps the connection string out of the output.
 - Manage your branches with various `neon branches` commands such as `reset`, `restore`, `rename`, `schema-diff`, and more
 - Create and manage databases with `neon databases` commands
 - Create and manage roles with `neon roles` commands

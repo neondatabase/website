@@ -7,7 +7,7 @@ summary: >-
   with neon dev, and deploy with neon deploy. The function gets a public HTTPS
   URL with DATABASE_URL injected from the branch's Postgres database.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:23:24.597Z'
+updatedOn: '2026-12-31T20:56:12.505Z'
 ---
 
 A function takes a request and returns a web response, running on long-lived Node.js compute next to your database. The request can come over HTTP, or from a [Function Trigger](/docs/compute/functions/triggers/overview) on a schedule or object upload.
@@ -166,6 +166,8 @@ app.get('/', async (c) => {
 
 export default app;
 ```
+
+On a cold start, the function logs a `pg` `SECURITY WARNING` about SSL modes at `ERROR` level. It doesn't mean the connection failed. To silence it, connect with `sslmode=verify-full`. See [Common log entries](/docs/compute/functions/logs#common-log-entries).
 
 <a id="connect-to-postgres"></a>
 
