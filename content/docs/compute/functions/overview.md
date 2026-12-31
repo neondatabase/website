@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-12-22T19:21:21.067Z'
+updatedOn: '2026-12-31T01:24:35.997Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -65,7 +65,7 @@ Neon Functions put your backend code on a Neon branch, in the same region as you
 
 What makes Neon Functions different from lambda-style serverless?
 
-- **Next to your data.** A function runs in the same region as its branch, so queries reach Postgres with no cross-region hops.
+- **Next to your data.** A function runs in the same availability zone as its branch's database. The median query round trip is under 2 ms over a pooled connection.
 - **Long-running.** Start responding within 15 minutes, then keep streaming while data flows, so agents and WebSocket/SSE servers aren't cut off by a short execution limit. They're still serverless: idle functions can be evicted (see [Runtime limits](/docs/compute/functions/reference/runtime-limits)).
 - **Branch-scoped.** Functions branch with your project. Each branch runs its own deployment of them, at branch-specific URLs, against that branch's data.
 - **Event-driven.** Invoke a function on a cron schedule or an object upload with [Function Triggers](/docs/compute/functions/triggers/overview), no external scheduler.
