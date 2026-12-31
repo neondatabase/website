@@ -128,6 +128,7 @@ const SHARED_CONTENT_COMPONENTS = {
   NeonPluginContents: 'neon-plugin-contents',
   RealtimeSdkBackend: 'realtime-sdk-backend',
   RealtimeSdkClient: 'realtime-sdk-client',
+  RealtimeSdkClientTypes: 'realtime-sdk-client-types',
   RealtimeSdkReact: 'realtime-sdk-react',
   RealtimeSdkTanstackDb: 'realtime-sdk-tanstack-db',
   RealtimeSdkDrizzle: 'realtime-sdk-drizzle',

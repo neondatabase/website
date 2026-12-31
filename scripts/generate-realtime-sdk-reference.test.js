@@ -13,22 +13,25 @@ import {
 import {
   MODULE_PAGE_BASE,
   REPO_ROOT,
+  assignExportsToPages,
   buildSymbolIndex,
   declarationSignature,
   declaredAnchorIds,
   generatePages,
   kindLabel,
   modulePageSlug,
-  moduleSlug,
   readManifest,
+  referencePartials,
   renderModulePartial,
   renderType,
   slugify,
+  symbolHref,
 } from './generate-realtime-sdk-reference.mjs';
 
 const EXPECTED_PATHS = [
   'content/docs/shared-content/realtime-sdk-backend.md',
   'content/docs/shared-content/realtime-sdk-client.md',
+  'content/docs/shared-content/realtime-sdk-client-types.md',
   'content/docs/shared-content/realtime-sdk-react.md',
   'content/docs/shared-content/realtime-sdk-tanstack-db.md',
   'content/docs/shared-content/realtime-sdk-drizzle.md',
@@ -41,6 +44,15 @@ const artifact = JSON.parse(
 );
 
 const moduleByName = new Map(artifact.children.map((module) => [module.name, module]));
+
+// Every partial in manifest order, split modules included, and the partial paths of a module.
+const PARTIALS = referencePartials(readManifest());
+const PARTIAL_MODULES = ['Backend', 'Client', 'React', 'TanStack DB', 'Drizzle'];
+function partialPaths(moduleName) {
+  return PARTIALS.filter((partial) => partial.moduleName === moduleName).map(
+    (partial) => `content/docs/shared-content/realtime-sdk-${partial.partialSlug}.md`
+  );
+}
 
 // Export names in the generated order: functions first, then types.
 const KIND_FUNCTION = 64;
@@ -99,6 +111,26 @@ function exampleBodies(node, found = []) {
   return found;
 }
 
+// The export headings of one partial, the h3s after its Symbols table.
+function exportHeadings(markdown) {
+  return headings(markdown, 3).filter((heading) => heading !== 'Symbols');
+}
+
+// Each partial keeps the module's export order, and together the partials carry every export once.
+function checkPartialOrder(moduleName, partialMarkdowns) {
+  const order = exportOrder(moduleByName.get(moduleName));
+  const all = [];
+  for (const markdown of partialMarkdowns) {
+    const names = exportHeadings(markdown);
+    const positions = names.map((name) => order.indexOf(name));
+    expect(positions, `${moduleName}: ${names.join(', ')}`).toEqual(
+      [...positions].sort((a, b) => a - b)
+    );
+    all.push(...names);
+  }
+  expect([...all].sort()).toEqual([...order].sort());
+}
+
 describe('generateRealtimeSdkReference', () => {
   let pages;
   let byPath;
@@ -129,19 +161,17 @@ describe('generateRealtimeSdkReference', () => {
   });
 
   it('orders every partial with functions first, then types and interfaces', () => {
-    const pairs = [
-      ['Backend', 'content/docs/shared-content/realtime-sdk-backend.md'],
-      ['Client', 'content/docs/shared-content/realtime-sdk-client.md'],
-      ['React', 'content/docs/shared-content/realtime-sdk-react.md'],
-      ['TanStack DB', 'content/docs/shared-content/realtime-sdk-tanstack-db.md'],
-      ['Drizzle', 'content/docs/shared-content/realtime-sdk-drizzle.md'],
-    ];
-    for (const [moduleName, modulePath] of pairs) {
-      const h3Headings = headings(byPath.get(modulePath), 3);
-      // The "Symbols" heading is the first generated h3
-      expect(h3Headings[0], modulePath).toBe('Symbols');
-      // The export names follow, in functions-first order
-      expect(h3Headings.slice(1), modulePath).toEqual(exportOrder(moduleByName.get(moduleName)));
+    for (const moduleName of PARTIAL_MODULES) {
+      const modulePaths = partialPaths(moduleName);
+      for (const modulePath of modulePaths) {
+        // The "Symbols" heading is the first generated h3 of every partial
+        expect(headings(byPath.get(modulePath), 3)[0], modulePath).toBe('Symbols');
+      }
+      // Across a split module's partials, every export appears once, each partial in module order
+      checkPartialOrder(
+        moduleName,
+        modulePaths.map((modulePath) => byPath.get(modulePath))
+      );
     }
   });
 
@@ -161,21 +191,15 @@ describe('generateRealtimeSdkReference', () => {
   });
 
   it('puts every @example body inside a fenced block', () => {
-    const pairs = [
-      ['Backend', 'content/docs/shared-content/realtime-sdk-backend.md'],
-      ['Client', 'content/docs/shared-content/realtime-sdk-client.md'],
-      ['React', 'content/docs/shared-content/realtime-sdk-react.md'],
-      ['TanStack DB', 'content/docs/shared-content/realtime-sdk-tanstack-db.md'],
-      ['Drizzle', 'content/docs/shared-content/realtime-sdk-drizzle.md'],
-    ];
     let total = 0;
-    for (const [moduleName, modulePath] of pairs) {
-      const fences = fencedBodies(byPath.get(modulePath));
+    for (const moduleName of PARTIAL_MODULES) {
+      const modulePaths = partialPaths(moduleName);
+      const fences = modulePaths.flatMap((modulePath) => fencedBodies(byPath.get(modulePath)));
       for (const body of exampleBodies(moduleByName.get(moduleName))) {
         total += 1;
         expect(
           fences.some((fence) => fence.includes(body)),
-          `${modulePath}: ${body.split('\n')[0]}`
+          `${moduleName}: ${body.split('\n')[0]}`
         ).toBe(true);
       }
     }
@@ -235,13 +259,14 @@ describe('anchor ids', () => {
   });
 
   it('prefixes every export anchor id with its module slug', () => {
-    const CLIENT_PAGE = 'content/docs/shared-content/realtime-sdk-client.md';
-    const client = byPath.get(CLIENT_PAGE);
-    for (const name of ['RealtimeClient', 'createRealtimeClient', 'LiveQueryState']) {
+    const client = byPath.get('content/docs/shared-content/realtime-sdk-client.md');
+    const types = byPath.get('content/docs/shared-content/realtime-sdk-client-types.md');
+    for (const name of ['RealtimeClient', 'createRealtimeClient']) {
       expect(client, name).toContain(`### ${name} (#client-${slugify(name)})`);
       expect(client, name).toContain(`](#client-${slugify(name)})`);
     }
-    expect(client).toContain(
+    expect(types, 'LiveQueryState').toContain('### LiveQueryState (#client-livequerystate)');
+    expect(types).toContain(
       '#### MaterializedLiveQuerySubscription.onChange (#client-materializedlivequerysubscriptiononchange)'
     );
     expect(client).toContain('#### Members (#client-realtimeclient-members)');
@@ -274,13 +299,13 @@ describe('anchor ids', () => {
 const AGENT_FETCH_MAX_BYTES = 50 * 1024;
 const AGENT_FETCH_MAX_LINES = 2000;
 
-const MODULES = readManifest().modules;
-const MODULE_SLUGS = MODULES.map((module) => moduleSlug(module.name));
-// A page can include more than one module's partial (Drizzle and Drizzle client share one).
+// A page can include more than one partial (Drizzle and Drizzle client share one, and Client
+// is split across two pages), so the budget applies per page, with every partial it includes.
 const importSpecifiersByPage = new Map();
-for (const { name, importSpecifier } of MODULES) {
-  const page = modulePageSlug(moduleSlug(name));
-  importSpecifiersByPage.set(page, [...(importSpecifiersByPage.get(page) ?? []), importSpecifier]);
+for (const { pageSlug, importSpecifier } of PARTIALS) {
+  const specifiers = importSpecifiersByPage.get(pageSlug) ?? [];
+  if (!specifiers.includes(importSpecifier)) specifiers.push(importSpecifier);
+  importSpecifiersByPage.set(pageSlug, specifiers);
 }
 const SDK_PAGES = [
   { contentPath: `${MODULE_PAGE_BASE.slice(1)}.md`, importSpecifiers: [] },
@@ -291,18 +316,18 @@ const SDK_PAGES = [
 ];
 
 describe('module pages', () => {
-  it('gives every module a page that includes its partial', () => {
-    for (const slug of MODULE_SLUGS) {
+  it('gives every partial a page that includes it', () => {
+    for (const { partialSlug, pageSlug } of PARTIALS) {
       const entry = Object.entries(sharedMdxComponents).find(
-        ([, partial]) => partial === `shared-content/realtime-sdk-${slug}`
+        ([, partial]) => partial === `shared-content/realtime-sdk-${partialSlug}`
       );
-      expect(entry, `${slug} has no shared-content component`).toBeDefined();
+      expect(entry, `${partialSlug} has no shared-content component`).toBeDefined();
       const [component] = entry;
       const page = readFileSync(
-        resolve(REPO_ROOT, `content${MODULE_PAGE_BASE}/${modulePageSlug(slug)}.md`),
+        resolve(REPO_ROOT, `content${MODULE_PAGE_BASE}/${pageSlug}.md`),
         'utf8'
       );
-      expect(page, slug).toContain(`<${component} />`);
+      expect(page, partialSlug).toContain(`<${component} />`);
     }
   });
 
@@ -406,19 +431,22 @@ describe('function ordering', () => {
     byPath = new Map((await generatePages()).map((page) => [page.path, page.contents]));
   });
 
-  it('places functions before types and interfaces in every module', () => {
-    const pairs = [
-      ['Backend', 'content/docs/shared-content/realtime-sdk-backend.md'],
-      ['Client', 'content/docs/shared-content/realtime-sdk-client.md'],
-      ['React', 'content/docs/shared-content/realtime-sdk-react.md'],
-      ['TanStack DB', 'content/docs/shared-content/realtime-sdk-tanstack-db.md'],
-      ['Drizzle', 'content/docs/shared-content/realtime-sdk-drizzle.md'],
-    ];
-    for (const [moduleName, modulePath] of pairs) {
-      const exports = exportOrder(moduleByName.get(moduleName));
-      const h3Headings = headings(byPath.get(modulePath), 3);
-      const generatedHeadings = h3Headings.slice(1); // Skip "Symbols"
-      expect(generatedHeadings).toEqual(exports);
+  it('places functions before types and interfaces in every partial', () => {
+    for (const moduleName of PARTIAL_MODULES) {
+      const functions = new Set(
+        (moduleByName.get(moduleName).children ?? [])
+          .filter((child) => child.kind === KIND_FUNCTION)
+          .map((child) => child.name)
+      );
+      for (const modulePath of partialPaths(moduleName)) {
+        const names = exportHeadings(byPath.get(modulePath));
+        const firstType = names.findIndex((name) => !functions.has(name));
+        if (firstType === -1) continue;
+        expect(
+          names.slice(firstType).some((name) => functions.has(name)),
+          modulePath
+        ).toBe(false);
+      }
     }
   });
 });
@@ -536,6 +564,161 @@ describe('table cells', () => {
     const markdown = renderModulePartial(moduleEntry, 'fixture', buildSymbolIndex(artifact));
     const row = markdown.split('\n').find((line) => line.startsWith('| `value`'));
     expect(row).toBe('| `value` | `string \\| null` |  |');
+  });
+});
+
+describe('split reference pages', () => {
+  const clientModule = moduleByName.get('Client');
+  const clientPartials = PARTIALS.filter((partial) => partial.moduleName === 'Client');
+
+  // A small module with one export per kind the split can route, so each rule is isolated.
+  const fixtureEntry = {
+    name: 'Fixture',
+    children: [
+      { id: 1, kind: 256, name: 'Options', children: [] },
+      { id: 2, kind: 2097152, name: 'Mode', children: [] },
+      { id: 3, kind: 32, name: 'defaults', flags: {}, children: [] },
+    ],
+    groups: [{ title: 'All', children: [1, 2, 3] }],
+  };
+  const splitFixture = (pages) => {
+    const partials = referencePartials({
+      modules: [{ name: 'Fixture', importSpecifier: 'fixture', pages }],
+    });
+    return { partials, owners: assignExportsToPages(fixtureEntry, partials) };
+  };
+
+  it('keeps an unsplit module on one partial named after the module', () => {
+    const drizzleClient = PARTIALS.find((partial) => partial.partialSlug === 'drizzle-client');
+    expect(drizzleClient.pageSlug).toBe('drizzle');
+    expect(PARTIALS.filter((partial) => partial.moduleName === 'Backend')).toHaveLength(1);
+  });
+
+  it('splits Client into a client page and a client-types page', () => {
+    expect(clientPartials.map((partial) => partial.partialSlug)).toEqual([
+      'client',
+      'client-types',
+    ]);
+    const owners = assignExportsToPages(clientModule, clientPartials);
+    expect(owners.size).toBe(clientModule.children.length);
+  });
+
+  it('keeps every anchor id the unsplit module declares, each on one page', () => {
+    const index = buildSymbolIndex(artifact, PARTIALS);
+    const whole = renderModulePartial(
+      clientModule,
+      '@neon/realtime/client',
+      buildSymbolIndex(artifact)
+    );
+    const split = clientPartials.map((partial) =>
+      renderModulePartial(clientModule, '@neon/realtime/client', index, partial, clientPartials)
+    );
+    const ids = (markdowns) =>
+      markdowns
+        .flatMap((markdown) => declaredAnchorIds(markdown))
+        .filter((id) => !id.endsWith('-symbols'))
+        .sort();
+    expect(ids(split)).toEqual(ids([whole]));
+    const headingsAcross = (markdowns) => markdowns.flatMap((markdown) => exportHeadings(markdown));
+    expect(headingsAcross(split).sort()).toEqual(headingsAcross([whole]).sort());
+  });
+
+  it('renders only a page own exports and its own Symbols table', () => {
+    const index = buildSymbolIndex({ children: [fixtureEntry] });
+    const { partials } = splitFixture([
+      { slug: 'fixture-a', kinds: ['Interface'] },
+      { slug: 'fixture-b', kinds: ['Type alias', 'Variable'] },
+    ]);
+    const [first, second] = partials;
+    const firstMarkdown = renderModulePartial(fixtureEntry, 'fixture', index, first, partials);
+    const secondMarkdown = renderModulePartial(fixtureEntry, 'fixture', index, second, partials);
+    expect(exportHeadings(firstMarkdown)).toEqual(['Options']);
+    expect(exportHeadings(secondMarkdown)).toEqual(['Mode', 'defaults']);
+    expect(firstMarkdown).toContain('### Symbols (#fixture-a-symbols)');
+    expect(secondMarkdown).toContain('### Symbols (#fixture-b-symbols)');
+    expect(secondMarkdown).not.toContain('### Options');
+  });
+
+  it('links a type to the page that carries it, with the same anchor', () => {
+    const index = buildSymbolIndex(artifact, PARTIALS);
+    const liveQueryState = [...index.values()].find((entry) => entry.name === 'LiveQueryState');
+    const createRealtimeClient = [...index.values()].find(
+      (entry) => entry.name === 'createRealtimeClient'
+    );
+    expect(liveQueryState.page).toBe('client-types');
+    expect(symbolHref(liveQueryState)).toBe(
+      `${MODULE_PAGE_BASE}/client-types#client-livequerystate`
+    );
+    expect(symbolHref(createRealtimeClient)).toBe(
+      `${MODULE_PAGE_BASE}/client#client-createrealtimeclient`
+    );
+  });
+
+  it('names a page that the module does not export', () => {
+    expect(
+      () =>
+        splitFixture([
+          { slug: 'fixture-a', names: ['Missing'] },
+          { slug: 'fixture-b', kinds: ['Interface', 'Type alias', 'Variable'] },
+        ]).owners
+    ).toThrow(/names "Missing", which the module does not export/);
+  });
+
+  it('fails when an export lands on no page', () => {
+    expect(
+      () =>
+        splitFixture([
+          { slug: 'fixture-a', kinds: ['Interface'] },
+          { slug: 'fixture-b', kinds: ['Variable'] },
+        ]).owners
+    ).toThrow(/Mode \(Type alias\) is on 0 pages/);
+  });
+
+  it('fails when an export lands on two pages', () => {
+    expect(
+      () =>
+        splitFixture([
+          { slug: 'fixture-a', kinds: ['Interface', 'Type alias'] },
+          { slug: 'fixture-b', kinds: ['Type alias', 'Variable'] },
+        ]).owners
+    ).toThrow(/Mode \(Type alias\) is on 2 pages/);
+  });
+
+  it('lets a name claim an export ahead of a kind that also covers it', () => {
+    const { owners, partials } = splitFixture([
+      { slug: 'fixture-a', names: ['Mode'] },
+      { slug: 'fixture-b', kinds: ['Interface', 'Type alias', 'Variable'] },
+    ]);
+    const mode = fixtureEntry.children.find((child) => child.name === 'Mode');
+    expect(owners.get(mode.id)).toBe(partials[0]);
+  });
+
+  it('rejects a page with an unknown kind, and a split of one page', () => {
+    expect(() =>
+      referencePartials({
+        modules: [
+          {
+            name: 'Fixture',
+            importSpecifier: 'fixture',
+            pages: [
+              { slug: 'a', kinds: ['Namespace'] },
+              { slug: 'b', kinds: ['Variable'] },
+            ],
+          },
+        ],
+      })
+    ).toThrow(/unknown kind "Namespace"/);
+    expect(() =>
+      referencePartials({
+        modules: [
+          {
+            name: 'Fixture',
+            importSpecifier: 'fixture',
+            pages: [{ slug: 'a', kinds: ['Variable'] }],
+          },
+        ],
+      })
+    ).toThrow(/at least two pages/);
   });
 });
 

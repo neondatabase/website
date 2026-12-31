@@ -926,6 +926,8 @@
                   slug: realtime/sdks/typescript/backend
                 - title: 'Client'
                   slug: realtime/sdks/typescript/client
+                - title: 'Client types'
+                  slug: realtime/sdks/typescript/client-types
                 - title: 'React'
                   slug: realtime/sdks/typescript/react
                 - title: 'TanStack DB'
