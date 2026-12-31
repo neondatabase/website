@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a secure LLM proxy backend that authenticates requ
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-07-22T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-31T20:09:48.900Z'
 ---
 
 If you’re building a web application that uses large language models (LLMs), you need a secure way to handle requests from the frontend to the model endpoints. Exposing LLM API keys directly to the browser is a serious security risk. Secret keys can leak through browser DevTools or network logs. Without server-side controls, there’s also nothing stopping a user from sending unlimited requests, driving up costs, or bypassing access restrictions entirely.
@@ -324,8 +324,10 @@ const authMiddleware = async (c: Context<{ Variables: AppVariables }>, next: Nex
     const token = authHeader.split(' ')[1];
 
     try {
+        const origin = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
         const { payload } = await jose.jwtVerify(token, JWKS, {
-            issuer: new URL(process.env.NEON_AUTH_BASE_URL!).origin,
+            issuer: origin,
+            audience: origin,
         });
 
         if (!payload.sub) {
