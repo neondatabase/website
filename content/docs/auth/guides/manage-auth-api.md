@@ -15,7 +15,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/neon-auth/api
   - /docs/guides/neon-auth-api
-updatedOn: '2026-12-31T16:05:19.212Z'
+updatedOn: '2026-12-31T16:14:20.482Z'
 ---
 
 You can manage Managed Better Auth programmatically using the [Neon API](/docs/reference/api), or from the terminal with the [Neon CLI](/docs/cli/neon-auth) (`neon neon-auth`), which wraps these same operations. You can also enable and configure Managed Better Auth from an AI editor using the [Neon MCP server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_auth`, `update_auth_config`, `add_auth_oauth_provider`, `get_neon_auth_config`). See [Set up with your AI editor](/docs/auth/about#set-up-with-your-ai-editor).
@@ -268,7 +268,7 @@ The Neon API also provides endpoints for managing auth configuration at the bran
 | `/config`                              | PATCH              | Update auth configuration (application name)                                                              |
 | `/send_test_email`                     | POST               | Send a test email to verify email configuration                                                           |
 
-The `/email_and_password` setting `enabled` controls email and password sign-in. Email OTP currently requires it to be `true`; when it is `false`, all Email OTP endpoints, including OTP password reset, are unavailable. Automatic sign-in after email verification is also disabled. The [Magic Link plugin](/docs/auth/guides/plugins/magic-link) uses its own `enabled` setting and works independently.
+The `/email_and_password` setting `enabled` controls email and password sign-in. Email OTP requires it to be `true`; when it is `false`, all Email OTP endpoints, including verification codes and OTP password reset, are unavailable. Automatic sign-in after email verification is also disabled. The [Magic Link plugin](/docs/auth/guides/plugins/magic-link) uses its own `enabled` setting and works independently.
 
 For full request/response details on these endpoints, see the [interactive API Reference](/docs/reference/api). For the OAuth provider, see the reference for [retrieving](/docs/reference/api/auth/get-neon-auth-o-auth-provider-plugin) and [updating](/docs/reference/api/auth/update-neon-auth-o-auth-provider-plugin) the plugin configuration, and for [listing](/docs/reference/api/auth/list-neon-auth-o-auth-clients), [creating](/docs/reference/api/auth/create-neon-auth-o-auth-client), [retrieving](/docs/reference/api/auth/get-neon-auth-o-auth-client), [updating](/docs/reference/api/auth/update-neon-auth-o-auth-client), [deleting](/docs/reference/api/auth/delete-neon-auth-o-auth-client), and [rotating the secret of](/docs/reference/api/auth/rotate-neon-auth-o-auth-client-secret) OAuth clients.
 

@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-31T16:05:19.212Z'
+updatedOn: '2026-12-31T16:14:20.482Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -590,7 +590,7 @@ A project administrator can delete a user with the [Neon API](/docs/auth/guides/
 <TwoColumnLayout.Item title="auth.emailOtp.sendVerificationOtp()" method="auth.emailOtp.sendVerificationOtp(options)" id="auth-emailotp-sendverificationotp">
 <TwoColumnLayout.Block>
 
-Send a one-time password via email. Requires **Sign-in with Email** (email and password sign-in) to be enabled. Turning it off makes all Email OTP endpoints unavailable, including OTP password reset.
+Send a one-time password via email. Requires **Sign-in with Email** (email and password sign-in) to be enabled. Turning it off makes all Email OTP endpoints unavailable, including verification codes and OTP password reset.
 
 ### Parameters (#parameters-10)
 
