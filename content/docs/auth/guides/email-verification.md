@@ -9,7 +9,7 @@ summary: >-
   and both can be resent; verification can be configured as required or optional in the Neon
   Console, controlling whether unverified users can sign in.
 enableTableOfContents: true
-updatedOn: '2026-12-31T16:14:20.482Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Email verification ensures users own the email addresses they register with. The application name shown in these emails is configurable per branch. See [Application name](/docs/auth/production-checklist#application-name).
@@ -29,7 +29,7 @@ Verification links require a [custom email provider](/docs/auth/production-check
 
 <TabItem>
 
-In your project's **Settings** → **Better Auth** page, enable **Sign-up with Email** and **Verify at Sign-up**. Choose your verification method.
+In your project's **Settings** → **Better Auth** page, enable **Sign-in with Email**, **Sign-up with Email**, and **Verify at Sign-up**. Choose your verification method.
 
 ![Email verification settings in Neon Console](/docs/auth/email-verification-settings.png)
 
@@ -63,7 +63,7 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 </Tabs>
 
-**Sign-in with Email** controls email and password sign-in. Turning it off also makes Email OTP endpoints, including verification codes, unavailable and disables automatic sign-in after email verification. Verification links can still verify an email address without signing the user in. [Magic Link sign-in](/docs/auth/guides/plugins/magic-link) has its own setting and works independently.
+**Sign-in with Email** controls email and password sign-in. Email and password sign-up also requires it. Turning it off makes Email OTP endpoints, including verification codes, unavailable and disables automatic sign-in after email verification. Verification links can still verify an email address without signing the user in. [Magic Link sign-in](/docs/auth/guides/plugins/magic-link) has its own setting and works independently.
 
 ## Verification links
 

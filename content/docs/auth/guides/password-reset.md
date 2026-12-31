@@ -10,7 +10,7 @@ summary: >-
   setting, `revoke_sessions_on_password_reset`, signs the user out of every
   existing session after a successful reset.
 enableTableOfContents: true
-updatedOn: '2026-12-31T16:14:20.482Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Password reset allows users to securely reset forgotten passwords. Managed Better Auth supports password reset via verification links sent to the user's email address.
