@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-30T23:48:07.326Z'
+updatedOn: '2026-12-31T15:48:43.199Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -377,7 +377,7 @@ curl -X POST 'https://your-data-api-endpoint/rest/v1/posts' \
 
 A PATCH or DELETE on a row that RLS hides from you, such as another user's row, doesn't fail. It changes nothing and returns `204`, the same as a successful write. To see which rows changed, add `-H 'Prefer: return=representation'`: the response is `200` with the changed rows, or `[]` if no row matched. A PATCH that violates a policy's `WITH CHECK`, such as setting `user_id` to another user, returns `403`.
 
-> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://postgrest.org/en/stable/references/api.html).
+> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://docs.postgrest.org/en/stable/references/api.html).
 
 </Steps>
 
