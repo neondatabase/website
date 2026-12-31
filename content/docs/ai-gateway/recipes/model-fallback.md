@@ -6,7 +6,7 @@ summary: >-
   responses, honor Retry-After, fall back on per-model limits, and stop on
   account-wide blocks with the AI SDK and @neon/ai-sdk-provider.
 enableTableOfContents: true
-updatedOn: '2026-12-25T08:35:40.488Z'
+updatedOn: '2026-12-31T20:12:26.216Z'
 ---
 
 A multi-provider fallback chain usually means managing separate provider API keys, integrating several SDKs, and writing an adapter for each provider. With Neon AI Gateway, one `NEON_AI_GATEWAY_TOKEN` and branch URL give you OpenAI, Anthropic, Google, and open-weight models through [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider). Switch providers by changing the `model` string.
@@ -52,6 +52,7 @@ Use the following table to classify gateway errors and decide whether to retry, 
 | `429` with `unavailable_reason: "credits_required"`                                        | Prepaid balance is below the $2 minimum                                                                             | **Stop.** Another model fails the same way. [Top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits) or turn on automatic top-up. |
 | `429` with `daily spend limit` or `account input/output token limit ... across all models` | An account-wide spend cap or TPM limit                                                                              | **Stop.** Wait for the window to reset, or contact [Support](/docs/introduction/support) to raise it.                                             |
 | Any status with `X-Should-Retry: false`                                                    | The gateway timed out on a long generation                                                                          | **Stop.** Don't resend the same prompt. Lower `maxOutputTokens` or the input size, pick a faster model, or stream the response.                   |
+| `403` with `unavailable_reason: "billing_country_required"` or `"region_restricted"`       | The model isn't available for the organization's billing country, or the organization needs a billing address       | **Fall back.** Another enabled model may still work. Add a billing address to unlock the restricted model.                                        |
 | `403` with `unavailable_reason: "paid_plan_required"`                                      | AI Gateway isn't enabled for the account, usually because it hasn't added a payment card and bought credits         | **Stop.** Add a payment card and buy credits. Falling back won't help. [Buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits).     |
 | `400`, `401`, `403`, `404`, or `413`                                                       | Invalid request, bad credential, missing `ai_gateway:invoke` scope, credential branch mismatch, or body over 32 MiB | **Fail fast.** Fix the request or credential. Falling back won't help.                                                                            |
 
@@ -117,6 +118,14 @@ function isGatewayNotEnabled(failure: GatewayFailure): boolean {
   return failure.status === 403 && failure.body.unavailable_reason === 'paid_plan_required';
 }
 
+function isBillingCountryDenial(failure: GatewayFailure): boolean {
+  return (
+    failure.status === 403 &&
+    (failure.body.unavailable_reason === 'billing_country_required' ||
+      failure.body.unavailable_reason === 'region_restricted')
+  );
+}
+
 function isPerModelLimit(failure: GatewayFailure): boolean {
   return (
     failure.message.includes('AI Gateway input token limit for model') ||
@@ -126,6 +135,7 @@ function isPerModelLimit(failure: GatewayFailure): boolean {
 
 function classifyFailure(failure: GatewayFailure): Action {
   if (isGatewayNotEnabled(failure)) return 'stop';
+  if (isBillingCountryDenial(failure)) return 'fallback';
   if (failure.status >= 400 && failure.status < 500 && failure.status !== 429) return 'fail';
   if (!failure.shouldRetry || isAccountWideBlock(failure)) return 'stop';
   if (isPerModelLimit(failure)) return 'fallback';

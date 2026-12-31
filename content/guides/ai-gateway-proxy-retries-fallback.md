@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-21T10:00:00.000Z'
-updatedOn: '2026-12-28T13:40:34.812Z'
+updatedOn: '2026-12-31T20:12:26.216Z'
 ---
 
 To give every app and coding agent that calls [Neon AI Gateway](/docs/ai-gateway/overview) retries and model fallback, deploy the [AI Gateway proxy](/guides/ai-gateway-proxy-neon-functions) on Neon Functions with its fallback module. The proxy retries failed attempts with exponential backoff, as the [troubleshooting page](/docs/ai-gateway/troubleshooting#upstream-errors) recommends. Then it moves to the next model in a fallback chain stored in Postgres and records each attempt.
@@ -170,6 +170,7 @@ function classify(status: number, headers: Headers, text: string): Verdict {
   const body = parse(text);
   const message = messageOf(body);
   if (status === 403 && body.unavailable_reason === 'paid_plan_required') return 'stop';
+  if (status === 403 && (body.unavailable_reason === 'billing_country_required' || body.unavailable_reason === 'region_restricted')) return 'next';
   if (status === 429) {
     if (body.unavailable_reason === 'credits_required') return 'stop';
     if (/daily spend limit|across all models/.test(message)) return 'stop';

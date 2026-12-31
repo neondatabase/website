@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-29T12:38:47.774Z'
+updatedOn: '2026-12-31T20:12:26.216Z'
 ---
 
 ## Authentication errors
@@ -71,6 +71,24 @@ The request body does not contain a valid `model` field.
 Your organization hasn't added a payment card and bought AI Gateway credits, so no model is enabled. Every new Free account starts in this state. The response's `unavailable_reason` is `paid_plan_required`, and `GET /v1/models` lists every model with `enabled: false`, the same `unavailable_reason`, and a `recovery_url` that links to your organization's **Billing** page.
 
 **Fix:** Despite the message and the reason name, an organization billed directly by Neon doesn't need to change its plan, including on Free. An organization admin adds a payment card and buys credits on the **Billing** page. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). Models unlock once Neon confirms access, usually within a few seconds. If your organization can't buy credits in the Console, for example because it's billed through a marketplace, the padlock on your project's **AI Gateway** page shows what to do instead. See [Locked models in the Console](#some-models-are-restricted-in-the-console).
+
+### `403` with `unavailable_reason: "billing_country_required"`
+
+The organization has AI Gateway credits but no billing address, so the gateway refuses some models. The refusal applies per model. Proprietary models, such as GPT, Claude, and Gemini, can return it. Open-weight models, such as Gemma and gpt-oss, keep working.
+
+**Fix:** Add a billing address to the organization. An organization admin does this in the Console:
+
+- Free: **Billing** > **AI gateway credits** > **Add a card**.
+- Paid: **Billing** > **Payment info** > **Billing Info** > **Edit**.
+- Trial, sponsored, or billed through a marketplace (Vercel, AWS, or Azure): [contact Support](/docs/introduction/support) with your organization ID.
+
+Until the address is set, use an open-weight model or another model that `GET /v1/models` lists as `enabled: true`. Country restrictions can leave models out of that list.
+
+### `403` with `unavailable_reason: "region_restricted"`
+
+The model isn't available in the organization's billing country.
+
+**Fix:** Use another model that `GET /v1/models` lists as `enabled: true`. You don't need to buy more credits.
 
 ### Locked models in the Console (#some-models-are-restricted-in-the-console)
 
