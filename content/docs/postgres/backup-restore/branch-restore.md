@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-30T21:58:49.517Z'
+updatedOn: '2026-12-31T16:56:45.542Z'
 ---
 
 <InfoBlock>
@@ -101,6 +101,12 @@ In general, Neon recommends that you avoid creating too many databases in a sing
 #### Connections temporarily interrupted
 
 Existing connections to the selected branch are temporarily interrupted during the restore operation. However, your connection details do not change. Applications can automatically re-establish their database connections as soon as the restore operation is finished.
+
+#### Check child branch metadata after a restore
+
+When a restore moves a direct child to the backup branch, the child's `parent_id` is the backup branch's ID. The restore API does not specify separate behavior for archived children or guarantee when the new `parent_id` becomes visible relative to SQL connections seeing the restored data.
+
+If you have the restore operation IDs, [poll their status](/docs/manage/operations#poll-operation-status) before reading the branch metadata. If you are observing a restore without those IDs, use [Get branch details](/docs/reference/api/branches/get-project-branch) or [List branches](/docs/reference/api/branches/list-project-branches) to check each child's `parent_id` against the expected parent ID. Verify parentage through the branch API even if a SQL query already returns the restored data.
 
 #### Technical details
 
