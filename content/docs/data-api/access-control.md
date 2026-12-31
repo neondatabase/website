@@ -11,7 +11,7 @@ summary: >-
   configure GRANT statements, enable RLS, and write per-row policies with
   `auth.user_id()`, which extracts the `sub` claim from the request JWT.
 enableTableOfContents: true
-updatedOn: '2026-12-30T18:39:14.663Z'
+updatedOn: '2026-12-31T20:11:00.921Z'
 redirectFrom:
   - /docs/data-api/authentication
 ---
@@ -50,7 +50,7 @@ When a token's `role` claim is `authenticated`, the API switches to the `authent
 
 Anonymous access still uses a JWT, but no user sign-in is required. How you obtain that token depends on your auth setup:
 
-**With Managed Better Auth:** Set `allowAnonymous: true` in the client config. The SDK fetches a short-lived anonymous token (`GET /token/anonymous`) on the first request, caches it, and sends it as `Authorization: Bearer <jwt>` on every query.
+**With Managed Better Auth:** Set `allowAnonymous: true` in the `auth` options of `createClient` from `@neon/neon-js`. When no user is signed in, the SDK fetches a short-lived anonymous token (`GET /token/anonymous`), caches it, and sends it as `Authorization: Bearer <jwt>` on every query. `createAuthClient` from `@neon/auth` doesn't accept this option. If you use the auth client directly, call `auth.getAnonymousToken()` to get the token for a visitor who isn't signed in.
 
 ```js
 import { createClient } from '@neon/neon-js';
