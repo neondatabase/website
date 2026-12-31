@@ -952,6 +952,9 @@
           slug: compute/functions/python
         - title: Use templates
           slug: compute/functions/templates
+        - title: Vite plugin
+          slug: compute/functions/vite
+          tag: new
         - title: Deploy and manage
           slug: compute/functions/deploy
         - title: Custom domains
