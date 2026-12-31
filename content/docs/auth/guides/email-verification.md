@@ -9,7 +9,7 @@ summary: >-
   and both can be resent; verification can be configured as required or optional in the Neon
   Console, controlling whether unverified users can sign in.
 enableTableOfContents: true
-updatedOn: '2026-12-15T16:54:57.981Z'
+updatedOn: '2026-12-31T16:05:19.212Z'
 ---
 
 Email verification ensures users own the email addresses they register with. The application name shown in these emails is configurable per branch. See [Application name](/docs/auth/production-checklist#application-name).
@@ -63,11 +63,13 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 </Tabs>
 
+**Sign-in with Email** controls email and password sign-in. Turning it off also makes Email OTP endpoints unavailable and disables automatic sign-in after email verification. Verification links can still verify an email address without signing the user in. [Magic Link sign-in](/docs/auth/guides/plugins/magic-link) has its own setting and works independently.
+
 ## Verification links
 
 Verification links require a custom email provider. See [Email provider configuration](/docs/auth/production-checklist#email-provider) to set this up.
 
-When a user clicks the verification link in their email, the Managed Better Auth server handles verification and redirects them back to your application. Your app checks for the new session and shows the appropriate UI.
+When a user clicks the verification link in their email, the Managed Better Auth server handles verification and redirects them back to your application. If automatic sign-in after verification and **Sign-in with Email** are enabled, your app checks for the new session and shows the appropriate UI. Otherwise, prompt the user to sign in.
 
 ### 1. Check session on mount (#check-session-on-mount)
 

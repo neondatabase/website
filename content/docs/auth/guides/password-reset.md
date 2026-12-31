@@ -10,14 +10,14 @@ summary: >-
   setting, `revoke_sessions_on_password_reset`, signs the user out of every
   existing session after a successful reset.
 enableTableOfContents: true
-updatedOn: '2026-12-16T09:05:16.897Z'
+updatedOn: '2026-12-31T16:05:19.212Z'
 ---
 
 Password reset allows users to securely reset forgotten passwords. Managed Better Auth supports password reset via verification links sent to the user's email address.
 
 ## Enable password reset
 
-In your project's **Settings** → **Better Auth** page, ensure **Sign-in with Email** is enabled. Password reset is automatically available when email authentication is enabled.
+In your project's **Settings** → **Better Auth** page, ensure **Sign-in with Email** is enabled. This setting controls email and password sign-in. Password reset, including [OTP password reset](/docs/auth/guides/plugins/email-otp#reset-password-with-otp), requires it to be enabled.
 
 ## Using UI components
 
