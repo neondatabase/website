@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-30T21:38:49.844Z'
+updatedOn: '2026-12-30T23:48:07.326Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -603,6 +603,8 @@ When you set a password in SQL, the full statement, password included, is saved 
    GRANT USAGE ON SCHEMA <schema> TO app_user;
    GRANT SELECT ON ALL TABLES IN SCHEMA <schema> TO app_user;
    ```
+
+   To grant a single table instead, replace the last statement with `GRANT SELECT ON <schema>.<table> TO app_user;`.
 
 2. [Reset the role's password](#reset-a-password) from the Console, CLI, or API. Neon generates a new password, and the plaintext never appears in SQL. The role keeps `NOLOGIN` and its grants.
 

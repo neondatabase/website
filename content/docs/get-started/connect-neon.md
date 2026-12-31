@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-12-30T19:40:08.881Z'
+updatedOn: '2026-12-30T23:48:07.326Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -112,7 +112,6 @@ package main
 import (
     "database/sql"
     "fmt"
-    "log"
     "os"
 
     _ "github.com/lib/pq"
@@ -120,10 +119,9 @@ import (
 )
 
 func main() {
-    err := godotenv.Load()
-    if err != nil {
-        log.Fatalf("Error loading .env file: %v", err)
-    }
+    // Load DATABASE_URL from the env file `neon link` wrote
+    _ = godotenv.Load(".env.local") // in a new folder
+    _ = godotenv.Load()             // or .env, if you already had one
 
     connStr := os.Getenv("DATABASE_URL")
     if connStr == "" {
@@ -168,8 +166,9 @@ func main() {
 require 'pg'
 require 'dotenv'
 
-# Load environment variables from .env file
-Dotenv.load
+# Load DATABASE_URL from the env file `neon link` wrote:
+# .env.local in a new folder, or .env if you already had one
+Dotenv.load('.env.local', '.env')
 
 # Connect to the PostgreSQL database using the environment variable
 conn = PG.connect(ENV['DATABASE_URL'])
