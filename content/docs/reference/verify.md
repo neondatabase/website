@@ -11,7 +11,7 @@ summary: >-
   return values.
 tag: new
 enableTableOfContents: true
-updatedOn: '2026-12-31T20:09:53.211Z'
+updatedOn: '2027-01-01T13:08:43.211Z'
 ---
 
 `@neon/verify` gives your tests a way to check things that ordinary assertions miss: a race between two writes, a query that sends one statement too many, a migration that locks a busy table, or a query that slows down as the table grows. The helpers run inside your tests and go through a [node-postgres](https://node-postgres.com) pool, so they work with any Postgres database. On Neon, give the tests a branch of their own, because the helpers write rows and, in one case, commit migrations.
@@ -80,7 +80,7 @@ CREATE TABLE workshops (id serial PRIMARY KEY, seats int NOT NULL);
 Set up Vitest to load the test environment and allow 30 seconds per test. A race against a remote database can take longer than Vitest's default 5 seconds.
 
 ```sh
-npm install --save-dev vitest
+npm install --save-dev vitest@4
 ```
 
 ```ts
@@ -171,6 +171,14 @@ rehearseMigration(pool, { migrations, transaction?, deployed? }): Promise<Migrat
 `rehearseMigration` commits the migrations. Point `pool` at a disposable copy of your database that holds realistic data, such as a new Neon branch, and connect directly, not through a pooler. The pool needs at least two connections.
 </Admonition>
 
+On Neon, `neon env pull` writes a `DATABASE_URL_UNPOOLED` variable for the direct connection, next to the pooled `DATABASE_URL`. Build the pool from that variable:
+
+```ts
+import { Pool } from "pg";
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED, max: 2 });
+```
+
 | Option        | Type                                       | Description                                                                                                         |
 | ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `migrations`  | `{ name: string; statements: string[] }[]` | The pending migrations, in the order they run.                                                                      |
@@ -236,7 +244,7 @@ for (const migration of pending) {
 }
 ```
 
-`rehearseMigration` doesn't report row locks that an `UPDATE` takes, because Postgres keeps those outside `pg_locks`. The `ms` values count only the time the server spent on each statement. A migration tool that runs far from the database holds its locks for each round trip too, so the real lock time can be longer. With `"none"`, a lock held for less than about 10 ms can be missed.
+`rehearseMigration` doesn't report row locks that an `UPDATE` takes, because Postgres keeps those outside `pg_locks`. The `ms` values count only the time the server spent on each statement. A migration tool that runs far from the database holds its locks for each round trip too, so the real lock time can be longer. With `"none"`, the package wraps each statement that can run in a transaction in its own transaction, so its locks stay visible until the `COMMIT`. Only `CALL`, `DO`, and statements that can't run in a transaction, such as `CREATE INDEX CONCURRENTLY`, run outside one. Those are sampled about every 10 ms plus one round trip to the server, so a lock held for less than that can be missed.
 
 If a statement fails, `rehearseMigration` throws `MigrationStatementError`. Its `migration` and `statement` properties name the failing statement, and `cause` holds the Postgres error.
 
