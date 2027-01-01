@@ -15,10 +15,15 @@ The agent needs the AI Gateway (and, for the image example, an Object Storage bu
 import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
+  auth: true, // or your app's existing provider
   aiGateway: true,
   buckets: { images: {} },
   functions: {
-    agent: { name: "ai agent", source: "src/index.ts" },
+    agent: {
+      name: "ai agent",
+      source: "src/index.ts",
+      env: { APP_ORIGINS: { value: process.env.APP_ORIGINS, required: true } }, // for CORS
+    },
   },
 });
 ```
@@ -31,10 +36,12 @@ The function's default export is a web-standard request handler. The `@neon/ai-s
 // src/index.ts
 import { neon } from "@neon/ai-sdk-provider";
 import { attachDatabasePool } from "@neon/functions";
-import { streamText, tool, stepCountIs, type ModelMessage } from "ai";
+import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from "ai";
 import { z } from "zod";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import { cors, getUserId } from "./auth"; // copy src/auth.ts from agent-backend.md
 import { todos } from "./db/schema";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
@@ -42,20 +49,28 @@ attachDatabasePool(pool);
 const db = drizzle(pool);
 
 export default async function handler(request: Request) {
+  const headers = cors(request);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (request.method !== "POST") {
-    return new Response("POST chat messages here", { status: 405 });
+    return new Response("POST chat messages here", { status: 405, headers });
   }
-  const { messages } = (await request.json()) as { messages: ModelMessage[] };
+  const userId = await getUserId(request);
+  if (!userId) return new Response("Unauthorized", { status: 401, headers });
+
+  // useChat sends UI messages
+  const { messages } = (await request.json()) as { messages: UIMessage[] };
 
   const result = streamText({
     model: neon("<model-id>"), // look it up: "Choose a Model" in the neon-ai-gateway skill
     system: "You are a concise assistant with access to the user's todos.",
-    messages,
+    messages: await convertToModelMessages(messages),
     tools: {
       countOpenTodos: tool({
         description: "Count the user's open todos.",
         inputSchema: z.object({}),
-        execute: async () => ({ open: await db.$count(todos) }),
+        execute: async () => ({
+          open: await db.$count(todos, and(eq(todos.userId, userId), eq(todos.done, false))),
+        }),
       }),
     },
     // Let the model call tools and then summarize, instead of stopping after
@@ -67,6 +82,7 @@ export default async function handler(request: Request) {
   });
 
   return result.toUIMessageStreamResponse({
+    headers,
     onError: (error) =>
       error instanceof Error ? error.message : String(error),
   });
@@ -81,7 +97,7 @@ The gateway exposes the OpenAI Responses **`image_generation`** built-in tool (m
 
 ```typescript
 import { neon } from "@neon/ai-sdk-provider";
-import { streamText } from "ai";
+import { convertToModelMessages, streamText } from "ai";
 import { Files } from "files-sdk";
 import { neon as neonFiles } from "files-sdk/neon";
 import { randomUUID } from "node:crypto";
@@ -92,7 +108,7 @@ const result = streamText({
   model: neon("<model-id>"),
   system:
     "Use image_generation when the user asks for a picture, then describe it.",
-  messages,
+  messages: await convertToModelMessages(messages),
   tools: {
     image_generation: neon.tools.imageGeneration({
       outputFormat: "jpeg",
@@ -114,7 +130,7 @@ const result = streamText({
 });
 ```
 
-Always stream image generation with `streamText`. A non-streaming response whose image is over 655,360 bytes fails with `400: The response content length cannot be greater than 655360 bytes long`; streamed images have no such cap. See the `neon-ai-gateway` skill's Generate Images section.
+Always stream image generation with `streamText`. A non-streaming response whose image is over 655,360 bytes fails with `400: The response content length cannot be greater than 655360 bytes long`; streamed images have no such cap. See `references/image-generation.md` in the `neon-ai-gateway` skill.
 
 ## 4. Call it directly from the client (don't proxy the stream)
 
@@ -123,14 +139,15 @@ So the long stream isn't cut off by your web host's serverless limits, have the 
 ## 5. Run and deploy
 
 ```bash
-neon dev      # injects DATABASE_URL + the gateway/storage creds; hot reload
-neon deploy   # provisions the gateway + bucket and deploys the function
+neon dev                    # injects DATABASE_URL + the gateway/storage creds; hot reload
+neon deploy --env <file>    # provisions the services and deploys the function; <file> has APP_ORIGINS
 ```
 
 ```bash
 curl -N -X POST "$(neon functions get agent -o json | jq -r .invocation_url)" \
+  -H "authorization: Bearer $USER_JWT" \
   -H "content-type: application/json" \
-  -d '{"messages":[{"role":"user","content":"How many open todos do I have?"}]}'
+  -d '{"messages":[{"id":"1","role":"user","parts":[{"type":"text","text":"How many open todos do I have?"}]}]}'
 ```
 
 ## Further reading
