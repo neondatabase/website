@@ -1632,6 +1632,13 @@
               slug: https://neon.com/use-cases/ai-agents
             - title: Database versioning
               slug: ai/ai-database-versioning
+            - title: Software factories
+              slug: ai/software-factory
+              items:
+                - title: Build a software factory
+                  slug: ai/software-factory-build
+                - title: Operate a software factory
+                  slug: ai/software-factory-operate
             - title: Software factory starter prompt
               slug: ai/software-factory-starter-prompt
             - title: Neon API Reference

@@ -108,7 +108,7 @@ A direct stream still ends if the page refreshes or the connection drops. To let
 
 ## Run on a schedule
 
-An agent doesn't have to wait for a client call. A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) invokes the function on a cron schedule, so a summarization or cleanup agent runs on its own and fires even when the compute is scaled to zero.
+An agent doesn't have to wait for a client call. A scheduled [Function Trigger](/docs/compute/functions/triggers/schedule) invokes the function on a cron schedule, so a summarization or cleanup agent runs on its own and fires even when the compute is scaled to zero. A [software factory](/docs/ai/software-factory) uses the same pattern for its orchestrator: a scheduled tick claims the next request and hands it to an agent.
 
 ## Persist what matters
 
