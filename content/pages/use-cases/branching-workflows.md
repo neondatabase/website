@@ -4,6 +4,11 @@ subtitle: Give every developer, pull request, preview, test run, and coding agen
 hero:
   label: Use cases
   image: /images/pages/use-cases/branching-workflows.svg
+  minHeight: 736
+  animation: branching-workflows
+  titleLines:
+    - Branching Workflows
+    - for Your Whole Backend
   alt: A pull request preview and CI tests run on separate branches while production continues on main
   buttonText: Get started
   buttonUrl: 'https://console.neon.tech/signup'

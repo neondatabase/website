@@ -10,6 +10,7 @@ import Button from 'components/shared/button';
 import Field from 'components/shared/field';
 import { FORM_STATES } from 'constants/forms';
 import CheckIcon from 'icons/check.inline.svg';
+import { cn } from 'utils/cn';
 import { doNowOrAfterSomeTime } from 'utils/forms';
 import sendGtagEvent from 'utils/send-gtag-event';
 
@@ -35,7 +36,7 @@ const fieldProps = {
   labelClassName: 'text-sm !text-gray-new-30 dark:!text-gray-new-90',
 };
 
-const ProgramForm = ({ type, id = `${type}-form` }) => {
+const ProgramForm = ({ type, id = `${type}-form`, className = null, children = null }) => {
   const formId = useId();
   const { title, description, placeholder, buttonText, showGithubUrl } = DATA[type];
   const [formState, setFormState] = useState(FORM_STATES.DEFAULT);
@@ -83,7 +84,10 @@ const ProgramForm = ({ type, id = `${type}-form` }) => {
 
   return (
     <figure
-      className="doc-cta not-prose relative mt-9 mb-[22px] scroll-mt-20 border border-gray-new-80 px-7 py-6 dark:border-gray-new-20 dark:shadow-contact lg:scroll-mt-5 sm:p-6"
+      className={cn(
+        'doc-cta not-prose relative mt-9 mb-[22px] scroll-mt-20 border border-gray-new-80 px-7 py-6 dark:border-gray-new-20 dark:shadow-contact lg:scroll-mt-5 sm:p-6',
+        className
+      )}
       id={id}
       data-test={`${type}-program-form`}
     >
@@ -154,11 +158,14 @@ const ProgramForm = ({ type, id = `${type}-form` }) => {
           </p>
         </div>
       )}
+      {children}
     </figure>
   );
 };
 
 ProgramForm.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
   id: PropTypes.string,
   type: PropTypes.oneOf(Object.keys(DATA)).isRequired,
 };

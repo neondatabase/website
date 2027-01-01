@@ -49,7 +49,7 @@ The role that creates a database is automatically made the owner of that databas
 Create a database with [`neon databases create`](/docs/cli/databases#create). If you omit `--branch`, the CLI uses the project's default branch:
 
 ```bash
-neon databases create --name mydb --owner-name casey
+neon databases create --name mydb --owner-name casey --project-id <project_id>
 ```
 
 </TabItem>
@@ -141,7 +141,7 @@ Database names can't exceed 63 bytes, and some names aren't permitted. See [Rese
 List databases with [`neon databases list`](/docs/cli/databases#list). If you omit `--branch`, the CLI uses the project's default branch:
 
 ```bash
-neon databases list
+neon databases list --project-id <project_id>
 ```
 
 ```text filename="Output"
@@ -295,7 +295,7 @@ Deleting a database is a permanent action. All objects in the database, such as 
 Delete a database with [`neon databases delete`](/docs/cli/databases#delete):
 
 ```bash
-neon databases delete database1
+neon databases delete database1 --project-id <project_id>
 ```
 
 </TabItem>

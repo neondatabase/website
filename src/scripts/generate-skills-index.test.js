@@ -16,11 +16,13 @@ const SKILLS = [
     title: 'Lakebase Postgres',
     description: 'Guides and best practices for Neon.',
     digest: 'sha256:abc123',
+    files: ['SKILL.md'],
   },
   {
     name: 'neon-functions',
     description: 'Long-running serverless Node.js HTTP functions.',
     digest: 'sha256:def456',
+    files: ['SKILL.md', 'references/sse.md'],
   },
 ];
 
@@ -67,18 +69,21 @@ describe('buildLegacySkillsIndex', () => {
     expect(index.$schema).toBeUndefined();
   });
 
-  it('includes all skills with name, description, and files array', () => {
+  it('includes all skills with name, description, and every file', () => {
     const index = buildLegacySkillsIndex(SKILLS);
     expect(index.skills).toHaveLength(2);
     for (const skill of index.skills) {
       expect(skill.name).toBeDefined();
       expect(skill.description).toBeDefined();
-      expect(skill.files).toEqual(['SKILL.md']);
     }
+    expect(index.skills[0].files).toEqual(['SKILL.md']);
+    expect(index.skills[1].files).toEqual(['SKILL.md', 'references/sse.md']);
   });
 
-  it('includes the primary skill references in the files to download', () => {
-    const index = buildLegacySkillsIndex([{ ...SKILLS[0], references: ['references/roles.md'] }]);
+  it('lists every skill file, including the Postgres roles reference', () => {
+    const index = buildLegacySkillsIndex([
+      { ...SKILLS[0], files: ['SKILL.md', 'references/roles.md'] },
+    ]);
     expect(index.skills[0].files).toEqual(['SKILL.md', 'references/roles.md']);
   });
 

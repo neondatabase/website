@@ -13,7 +13,7 @@ agentPrompt: I use GitHub Copilot in VS Code.
 redirectFrom:
   - /docs/ai/ai-github-copilot-agents
   - /guides/neon-mcp-server-github-copilot-vs-code
-updatedOn: '2026-11-05T23:08:56.000Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 GitHub Copilot in VS Code gets Neon through the Neon plugin, which bundles Neon's agent skills and the Neon MCP Server. To use MCP servers in VS Code, you need the [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) and [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extensions.
@@ -88,5 +88,9 @@ Both agents call the Neon API directly, so they need a [Neon API key](https://co
 ```text
 @neon-migration-specialist Add a new email column to my users table
 ```
+
+## Run GitHub Copilot CLI on Neon AI Gateway
+
+GitHub Copilot CLI can [send its model requests to Neon AI Gateway](/guides/github-copilot-cli-neon-ai-gateway) in bring your own key (BYOK) mode, with a Neon credential and without a GitHub sign-in. In VS Code, the [Cline](/guides/cline-neon-ai-gateway) and [Kilo Code](/guides/kilo-code-neon-ai-gateway) extensions can also use the gateway.
 
 <NeedHelp/>

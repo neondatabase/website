@@ -10,7 +10,7 @@ summary: >-
   uses an existing auth provider and you need provider-specific configuration
   details rather than the default Managed Better Auth setup.
 enableTableOfContents: true
-updatedOn: '2026-12-08T06:20:06.637Z'
+updatedOn: '2026-12-22T19:39:45.507Z'
 redirectFrom:
   - /docs/guides/neon-authorize
 ---
@@ -87,7 +87,7 @@ If a token has no `role` claim, the request runs as the fallback `anonymous` rol
 
 ## Add your authentication provider
 
-You can configure your authentication provider when you first enable the Data API, or add it later from the **Settings** tab. Select **Other Provider** from the dropdown and enter:
+You can configure your authentication provider when you first enable the Data API, or add it later: on the **Data API** page, click **Configure Data API**, then **Add provider**. Select **Other** from the provider options and enter:
 
 - Your provider's **JWKS URL** (see provider-specific instructions below).
 - Your **JWT Audience** value, if required by your provider (see [What is JWT Audience?](#what-is-jwt-audience) below).

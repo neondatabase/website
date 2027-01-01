@@ -11,12 +11,12 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/manage/ip-allow
-updatedOn: '2026-11-29T15:01:13.613Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 Neon's IP Allow feature, available with the Neon [Scale](/docs/introduction/plans) plan, ensures that only trusted IP addresses can connect to the project where your database resides, preventing unauthorized access and helping maintain overall data security. You can limit access to individual IP addresses, IP ranges, or IP addresses and ranges defined with [CIDR notation](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing).
 
-You can configure **IP Allow** in your Neon project's settings. To get started, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow).
+You can configure **IP Allow** in your Neon project's settings. To get started, see [Configure IP Allow](/docs/manage/projects#configure-ip-allow). For a project in an organization, only an organization Admin can change the allowlist. See [Network access settings](/docs/manage/user-permissions#network-access-settings).
 
 <Admonition type="warning" title="IP Allow doesn't protect every Neon service">
 IP Allow restricts Postgres connections only. It doesn't protect the Data API, Realtime, Managed Better Auth, Object Storage, the AI Gateway, or function URLs. Realtime, Managed Better Auth, and database connections from Neon Functions also stop working while IP Allow is enabled. Check [IP Allow and other Neon services](#ip-allow-and-other-neon-services) before you rely on it.

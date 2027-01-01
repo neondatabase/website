@@ -1,0 +1,92 @@
+<svg viewBox="0 40 928 366" width="928" height="366" xmlns="http://www.w3.org/2000/svg" data-name="smolagents-neon-ai-gateway-flow" role="img" aria-label="smolagents in a Python program on your machine reads the Neon AI Gateway token and base URL from a .env file. The agent sends Claude requests to /anthropic/v1/messages through LiteLLM, and the other model families to /v1/chat/completions through OpenAIModel. When the model asks for a tool, the Python function runs on your machine and its result goes in the next request.">
+<defs><marker id="smolagents-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="smolagents-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="smolagents-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="smolagents-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .code, svg[data-name="smolagents-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="smolagents-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1)" style="fill: var(--fg)"><path d="M16.781 3.277c2.997 1.704 4.844 4.851 4.844 8.258 0 .995-.155 1.955-.443 2.857a1.332 1.332 0 011.125.4 1.41 1.41 0 01.2 1.723c.204.165.352.385.428.632l.017.062c.06.222.12.69-.2 1.166.244.37.279.836.093 1.236-.255.57-.893 1.018-2.128 1.5l-.202.078-.131.048c-.478.173-.89.295-1.061.345l-.086.024c-.89.243-1.808.375-2.732.394-1.32 0-2.3-.36-2.923-1.067a9.852 9.852 0 01-3.18.018C9.778 21.647 8.802 22 7.494 22a11.249 11.249 0 01-2.541-.343l-.221-.06-.273-.08a16.574 16.574 0 01-1.175-.405c-1.237-.483-1.875-.93-2.13-1.501-.186-.4-.151-.867.093-1.236a1.42 1.42 0 01-.2-1.166c.069-.273.226-.516.447-.694a1.41 1.41 0 01.2-1.722c.233-.248.557-.391.917-.407l.078-.001a9.385 9.385 0 01-.44-2.85c0-3.407 1.847-6.554 4.844-8.258a9.822 9.822 0 019.687 0zM4.188 14.758c.125.687 2.357 2.35 2.14 2.707-.19.315-.796-.239-.948-.386l-.041-.04-.168-.147c-.561-.479-2.304-1.9-2.74-1.432-.43.46.119.859 1.055 1.42l.784.467.136.083c1.045.643 1.12.84.95 1.113-.188.295-3.07-2.1-3.34-1.083-.27 1.011 2.942 1.304 2.744 2.006-.2.7-2.265-1.324-2.685-.537-.425.79 2.913 1.718 2.94 1.725l.16.04.175.042c1.227.284 3.565.65 4.435-.604.673-.973.64-1.709-.248-2.61l-.057-.057c-.945-.928-1.495-2.288-1.495-2.288l-.017-.058-.025-.072c-.082-.22-.284-.639-.63-.584-.46.073-.798 1.21.12 1.933l.05.038c.977.721-.195 1.21-.573.534l-.058-.104-.143-.25c-.463-.799-1.282-2.111-1.739-2.397-.532-.332-.907-.148-.782.541zm14.842-.541c-.533.335-1.563 2.074-1.94 2.751a.613.613 0 01-.687.302.436.436 0 01-.176-.098.303.303 0 01-.049-.06l-.014-.028-.008-.02-.007-.019-.003-.013-.003-.017a.289.289 0 01-.004-.048c0-.12.071-.266.25-.427.026-.024.054-.047.084-.07l.047-.036c.022-.016.043-.032.063-.049.883-.71.573-1.81.131-1.917l-.031-.006-.056-.004a.368.368 0 00-.062.006l-.028.005-.042.014-.039.017-.028.015-.028.019-.036.027-.023.02c-.173.158-.273.428-.31.542l-.016.054s-.53 1.309-1.439 2.234l-.054.054c-.365.358-.596.69-.702 1.018-.143.437-.066.868.21 1.353.055.097.117.195.187.296.882 1.275 3.282.876 4.494.59l.286-.07.25-.074c.276-.084.736-.233 1.2-.42l.188-.077.065-.028.064-.028.124-.056.081-.038c.529-.252.964-.543.994-.827l.001-.036a.299.299 0 00-.037-.139c-.094-.176-.271-.212-.491-.168l-.045.01c-.044.01-.09.024-.136.04l-.097.035-.054.022c-.559.23-1.238.705-1.607.745h.006a.452.452 0 01-.05.003h-.024l-.024-.003-.023-.005c-.068-.016-.116-.06-.14-.142a.22.22 0 01-.005-.1c.062-.345.958-.595 1.713-.91l.066-.028c.528-.224.97-.483.985-.832v-.04a.47.47 0 00-.016-.098c-.048-.18-.175-.251-.36-.251-.785 0-2.55 1.36-2.92 1.36-.025 0-.048-.007-.058-.024a.6.6 0 01-.046-.088c-.1-.238.068-.462 1.06-1.066l.209-.126c.538-.32 1.01-.588 1.341-.831.29-.212.475-.406.503-.6l.003-.028c.008-.113-.038-.227-.147-.344a.266.266 0 00-.07-.054l-.034-.015-.013-.005a.403.403 0 00-.13-.02c-.162 0-.369.07-.595.18-.637.313-1.431.952-1.826 1.285l-.249.215-.033.033c-.08.078-.288.27-.493.386l-.071.037-.041.019a.535.535 0 01-.122.036h.005a.346.346 0 01-.031.003l.01-.001-.013.001c-.079.005-.145-.021-.19-.095a.113.113 0 01-.014-.065c.027-.465 2.034-1.991 2.152-2.642l.009-.048c.1-.65-.271-.817-.791-.493zM11.938 2.984c-4.798 0-8.688 3.829-8.688 8.55 0 .692.083 1.364.24 2.008l.008-.009c.252-.298.612-.46 1.017-.46.355.008.699.117.993.312.22.14.465.384.715.694.261-.372.69-.598 1.15-.605.852 0 1.367.728 1.562 1.383l.047.105.06.127c.192.396.595 1.139 1.143 1.68 1.06 1.04 1.324 2.115.8 3.266a8.865 8.865 0 002.024-.014c-.505-1.12-.26-2.17.74-3.186l.066-.066c.695-.684 1.157-1.69 1.252-1.912.195-.655.708-1.383 1.56-1.383.46.007.889.233 1.15.605.25-.31.495-.553.718-.694a1.87 1.87 0 01.99-.312c.357 0 .682.126.925.36.14-.61.215-1.245.215-1.898 0-4.722-3.89-8.55-8.687-8.55zm1.857 8.926l.439-.212c.553-.264.89-.383.89.152 0 1.093-.771 3.208-3.155 3.262h-.184c-2.325-.052-3.116-2.06-3.156-3.175l-.001-.087c0-1.107 1.452.586 3.25.586.716 0 1.379-.272 1.917-.526zm4.017-3.143c.45 0 .813.358.813.8 0 .441-.364.8-.813.8a.806.806 0 01-.812-.8c0-.442.364-.8.812-.8zm-11.624 0c.448 0 .812.358.812.8 0 .441-.364.8-.812.8a.806.806 0 01-.813-.8c0-.442.364-.8.813-.8zm7.79-.841c.32-.384.846-.54 1.33-.394.483.146.83.564.878 1.06.048.495-.212.97-.659 1.203-.322.168-.447-.477-.767-.585l.002-.003c-.287-.098-.772.362-.925.079a1.215 1.215 0 01.14-1.36zm-4.323 0c.322.384.377.92.14 1.36-.152.283-.64-.177-.925-.079l.003.003c-.108.036-.194.134-.273.24l-.118.165c-.11.15-.22.262-.377.18a1.226 1.226 0 01-.658-1.204c.048-.495.395-.913.878-1.059a1.262 1.262 0 011.33.394z"></path></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">smolagents</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">your Python app</text>
+  <rect x="366" y="60" width="250" height="114" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/gemini/v1beta</text>
+  <text x="416" y="150.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">Gemini</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">gemini api</text>
+  <rect x="688" y="312" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,326.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="342.5" class="label" text-anchor="start">GPT, Kimi, others</text>
+  <text x="738" y="362.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">functions, code, MCP</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">.env file</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">token from env var</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <path d="M616,123.5 L684,223" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <path d="M616,150 L684,349" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#smolagents-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>

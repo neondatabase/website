@@ -4,7 +4,7 @@ subtitle: Using the OpenTelemetry (OTEL) integration in Neon
 author: nagesh-bansal
 enableTableOfContents: true
 createdAt: '2026-06-12T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-04T00:20:06.172Z'
 ---
 
 [SigNoz](https://signoz.io/) is an open source observability platform built on OpenTelemetry that brings logs, metrics, and traces together in one application. [Neon's OpenTelemetry integration](/docs/guides/opentelemetry) sends your project's metrics and Postgres logs to SigNoz, so you can monitor your database alongside the rest of your stack.
@@ -67,7 +67,7 @@ Use the credentials from SigNoz to configure the integration in your Neon projec
       Enter only the base endpoint URL. Neon automatically appends the signal-specific paths (`/v1/metrics` and `/v1/logs`), so do not add them yourself or you will get `404` errors.
       </Admonition>
     - **Authentication:** Select **API Key**.
-    - **Custom header name:** Enter `signoz-ingestion-key`. Neon defaults to `X-API-Key` if you leave it blank, so set it explicitly.
+    - **Custom header name:** Enter `signoz-ingestion-key`. Neon defaults to `api-key` if you leave it blank, so set it explicitly.
     - **API Key:** Paste the **Ingestion Key** you copied from SigNoz.
     - **Resource:** Set the `service.name` attribute to identify your logs in SigNoz, for example `neon`. This name labels Postgres logs only. Metrics arrive under the Neon-assigned service names `sql-metrics` and `compute-host-metrics`.
     - Click **Add**.

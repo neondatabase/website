@@ -13,8 +13,8 @@ categories:
 authors:
   - andre-landgraf
 cover:
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover.png'
-  alt: Dark blog cover graphic with the Neon logo and the headline "Build your first software factory on Neon".
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/cover-v3.jpg'
+  alt: A metallic spiral track beside a timeline showing a Sentry error, an agent committing a fix, and a pull request being merged, next to the headline "Build your first software factory on Neon".
 isFeatured: true
 seo:
   title: 'Build your first software factory on Neon - Neon'
@@ -25,7 +25,7 @@ seo:
   ogTitle: 'Build your first software factory on Neon - Neon'
   ogDescription: >-
     Software factory template for Neon Functions: one function, a Postgres jobs table, and AI Gateway run coding agents that open PRs from Sentry and GitHub.
-  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social.png'
+  image: 'https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/social-v3.jpg'
 ---
 
 <Admonition type="tip" title="More on software factories">
@@ -71,7 +71,7 @@ The `software-factory` template for our [function registry](https://neon.com/fun
 
 A [Function Trigger](https://neon.com/docs/compute/functions/triggers/overview) calls the function every minute, a `jobs` table in Postgres holds one row per signal, [AI Gateway](https://neon.com/docs/ai-gateway/overview) serves Claude Opus 5.5 to the agents and the same function serves the MCP server. At most three jobs run at once. A signal over that cap waits for a later tick, and a `start_task` call over it returns an error that asks you to try again when a job finishes.
 
-The template ships with [Freestyle](https://freestyle.sh) sandboxes to run the work, one per job, and [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) on Neon's AI Gateway for the coding tasks. You can swap any of these for alternatives, like running Claude Code with your own subscription on your personal machine or in any sandbox you prefer. The [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own) shows how to swap the harness.
+The template ships with [Freestyle](https://freestyle.sh) sandboxes to run the work, one per job, and [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) on Neon's AI Gateway for the coding tasks. You can swap any of these for alternatives, like running Claude Code with your own subscription on your personal machine or in any sandbox you prefer. The [README](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own) shows how to swap the harness.
 
 ![How the software factory template works: the cron trigger starts a tick, the Neon Function polls GitHub and Sentry, claims a job per signal in Postgres, boots a Freestyle VM per job that talks to AI Gateway, then reads the result, deletes the VM and publishes back to GitHub and Sentry.](https://cdn.neonapi.io/public/images/pages/blog/build-your-first-software-factory/factory-how-it-works.gif)
 
@@ -138,7 +138,7 @@ The CLI writes `functions/softwarefactory/index.ts` and adds the function, AI Ga
 neon deploy --env .env.local
 ```
 
-The template's [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#scaffold-it) covers the supported regions, AI Gateway credits, the token permissions and how to connect your coding agent to the factory's MCP server.
+The template's [README](https://github.com/neondatabase/registry/tree/main/software-factory#scaffold-it) covers the supported regions, AI Gateway credits, the token permissions and how to connect your coding agent to the factory's MCP server.
 
 Then open an issue in your repository and start changing the assembly lines from there.
 
@@ -154,10 +154,10 @@ Create the Neon project in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1` 
 
 ### Do I have to use Freestyle and Pi?
 
-No. The software factory template defaults to Freestyle VMs and Pi on AI Gateway, and any harness that runs headless, such as Claude Code, Codex or the Cursor CLI, also works with its own subscription or API key. The [README](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own) shows how to swap the harness. Swapping Freestyle for another sandbox means rewriting the VM helpers in `functions/softwarefactory/index.ts`, starting with `startVm()`.
+No. The software factory template defaults to Freestyle VMs and Pi on AI Gateway, and any harness that runs headless, such as Claude Code, Codex or the Cursor CLI, also works with its own subscription or API key. The [README](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own) shows how to swap the harness. Swapping Freestyle for another sandbox means rewriting the VM helpers in `functions/softwarefactory/index.ts`, starting with `startVm()`.
 
 ### How do I add my own signal to the factory?
 
-Return another signal from `signals()`: a key that's unique per piece of work, a kind, a title, the data its `publish()` case reads and a plan with the ref to check out, the agents to run and whether to commit their changes. A Linear ticket, a failed deploy or a Slack message works the same way as a GitHub issue. A new kind of job also needs an entry in `Kind`. The README's [Make it your own](https://github.com/neondatabase/examples/tree/main/registry/software-factory#make-it-your-own) section lists the other changes.
+Return another signal from `signals()`: a key that's unique per piece of work, a kind, a title, the data its `publish()` case reads and a plan with the ref to check out, the agents to run and whether to commit their changes. A Linear ticket, a failed deploy or a Slack message works the same way as a GitHub issue. A new kind of job also needs an entry in `Kind`. The README's [Make it your own](https://github.com/neondatabase/registry/tree/main/software-factory#make-it-your-own) section lists the other changes.
 
 Happy coding!

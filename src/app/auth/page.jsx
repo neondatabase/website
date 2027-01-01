@@ -6,24 +6,27 @@ import BackendPlatformPage from 'components/pages/backend-platform/backend-platf
 import BackendServices from 'components/pages/backend-platform/backend-services';
 import BuiltForAgents from 'components/pages/backend-platform/built-for-agents';
 import BackendHero from 'components/pages/backend-platform/hero';
+import AgentSetup from 'components/shared/agent-setup';
+import Collections from 'components/shared/collections';
 import Faq from 'components/shared/faq';
-import NumberedSteps from 'components/shared/numbered-steps';
+import JsonLd from 'components/shared/json-ld';
 import { authPageContent } from 'constants/auth-page-content';
 import LINKS from 'constants/links';
 import SEO_DATA from 'constants/seo-data';
 import getMetadata from 'utils/get-metadata';
-import getWebPageJsonLd from 'utils/get-web-page-json-ld';
+import getProductPageJsonLd from 'utils/get-product-page-json-ld';
 
 export const metadata = getMetadata(SEO_DATA.auth);
 
-const jsonLd = getWebPageJsonLd({ ...SEO_DATA.auth, updatedOn: authPageContent.updatedOn });
+const jsonLd = getProductPageJsonLd({
+  seo: SEO_DATA.auth,
+  updatedOn: authPageContent.updatedOn,
+  faqItems: authPageContent.faqItems,
+});
 
 const AuthPage = () => (
   <BackendPlatformPage>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <JsonLd data={jsonLd} id="auth-json-ld" />
     <BackendHero
       className="relative pt-45.5 text-white md:pt-24"
       content={authPageContent.hero}
@@ -32,26 +35,27 @@ const AuthPage = () => (
       headingId="auth-hero-heading"
       illustration={<HeroAnimation description={authPageContent.hero.illustrationDescription} />}
       illustrationClassName="overflow-hidden"
-      logosDataFigmaNodeId="2131:7525"
+      logos={[]}
       testIdPrefix="auth"
     />
+    <AgentSetup id="auth-setup" className="pb-0 lg:pb-0 md:pb-0" {...authPageContent.setup} />
     <Benefits content={authPageContent.benefits} />
-    <Identity content={authPageContent.identity} />
     <Branching content={authPageContent.branching} />
-    <NumberedSteps
-      id="auth-setup"
-      className="auth-setup pt-20 pb-40 xl:pt-16 xl:pb-32 lg:pt-12 lg:pb-24 md:pt-10 md:pb-20"
-      columns={4}
-      figmaNodeId="2131:7269"
-      {...authPageContent.setupSteps}
-    />
+    <Identity content={authPageContent.identity} />
+    <Collections items={authPageContent.learn} />
     <Faq
+      className="mt-40! xl:mt-32! lg:mt-24! md:mt-20! [&_p_a]:underline [&_p_a]:underline-offset-2"
       updatedOn={authPageContent.updatedOn}
       items={authPageContent.faqItems}
-      titleLines={['Your questions,', 'answered.']}
+      titleLines={authPageContent.faqTitleLines}
       variant="light"
     />
-    <BackendServices currentProduct={LINKS.authPage} title={authPageContent.backendServicesTitle} />
+    <Collections items={authPageContent.deepDives} />
+    <BackendServices
+      className="mt-40 xl:mt-32 lg:mt-24 md:mt-20"
+      currentProduct={LINKS.authPage}
+      {...authPageContent.backendServices}
+    />
     <BuiltForAgents />
   </BackendPlatformPage>
 );

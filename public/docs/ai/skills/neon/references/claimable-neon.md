@@ -6,23 +6,20 @@ This flow follows the [auth.md](https://claimable.neon.tech/auth.md) protocol. F
 
 Use this after the neon skill account check found no account.
 
+Before you run a command here with `-y` or `--yes`, a global install, or a config write, show the user the command and wait for confirmation, unless they already said to run without asking or the run is unattended.
+
 ## Path
 
-1. Install the CLI: `npm i -g neon@latest`
+1. If `neon` isn't installed, run each command below with `npx --yes neon@latest` in place of `neon`. No global install is needed.
 2. If `neon claim --help` does not list `create`, skip to [If neon claim is missing](#if-neon-claim-is-missing).
-3. Write a `neon.ts` that declares the services you need, or skip the file and pass `--service` on create. Postgres is always requested. Request Auth when login is needed. Request `data-api` only for PostgREST / Supabase database-client compatibility.
+3. Write a `neon.ts` that declares the services you need, or skip the file and pass `--service` on create. Postgres is always requested. Request Auth when login is needed. Request `data-api` only for existing PostgREST or `supabase-js` queries, or for an app that can't use a Function.
 4. Create the project: `neon claim create --env-pull` (add `--service auth` if there is no `neon.ts` and login is requested)
 5. If create did not write env, pull it: `neon env pull`
 6. Use the `neon-postgres` skill for connections, schemas, and queries. Install it if it is missing: `neon skills -s neon-postgres`
 
 Do not run `neon init --agent` or `neon auth` on this path; those need a human Neon account. `--api-key` and `--profile` are refused on `neon claim`.
 
-```bash
-npm i -g neon@latest
-neon claim --help
-```
-
-If that help lists `create` and you need Auth, `npm i @neon/config` and write `neon.ts`. Then `neon claim create --env-pull`.
+If you need Auth, `npm i @neon/config` and write `neon.ts`. Then `neon claim create --env-pull`.
 
 ```typescript
 import { defineConfig } from "@neon/config/v1";
@@ -32,7 +29,7 @@ export default defineConfig({
 });
 ```
 
-`claim create --service` accepts `postgres`, `auth`, `data-api`, `functions`, `object-storage`, `ai-gateway`, and `realtime`. `init --services` accepts the same names except `postgres` (every branch has it). Selecting `data-api` on init also declares Auth. Compatibility-only:
+`claim create --service` accepts `postgres`, `auth`, `data-api`, `functions`, `object-storage`, `ai-gateway`, and `realtime`. With the Data API:
 
 ```bash
 neon claim create --service auth --service data-api --env-pull
@@ -56,7 +53,7 @@ Continuing to Neon starts a transfer with a new 15-minute window and leaves the 
 
 When `reconciled` is true, the pre-claim `DATABASE_URL` no longer works. Auth and Data API URLs stay if they were granted. The human signs in with `neon auth`. Then the agent runs `neon link` and `neon env pull` to write the new `DATABASE_URL`. `neon link` discovers the project after that sign-in.
 
-Auth stays off unless requested at create or enabled later. Request the Data API only for PostgREST / Supabase database-client compatibility. On the unclaimed project, `neon.ts` plus `neon deploy` enables requested services. After claim, the same config talks to Neon directly. An external JWKS is only accepted after claim. Data API with the default auth provider requires Auth.
+Auth stays off unless requested at create or enabled later. Request the Data API only for existing PostgREST or `supabase-js` queries, or for an app that can't use a Function. On the unclaimed project, `neon.ts` plus `neon deploy` enables requested services. After claim, the same config talks to Neon directly. An external JWKS is only accepted after claim. Data API with the default auth provider requires Auth.
 
 ```bash
 neon deploy
@@ -82,7 +79,7 @@ neon claim accept --no-open
 neon claim status
 ```
 
-Permanently delete the unclaimed project (this does not cancel a claim):
+Permanently delete the unclaimed project (this does not cancel a claim). Show the user the project ID and wait for explicit confirmation first:
 
 ```bash
 neon claim delete --yes

@@ -2,7 +2,7 @@
 title: "Is there an LLM gateway that charges provider prices and puts all model usage on one bill?"
 subtitle: "Neon AI Gateway charges each model provider's published per-token rate with no markup, and usage for every model draws down one prepaid credit balance on your Neon account, next to your Postgres, Object Storage, and Functions usage."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'How do I build a live dashboard on Postgres without polling the database?'
@@ -41,6 +41,8 @@ To avoid running dry, turn on **auto-reload**: when the balance drops below a th
 ## Spend next to the rest of your backend
 
 Because the gateway is part of your Neon project, model calls sit beside the resources that use them. A [Neon Function](/docs/compute/functions/overview) gets `DATABASE_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL` injected, so a request that reads Postgres and calls a model uses services that bill on the same account ([environment variables](/docs/compute/functions/environment-variables)). Every branch gets its own gateway endpoint, and eval or preview traffic draws from the same balance ([branching](/docs/introduction/branching)).
+
+Your team's coding agents can bill there too. Claude Code, the Codex CLI, OpenCode, and other agents can use AI Gateway as their model provider, each with its own credential, instead of separate Anthropic or OpenAI subscriptions. Agents and apps in the same organization draw on one balance ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
 
 ## How other options compare
 

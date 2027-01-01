@@ -30,6 +30,7 @@ const SelectField = forwardRef(
       placeholder = 'Select an option',
       isDisabled = false,
       error,
+      optionsClassName,
       inputClassName,
       ...fieldProps
     },
@@ -76,14 +77,15 @@ const SelectField = forwardRef(
             'z-50 max-h-[143px]! w-(--button-width) overflow-y-auto border border-gray-new-20 bg-black-pure p-0.5 text-[15px] leading-snug tracking-extra-tight text-gray-new-80 [--anchor-gap:4px] [--anchor-padding:12px] focus:outline-none',
             '[scrollbar-color:#494b50_transparent] [scrollbar-width:thin]',
             'supports-[selector(::-webkit-scrollbar)]:pr-0 supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:auto] supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:auto]',
-            '[&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-gray-new-30 [&::-webkit-scrollbar-thumb]:bg-clip-padding'
+            '[&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-gray-new-30 [&::-webkit-scrollbar-thumb]:bg-clip-padding',
+            optionsClassName
           )}
         >
           {options.map((option) => (
             <ListboxOption
               key={option.value}
               value={option.value}
-              className="group flex h-[35px] cursor-pointer items-center justify-between gap-3 px-3 transition-colors select-none data-focus:bg-gray-new-10 data-selected:bg-gray-new-15 data-selected:text-white data-selected:data-focus:bg-gray-new-15"
+              className="group flex min-h-[35px] cursor-pointer items-center justify-between gap-3 px-3 py-1 transition-colors select-none data-focus:bg-gray-new-10 data-selected:bg-gray-new-15 data-selected:text-white data-selected:data-focus:bg-gray-new-15"
             >
               <span>{option.label}</span>
               <CheckIcon
@@ -106,6 +108,7 @@ SelectField.propTypes = {
   onChange: PropTypes.func.isRequired,
   onBlur: PropTypes.func,
   placeholder: PropTypes.string,
+  optionsClassName: PropTypes.string,
   options: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.string.isRequired,

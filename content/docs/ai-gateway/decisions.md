@@ -9,7 +9,7 @@ summary: >-
   questions about text, JSON, or images and get back probabilities instead of
   generated text, with the same Neon credential you use for chat completions.
 enableTableOfContents: true
-updatedOn: '2026-11-18T08:10:37.191Z'
+updatedOn: '2026-12-22T20:04:24.828Z'
 ---
 
 Decision models don't generate text. You send a piece of text or JSON, called the state, and a set of named questions about it. The model answers each one with numbers: the probability of a yes, the option it picked and how sure it is, or where the input falls on a scale you define. Use them to classify, route, or score input without prompting a chat model and parsing its reply. You can also [ask about an image](#ask-about-an-image).
@@ -38,7 +38,7 @@ NEON_AI_GATEWAY_TOKEN=nt_live_...
 NEON_AI_GATEWAY_BASE_URL=https://br-...
 ```
 
-Run `neon env pull --file .env` to write both to your `.env` for the current branch. You can also copy them from the Neon Console's **Connect** panel, on the **AI Gateway** tab. Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for details.
+Run `neon env pull --file .env` to write both to your `.env` for the current branch. You can also copy them from the Neon Console's **Connect** panel, on the **AI Gateway** tab (not shown on the Free plan). Inside Neon Functions they're injected automatically. See [Authentication](/docs/ai-gateway/authentication) for details.
 
 Install the TypeSafe SDK with `npm install @typesafe-ai/sdk` or `pip install typesafe-sdk`. The SDKs take `${NEON_AI_GATEWAY_BASE_URL}/typesafe` as their base URL and add `/v1/systemone` themselves.
 

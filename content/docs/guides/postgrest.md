@@ -8,7 +8,7 @@ summary: >-
   database as a REST API locally using Docker, including JWT-based
   authentication and row-level security for per-user access control.
 enableTableOfContents: true
-updatedOn: '2026-11-16T17:34:43.000Z'
+updatedOn: '2027-01-01T13:34:29.081Z'
 ---
 
 <InfoBlock>
@@ -22,7 +22,7 @@ updatedOn: '2026-11-16T17:34:43.000Z'
 
 <DocsList title="Related resources" theme="docs">
 <a href="https://docs.postgrest.org/en/stable/">PostgREST Documentation</a>
-<a href="https://postgrest.org/en/stable/tutorials/tut0.html">PostgREST Tutorials</a>
+<a href="https://docs.postgrest.org/en/stable/tutorials/tut0.html">PostgREST Tutorials</a>
 </DocsList>
 
 <DocsList title="Source code" theme="repo">

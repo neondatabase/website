@@ -1,9 +1,9 @@
 ---
-updatedOn: '2026-11-13T20:55:00.000Z'
+updatedOn: '2026-12-02T15:49:25.839Z'
 ---
 
 <Admonition type="important" title="Before you get started with pgvector, consider Lakebase Search">
-[Lakebase Search](/docs/ai/lakebase-search) is built for vector and keyword search at scale. Its vector indexes build 50 to 100 times faster than HNSW, and a single index handles over a billion vectors. It's a good fit if your data is growing or you need keyword and hybrid search too.
+[Lakebase Search](/docs/ai/lakebase-search) is built for vector and keyword search at scale. Its IVF-based vector indexes are built to scale past what in-memory HNSW indexes can handle. It's a good fit if your data is growing or you need keyword and hybrid search too.
 
 Lakebase Search has two extensions:
 

@@ -30,12 +30,12 @@ Create and validate each retriever independently before combining them. Follow [
 
 Choose how to order the combined results:
 
-- **Jev reranking:** retrieve vector and full-text search candidates, deduplicate by document ID, score each candidate with Jev, and take the final top results.
+- **Decision-model reranking:** retrieve vector and full-text search candidates, deduplicate by document ID, score each candidate with a decision model, and take the final top results.
 - **Reciprocal Rank Fusion (RRF):** fuse the retrievers' ranks instead of their incomparable vector distances and BM25 scores, with no additional model call.
 
-Jev can score the deduplicated candidate pool directly. RRF is optional when you want to prioritize or trim a larger pool before reranking, or provide a model-free fallback. Measure relevance and added latency on your corpus to choose a path.
+A decision model can score the deduplicated candidate pool directly. RRF is optional when you want to prioritize or trim a larger pool before reranking, or provide a model-free fallback. Measure relevance and added latency on your corpus to choose a path.
 
-## Rerank with Jev
+## Rerank with a Decision Model
 
 Retrieve up to 40 candidates per retriever and deduplicate with `UNION`. Bind the query embedding as `$1` and the original query text as `$2`:
 
@@ -73,15 +73,16 @@ JOIN documents AS d ON d.id = c.id
 ORDER BY d.id;
 ```
 
-Apply the same access-control and tenant filters inside both retrievers, before their limits. Take the final top results only after Jev scoring.
+Apply the same access-control and tenant filters inside both retrievers, before their limits. Take the final top results only after scoring.
 
 Batch yes/no relevance questions with the query shared in `state` and each candidate in its own question's `instructions`. Sort the returned probabilities in descending order; equal probabilities keep the input order.
 
 Use Neon's provider with the Vercel AI SDK. Requirements:
 
+- Pick a decision model with the [Choose a Model](https://neon.com/docs/ai/skills/neon-ai-gateway/SKILL.md) command in the `neon-ai-gateway` skill, using its decision-model filter.
 - Install the tested versions: `npm install @neon/ai-sdk-provider@1.1.0 ai@7.0.133`. Decision models require AI SDK 7.0.133+; pin versions and retest upgrades while `experimental_decide` is experimental.
 - Load the same `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` used for [embeddings](vector-search.md#prepare-embeddings); the provider handles the endpoint and credentials.
-- The AI Gateway, for both Jev and embeddings, requires prepaid AI Gateway credits, available on every Neon plan, including Free. Without them, embed documents and queries with one model from another provider and use [RRF](#rrf-example).
+- The AI Gateway, for both decision models and embeddings, requires prepaid AI Gateway credits, available on every Neon plan, including Free. Without them, embed documents and queries with one model from another provider and use [RRF](#rrf-example).
 
 ```typescript
 import { neon } from "@neon/ai-sdk-provider";
@@ -89,7 +90,7 @@ import { experimental_decide as decide } from "ai";
 
 type Candidate = { id: string; title: string; body: string };
 
-async function rerankWithJev(
+async function rerankWithDecisionModel(
   queryText: string,
   candidates: Candidate[], // deduplicated, authorized rows in a stable order
   limit = 10,
@@ -103,7 +104,7 @@ async function rerankWithJev(
   }
   if (candidates.length === 0) return [];
 
-  const model = neon.decisionModel("typesafeai-jev-1-14-0");
+  const model = neon.decisionModel("<decision-model-id>");
   const criteria = {
     true: "The candidate states the specific facts or steps the query asks for.",
     false:
@@ -151,7 +152,7 @@ async function rerankWithJev(
 
 The SDK's `boolean` answer exposes the probability of yes as `answer.probability` (TypeSafe calls it `noul`). This is a probability that the passage answers the query, not a degree of completeness. Calibrate a threshold on judged no-match queries if the application must return "no answer."
 
-`batchSize = 80` matches the maximum candidate pool above. Each request must fit Jev 1.14's 65,536-token context window, including all candidate text and questions; reduce the batch size for longer passages. Tune the shared timeout to the request's latency budget.
+`batchSize = 80` matches the maximum candidate pool above. Each request must fit the model's context window, including all candidate text and questions; reduce the batch size for longer passages. Tune the shared timeout to the request's latency budget.
 
 The caller can catch reranking errors and use [RRF](#rrf-example) as a fallback.
 
@@ -214,7 +215,7 @@ Vector retrieval preserves cutoff ties and can exceed 40 candidates. `lakebase_b
 - Retrieve more candidates from each source than the final result count; otherwise one retriever can dominate before fusion has enough overlap. Keep `lakebase_bm25.default_limit` at least as large as the BM25 candidate target.
 - Keep each retriever's operator and index configuration correct independently before tuning fusion or reranking.
 - Tune candidate counts and the RRF constant with judged or behavioral relevance data, plus latency measurements.
-- Compare vector-only, BM25-only, RRF-only, the deduplicated union plus Jev, and optional RRF plus Jev on the same judged queries to isolate each stage's contribution. Measure recall before reranking and nDCG@10 or MRR after it, alongside p95 latency, input-token cost, and fallback rate.
+- Compare vector-only, BM25-only, RRF-only, the deduplicated union plus reranking, and optional RRF plus reranking on the same judged queries to isolate each stage's contribution. Measure recall before reranking and nDCG@10 or MRR after it, alongside p95 latency, input-token cost, and fallback rate.
 - Add weights only when product evidence shows one retriever should contribute more. Weight the reciprocal-rank contributions, not the raw vector distance and negative BM25 score.
 - Apply the same access-control and tenant filters to both candidate CTEs. If BM25 filters are strict and cheap, evaluate whether `lakebase_bm25.prefilter` improves the filtered query.
 

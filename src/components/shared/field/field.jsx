@@ -21,6 +21,7 @@ const themes = {
 };
 
 const errorThemes = {
+  inline: 'mt-1 text-sm leading-4 text-secondary-1 [&_a]:underline [&_a]:underline-offset-2',
   default:
     '!absolute bottom-full right-0 z-10 m-0 max-w-[350px] translate-y-4 text-end text-sm leading-none text-secondary-1 sm:!static sm:ml-auto sm:mt-2 sm:translate-y-0 [&_a:hover]:no-underline [&_a]:underline [&_a]:underline-offset-2',
   tooltip:
@@ -141,7 +142,7 @@ Field.displayName = 'Field';
 
 Field.propTypes = {
   className: PropTypes.string,
-  theme: PropTypes.oneOf(Object.values(FIELD_TAGS)),
+  theme: PropTypes.oneOf(Object.keys(themes)),
   errorTheme: PropTypes.oneOf(Object.values(errorThemes)),
   name: PropTypes.string.isRequired,
   id: PropTypes.string,

@@ -26,7 +26,6 @@ const crypto = require('crypto');
 const fs = require('fs').promises;
 const path = require('path');
 
-const { glob } = require('glob');
 const matter = require('gray-matter');
 
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -72,6 +71,16 @@ const AI_CATALOG_DOCS_MCP_ENTRY = {
 
 const AI_CATALOG_SKILL_BASE_URL = 'https://neon.com/.well-known/agent-skills/';
 
+async function listSkillFiles(dir, prefix = '') {
+  const files = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) files.push(...(await listSkillFiles(path.join(dir, entry.name), rel)));
+    else if (entry.isFile()) files.push(rel);
+  }
+  return files.sort();
+}
+
 async function loadConfig() {
   try {
     return JSON.parse(await fs.readFile(CONFIG_PATH, 'utf-8'));
@@ -81,7 +90,7 @@ async function loadConfig() {
   }
 }
 
-async function discoverSkills(configSkillNames, primary) {
+async function discoverSkills(configSkillNames) {
   let entries;
   try {
     entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true });
@@ -132,23 +141,11 @@ async function discoverSkills(configSkillNames, primary) {
 
     const digest = 'sha256:' + crypto.createHash('sha256').update(content).digest('hex');
 
-    // Legacy installers only download listed files. The primary skill keeps
-    // its role and privilege instructions in a separate reference.
-    const references =
-      name === primary
-        ? await glob('references/*.md', {
-            cwd: path.join(SKILLS_DIR, name),
-            nodir: true,
-            posix: true,
-          })
-        : [];
-    skills.push({
-      name: frontmatter.name,
-      title,
-      description,
-      digest,
-      references: references.sort(),
-    });
+    // Legacy installers only download listed files, so list every file in the
+    // skill directory, including the primary skill's references.
+    const files = await listSkillFiles(path.join(SKILLS_DIR, name));
+
+    skills.push({ name: frontmatter.name, title, description, digest, files });
   }
 
   return skills;
@@ -169,10 +166,10 @@ function buildAgentSkillsIndex(skills, urlPrefix) {
 
 function buildLegacySkillsIndex(skills) {
   return {
-    skills: skills.map(({ name, description, references = [] }) => ({
+    skills: skills.map(({ name, description, files }) => ({
       name,
       description,
-      files: ['SKILL.md', ...references],
+      files,
     })),
   };
 }
@@ -208,7 +205,7 @@ async function main() {
 
   console.log('Generating skill discovery index files...\n');
 
-  const skills = await discoverSkills(configSkillNames, config.primary);
+  const skills = await discoverSkills(configSkillNames);
 
   if (skills.length === 0) {
     console.error('No valid skills found. Run "npm run sync:skills" first.');

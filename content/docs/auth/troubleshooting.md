@@ -6,11 +6,11 @@ summary: >-
   and React SPA). Covers missing `NEON_AUTH_COOKIE_SECRET`,
   missing `force-dynamic` on server components, `NETWORK_DNS` / `NETWORK_TIMEOUT`
   upstream errors, `Origin` errors when scripts call the
-  Auth API directly, and OAuth `redirect_uri_mismatch` from misconfigured callback
-  URIs. Use this page when Managed Better Auth fails at startup, sessions do not persist,
+  Auth API directly, OAuth `redirect_uri_mismatch` from misconfigured callback
+  URIs, and `error=invalid_code` when the OAuth token exchange fails. Use this page when Managed Better Auth fails at startup, sessions do not persist,
   or OAuth logins loop back to the provider instead of the app.
 enableTableOfContents: true
-updatedOn: '2026-12-16T08:52:01.302Z'
+updatedOn: '2026-12-30T14:14:07.223Z'
 ---
 
 This page covers common issues when integrating [Managed Better Auth](/docs/auth/overview) with `@neon/auth` in Next.js apps and React SPAs.
@@ -38,12 +38,14 @@ See the [Next.js Server SDK reference](/docs/auth/reference/nextjs-server) for t
 
 You may see structured **`warn`** or **`error`** lines in the Next.js server console when the auth proxy cannot reach Managed Better Auth or when session cookies fail validation. This is expected: the SDK defaults to **`logLevel: 'warn'`** (opt-out).
 
-You may also see these lines during `next build`, and in production logs when Next.js prerenders a page:
+With `@neon/auth` 0.9.0 and later, `next build` doesn't print `[neon-auth]` lines for routes that call `getSession()`, with or without Cache Components. You don't need `await connection()` to silence them.
 
-- `[neon-auth] Cookie validation error before getSession upstream call`
-- `[neon-auth] Server API unexpected fetch error`
+`@neon/auth` 0.8.2 and earlier log `[neon-auth] Cookie validation error before getSession upstream call` during `next build`, and in production logs when Next.js prerenders a route that calls `getSession()`. The detail depends on whether Cache Components is on:
 
-The detail reads `During prerendering, cookies() rejects when the prerender is complete` (or `fetch() rejects`). Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds.
+- With Cache Components: `During prerendering, cookies() rejects when the prerender is complete`
+- Without Cache Components: `Dynamic server usage: Route / couldn't be rendered statically because it used cookies`
+
+Next.js stops the prerender at the session read, which is how request-time rendering works. These lines aren't failures, and the build still succeeds. To stop them, upgrade to 0.9.0 or later.
 
 To mute Managed Better Auth console output:
 
@@ -69,13 +71,13 @@ See [Upstream fetch errors](/docs/auth/reference/nextjs-server#upstream-fetch-er
 
 ## Origin errors from scripts and server-side calls (#origin-errors)
 
-Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, the request fails. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
+Managed Better Auth checks the `Origin` header on `POST` requests such as sign-up, sign-in, and sign-out. Sign-up always needs it; sign-in and sign-out need it when the request sends cookies, such as a session. Browsers send it for you, and so does the `@neon/auth` Next.js handler. Seed scripts, tests, and server code that call `NEON_AUTH_BASE_URL` directly have to send it themselves. Without a trusted `Origin`, these requests fail. A failed sign-up also makes the next sign-in return `INVALID_EMAIL_OR_PASSWORD`, because the user was never created:
 
-| Response                       | Cause                                                         |
-| ------------------------------ | ------------------------------------------------------------- |
-| `403` `MISSING_OR_NULL_ORIGIN` | No `Origin` header (or `Origin: null`) on sign-in or sign-out |
-| `400` `MISSING_ORIGIN`         | No `Origin` header on sign-up                                 |
-| `403` `INVALID_ORIGIN`         | The `Origin` isn't a trusted domain                           |
+| Response                       | Cause                                                                 |
+| ------------------------------ | --------------------------------------------------------------------- |
+| `403` `MISSING_OR_NULL_ORIGIN` | `Origin: null`, or no `Origin` header on a request that sends cookies |
+| `400` `MISSING_ORIGIN`         | No `Origin` header on sign-up                                         |
+| `403` `INVALID_ORIGIN`         | The `Origin` isn't a trusted domain                                   |
 
 Set `Origin` to a trusted domain:
 
@@ -91,6 +93,23 @@ const res = await fetch(`${process.env.NEON_AUTH_BASE_URL}/sign-in/email`, {
 ```
 
 Any `localhost` origin is trusted while [localhost access](/docs/auth/production-checklist#localhost-access) is on, which it is by default. Add any other origin as a [trusted domain](/docs/auth/guides/configure-domains), for example with `neon neon-auth domain add https://myapp.com`.
+
+## Session is null after sign-in from a script
+
+A browser stores the session cookie that sign-in sets and sends it on later requests. `fetch` in a script doesn't, so `get-session` returns `null` even after a successful sign-in. Send the cookie yourself, using `res` from the [sign-in example](#origin-errors):
+
+```typescript
+// Keep each cookie's name=value pair and drop attributes such as Path and HttpOnly
+const cookie = res.headers
+  .getSetCookie()
+  .map((c) => c.split(';')[0])
+  .join('; ');
+
+const sessionRes = await fetch(`${process.env.NEON_AUTH_BASE_URL}/get-session`, {
+  headers: { Cookie: cookie },
+});
+const data = await sessionRes.json(); // { session, user }, or null without a valid cookie
+```
 
 ## Cookies blocked in iframe or cross-site embeds
 
@@ -179,6 +198,17 @@ Common mistakes:
 
 - Registering only your marketing site or only the `callbackURL` from `signIn.social()`, instead of **`{NEON_AUTH_BASE_URL}/callback/{provider}`**.
 - Using a branch's **`NEON_AUTH_BASE_URL`** in your app while Google still lists redirect URIs for a different branch's Auth base URL.
+
+**Sign-in returns to your app with `error=invalid_code`**
+
+The provider sent the user back with an authorization code, but Managed Better Auth couldn't exchange that code for tokens. No session is created, and your `callbackURL` receives `?error=invalid_code`.
+
+Check the OAuth credentials on the branch your app uses:
+
+- Confirm the client secret belongs to the client ID you configured. Managed Better Auth sends both to the provider when it exchanges the code.
+- Confirm you updated the credentials on the same branch whose `NEON_AUTH_BASE_URL` your app uses. Each branch has its own OAuth provider settings, so updating one branch doesn't change another.
+
+To fix the credentials, update the provider with the ID and secret from your provider's dashboard. See [Replace shared Google keys](/docs/auth/guides/setup-oauth#replace-shared-google-keys). Run `neon neon-auth oauth-provider list` to check which client ID a branch uses.
 
 **OAuth succeeds but the user never reaches your app**
 
