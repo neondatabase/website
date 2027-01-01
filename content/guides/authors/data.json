@@ -165,5 +165,15 @@
       "url": "https://github.com/supertj"
     },
     "photo": "https://cdn.neonapi.io/public/guides/authors/super-lede.jpg"
+  },
+  "ed-relight": {
+    "name": "Edward",
+    "position": "Creator of MemeStack",
+    "bio": "Edward builds MemeStack, a search engine for memes and charts that runs on Neon.",
+    "link": {
+      "title": "GitHub",
+      "url": "https://github.com/Ed-Relight"
+    },
+    "photo": "https://avatars.githubusercontent.com/u/5954582?s=460"
   }
 }
