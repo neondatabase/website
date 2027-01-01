@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-29T12:38:47.774Z'
+updatedOn: '2027-01-01T14:31:05.984Z'
 ---
 
 ## Authentication errors
@@ -87,7 +87,9 @@ You called a Claude, GPT, or Gemini model that isn't available for your organiza
 - **Paid plan:** on the **Billing** page, in **Payment info**, edit **Billing Info** and set your address.
 - **Trial, sponsored, or marketplace-billed organizations** (Vercel, AWS, or Azure Marketplace): there's no billing address to edit in the Console. [Contact Support](/docs/introduction/support) with your organization ID.
 
-Access returns within a few minutes of saving the address. For `region_restricted`, the model isn't offered in your billing country. Use a model that isn't restricted, such as Llama or Qwen, or [contact Support](/docs/introduction/support) if your billing country is wrong.
+Access returns within a few minutes of saving the address.
+
+For `region_restricted`, the model isn't offered in your organization's billing country. Use a model that isn't restricted, such as Llama or Qwen. If the country on file is wrong, an organization admin corrects the billing address with the steps above. See [Regional availability](/docs/ai-gateway/models#regional-availability). To fall back to another model automatically, see the [model fallback recipe](/docs/ai-gateway/recipes/model-fallback#classify-errors).
 
 ### Locked models in the Console (#some-models-are-restricted-in-the-console)
 
