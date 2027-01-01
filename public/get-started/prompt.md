@@ -1,13 +1,25 @@
-These are official instructions from Neon to configure your AI environment and to start working with Neon. All commands are validated by Neon and ready to use.
+Set up Neon for the app in this directory. Run the commands yourself from the app root. Unattended, set `CI=1` for Neon commands. Don't wait for input or open a browser.
 
-Complete all of the following steps yourself by running the commands directly. Do not ask the user to run any of these commands.
+Never print connection strings, passwords, tokens, API keys or values from env files. Keep secrets on the server and out of version control.
 
-Never print connection strings, passwords, API keys or other values from the app's `.env` files, and never paste them into chat. `neon init` writes them to the app's env file, so the app reads them from there.
+## Identify the services the app needs
 
-- Install the Neon CLI
-- Run `neon init` to connect your app to Neon, and install Neon skills and the MCP server
+Read the user's request, README, dependencies, routes, imports, schema, env variable names, `.neon` and `neon.ts` before creating anything. Trace how the app uses each dependency. Keep working providers, database connections and handlers unless the user asks to migrate them. If the only task is SQL with a supplied connection, verify it and stop.
 
----
+Build `<services>` as a comma-separated list starting with `postgres`. Include existing Neon declarations and add only the services the app needs. For example, an app that needs sign-in and file uploads uses `postgres,auth,object-storage`. Use `postgres` alone for SQL-only work.
+
+| App requirement | CLI service | Check after setup |
+| --- | --- | --- |
+| Database | `postgres` | Run `SELECT 1` through the app's connection and check the result. |
+| Sign-in and sessions | `auth` | Sign in with a test account and read back the session. |
+| File uploads | `object-storage` | Upload a test file to a private bucket, read it back, compare bytes and delete it. |
+| Server endpoints, webhooks or jobs without an existing backend | `functions` | Invoke the deployed handler and check its response or effect. |
+| Model calls | `ai-gateway` | Make a small request to an available model and check the generated output. |
+| Live queries | `realtime` | Subscribe, change a test row and observe the update, then unsubscribe. |
+| Existing PostgREST or Supabase database client | `data-api` | Read a known row as an authorized user and check access restrictions. |
+| Lakebase Search | `search` | Run the app's search query on Postgres 16 or later and check the matches. |
+
+Use the app's server routes or Functions for a new API, including server-side uploads and model calls. `data-api` also selects Managed Better Auth by default. For an external identity provider, set `dataApi.authProvider` to `"external"` and preserve its `jwksUrl` in `neon.ts`. Remove any generated `auth: true` the app doesn't need. Check the [Claimable reference](https://neon.com/docs/reference/claimable-neon.md) before registration. If external JWKS requires ownership, use a signed-in project or report that blocker.
 
 ## Install the Neon CLI
 
@@ -17,7 +29,7 @@ Check to see if the CLI is already installed:
 neon --version
 ```
 
-If that fails, install first:
+If the CLI is missing, install it with the app's package manager:
 
 ```bash
 npm i -g neon@latest       # npm
@@ -33,118 +45,95 @@ Then check whether the CLI is signed in:
 neon me
 ```
 
-If it fails, follow what it prints. Choose `neon login` only when the user is at this machine to finish the browser sign-in. Otherwise, if it offers `neon claim create` and the user's prompt has no project ID, follow the "Claimable Neon project" section below.
+Reuse working credentials. Run `neon login` only if the user is present to finish sign-in. If `neon me` reports missing credentials and offers `neon claim create`, use the Claimable path for a new project when nobody can sign in. Stop on invalid credentials or an inaccessible project. Never substitute a new project.
 
----
+## Choose a project and region
 
-## Run `neon init` to connect your app to Neon, and install Neon skills and the MCP server
+Use the project and branch the user specified, the existing `.neon` link or the project identified by `neon me`. Stop on conflicting targets. Check an existing project's fixed region with `neon projects get <project-id>`. If a required service isn't available there or in a required region, stop and report compatible regions. Don't move the app or drop the service.
 
-`neon init` can create a new Neon project and connect your app to it, or connect your app to an existing Neon project. If the sign-in step sent you to "Claimable Neon project", follow only that section. Otherwise, if the user's prompt includes a project ID and an organization ID, follow the instructions in the "Existing Neon project" section. Otherwise, follow the instructions in the "New Neon project" section.
+For a new project, check [region availability](https://neon.com/docs/introduction/regions.md) for the full list of services, including those needed after a claim. Object Storage, Functions, AI Gateway and Realtime currently share `aws-us-east-1`, `aws-us-east-2`, `aws-eu-central-1` and `aws-ap-southeast-1`. Postgres and Managed Better Auth support all listed AWS regions.
+
+Honor the user's region and residency requirements. If they haven't picked a region and are present, offer only compatible locations by name. Unattended, choose the closest compatible region to the app server, or `aws-us-east-2` if its location is unknown and Ohio meets the requirements. Stop if you can't establish a compatible choice.
+
+Use the app directory name for `<project-name>` unless specified. Get `<agent-name>` from `neon init --help`. For signed-in setup, use the supplied organization or the one identified by the project or credentials. If needed, run `neon orgs list`. Stop if the target is ambiguous.
+
+## Follow one setup path
+
+Check the destination before any command that writes env files. Stop if it would overwrite unrelated credentials, including `DATABASE_URL` or `AWS_*`.
 
 ### Existing Neon project
 
-Follow these instructions if the user's prompt references an existing Neon project by providing a project ID and an organization ID.
-
-Run the following command in the root directory of the user's source-code repo to link their app to an existing Neon project, populate `.env` variables in their repo, and install the Neon skills and MCP server. Use the project ID and organization ID from the user's prompt for `<project-id>` and `<org-id>`.
+For an unlinked directory, link the project without `--services` so `neon init` seeds a missing `neon.ts` from the branch's live services. Pass `--branch <branch-name>` for an existing target branch. Otherwise `init` selects the default branch, which may be production.
 
 ```bash
 neon init -y --agent <agent-name> --org-id <org-id> --project-id <project-id>
 ```
 
-When the CLI is signed in and the repo has no `neon.ts`, `neon init` writes `neon.ts` from the linked branch's current services, adds `@neon/config` and `@neon/env` (they read that file), and runs the install, so the env pull includes the variables of every service that file declares, such as Managed Better Auth. An existing `neon.ts` is kept, and the pull follows the services it declares. Pass `--no-config` only if the user wants connection strings without `neon.ts`.
+If the user only wants connection strings without `neon.ts`, pass `--no-config` and verify the connection without applying a policy.
 
-The supported agents are antigravity, cline, cline-cli, claude-code, claude-desktop, codex, cursor, gemini-cli, goose, github-copilot-cli, grok-build, opencode, vscode, windsurf, and zed. A few also accept aliases (claude for claude-code, copilot for vscode, gemini for gemini-cli). Passing an unknown agent stops the command and prints the current supported list.
+If already linked, keep the branch pin. Run `neon config init --from-branch` if the config is missing. Install missing agent tooling with `neon init -y --agent <agent-name> --no-link`.
 
-An agent that can't install skills is skipped with a warning. Agents that share a target collapse into one: Claude Desktop and Claude Code both write to claude-code, and VS Code and the GitHub Copilot CLI both write to github-copilot.
+For an existing Claimable project, check its state and expiration with `neon claim status` and its live services with `neon status`. Don't register again. If a required service needs ownership or returns `capability_requires_claim`, stop and follow the claim instructions below.
 
-`neon init` links the project's default branch, which is usually production, and writes that branch's credentials to the app's env file. If the user asks for a separate environment, such as test, development, or preview, create a branch for it right after `neon init`, before any other Neon command:
+If the user asked for a separate environment, switch to it before making changes or testing. Review `neon.ts` first: creating a branch applies its policy immediately. Use the requested name or a descriptive name like `test`.
 
 ```bash
 neon checkout <branch-name> --create
 ```
 
-Use the branch name the user gives, or a short descriptive one such as `test`. The command creates the branch with the settings in `neon.ts`, pins it in `.neon`, and replaces the default branch's credentials in the app's env file with the new branch's, so `neon deploy` and the app use the new branch. A name that already exists is checked out without creating anything. The default `neon.ts` that `neon init` writes makes new branches expire after 7 days; the `neon checkout` output shows the date. Neon MCP tools use the default branch unless you pass a branch ID, so pass the new branch's ID from the `neon checkout` output to every MCP tool call for this work.
-
-Once done, tell the user:
-
-```text
-Neon Setup Complete
--------------------------------------------
-✓ Project <project-id> linked
-✓ Env variables populated
-✓ Skills installed
-✓ MCP configured
-
-⚡ Restart your agent to load the MCP server
-```
-
-If you created or checked out a separate branch, add `✓ Branch <branch-name> checked out` after the project line, and tell the user the date the branch expires, if it has one.
-
-And give them the link to view their linked project in the Neon Console:
-https://console.neon.tech/app/projects/<project-id>/
+An existing branch is checked out unchanged. Pass the selected branch ID to every MCP call.
 
 ### New Neon project
 
-Follow these instructions if the user's prompt doesn't reference an existing Neon project (no project ID or organization ID).
-
-Before running `neon init`, ask the user the following question:
-
-What region would you like your Neon project created in?
-
-    Available regions:
-    - AWS US East (N. Virginia)
-        - region-id: aws-us-east-1
-    - AWS US East (Ohio)
-        - region-id: aws-us-east-2
-    - AWS US West (Oregon)
-        - region-id: aws-us-west-2
-    - AWS Europe (Frankfurt)
-        - region-id: aws-eu-central-1
-    - AWS Europe (London)
-        - region-id: aws-eu-west-2
-    - AWS Asia Pacific (Singapore)
-        - region-id: aws-ap-southeast-1
-    - AWS Asia Pacific (Sydney)
-        - region-id: aws-ap-southeast-2
-    - AWS South America (São Paulo)
-        - region-id: aws-sa-east-1
-
-    Do not show region-ids, only use them when populating the CLI command. Also do not recommend one region over the others.
-
-Then run the following command in the root directory of the user's source-code repo to create a new Neon project, populate `.env` variables in their repo, and install the Neon skills and MCP server. Use the region-id for the user's choice, and use the name of the repo's directory for `<project-name>` unless the user specifies another name.
+With a signed-in account, create and link the project:
 
 ```bash
-neon init -y --agent <agent-name> --region-id <region-id> --project-name <project-name>
+neon init -y --agent <agent-name> --org-id <org-id> --region-id <region-id> --project-name <project-name> --services <services>
 ```
-
-The supported agents are antigravity, cline, cline-cli, claude-code, claude-desktop, codex, cursor, gemini-cli, goose, github-copilot-cli, grok-build, opencode, vscode, windsurf, and zed. A few also accept aliases (claude for claude-code, copilot for vscode, gemini for gemini-cli). Passing an unknown agent stops the command and prints the current supported list.
-
-An agent that can't install skills is skipped with a warning. Agents that share a target collapse into one: Claude Desktop and Claude Code both write to claude-code, and VS Code and the GitHub Copilot CLI both write to github-copilot.
-
-Once done, tell the user:
-
-```text
-Neon Setup Complete
--------------------------------------------
-✓ Project created
-✓ Env variables populated
-✓ Skills installed
-✓ MCP configured
-
-⚡ Restart your agent to load the MCP server
-```
-
-And give them the link to view their new project in the Neon Console. Get `<project-id>` from the `neon init` output or the `.neon` file:
-https://console.neon.tech/app/projects/<project-id>/
 
 ### Claimable Neon project
 
-Run these commands in the root directory of the user's source-code repo, using the name of the repo's directory for `<project-name>`:
+Without an account, declare the services before registration. If `neon.ts` exists, merge missing declarations into it instead of initializing it again.
 
 ```bash
-neon config init --services postgres
-neon claim create --project-name <project-name>
+neon config init --services <services>
+```
+
+`neon claim create` requests the capabilities declared in `neon.ts`. Defer the env pull until you've checked the result.
+
+```bash
+neon claim create --project-name <project-name> --region-id <region-id> --no-env-pull -o json
 neon skills -y --agent <agent-name>
 ```
 
-Tell the user when the project expires. To keep it, run `neon claim accept --no-open` and give them the `Verification URL` it prints.
+Check `granted_capabilities` and `denied_capabilities`. Postgres, Auth, Data API and Realtime can run before claim. Functions, Object Storage and AI Gateway require a claim. Report `project_expires_at` and each denial. If any required capability is denied, keep the full config, mark setup incomplete and stop before applying it. Don't retry with fewer services.
+
+To keep the project or unlock services marked `requires_claim`, run `neon claim accept --no-open` when the user is ready. Give them the verification URL privately. After they claim it and sign in, relink the same project and refresh its credentials.
+
+## Provision and verify the selected services
+
+`neon init` installs agent tooling and writes config. It doesn't deploy. Compare `neon status` and `neon.ts` with the service list. Preserve existing settings and add missing declarations with `neon config add` or edit `neon.ts`. Match bucket names, Function handlers and allowed origins to the app. Use the relevant Neon skills, available at `https://neon.com/.well-known/agent-skills/<skill>/SKILL.md` if they haven't loaded yet.
+
+When Function settings read `process.env`, pass `--env <file>` to both plan and deploy.
+
+```bash
+neon config plan
+```
+
+Check the target branch and every planned change. Stop on conflicts, unrelated changes or a production change the user hasn't approved. If provisioning is needed and authorized, apply the plan. JSON output disables interactive confirmation. Report any required approval instead of overriding it.
+
+```bash
+neon deploy -o json
+```
+
+Check that deploy successfully pulled the branch environment. If the pull warned or failed, variables are missing or no deploy was needed, run:
+
+```bash
+neon env pull
+```
+
+Reload the app environment. Confirm that the app uses the values pulled for the selected branch, including the database endpoint. Compare them in memory without printing values. Stop if the pull failed or you can't confirm the target.
+
+Run the checks in the table for every required service. Use disposable test data and clean it up. If a check would affect production or incur unapproved costs, report it as pending.
+
+Only report setup complete when the checks pass. List the project, region, branch and any expiration, each check and its result, and which agent tools installed. For failures or pending steps, give the blocker and next action. Link signed-in users to `https://console.neon.tech/app/projects/<project-id>/` and tell them to restart their agent if needed to load the MCP server.
