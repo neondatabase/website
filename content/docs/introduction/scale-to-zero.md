@@ -2,7 +2,7 @@
 title: Scale to Zero
 subtitle: Minimize costs by automatically scaling inactive databases to zero
 summary: >-
-  Scale to Zero suspends inactive Lakebase Postgres computes after 5 minutes and
+  Scale to Zero suspends inactive Lakebase Postgres computes after 5 minutes by default and
   reactivates them within a few hundred milliseconds on the next query, so you pay only for active
   compute time. Use this feature for development, test, or intermittently active
   production databases where always-on compute is unnecessary. Free plan users
@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/auto-suspend
   - /docs/introduction/autosuspend
   - /docs/guides/scale-to-zero
-updatedOn: '2026-12-30T16:09:41.594Z'
+updatedOn: '2027-01-01T16:03:07.457Z'
 ---
 
 Neon's _Scale to Zero_ feature suspends the Neon compute that runs your Postgres database after a period of inactivity, which minimizes costs for databases that aren’t always active, such as development or test environment databases, and even production databases that aren't used 24/7.
@@ -45,7 +45,7 @@ A compute scales to zero only when the delay for your plan passes with no activi
 - **Queries and new connections.** This includes queries from scheduled jobs, monitoring tools, dashboards, and uptime monitors that call a health route backed by the database. A job that runs more often than the delay, such as every 5 minutes on the Free plan, keeps the compute active around the clock.
 - **Keepalive queries.** An idle connection on its own doesn't keep the compute active. A connection pool or driver that sends a test query to keep its connections alive does.
 - **Open transactions.** A session that ran `BEGIN` and never committed or rolled back (state `idle in transaction`) keeps the compute active until the transaction ends.
-- **MCP servers and AI agents.** If your app runs an MCP server that queries the database, an AI client such as Claude connects to it each time you start a session, and each session counts as activity.
+- **MCP servers and AI agents.** If your app runs an MCP server that queries the database, each AI client session that calls it opens a connection and runs queries, and those count as activity.
 - **[Logical replication](/docs/guides/logical-replication-guide) from Neon,** while subscribers are connected. See [Logical replication in Neon](/docs/guides/logical-replication-neon#important-notices).
 - **Autovacuum,** while a worker is running.
 
@@ -74,6 +74,6 @@ ORDER BY s.calls DESC
 LIMIT 10;
 ```
 
-A health check or keepalive query near the top with a high call count is a likely culprit. Scaling to zero clears these statistics, so the counts cover the time since the compute last started.
+Statements such as `DISCARD SEQUENCES`, `RESET ALL`, and `DEALLOCATE ALL` can appear near the top. They come from connection handling, not from your app, so skip them. A health check or keepalive query with a high call count is a likely culprit. Scaling to zero clears these statistics, so the counts cover the time since the compute last started.
 
 For ways to stop a scheduled job or another client from keeping your compute awake, see [Why your cron job keeps Neon awake](/guides/why-cron-job-keeps-neon-awake).
