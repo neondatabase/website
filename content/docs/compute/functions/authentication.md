@@ -6,7 +6,7 @@ summary: >-
   Auth JWT against the injected JWKS, check an API key, and add CORS when the
   browser calls the function directly.
 enableTableOfContents: true
-updatedOn: '2027-01-01T13:00:05.224Z'
+updatedOn: '2027-01-01T13:09:51.184Z'
 ---
 
 A Neon Function has a public HTTPS URL, so anyone who knows it can reach it. There's no platform gate in front of your handler. Authenticate the caller yourself, at the top of the handler, and reject anything that doesn't check out.
@@ -23,7 +23,7 @@ How you authenticate depends on who calls the function:
 
 ## Verify a JWT
 
-When [Managed Better Auth](/docs/auth/overview) is enabled on the branch, the function gets `NEON_AUTH_JWKS_URL` and `NEON_AUTH_BASE_URL` injected at runtime. Verify incoming tokens against the JWKS with [`jose`](https://github.com/panva/jose), and check that the token's issuer and audience both match the origin of your Managed Better Auth URL. Managed Better Auth sets the audience to that same origin. Build the remote key set once at module scope, then verify on each request:
+When [Managed Better Auth](/docs/auth/overview) is enabled on the branch, the function gets `NEON_AUTH_JWKS_URL` and `NEON_AUTH_BASE_URL` injected at runtime. Verify incoming tokens against the JWKS with [`jose`](https://github.com/panva/jose), and check that the token's issuer and audience both match the origin of your Managed Better Auth URL. Build the remote key set once at module scope, then verify on each request:
 
 ```bash
 npm install jose
