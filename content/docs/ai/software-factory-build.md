@@ -10,7 +10,7 @@ summary: >-
   starting version for you. The sandbox, chat tool, and code host plug in
   through small interfaces.
 enableTableOfContents: true
-updatedOn: '2026-12-04T17:04:58.305Z'
+updatedOn: '2027-01-01T16:00:21.538Z'
 ---
 
 In this tutorial, you build a software factory that turns requests into pull requests. The factory's ledger, orchestrator, intake endpoint, and plan agent run on Neon, and every request gets its own branch of production. Your sandbox, chat tool, and code host plug in through small interfaces, so you can use the ones your team already has.
@@ -101,7 +101,7 @@ curl -X PATCH "https://console.neon.tech/api/v2/projects/<app-project-id>/branch
 Create a `planner` role on production with SQL, and grant it only the tables a plan needs. Roles created in the Console or API belong to `neon_superuser` and can read every table, so create this one with SQL:
 
 ```sql
-CREATE ROLE planner WITH LOGIN PASSWORD 'AbC123dEf';
+CREATE ROLE planner WITH LOGIN PASSWORD 'Kx7pQ2mZ9vLr4TbN8wYc';
 GRANT USAGE ON SCHEMA public TO planner;
 GRANT SELECT ON projects TO planner;
 ```
@@ -114,7 +114,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO planner;
 
 To keep tighter control, grant each new table in the migration that creates it instead.
 
-`PLANNER_DATABASE_URL` is production's connection string with the `planner` role and its password in place of the owner's: `postgresql://planner:AbC123dEf@<production-host>/neondb?sslmode=require&channel_binding=require`. Get the host from `neon connection-string production --project-id <app-project-id>`.
+`PLANNER_DATABASE_URL` is production's connection string with the `planner` role and its password in place of the owner's: `postgresql://planner:Kx7pQ2mZ9vLr4TbN8wYc@<production-host>/neondb?sslmode=require&channel_binding=require`. Get the host from `neon connection-string production --project-id <app-project-id>`.
 
 Then create a [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys) for the app project. The orchestrator uses it to create, restore, and delete branches. It can't touch other projects, but it can change anything inside the app project, which is why production is protected.
 
@@ -552,7 +552,7 @@ async function chat(messages: unknown[]) {
 }
 ```
 
-The handler loops: it sends the request and any feedback to the model, runs each `query` tool call with `readOnlyQuery()`, and returns the final message as the plan with its token usage. The orchestrator records that usage in `events` for the token budget.
+The handler loops: it sends the request and any feedback to the model, runs each `query` tool call with `readOnlyQuery()`, and returns the final message as the plan with its token usage. The gateway reports that usage as `prompt_tokens` and `completion_tokens`. The orchestrator records it in `events` as `input_tokens` and `output_tokens`, the names `tokensUsed()` sums, so the token budget counts the plan agent with the sandbox.
 
 To use the [Neon MCP Server](/docs/ai/neon-mcp-server) instead, connect the plan agent in read-only mode as the same role: `https://mcp.neon.tech/mcp?readonly=true&projectId=<app-project-id>&roleName=planner`.
 
