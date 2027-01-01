@@ -14,7 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/backend-beta
   - /docs/get-started/platform-private-preview
-updatedOn: '2026-12-30T13:59:26.931Z'
+updatedOn: '2027-01-01T13:09:51.184Z'
 ---
 
 On Neon, a single [`neon.ts`](/docs/reference/neon-ts) file declares your whole backend: a **Postgres database**, S3-compatible **Object Storage**, long-running **Functions**, an **AI Gateway** for calling LLMs through one credential, managed **Auth**, and the **Data API**. Each capability is a toggle, or on by default for Postgres, plus [`neon deploy`](/docs/cli/deploy), which provisions it and injects standard environment variables into your app. Branch your project and the whole backend follows it through service-specific lifecycle mechanics.
@@ -269,8 +269,10 @@ On the server, gate data with `auth.getSession()` and store `session.user.id` on
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL!));
+const origin = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
 const token = c.req.header("authorization")?.replace(/^Bearer /i, "") ?? "";
-const { payload } = await jwtVerify(token, jwks); // throws if invalid
+// Managed Better Auth sets issuer and audience to the same origin
+const { payload } = await jwtVerify(token, jwks, { issuer: origin, audience: origin }); // throws if invalid
 const userId = String(payload.sub);
 // now: select ... from notes where user_id = $1
 ```
