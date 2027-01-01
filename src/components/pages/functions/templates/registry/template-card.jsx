@@ -10,6 +10,7 @@ import DownloadIcon from 'icons/download.inline.svg';
 import { cn } from 'utils/cn';
 import { registryTemplatePageHref } from 'utils/function-registry';
 
+import FunctionRegistryLanguageLabel from './language-label';
 import FunctionRegistrySourceLabel from './source-label';
 import FunctionRegistryTemplateLogo from './template-logo';
 
@@ -24,6 +25,7 @@ export const templateCardType = PropTypes.shape({
   logo: PropTypes.string,
   logoDark: PropTypes.string,
   categories: PropTypes.arrayOf(PropTypes.string),
+  runtime: PropTypes.string,
   services: PropTypes.arrayOf(PropTypes.string),
   installs: PropTypes.number,
 });
@@ -53,6 +55,7 @@ const CompactTemplateCard = ({ template, href, eager = false }) => (
     >
       <div className="absolute top-4 right-4 z-10 flex items-center gap-3 md:top-5 md:right-5">
         <InstallCount installs={template.installs} />
+        <FunctionRegistryLanguageLabel template={template} />
         <FunctionRegistrySourceLabel template={template} />
       </div>
       <div className="relative z-10 flex h-full flex-col">
@@ -85,6 +88,7 @@ const FunctionRegistryTemplateCard = ({
           <FunctionRegistryTemplateLogo template={template} variant="tile" eager={eager} />
           <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
             <InstallCount installs={template.installs} />
+            <FunctionRegistryLanguageLabel template={template} />
             <FunctionRegistrySourceLabel template={template} />
           </div>
         </div>

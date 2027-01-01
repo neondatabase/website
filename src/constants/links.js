@@ -59,6 +59,7 @@ export default {
   authPage: '/auth',
   functionsOverview: '/docs/compute/functions/overview',
   functionsTemplatesDocs: '/docs/compute/functions/templates',
+  functionsPython: '/docs/compute/functions/python',
   functionsRegistry: '/docs/compute/functions/registry',
   objectStorageOverview: '/docs/storage/overview',
   aiGatewayOverview: '/docs/ai-gateway/overview',
