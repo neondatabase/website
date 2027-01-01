@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/email-otp
-updatedOn: '2026-12-31T17:48:44.735Z'
+updatedOn: '2027-01-01T14:26:39.879Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides full support for Email OTP plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Email OTP plugin.
@@ -56,7 +56,7 @@ import { emailOtpPlugin } from '@/lib/auth/email-otp-plugin'; // [!code ++]
 </AuthProvider>
 ```
 
-Add the plugin's views to your auth route's paths with `emailOtpPlugin().viewPaths.auth` from `@better-auth-ui/core/plugins/email-otp`. The UI plugin doesn't enable Email OTP on your branch; enable it in Managed Better Auth first.
+Add the plugin's views to your auth route's paths with `emailOtpPlugin().viewPaths.auth` from `@better-auth-ui/core/plugins/email-otp`. The UI plugin doesn't change your branch's settings; Email OTP works once **Sign-up and Sign-in with Email** is on (see [Prerequisites](#prerequisites)).
 
 Users can now sign in with Email OTP by selecting the option on the sign-in screen and entering the one-time code sent to their email.
 
