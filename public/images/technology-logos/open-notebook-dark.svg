@@ -1,0 +1,14 @@
+<svg width="24" height="24" fill="#AFB1B6" viewBox="52 52 136 136" xmlns="http://www.w3.org/2000/svg"><title>Open Notebook</title><path d="M120 80L80 120" stroke="#AFB1B6" stroke-width="7"/>
+<path d="M120 80L160 120" stroke="#AFB1B6" stroke-width="7"/>
+<path d="M80 120L120 160" stroke="#AFB1B6" stroke-width="7"/>
+<path d="M160 120L120 160" stroke="#AFB1B6" stroke-width="7"/>
+<path d="M80 120L160 120" stroke="#AFB1B6" stroke-width="7"/>
+<circle cx="120" cy="80" r="20" fill="#AFB1B6"/>
+<circle cx="120" cy="80" r="24" stroke="#AFB1B6" stroke-width="3" fill="none"/>
+<circle cx="80" cy="120" r="16" fill="#AFB1B6"/>
+<circle cx="80" cy="120" r="20" stroke="#AFB1B6" stroke-width="3" fill="none"/>
+<circle cx="160" cy="120" r="16" fill="#AFB1B6"/>
+<circle cx="160" cy="120" r="20" stroke="#AFB1B6" stroke-width="3" fill="none"/>
+<circle cx="120" cy="160" r="18" fill="#AFB1B6"/>
+<circle cx="120" cy="160" r="22" stroke="#AFB1B6" stroke-width="3" fill="none"/>
+</svg>

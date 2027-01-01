@@ -293,7 +293,7 @@ Replace the contents of `src/index.ts` with the following code. This code connec
 
 ```typescript title="src/index.ts"
 import { Hono } from 'hono';
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import { neon } from '@neondatabase/serverless';
 import { Resource } from 'sst';
 

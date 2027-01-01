@@ -7,7 +7,7 @@ summary: >-
   readable config variables, with --env and --config-var at deploy time or in
   neon.ts, and pull branch variables locally with neon env pull.
 enableTableOfContents: true
-updatedOn: '2026-12-23T11:09:05.360Z'
+updatedOn: '2026-12-28T08:10:21.913Z'
 ---
 
 ## Neon-injected variables
@@ -16,12 +16,14 @@ Neon injects connection strings, credentials, and service URLs automatically at 
 
 Each variable is present only when its service is enabled on the branch. `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, for example, are undefined on a functions-only branch with no Postgres database.
 
-The injected `DATABASE_URL` and `DATABASE_URL_UNPOOLED` connect to the `neondb` database as `neondb_owner`, the role created with the project. Creating other roles, with SQL or with the Console, CLI, or API, doesn't change that. To connect as a restricted role instead, set `DATABASE_URL` to that role's connection string with `--env` (see [At deploy time](#at-deploy-time)).
+The injected `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, and the five `PG*` variables in the table below connect to the `neondb` database as `neondb_owner`, the role created with the project. Creating other roles, with SQL or with the Console, CLI, or API, doesn't change that. To connect as a restricted role instead, set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` to that role's connection strings with `--env` (see [At deploy time](#at-deploy-time)). Override those five `PG*` variables too. Otherwise `PGPASSWORD` still holds the owner's password.
 
 | Variable                                     | Service             | Description                                                                                                              |
 | -------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `DATABASE_URL`                               | Postgres            | Pooled connection string. Use this for most queries.                                                                     |
 | `DATABASE_URL_UNPOOLED`                      | Postgres            | Direct connection string. Use for migrations, `LISTEN`/`NOTIFY`, and multi-round-trip transactions.                      |
+| `PGHOST`, `PGHOST_UNPOOLED`                  | Postgres            | Pooled and direct hostnames, the same hosts as in `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.                            |
+| `PGUSER`, `PGPASSWORD`, `PGDATABASE`         | Postgres            | Role, password, and database from `DATABASE_URL`: `neondb_owner` and `neondb`.                                           |
 | `NEON_BRANCH`                                | Core                | Branch name (e.g. `main`, `preview/foo`). Present on all branches.                                                       |
 | `NEON_BRANCH_ID`                             | Core                | Branch ID (e.g. `br-cool-darkness-123456`). Present on all branches.                                                     |
 | `NEON_FUNCTION_HOST_SUFFIX`                  | Functions           | Hostname suffix shared by the branch's functions, e.g. `.compute.c-2.us-east-2.aws.neon.tech`.                           |

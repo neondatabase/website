@@ -13,7 +13,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/introduction/branch-protection
   - /docs/manage/protected-branches
-updatedOn: '2026-12-18T11:40:09.406Z'
+updatedOn: '2026-12-30T21:58:49.517Z'
 ---
 
 Neon's protected branches feature implements a series of protections:
@@ -180,7 +180,7 @@ The backup branch is also protected. Keep in mind:
 - It counts toward your plan's protected branch limit. Each restore adds another protected backup branch.
 - You can't delete it until you remove its protection. See [Remove branch protection](#remove-branch-protection).
 
-If you can't protect a branch because you've reached your limit, check the **Branches** page for protected backup branches (named `{branch_name}_old_{head_timestamp}`) that you no longer need.
+If you can't protect a branch because you've reached your limit, check the **Branches** page for protected backup branches (named `{branch_name}_old_{restore_point}`) that you no longer need.
 
 ## Remove branch protection
 

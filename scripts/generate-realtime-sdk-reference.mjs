@@ -69,6 +69,7 @@ const BLOCK_TAG_LABELS = new Map([
   ['@example', 'Example'],
   ['@param', 'Parameter'],
   ['@remarks', 'Remarks'],
+  ['@see', 'See also'],
 ]);
 
 export function readManifest(root = REPO_ROOT) {
@@ -77,6 +78,24 @@ export function readManifest(root = REPO_ROOT) {
 
 export function readArtifact(root = REPO_ROOT) {
   return JSON.parse(readFileSync(resolve(root, VENDORED_PATH), 'utf8'));
+}
+
+/**
+ * Drop static members a class inherits from a type outside the SDK, such as the V8 helpers
+ * (`captureStackTrace`, `prepareStackTrace`, `stackTraceLimit`) an Error subclass gets from
+ * @types/node. They aren't Realtime API. Inherited instance members (`message`, `stack`) stay.
+ * Returns a copy; the vendored artifact is left as is.
+ */
+export function pruneInheritedExternalStatics(node) {
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node)) return node.map(pruneInheritedExternalStatics);
+  const copy = { ...node };
+  if (Array.isArray(node.children)) {
+    copy.children = node.children
+      .filter((child) => !(child.inheritedFrom && child.flags?.isExternal && child.flags?.isStatic))
+      .map(pruneInheritedExternalStatics);
+  }
+  return copy;
 }
 
 export function assertVersions(artifact) {
@@ -100,25 +119,6 @@ export function slugify(text) {
     .replace(/\s+/g, '-');
 }
 
-/** id to partial location, for @link tags and for the cross-linked duplicate types. */
-export function buildSymbolIndex(artifact) {
-  const index = new Map();
-  for (const moduleEntry of artifact.children ?? []) {
-    const slug = moduleSlug(moduleEntry.name);
-    const { ids } = assignExportAnchorIds(moduleEntry, slug);
-    for (const child of moduleEntry.children ?? []) {
-      if (child.kind === KIND_REFERENCE) continue;
-      index.set(child.id, {
-        name: child.name,
-        moduleName: moduleEntry.name,
-        slug,
-        anchorId: ids.get(child.id) ?? `${slug}-${slugify(child.name)}`,
-      });
-    }
-  }
-  return index;
-}
-
 export const MODULE_PAGE_BASE = '/docs/realtime/sdks/typescript';
 
 // Modules whose partial is included by another module's page. Both Drizzle entry
@@ -130,10 +130,157 @@ export function modulePageSlug(slug) {
   return MODULE_PAGE_OVERRIDES[slug] ?? slug;
 }
 
+const KNOWN_KIND_LABELS = new Set(KIND_LABELS.values());
+
+/**
+ * The partials the reference renders, in manifest order. A module without `pages` is one
+ * partial, named after the module. A module with `pages` is split. Each page names its
+ * partial slug and the exports it carries: `names` lists export names, and `kinds` lists
+ * declaration kinds (the labels kindLabel returns). A name claims its export outright, so a
+ * page can list a few exports by name and another page can take the rest by kind.
+ * assignExportsToPages checks that every export lands on exactly one page.
+ */
+export function referencePartials(manifest) {
+  const partials = [];
+  for (const { name, importSpecifier, pages } of manifest?.modules ?? []) {
+    const slug = moduleSlug(name);
+    if (!pages) {
+      partials.push({
+        moduleName: name,
+        importSpecifier,
+        partialSlug: slug,
+        pageSlug: modulePageSlug(slug),
+        kinds: null,
+        names: null,
+      });
+      continue;
+    }
+    if (!Array.isArray(pages) || pages.length < 2) {
+      throw new Error(`${MANIFEST_PATH} module "${name}" must list at least two pages to split.`);
+    }
+    for (const page of pages) {
+      const kinds = page.kinds ?? [];
+      const names = page.names ?? [];
+      if (!page.slug || (kinds.length === 0 && names.length === 0)) {
+        throw new Error(`${MANIFEST_PATH} module "${name}" has a page without a slug or exports.`);
+      }
+      for (const kind of kinds) {
+        if (!KNOWN_KIND_LABELS.has(kind)) {
+          throw new Error(
+            `${MANIFEST_PATH} module "${name}" page "${page.slug}" names unknown kind "${kind}".`
+          );
+        }
+      }
+      partials.push({
+        moduleName: name,
+        importSpecifier,
+        partialSlug: page.slug,
+        pageSlug: page.slug,
+        kinds: new Set(kinds),
+        names: new Set(names),
+      });
+    }
+  }
+  const seen = new Set();
+  for (const { partialSlug } of partials) {
+    if (seen.has(partialSlug)) {
+      throw new Error(`${MANIFEST_PATH} produces two partials named "${partialSlug}".`);
+    }
+    seen.add(partialSlug);
+  }
+  return partials;
+}
+
+/** The partials of one module. A module the manifest does not split is one partial. */
+function partialsForModule(partials, moduleName, slug) {
+  const own = partials.filter((partial) => partial.moduleName === moduleName);
+  return own.length
+    ? own
+    : [
+        {
+          moduleName,
+          partialSlug: slug,
+          pageSlug: modulePageSlug(slug),
+          kinds: null,
+          names: null,
+        },
+      ];
+}
+
+/**
+ * Export id to the partial that carries it. A page that names an export claims it. Otherwise
+ * the page whose kinds include the export does. Throws when a name is not declared by the
+ * module, or when an export has no owner or more than one, so a split can never drop a
+ * declaration or render it twice.
+ */
+export function assignExportsToPages(moduleEntry, partials) {
+  const children = moduleEntry.children ?? [];
+  const declared = new Set(children.map((child) => child.name));
+  for (const partial of partials) {
+    for (const name of partial.names ?? []) {
+      if (!declared.has(name)) {
+        throw new Error(
+          `${MANIFEST_PATH} module "${moduleEntry.name}" page "${partial.partialSlug}" names ` +
+            `"${name}", which the module does not export.`
+        );
+      }
+    }
+  }
+  const assigned = new Map();
+  for (const child of children) {
+    const label = kindLabel(child);
+    const named = partials.filter((partial) => partial.names?.has(child.name));
+    const owners =
+      named.length > 0
+        ? named
+        : partials.filter(
+            (partial) => (!partial.kinds && !partial.names) || partial.kinds?.has(label)
+          );
+    if (owners.length !== 1) {
+      throw new Error(
+        `${MANIFEST_PATH} module "${moduleEntry.name}": export ${child.name} (${label}) ` +
+          `is on ${owners.length} pages. Each export must be on exactly one.`
+      );
+    }
+    assigned.set(child.id, owners[0]);
+  }
+  return assigned;
+}
+
+/**
+ * id to partial location, for @link tags and for the cross-linked duplicate types. The
+ * anchor id keeps the module prefix whatever page carries the declaration, so a split
+ * never changes an anchor; only the page it sits on changes.
+ */
+export function buildSymbolIndex(artifact, partials = []) {
+  const index = new Map();
+  for (const moduleEntry of artifact.children ?? []) {
+    const slug = moduleSlug(moduleEntry.name);
+    const { ids } = assignExportAnchorIds(moduleEntry, slug);
+    const owners = assignExportsToPages(
+      moduleEntry,
+      partialsForModule(partials, moduleEntry.name, slug)
+    );
+    for (const child of moduleEntry.children ?? []) {
+      if (child.kind === KIND_REFERENCE) continue;
+      index.set(child.id, {
+        name: child.name,
+        moduleName: moduleEntry.name,
+        slug,
+        page: owners.get(child.id).pageSlug,
+        anchorId: ids.get(child.id) ?? `${slug}-${slugify(child.name)}`,
+        // A re-export carries no comment of its own, so its table row reads this one.
+        comment: child.comment ?? child.signatures?.[0]?.comment,
+      });
+    }
+  }
+  return index;
+}
+
 export function symbolHref(entry) {
-  // Each module's partial is included by the hand-written page at
-  // content/docs/realtime/sdks/typescript/<page-slug>.md.
-  return `${MODULE_PAGE_BASE}/${modulePageSlug(entry.slug)}#${entry.anchorId}`;
+  // Each partial is included by the hand-written page at
+  // content/docs/realtime/sdks/typescript/<page>.md.
+  return `${MODULE_PAGE_BASE}/${entry.page}#${entry.anchorId}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -260,6 +407,14 @@ export function renderType(type) {
       const inner = renderType(type.elementType);
       return needsParens(type.elementType) ? `(${inner})[]` : `${inner}[]`;
     }
+    case 'tuple':
+      return `[${(type.elements ?? []).map((element) => renderType(element)).join(', ')}]`;
+    case 'namedTupleMember':
+      return `${type.name}${type.isOptional ? '?' : ''}: ${renderType(type.element)}`;
+    case 'optional':
+      return `${renderType(type.elementType)}?`;
+    case 'rest':
+      return `...${renderType(type.elementType)}`;
     case 'union':
       return type.types.map((member) => renderOperand(member)).join(' | ');
     case 'intersection':
@@ -503,6 +658,25 @@ function memberDetailNeeded(member, index) {
   );
 }
 
+/**
+ * For an undocumented member inherited from a type outside the SDK (an Error subclass's
+ * `message`, a TanStack DB config's `id`), say where it comes from instead of leaving the
+ * cell blank. The external type's own docs aren't in the artifact.
+ */
+const UTILITY_TYPES = new Set(['Omit', 'Pick', 'Partial', 'Required', 'Readonly']);
+
+export function inheritedNote(member) {
+  const from = member.inheritedFrom?.name;
+  if (!from || !member.flags?.isExternal) return '';
+  const owner = from.split('.')[0];
+  // `Omit<BaseCollectionConfig, ...>` reports `Omit` as the owner; name the package instead.
+  if (UTILITY_TYPES.has(owner)) {
+    const pkg = member.inheritedFrom.package;
+    return pkg && pkg !== 'typescript' ? `Inherited from \`${pkg}\`.` : '';
+  }
+  return owner ? `Inherited from \`${owner}\`.` : '';
+}
+
 function memberRows(child, index, detailAnchors) {
   const rows = [];
   for (const member of child.children ?? []) {
@@ -515,7 +689,7 @@ function memberRows(child, index, detailAnchors) {
     rows.push([
       name,
       `\`${readonlyPrefix(member)}${renderMemberType(member)}\``,
-      summaryCell(comment, index),
+      summaryCell(comment, index) || inheritedNote(member),
     ]);
   }
   for (const signature of child.indexSignatures ?? []) {
@@ -645,14 +819,35 @@ function orderedExports(moduleEntry) {
   return [...functions, ...types];
 }
 
-export function renderModulePartial(moduleEntry, importSpecifier, index) {
+/**
+ * One partial's markdown. `partial` is an entry from referencePartials: a split module's
+ * partial renders only its own kinds, but every declaration is rendered in the module's
+ * one export order through one allocator, so anchor ids match the unsplit module exactly.
+ */
+export function renderModulePartial(
+  moduleEntry,
+  importSpecifier,
+  index,
+  partial = {},
+  siblings = [partial]
+) {
   const slug = moduleSlug(moduleEntry.name);
+  const partialSlug = partial.partialSlug ?? slug;
+  const owners = assignExportsToPages(moduleEntry, siblings);
   const exports = orderedExports(moduleEntry);
   // One source of truth for this module's anchor ids: the Symbols table, the
   // headings it links to and any cross-module link into this module all read the same
   // allocation, so a link can never point at an id the partial does not declare.
   const { ids: exportAnchorIds, allocate } = assignExportAnchorIds(moduleEntry, slug);
-  const symbolRows = exports.map(({ child }) => {
+  const rendered = new Map(
+    exports.map(({ child }) => [
+      child.id,
+      renderDeclaration(child, index, exportAnchorIds.get(child.id), allocate),
+    ])
+  );
+  const shown = exports.filter(({ child }) => owners.get(child.id) === partial);
+
+  const symbolRows = shown.map(({ child }) => {
     const comment = child.comment ?? child.signatures?.[0]?.comment;
     const target = child.kind === KIND_REFERENCE ? index.get(child.target) : null;
     return [
@@ -663,15 +858,15 @@ export function renderModulePartial(moduleEntry, importSpecifier, index) {
   });
 
   const [symbolsId] = FIXED_ANCHOR_IDS;
-  const prefixedSymbolsId = `${slug}-${symbolsId}`;
+  const prefixedSymbolsId = `${partialSlug}-${symbolsId}`;
   const blocks = [
     `**Import specifier** \`${importSpecifier}\``,
     anchorHeading(3, 'Symbols', prefixedSymbolsId),
     table(['Symbol', 'Kind', 'Summary'], symbolRows),
   ];
 
-  for (const { child } of exports) {
-    blocks.push(...renderDeclaration(child, index, exportAnchorIds.get(child.id), allocate));
+  for (const { child } of shown) {
+    blocks.push(...rendered.get(child.id));
   }
 
   return `${blocks.join('\n\n')}\n`;
@@ -682,7 +877,7 @@ export function renderModulePartial(moduleEntry, importSpecifier, index) {
  */
 export async function generatePages({ artifact, manifest, root = REPO_ROOT } = {}) {
   const resolvedManifest = manifest ?? readManifest(root);
-  const resolvedArtifact = artifact ?? readArtifact(root);
+  const resolvedArtifact = pruneInheritedExternalStatics(artifact ?? readArtifact(root));
   assertVersions(resolvedArtifact);
 
   // Enforce module order: every module in the artifact must be in modules,
@@ -707,7 +902,8 @@ export async function generatePages({ artifact, manifest, root = REPO_ROOT } = {
     }
   }
 
-  const index = buildSymbolIndex(resolvedArtifact);
+  const partials = referencePartials(resolvedManifest);
+  const index = buildSymbolIndex(resolvedArtifact, partials);
   const prettierConfig = await resolveConfig(
     resolve(root, PARTIAL_DIR, `${PARTIAL_PREFIX}backend.md`)
   );
@@ -717,11 +913,17 @@ export async function generatePages({ artifact, manifest, root = REPO_ROOT } = {
 
   const byName = new Map((resolvedArtifact.children ?? []).map((entry) => [entry.name, entry]));
   const pages = [];
-  for (const { name, importSpecifier } of modules) {
-    const moduleEntry = byName.get(name);
-    const slug = moduleSlug(name);
-    const partialPath = `${PARTIAL_DIR}/${PARTIAL_PREFIX}${slug}.md`;
-    const markdown = renderModulePartial(moduleEntry, importSpecifier, index);
+  for (const partial of partials) {
+    const moduleEntry = byName.get(partial.moduleName);
+    const partialPath = `${PARTIAL_DIR}/${PARTIAL_PREFIX}${partial.partialSlug}.md`;
+    const siblings = partials.filter((other) => other.moduleName === partial.moduleName);
+    const markdown = renderModulePartial(
+      moduleEntry,
+      partial.importSpecifier,
+      index,
+      partial,
+      siblings
+    );
     const contents = await formatWithPrettier(markdown, {
       ...prettierConfig,
       parser: 'markdown',

@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-22T01:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is Nous Research's open-source agent that runs in the terminal. You start it with the `hermes` command, and it reads your code, edits files, and runs commands.
@@ -26,7 +26,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Session.** Hermes writes `primes.mjs` with Claude Sonnet 5.5, runs it with Node, and reports the output.
 
-![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](/docs/guides/hermes-agent-neon-ai-gateway-session.png)
+![Hermes Agent session that writes and runs primes.mjs on Claude Sonnet 5.5](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Models.** The `/model` picker lists the providers from `config.yaml`.
 
-![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](/docs/guides/hermes-agent-neon-ai-gateway-models.png)
+![The Hermes Agent /model picker listing the neon-anthropic, neon-responses, and neon-chat providers](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Hermes Agent v1.0.8 running through the gateway on Linux.
 
 **Approvals.** With `approvals.mode: manual`, Hermes asks before it runs a command that it flags as dangerous.
 
-![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](/docs/guides/hermes-agent-neon-ai-gateway-approval.png)
+![The Hermes Agent approval prompt for an rm -rf command, with the choices Allow once, Allow for this session, Add to permanent allowlist, Deny, and Show full command](/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-approval.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The default approval mode is `smart`. In that mode, Hermes can run a command suc
 
 Hermes reads each provider's key from the environment variable named in `key_env`. A shell function sets that variable from your keychain or a token file each time you start `hermes`. Hermes sends each model request with its tool definitions to the endpoint of the provider that the model uses. When the model asks for a tool, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request. The gateway only receives model requests.
 
-<InlineSvg src="/docs/guides/hermes-agent-neon-ai-gateway-flow.svg" title="Hermes Agent on your machine reads its providers from config.yaml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Hermes sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request."/>
+<InlineSvg src="/docs/guides/hermes-agent-neon-ai-gateway/hermes-agent-neon-ai-gateway-flow.svg" title="Hermes Agent on your machine reads its providers from config.yaml. A shell function passes the Neon AI Gateway token from your keychain or a token file as an environment variable. Hermes sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and Gemini, Kimi, GLM, and Grok models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Hermes runs it on your machine and sends the output in the next request."/>
 
 ## Prerequisites
 

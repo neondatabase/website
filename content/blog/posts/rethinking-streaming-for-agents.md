@@ -256,7 +256,7 @@ Add resumable agent output to this app using Durable Streams on Neon.
 1. Read the README and AGENTS.md at:
    https://github.com/neondatabase/neon-pkgs/tree/main/packages/durable-streams
    Use the Function template as the deployment reference:
-   https://github.com/neondatabase/examples/tree/main/registry/durable-streams
+   https://github.com/neondatabase/registry/tree/main/durable-streams
 2. Use Node.js 24 and check that my Neon project uses Postgres 18 in a region
    that supports Functions. Ask me before enabling Realtime, because it turns
    on logical replication and restarts computes.

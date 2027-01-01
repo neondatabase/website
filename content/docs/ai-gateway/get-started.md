@@ -6,7 +6,7 @@ summary: >-
   host, and making your first request to the Neon AI Gateway using the OpenAI
   SDK. No provider API keys required. Authenticate with your Neon credential.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:44:24.361Z'
+updatedOn: '2026-12-30T13:59:26.931Z'
 ---
 
 To set up Neon AI Gateway with an AI coding assistant, install the Neon Platform (`neon`) and Neon AI Gateway skills with the [Neon CLI](/docs/cli):
@@ -23,7 +23,7 @@ To run a coding agent such as Claude Code, Codex CLI, or OpenCode on the gateway
 
 ## Get access
 
-You need a project in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Support is expanding toward [all regions](/docs/introduction/regions). Using the AI Gateway requires prepaid credits, which you can buy on any Neon plan, including Free. Credits give you every model in the catalog. See [Model access](/docs/ai-gateway/models#model-access) for details.
+You need a project in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), or AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Support is expanding toward [all regions](/docs/introduction/regions). Using the AI Gateway requires prepaid credits, which you can buy on any Neon plan, including Free. Credits give you every model in the catalog, except models restricted in your organization's billing country. See [Model access](/docs/ai-gateway/models#model-access) for details.
 
 ## Get a credential
 
@@ -47,7 +47,7 @@ curl -X POST "https://console.neon.tech/api/v2/projects/{project_id}/branches/{b
 ```
 
 <Callout title="Using neon.ts?">
-If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your local `.env` automatically, with no manual creation step. See [Authentication](/docs/ai-gateway/authentication) for details.
+If your project has a `neon.ts` file, run [`neon config add ai-gateway`](/docs/cli/config#add) (or declare `aiGateway: true` yourself) and then `neon deploy`. Credentials are provisioned and pulled into your env file automatically, with no manual creation step: each `envFiles` entry in `neon.ts`, otherwise an existing `.env`, otherwise `.env.local` (`.env` in a Nuxt app). The examples below read `.env`, so load `.env.local` too if that's where they landed, for example with `dotenv.config({ path: ['.env.local', '.env'] })` in place of `import 'dotenv/config'`. See [Authentication](/docs/ai-gateway/authentication) for details.
 </Callout>
 
 If you didn't use `neon env pull`, store the credential as an environment variable:
@@ -229,11 +229,28 @@ model: 'qwen3-next-80b-a3b-instruct'
 
 See [Models](/docs/ai-gateway/models) for the full list of available model IDs.
 
-<Callout title="Using the AI SDK?">
+## Use the Vercel AI SDK
+
 For TypeScript apps and agents, use [`@neon/ai-sdk-provider`](https://www.npmjs.com/package/@neon/ai-sdk-provider) with the Vercel AI SDK. It reads `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN`, then routes each catalog model to the best AI Gateway endpoint for that provider.
 
+```bash
+npm install ai@7 @neon/ai-sdk-provider
+```
+
+```typescript filename="index.mjs"
+import { neon } from '@neon/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: neon('gpt-5-4-mini'),
+  prompt: 'Write a one-line haiku about Postgres.',
+});
+console.log(text);
+```
+
+Run it with the env file loaded: `node --env-file=.env index.mjs`, or `node --env-file=.env.local index.mjs` if `neon deploy` wrote your credentials there. For embeddings, see [Embeddings](/docs/ai-gateway/embeddings#use-with-the-vercel-ai-sdk); for tool calling, structured output, and more, see the [recipes](/docs/ai-gateway/recipes).
+
 Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The AI SDK sends a plain model string such as `'openai/gpt-5-4-mini'` to Vercel's own AI Gateway, which is a separate product with its own credentials and billing.
-</Callout>
 
 </Steps>
 
@@ -246,6 +263,7 @@ Pass every model through the provider, as in `model: neon('gpt-5-4-mini')`. The 
 - [Models](/docs/ai-gateway/models): full model catalog and which endpoint to use per provider
 - [Chat completions](/docs/ai-gateway/chat-completions): detailed reference for the unified endpoint
 - [Tool calling](/docs/ai-gateway/chat-completions#tool-calling): let the model call your functions
+- [Embeddings](/docs/ai-gateway/embeddings): generate vectors with models such as `qwen3-embedding-0-6b`
 - [Authentication](/docs/ai-gateway/authentication): credential scopes, branch binding, and rotation
 - [Coding agents](/docs/ai-gateway/coding-agents): run Claude Code, Codex CLI, and other coding agents on the gateway
 

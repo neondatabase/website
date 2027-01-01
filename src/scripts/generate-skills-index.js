@@ -141,6 +141,8 @@ async function discoverSkills(configSkillNames) {
 
     const digest = 'sha256:' + crypto.createHash('sha256').update(content).digest('hex');
 
+    // Legacy installers only download listed files, so list every file in the
+    // skill directory, including the primary skill's references.
     const files = await listSkillFiles(path.join(SKILLS_DIR, name));
 
     skills.push({ name: frontmatter.name, title, description, digest, files });

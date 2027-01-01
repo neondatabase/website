@@ -15,7 +15,7 @@ summary: >-
 redirectFrom:
   - /docs/get-started/projects
   - /docs/get-started/setting-up-a-project
-updatedOn: '2026-12-22T13:57:35.694Z'
+updatedOn: '2026-12-23T13:36:18.169Z'
 ---
 
 In Neon, the project is your main workspace. Within a project, you create branches for different workflows, like environments, features, or previews. Each branch contains its own databases, roles, computes, and replicas. Your [Neon Plan](/docs/introduction/plans) determines how many projects you can create and the resource limits within those projects.
@@ -189,6 +189,10 @@ By default, Neon allows IP addresses from `0.0.0.0`, which means that Neon accep
 
 <Admonition type="warning" title="IP Allow restricts Postgres connections only">
 It doesn't protect the Data API, Realtime, Managed Better Auth, Object Storage, the AI Gateway, or function URLs. Realtime, Managed Better Auth, and database connections from Neon Functions also stop working while IP Allow is enabled. See [IP Allow and other Neon services](/docs/introduction/ip-allow#ip-allow-and-other-neon-services).
+</Admonition>
+
+<Admonition type="important" title="Organization Admin required">
+For a project in an organization, only an organization Admin can change the IP allowlist. A project-scoped API key can't. With the API, sending `allowed_ips` without that access fails the whole update with `404 Not Found`, even if the value is unchanged. See [Network access settings](/docs/manage/user-permissions#network-access-settings).
 </Admonition>
 
 <Admonition type="note">
