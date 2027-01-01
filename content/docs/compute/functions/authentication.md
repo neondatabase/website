@@ -6,7 +6,7 @@ summary: >-
   Auth JWT against the injected JWKS, check an API key, and add CORS when the
   browser calls the function directly.
 enableTableOfContents: true
-updatedOn: '2026-12-31T20:09:48.900Z'
+updatedOn: '2027-01-01T13:00:05.224Z'
 ---
 
 A Neon Function has a public HTTPS URL, so anyone who knows it can reach it. There's no platform gate in front of your handler. Authenticate the caller yourself, at the top of the handler, and reject anything that doesn't check out.
@@ -67,7 +67,7 @@ A long stream (an agent, an SSE feed) stays long only if nothing in front of it 
 
 Two things make the direct call work:
 
-- **A short-lived token.** With Managed Better Auth, the signed-in client calls `authClient.getSession()`, and the SDK puts the session's JWT in `data.session.token`. With a custom signer, mint it on your app backend (a fast call, well within host limits). Either way, the client sends it as `Authorization: Bearer <token>`.
+- **A short-lived token.** With Managed Better Auth, the signed-in client calls `authClient.getSession()`, and the SDK puts the session's JWT in `data.session.token`. From a Next.js server, call [`auth.token()`](/docs/auth/reference/nextjs-server#auth-token) instead: the server's `getSession()` returns an opaque session token, not a JWT. With a custom signer, mint it on your app backend (a fast call, well within host limits). Either way, the client sends it as `Authorization: Bearer <token>`.
 - **CORS.** The browser calls the function cross-origin, so handle the preflight and set the headers:
 
 ```ts filename="functions/cors.ts"
