@@ -6,7 +6,7 @@ summary: >-
   buckets via the Neon Console, the Neon API, or the S3 API. Set the access
   level to private or public_read to control who can read objects.
 enableTableOfContents: true
-updatedOn: '2026-11-25T11:01:32.807Z'
+updatedOn: '2026-12-23T18:09:22.758Z'
 ---
 
 A bucket is a named container for objects in Neon Object Storage. Buckets are scoped to a branch and inherit from parent branches when a new branch is created. No data is copied on fork.
@@ -19,7 +19,7 @@ You can create a bucket from the Neon Console, the Neon CLI, the Neon API, or di
 
 **Neon Console**
 
-In the Neon Console, navigate to your project, select a branch, and open the **Object storage** tab. Click **New bucket**, enter a name, choose an access level, and click **Create**.
+In the Neon Console, navigate to your project, select a branch, and open the **Object storage** page. Click **Create bucket** (on a branch with no buckets yet, click **create a bucket yourself**), enter a bucket name, choose a visibility (**Private** or **Public**), and click **Create bucket**.
 
 <CodeTabs labels={["neon", "Neon API", "TypeScript", "Python", "AWS CLI"]}>
 
@@ -174,7 +174,7 @@ When you create a new branch, it inherits all buckets from its parent, including
 - New uploads, overwrites, and deletes on a child branch are only visible on that branch and its descendants, even for objects that existed at fork time.
 - The parent branch continues to see its own state unchanged.
 
-This makes it safe to test bucket changes in a preview branch without affecting production.
+This makes it safe to test bucket changes in a preview branch without affecting production. To move objects from a child branch onto its parent, see [Copy objects from a child branch to its parent](/docs/storage/rclone#copy-objects-from-a-child-branch-to-its-parent).
 
 When you [reset a branch from its parent](/docs/guides/reset-from-parent), its buckets and objects reset along with the database. The branch returns to the parent's current state, and any bucket changes you made on it are discarded. A [restore](/docs/postgres/backup-restore/branch-restore) behaves differently: it rolls back Postgres but leaves buckets and objects as they are.
 

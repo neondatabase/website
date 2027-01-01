@@ -70,10 +70,12 @@ import RequestForm from 'components/shared/request-form';
 import SponsoredProjects from 'components/shared/sponsored-projects';
 import SqlToRestConverter from 'components/shared/sql-to-rest-converter';
 import StatBlock from 'components/shared/stat-block';
+import StatGroup from 'components/shared/stat-group';
 import SubprocessorsForm from 'components/shared/subprocessors-form';
 import getCodeProps from 'lib/rehype-code-props';
 import openDetails from 'lib/rehype-open-details';
 import rehypeTaskListLabels from 'lib/rehype-task-list-labels';
+import remarkUniqueTabHeadingIds from 'lib/remark-unique-tab-heading-ids';
 import { cn } from 'utils/cn';
 
 import sharedMdxComponents from '../../../../content/docs/shared-content';
@@ -259,6 +261,7 @@ const getComponents = (withoutAnchorHeading, isReleaseNote, isPostgres, isTempla
   McpSetupConfigurator,
   SqlToRestConverter,
   StatBlock,
+  StatGroup,
   SponsoredProjects,
   AiGatewayModelIndex,
   ...sharedComponents,
@@ -293,6 +296,8 @@ const Content = ({
             remarkPlugins: [
               // Adds support for GitHub Flavored Markdown
               remarkGfm,
+              // Gives duplicate headings inside <Tabs> panels unique ids
+              remarkUniqueTabHeadingIds,
             ],
             rehypePlugins: expandDetails
               ? [getCodeProps, rehypeTaskListLabels, openDetails]

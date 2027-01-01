@@ -4,7 +4,7 @@ subtitle: A step-by-step guide for building a RAG chatbot in an Astro applicatio
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-11T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-16T11:25:58.555Z'
 ---
 
 This guide builds a RAG chatbot in Astro that uses LlamaIndex to store and query vector embeddings in a Postgres database on Neon, then deploys it to Amazon ECS with GitHub Actions.
@@ -13,15 +13,19 @@ This guide builds a RAG chatbot in Astro that uses LlamaIndex to store and query
 
 To follow the steps in this guide, you will need the following:
 
-- [Node.js 18](https://nodejs.org/en) or later
-- A [Neon](https://console.neon.tech/signup) account
-- An [OpenAI](https://platform.openai.com/api-keys) account
+- [Node.js 22.23.4](https://nodejs.org/en) or later
+- **Neon account with AI Gateway credits:** The [Neon AI Gateway](/docs/ai-gateway/overview) requires [prepaid credits](/docs/ai-gateway/prepaid-credits) ($5 minimum, 1 credit = $1 USD), which you can buy from the **Billing** page in the Neon Console on any plan, including Free. Sign up at [console.neon.tech](https://console.neon.tech/signup).
 - An [AWS](https://aws.amazon.com/free) account
+
+<Admonition type="info" title="Region availability">
+The AI Gateway is currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), with support expanding toward [all regions](/docs/introduction/regions). Create your project in one of these regions to follow along.
+</Admonition>
 
 ## Steps
 
-- [Generate the OpenAI API token](#generate-the-openai-api-token)
-- [Provision a Postgres database on Neon](#provision-a-postgres-database-on-neon)
+- [Create a project](#create-a-project)
+  - [Copy the Postgres connection string](#copy-the-postgres-connection-string)
+  - [Copy your Neon AI Gateway credentials](#copy-your-neon-ai-gateway-credentials)
 - [Create a new Astro application](#create-a-new-astro-application)
   - [Add Tailwind CSS to the application](#add-tailwind-css-to-the-application)
   - [Integrate React in your Astro project](#integrate-react-in-your-astro-project)
@@ -44,29 +48,31 @@ To follow the steps in this guide, you will need the following:
   - [Create access keys for IAM users](#create-access-keys-for-iam-users)
 - [Configure GitHub Actions for Continuous Deployment (CD) workflow](#configure-github-actions-for-continuous-deployment-cd-workflow)
 
-## Generate the OpenAI API token
-
-To create vector embeddings, you will use OpenAI API with LlamaIndex. To set up OpenAI, do the following:
-
-- Log in to your [OpenAI](https://platform.openai.com/) account.
-- Navigate to the [API Keys](https://platform.openai.com/api-keys) page.
-- Enter a name for your token and click the **Create new secret key** button to generate a new key.
-- Copy and securely store this token for later use as the **OPENAI_API_KEY** environment variable.
-
-## Provision a Postgres database on Neon
+## Create a project
 
 Neon can scale your compute down to zero when the database is idle, so you don't pay for compute while it's suspended (storage is still billed).
 
-To get started, go to the [Neon Console](https://console.neon.tech/app/projects) and create a project.
+To get started, create a Neon project with the AI Gateway enabled:
 
-Click the **Connect** button on your project dashboard to open the **Connect to your branch** modal, which shows the connection string for your database. The **Connection pooling** toggle is on by default, which gives you a pooled connection string.
+1. In the [Neon Console](https://console.neon.tech/app/projects), click **New Project**.
+2. Enter a **Project name** and choose a **Region** that supports the AI Gateway, such as AWS US East (Ohio) (`aws-us-east-2`). See the [Prerequisites](#prerequisites) section for supported regions.
+3. Under **Services**, make sure **AI gateway** is enabled.
+4. Click **Create project**.
+
+![The create project dialog with the AI gateway service enabled](/docs/guides/create-neon-project-with-ai-gateway.png 'no-border')
+
+Open your project, select your branch, and click **Connect** at the top of the sidebar to open the **Connect to your branch** modal.
+
+### Copy the Postgres connection string
+
+The **Postgres database** tab shows the connection string for your database. The **Connection pooling** toggle is on by default, which gives you a pooled connection string.
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/c200c4ed-f62d-469c-9690-c572c482c536.png)
 
 All Neon connection strings have the following format:
 
 ```bash
-postgres://<user>:<password>@<endpoint_hostname>.neon.tech:<port>/<dbname>?sslmode=require&channel_binding=require
+postgresql://<user>:<password>@<endpoint_hostname>.neon.tech:<port>/<dbname>?sslmode=require&channel_binding=require
 ```
 
 - `user` is the database user.
@@ -77,6 +83,12 @@ postgres://<user>:<password>@<endpoint_hostname>.neon.tech:<port>/<dbname>?sslmo
 - `?sslmode=require&channel_binding=require` are optional query parameters that enforce [SSL](https://www.cloudflare.com/en-gb/learning/ssl/what-is-ssl/) mode and channel binding for better security when connecting to Postgres.
 
 Save the connection string somewhere safe. It will be used to set the **POSTGRES_URL** variable later.
+
+### Copy your Neon AI Gateway credentials
+
+In the same **Connect to your branch** dialog, open the **AI Gateway** tab. Click **Reveal credential** to inspect the token, or click **Copy snippet** to copy both `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL`:
+
+![The AI Gateway tab in the Connect dialog showing the environment variables and credential controls](/docs/guides/connect-ai-gateway.png 'no-border')
 
 ## Create a new Astro application
 
@@ -90,9 +102,7 @@ npm create astro@latest my-app
 
 When prompted, choose:
 
-- `Empty` when asked how to start the new project.
-- `Yes` when asked if you plan to write Typescript.
-- `Strict` when asked how strict Typescript should be.
+- `Use minimal (empty) template` when asked how to start the new project.
 - `Yes` when prompted to install dependencies.
 - `Yes` when prompted to initialize a git repository.
 
@@ -108,14 +118,21 @@ The app should be running on [localhost:4321](http://localhost:4321/). Stop the 
 Next, run the following command to install the packages the application needs:
 
 ```bash
-npm install dotenv ai llamaindex@0.3.4
+npm install dotenv@18.0.10 ai@7.1.7 @ai-sdk/react@4.0.203 llamaindex@0.12.1 @llamaindex/openai@0.4.22 @llamaindex/postgres@0.0.65 pg@8.23.1 pgvector@0.2.0
 ```
 
 The command installs the following packages:
 
 - `dotenv`: A library for handling environment variables.
-- `ai`: A library to build AI-powered streaming text and chat UIs.
+- `ai` and `@ai-sdk/react`: The Vercel AI SDK packages that build the streaming chat UI.
 - `llamaindex`: A data framework for creating LLM applications.
+- `@llamaindex/openai`: The LlamaIndex `OpenAI` chat model class.
+- `@llamaindex/postgres`: The LlamaIndex `PGVectorStore` class.
+- `pg` and `pgvector`: The Postgres client and the `pgvector` type registration that `PGVectorStore` uses.
+
+<Admonition type="note" title="Package versions">
+The example code in this guide was tested with `llamaindex@0.12.1`, `@llamaindex/openai@0.4.22`, `@llamaindex/postgres@0.0.65`, `pgvector@0.2.0`, `ai@7.1.7`, and `@ai-sdk/react@4.0.203`. If you use different versions, check for any breaking changes in the APIs.
+</Admonition>
 
 Next, make the following additions in your `astro.config.mjs` file to populate the environment variables and make them accessible via `process.env` object:
 
@@ -155,14 +172,13 @@ npx astro add tailwind
 
 When prompted, choose:
 
-- `Yes` when prompted to install the Tailwind dependencies.
-- `Yes` when prompted to generate a minimal `tailwind.config.mjs` file.
-- `Yes` when prompted to make changes to Astro configuration file.
+- `Yes` when asked to continue after Astro scaffolds the `src/styles/global.css` file.
+- `Yes` when asked to continue after Astro updates the configuration file.
 
 After making the selections outlined above, the command finishes integrating TailwindCSS into your Astro project and installs the following dependencies:
 
 - `tailwindcss`: TailwindCSS as a package to scan your project files and generate corresponding styles.
-- `@astrojs/tailwind`: An adapter that brings Tailwind's utility CSS classes to every `.astro` file and framework component in your project.
+- `@tailwindcss/vite`: The Vite plugin that brings Tailwind's utility CSS classes to every `.astro` file and framework component in your project.
 
 ### Integrate React in your Astro project
 
@@ -176,9 +192,8 @@ npx astro add react
 
 When prompted, choose the following:
 
-- `Yes` to install the React dependencies.
-- `Yes` to make changes to Astro configuration file.
-- `Yes` to make changes to `tsconfig.json` file.
+- `Yes` when asked to continue after Astro updates the configuration file.
+- `Yes` when asked to continue after Astro updates `tsconfig.json`.
 
 ### Enable server-side rendering with the Node.js adapter
 
@@ -199,13 +214,18 @@ After making the selections outlined above, the command finishes integrating the
 
 ## Setting up a Postgres database connection
 
-Create an `.env` file in the root directory of your project with the following environment variable to initiate the setup of a database connection:
+Create an `.env` file in the root directory of your project with the database connection string and the `NEON_AI_GATEWAY_TOKEN` and `NEON_AI_GATEWAY_BASE_URL` values you obtained in [Create a project](#create-a-project):
 
 ```bash
 # Neon Postgres Pooled Connection URL
+POSTGRES_URL="postgresql://<user>:<password>@<endpoint_hostname>.neon.tech:<port>/<dbname>?sslmode=require&channel_binding=require"
 
-POSTGRES_URL="postgres://<user>:<password>@<endpoint_hostname>.neon.tech:<port>/<dbname>?sslmode=require&channel_binding=require"
+# Neon AI Gateway
+NEON_AI_GATEWAY_TOKEN="nt_live_..."
+NEON_AI_GATEWAY_BASE_URL="https://br-example-branch-123456-api.ai.c-6.us-east-2.aws.neon.tech"
 ```
+
+`NEON_AI_GATEWAY_BASE_URL` is your branch's bare AI Gateway host (without a trailing path). When configuring the LLM and embedding classes, you'll append `/v1` to `NEON_AI_GATEWAY_BASE_URL` for the OpenAI-compatible chat completions and embeddings endpoint, and pass `NEON_AI_GATEWAY_TOKEN` as the token.
 
 Keep the `.env` file secret and out of your Git history by adding it to your project's `.gitignore` file.
 
@@ -231,30 +251,47 @@ Inside the `src` directory, create a `Chat.jsx` file with the following code
 ```tsx
 // File: src/Chat.jsx
 
-import { useChat } from 'ai/react';
+import { useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import { TextStreamChatTransport } from 'ai';
 
 export default function () {
-  const { messages, handleSubmit, input, handleInputChange } = useChat();
+  const [input, setInput] = useState('');
+  const { messages, sendMessage, status } = useChat({
+    transport: new TextStreamChatTransport({ api: '/api/chat' }),
+  });
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-[300px] flex-col">
+    <form
+      className="flex w-full max-w-[300px] flex-col"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+        sendMessage({ text: input });
+        setInput('');
+      }}
+    >
       <span className="text-2xl font-semibold">Chat</span>
       <input
         id="input"
         name="prompt"
         value={input}
-        onChange={handleInputChange}
+        onChange={(e) => setInput(e.target.value)}
         placeholder="What's your next question?"
         className="mt-3 rounded border px-2 py-1 outline-none focus:border-black"
       />
       <button
         type="submit"
+        disabled={status !== 'ready' && status !== 'error'}
         className="mt-3 max-w-max rounded border px-5 py-1 outline-none hover:bg-black hover:text-white"
       >
         Ask &rarr;
       </button>
-      {messages.map((message, i) => (
-        <div className="mt-3 border-t pt-3" key={i}>
-          {message.content}
+      {messages.map((message) => (
+        <div className="mt-3 border-t pt-3" key={message.id}>
+          {message.parts
+            .filter((part) => part.type === 'text')
+            .map((part) => part.text)
+            .join('')}
         </div>
       ))}
     </form>
@@ -264,9 +301,9 @@ export default function () {
 
 The code above does the following:
 
-- Imports the `useChat` hook from the `ai` SDK to manage the conversation between the user and the chatbot. By default, it posts to the `/api/chat` endpoint to obtain responses from the chatbot.
+- Imports the `useChat` hook from `@ai-sdk/react` to manage the conversation between the user and the chatbot. The `TextStreamChatTransport` posts to the `/api/chat` endpoint and reads the streamed plain-text response.
 - Exports a React component that returns a form containing an `<input>` element to allow users to enter their query.
-- Creates a conversation UI looping over the set of messages (managed by the AI SDK).
+- Creates a conversation UI looping over the set of messages (managed by the AI SDK) and renders the text parts of each message.
 
 Now, let’s create a component that will allow the user to add text to the chatbot's knowledge.
 
@@ -289,7 +326,7 @@ export default function () {
         if (message) {
           fetch('/api/learn', {
             method: 'POST',
-            body: JSON.stringify({ message }),
+            body: JSON.stringify({ text: message }),
             headers: { 'Content-Type': 'application/json' },
           });
         }
@@ -346,6 +383,7 @@ The code above imports and renders both the Chat and the Learn component created
 // File: src/pages/index.astro // [!code ++]
 
 import App from "../App"; // [!code ++]
+import "../styles/global.css"; // [!code ++]
 ---
 
 <html lang="en">
@@ -369,24 +407,74 @@ The changes above import the App component. Using Astro's [`client:load` direc
 
 ### Initialize the Postgres vector store in LlamaIndex
 
-To query and add documents to the Postgres vector store, you are going to use `PGVectorStore` class to communicate. Inside the `src` directory, create `vectorStore.ts` with the following code:
+To query and add documents to the Postgres vector store, you are going to use `PGVectorStore` class to communicate, and configure LlamaIndex's `Settings` to route LLM and embedding calls through the Neon AI Gateway. Inside the `src` directory, create `vectorStore.ts` with the following code:
 
 ```tsx
 // File: src/vectorStore.ts
 
 import 'dotenv/config';
-import { PGVectorStore } from 'llamaindex';
+import { BaseEmbedding, Settings } from 'llamaindex';
+import { OpenAI } from '@llamaindex/openai';
+import { PGVectorStore } from '@llamaindex/postgres';
+
+const gatewayUrl = `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`;
+const gatewayToken = process.env.NEON_AI_GATEWAY_TOKEN;
+
+Settings.llm = new OpenAI({
+  model: 'gpt-6-luna',
+  temperature: 1,
+  apiKey: gatewayToken,
+  baseURL: gatewayUrl,
+});
+
+// LlamaIndex's OpenAI embedding class does not expose `encoding_format`, and the
+// AI Gateway needs `float` (the OpenAI SDK asks for base64 by default).
+class GatewayEmbedding extends BaseEmbedding {
+  embedInfo = { dimensions: 1024 };
+
+  // BaseEmbedding declares a protected constructor, so define a public one.
+  constructor() {
+    super();
+  }
+
+  getTextEmbeddings = async (texts: string[]) => {
+    const response = await fetch(`${gatewayUrl}/embeddings`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${gatewayToken}`,
+      },
+      body: JSON.stringify({
+        model: 'qwen3-embedding-0-6b',
+        dimensions: 1024,
+        input: texts,
+        encoding_format: 'float',
+      }),
+    });
+    if (!response.ok) throw new Error(`Embedding request failed: ${response.status}`);
+    const { data } = await response.json();
+    return data.map((item: { embedding: number[] }) => item.embedding);
+  };
+
+  getTextEmbedding = async (text: string) => {
+    const [embedding] = await this.getTextEmbeddings([text]);
+    return embedding;
+  };
+}
+
+Settings.embedModel = new GatewayEmbedding();
 
 export default new PGVectorStore({
-  connectionString: process.env.POSTGRES_URL,
+  dimensions: 1024,
+  clientConfig: { connectionString: process.env.POSTGRES_URL },
 });
 ```
 
-The code above begins with importing the `dotenv/config`, loading all the environment variables into the scope. It also exports an instance of `PGVectorStore` initialized using the Postgres pooled connection URL obtained earlier.
+The code above begins with importing the `dotenv/config`, loading all the environment variables into the scope. It sets `baseURL` to `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1` and passes `process.env.NEON_AI_GATEWAY_TOKEN` as the credential, routing calls through your branch's Neon AI Gateway `/v1` endpoint. Chat completions use LlamaIndex's `OpenAI` class. Embeddings use a small `GatewayEmbedding` class that calls the `/v1/embeddings` endpoint with `encoding_format: 'float'`, because the AI Gateway returns plain float arrays and LlamaIndex's OpenAI embedding class does not expose that parameter. The file also exports an instance of `PGVectorStore` initialized using the pooled Postgres connection string obtained earlier.
 
 ### Build the chat API endpoint
 
-The Vercel AI SDK uses `/api/chat` by default to obtain the chatbot responses. Create a file `src/pages/api/chat.ts` with the following code:
+The chat UI sends each question to `/api/chat` to obtain the chatbot responses. Create a file `src/pages/api/chat.ts` with the following code:
 
 ```tsx
 // File: src/pages/api/chat.ts
@@ -396,28 +484,32 @@ import type { APIContext } from 'astro';
 import vectorStore from '@/vectorStore';
 import { VectorStoreIndex } from 'llamaindex';
 
+export const prerender = false;
+
 export async function POST({ request }: APIContext) {
   const { messages = [] } = await request.json();
   const userMessages = messages.filter((i: { role: string }) => i.role === 'user');
   const encoder = new TextEncoder();
   const index = await VectorStoreIndex.fromVectorStore(vectorStore);
   const queryEngine = index.asQueryEngine();
-  const query = userMessages[userMessages.length - 1].content;
+  const lastMessage = userMessages[userMessages.length - 1];
+  const query = lastMessage.parts
+    .filter((part: { type: string }) => part.type === 'text')
+    .map((part: { text: string }) => part.text)
+    .join('');
   const stream = await queryEngine.query({ query, stream: true });
   const customReadable = new ReadableStream({
     async start(controller) {
       for await (const chunk of stream) {
-        controller.enqueue(encoder.encode(chunk.response));
+        controller.enqueue(encoder.encode(chunk.delta));
       }
       controller.close();
     },
   });
   return new Response(customReadable, {
     headers: {
-      Connection: 'keep-alive',
-      'Content-Encoding': 'none',
       'Cache-Control': 'no-cache, no-transform',
-      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Content-Type': 'text/plain; charset=utf-8',
     },
   });
 }
@@ -428,7 +520,8 @@ The code above does the following:
 - Imports the vector store instance that is using Postgres.
 - Imports the VectorStoreIndex helper by LlamaIndex.
 - Exports a POST HTTP Handler which responds to incoming POST requests on `/api/chat`.
-- Destructures the messages array from the request body.
+- Sets `prerender` to `false` so Astro serves the route on demand instead of generating a static file at build time.
+- Destructures the messages array from the request body and reads the text from the last user message.
 - Creates the LlamaIndex's query engine using Postgres as the vector store.
 - Creates a stream handler that streams the response from LlamaIndex's query engine.
 - Returns the stream handler as a standard Web Response.
@@ -444,20 +537,20 @@ import type { APIContext } from 'astro';
 
 import {
   Document,
-  Settings,
-  OpenAIEmbedding,
   VectorStoreIndex,
   storageContextFromDefaults,
 } from 'llamaindex';
 import vectorStore from '@/vectorStore';
 
+export const prerender = false;
+
 export async function POST({ request }: APIContext) {
-  Settings.embedModel = new OpenAIEmbedding();
   const { text } = await request.json();
   if (!text) return new Response(null, { status: 400 });
   const storageContext = await storageContextFromDefaults({ vectorStore });
   const document = new Document({ text });
   await VectorStoreIndex.fromDocuments([document], { storageContext });
+  return new Response('ok');
 }
 ```
 
@@ -466,9 +559,11 @@ The code above does the following:
 - Imports the vector store instance that is using Postgres.
 - Imports the VectorStoreIndex and storageContextFromDefaults helpers by LlamaIndex.
 - Exports a POST HTTP Handler which responds to incoming POST requests on `/api/learn`.
+- Sets `prerender` to `false` so Astro serves the route on demand instead of generating a static file at build time.
 - Destructures the text message from the request body.
 - Creates a LlamaIndex document with text as its sole data.
 - Pushes the vector embeddings generated for the text along with the document metadata to the Postgres database.
+- Returns a successful response after the document is stored.
 
 ## Dockerize your Astro application
 
@@ -489,6 +584,9 @@ dist/
 # dependencies
 node_modules/
 
+# environment
+.env
+
 # logs
 npm-debug.log*
 yarn-debug.log*
@@ -502,7 +600,7 @@ pnpm-debug.log*
 Create the `Dockerfile` file at the root of your Astro project with the following code:
 
 ```bash
-ARG NODE_VERSION=20.11.0
+ARG NODE_VERSION=22.23.4
 FROM node:${NODE_VERSION}-slim as base
 
 WORKDIR /app
@@ -544,7 +642,7 @@ CMD [ "node", "./dist/server/entry.mjs" ]
 
 The Dockerfile above defines the following set of actions:
 
-- Sets up Node.js 20.11.0.
+- Sets up Node.js 22.23.4.
 - Sets the environment to `production` with `NODE_ENV` environment variable.
 - Installs the dependencies of your Astro project.
 - Builds the application with `astro build`.
@@ -561,8 +659,15 @@ import 'dotenv/config';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 
-if (!process.env.AWS_ACCOUNT_ID || !process.env.POSTGRES_URL || !process.env.OPENAI_API_KEY) {
-  console.error(`AWS_ACCOUNT_ID, POSTGRES_URL or OPENAI_API_KEY environment variable not found.`);
+if (
+  !process.env.AWS_ACCOUNT_ID ||
+  !process.env.POSTGRES_URL ||
+  !process.env.NEON_AI_GATEWAY_TOKEN ||
+  !process.env.NEON_AI_GATEWAY_BASE_URL
+) {
+  console.error(
+    `AWS_ACCOUNT_ID, POSTGRES_URL, NEON_AI_GATEWAY_TOKEN, or NEON_AI_GATEWAY_BASE_URL environment variable not found.`
+  );
   process.exit();
 }
 
@@ -589,8 +694,12 @@ writeFileSync(
             value: process.env.POSTGRES_URL,
           },
           {
-            name: 'OPENAI_API_KEY',
-            value: process.env.OPENAI_API_KEY,
+            name: 'NEON_AI_GATEWAY_TOKEN',
+            value: process.env.NEON_AI_GATEWAY_TOKEN,
+          },
+          {
+            name: 'NEON_AI_GATEWAY_BASE_URL',
+            value: process.env.NEON_AI_GATEWAY_BASE_URL,
           },
         ],
       },
@@ -609,8 +718,8 @@ writeFileSync(
 The code above does the following:
 
 - Imports `dotenv/config` to load all the environment variables into the scope and make them accessible via the `process.env` object.
-- Validates the presence of `AWS_ACCOUNT_ID`, `POSTGRES_URL`, and `OPENAI_API_KEY` environment variables.
-- Writes a `task-definition.json` file at the root of your Astro application following the format used earlier, and adds the `OPENAI_API_KEY` and `POSTGRES_URL` environment variables.
+- Validates the presence of `AWS_ACCOUNT_ID`, `POSTGRES_URL`, `NEON_AI_GATEWAY_TOKEN`, and `NEON_AI_GATEWAY_BASE_URL` environment variables.
+- Writes a `task-definition.json` file at the root of your Astro application following the format used earlier, and adds the `NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`, and `POSTGRES_URL` environment variables.
 
 ## Deploy your Astro application to Amazon ECS
 
@@ -752,7 +861,7 @@ You are now done creating an ECS service in your ECS cluster.
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/68d86de4-ab60-4a94-bd10-a9492a458f0e.png)
 
-- Copy the **Access key** and **Secret access key** generated to be used as `AWS_ACCESS_KEY_ID` and `AWS_ACCESS_KEY_SECRET` respectively.
+- Copy the **Access key** and **Secret access key** generated to be used as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` respectively.
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/8586ea3d-d5b2-43dc-b81c-38c1a991b593.png)
 
@@ -770,7 +879,7 @@ First, add the required environment variables obtained in the AWS steps above to
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/816e7d04-5723-4e11-bde1-5debcd788e1a.png)
 
-- Enter **AWS_ACCESS_KEY_SECRET** as the value obtained earlier.
+- Enter **AWS_SECRET_ACCESS_KEY** as the value obtained earlier.
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/bd5e7d9a-ea81-464a-8949-1f65d292c10b.png)
 
@@ -778,9 +887,7 @@ First, add the required environment variables obtained in the AWS steps above to
 
 ![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/80e9eb62-3ffa-4ab9-a6cd-ed0190692ae6.png)
 
-- Enter **OPENAI_API_KEY** as the value obtained earlier.
-
-![](https://cdn.neonapi.io/public/guides/images/chatbot-astro-postgres-llamaindex/6848ea49-3eb5-4201-927c-183fdf9cb0d7.png)
+- Enter **NEON_AI_GATEWAY_TOKEN** and **NEON_AI_GATEWAY_BASE_URL** as the values obtained earlier.
 
 Next, to automate deployments of your Astro application, you are going to use [GitHub Actions](https://github.com/features/actions). Create a `.github/workflows/deploy.yml` with the following code:
 
@@ -835,7 +942,8 @@ jobs:
         env:
           AWS_ACCOUNT_ID: ${{ env.AWS_ACCOUNT_ID }}
           POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEON_AI_GATEWAY_TOKEN: ${{ secrets.NEON_AI_GATEWAY_TOKEN }}
+          NEON_AI_GATEWAY_BASE_URL: ${{ secrets.NEON_AI_GATEWAY_BASE_URL }}
         run: |
           npm install
           node ./env.mjs

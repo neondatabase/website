@@ -11,7 +11,7 @@ enableTableOfContents: true
 agentPrompt: I use Claude Code.
 redirectFrom:
   - /docs/ai/ai-claude-code-plugin
-updatedOn: '2026-11-05T23:08:56.000Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 The Neon plugin gives [Claude Code](https://docs.anthropic.com/en/docs/claude-code) Neon's agent skills, so it knows how to build on Neon, and the Neon MCP Server, so it can act on your Neon account.
@@ -74,5 +74,9 @@ npx neon@latest skills --agent claude-code
 ```
 
 For an end-to-end example, see [Get started with Claude Code and Neon MCP Server](/guides/claude-code-mcp-neon). If something isn't working, see [MCP troubleshooting](/docs/ai/neon-mcp-server#troubleshooting).
+
+## Run Claude Code on Neon AI Gateway
+
+Claude Code can also [send its model requests to Neon AI Gateway](/guides/claude-code-neon-ai-gateway), with a Neon credential instead of an Anthropic API key or a Claude subscription.
 
 <NeedHelp/>

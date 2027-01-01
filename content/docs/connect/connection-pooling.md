@@ -17,7 +17,9 @@ redirectFrom:
   - /docs/guides/connection-pooling
   - /docs/introduction/connection-pooling
   - /docs/manage/connection-pooling
-updatedOn: '2026-12-15T21:29:25.490Z'
+  - /docs/guides/neon-connection-pooling
+  - /docs/connect/serverless-connection-pooling
+updatedOn: '2026-12-22T21:05:40.940Z'
 ---
 
 For most apps, use a pooled connection. It reuses database connections to help you avoid connection limits. Direct connections are typically used for schema migrations, backups, and other work that needs a single continuous session.
@@ -267,15 +269,17 @@ You can also view active connections on the [Monitoring page](/docs/introduction
 
 Connection pooling adds two more limits on top of `max_connections`:
 
-| Limit               | Value                    | What it controls                                 | When you hit it                            |
-| ------------------- | ------------------------ | ------------------------------------------------ | ------------------------------------------ |
-| `max_client_conn`   | 10,000                   | Maximum client connections to PgBouncer          | Client gets: "no more connections allowed" |
-| `default_pool_size` | 90% of `max_connections` | Maximum active connections per user per database | Client waits in the queue                  |
-| `max_connections`   | Varies by compute        | Direct connections to Postgres                   | Client gets: "too many connections"        |
+| Limit               | Value                    | What it controls                                 | When you hit it                                        |
+| ------------------- | ------------------------ | ------------------------------------------------ | ------------------------------------------------------ |
+| `max_client_conn`   | 10,000                   | Maximum client connections to PgBouncer          | Client gets: "no more connections allowed"             |
+| `default_pool_size` | 90% of `max_connections` | Maximum active connections per user per database | Client waits in the queue                              |
+| `max_connections`   | Varies by compute        | Direct connections to Postgres                   | Client gets: "remaining connection slots are reserved" |
 
 The 10,000 client connection limit is not 10,000 concurrent queries. For a 1 CU compute (`max_connections` = 450), you can have up to 10,000 client connections to PgBouncer, about 405 concurrent active transactions per user per database (`default_pool_size`, 90% of 450), and 450 concurrent connections to Postgres. The 10,000 limit is useful for applications with many idle or short-lived connections, such as serverless functions that open and close connections frequently.
 
 ### What happens when you hit a limit
+
+To diagnose which limit an application hit, see [Connection pool exhaustion](/docs/connect/connection-errors#connection-pool-exhaustion).
 
 - **Per-user, per-database pool full**: on a 1 CU compute (`default_pool_size` = 405), if `user1` holds 405 active connections to `database1` with long-running queries, connection 406 waits in the queue and fails with `query_wait_timeout` after 2 minutes. Keep transactions short, or move to a larger compute to raise the pool size. A second database user gets its own pool, but all pools share `max_connections`, so it helps only when `max_connections` still has headroom. After a full pool, the remaining headroom is small and varies (Neon's own sessions also use connection slots), so a second user's pool helps only a little.
 - **Client connection limit reached**: the 10,001st client connection to PgBouncer fails with `no more connections allowed (max_client_conn)`. Fix connection leaks, add client-side pooling, or reduce the number of application instances.

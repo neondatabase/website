@@ -1,0 +1,93 @@
+<svg viewBox="0 40 928 366" width="928" height="366" xmlns="http://www.w3.org/2000/svg" data-name="github-copilot-cli-neon-ai-gateway-flow" role="img" aria-label="GitHub Copilot CLI on your machine runs the apiKeyCommand in providers.json before each provider request. The command reads your keychain or a token file. Copilot CLI sends each model request with its tools to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models set to the Responses wire API to /openai/v1/responses, and other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Copilot CLI runs it on your machine and sends the output in the next request.">
+<defs><marker id="github-copilot-cli-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="github-copilot-cli-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .code, svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="github-copilot-cli-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1)" style="fill: var(--fg)"><path d="M23.922 16.9926C23.061 18.4876 18.063 22.0156 12 22.0156C5.937 22.0156 0.939 18.4876 0.078 16.9926C0.0342777 16.9137 0.00769855 16.8265 0 16.7366L0 13.8676C0.00767477 13.7922 0.0255028 13.7182 0.053 13.6476C0.425 12.7126 1.4 11.3556 2.658 10.9916C2.825 10.5626 3.072 9.93659 3.302 9.47459C3.26536 9.11377 3.248 8.75125 3.25 8.38859C3.25 7.05759 3.532 5.88959 4.382 5.02059C4.779 4.61459 5.272 4.30359 5.856 4.06859C7.255 2.93259 9.248 1.97559 11.978 1.97559C14.709 1.97559 16.745 2.93259 18.144 4.06859C18.728 4.30359 19.221 4.61459 19.618 5.02059C20.468 5.88959 20.75 7.05759 20.75 8.38859C20.75 8.75659 20.736 9.12159 20.698 9.47459C20.928 9.93659 21.175 10.5626 21.342 10.9916C22.6 11.3556 23.575 12.7126 23.947 13.6476C23.9746 13.7182 23.9924 13.7922 24 13.8676V16.7366C23.9923 16.8265 23.9657 16.9137 23.922 16.9926ZM12.172 11.0006H11.828C11.722 11.1782 11.6033 11.348 11.473 11.5086C10.703 12.4556 9.555 13.0006 7.965 13.0006C6.24 13.0006 4.976 12.6416 4.183 11.7416C4.15351 11.7079 4.12516 11.6732 4.098 11.6376L4 11.7416V18.3266C5.435 19.1056 8.514 20.5056 12 20.5056C15.486 20.5056 18.565 19.1056 20 18.3266V11.7416L19.902 11.6376C19.902 11.6376 19.869 11.6826 19.817 11.7416C19.024 12.6416 17.76 13.0006 16.035 13.0006C14.445 13.0006 13.297 12.4556 12.527 11.5086C12.3967 11.348 12.278 11.1782 12.172 11.0006ZM12.813 8.06559C12.949 9.12259 13.216 9.97859 13.691 10.5626C14.133 11.1066 14.825 11.5006 16.035 11.5006C17.608 11.5006 18.327 11.1636 18.692 10.7496C19.076 10.3146 19.25 9.59959 19.25 8.38859C19.25 7.24859 19.007 6.54159 18.545 6.06959C18.068 5.58159 17.226 5.20759 15.721 5.04459C14.234 4.88359 13.529 5.18259 13.188 5.57359C12.919 5.88059 12.751 6.38159 12.75 7.15159V7.17259C12.75 7.43759 12.771 7.73459 12.813 8.06559ZM11.187 8.06559C11.229 7.73459 11.25 7.43759 11.25 7.17159V7.15159C11.249 6.38159 11.081 5.88059 10.812 5.57359C10.471 5.18259 9.766 4.88359 8.279 5.04459C6.774 5.20759 5.932 5.58159 5.455 6.06959C4.993 6.54159 4.75 7.24859 4.75 8.38859C4.75 9.59959 4.925 10.3146 5.308 10.7496C5.673 11.1636 6.392 11.5006 7.965 11.5006C9.175 11.5006 9.867 11.1066 10.309 10.5626C10.784 9.97859 11.051 9.12259 11.187 8.06559Z" style="fill: var(--fg)"/>
+<path d="M14.5 14.25C14.7652 14.25 15.0196 14.3554 15.2071 14.5429C15.3946 14.7304 15.5 14.9848 15.5 15.25V17.25C15.5 17.5152 15.3946 17.7696 15.2071 17.9571C15.0196 18.1446 14.7652 18.25 14.5 18.25C14.2348 18.25 13.9804 18.1446 13.7929 17.9571C13.6054 17.7696 13.5 17.5152 13.5 17.25V15.25C13.5 14.9848 13.6054 14.7304 13.7929 14.5429C13.9804 14.3554 14.2348 14.25 14.5 14.25ZM9.5 14.25C9.76522 14.25 10.0196 14.3554 10.2071 14.5429C10.3946 14.7304 10.5 14.9848 10.5 15.25V17.25C10.5 17.5152 10.3946 17.7696 10.2071 17.9571C10.0196 18.1446 9.76522 18.25 9.5 18.25C9.23478 18.25 8.98043 18.1446 8.79289 17.9571C8.60536 17.7696 8.5 17.5152 8.5 17.25V15.25C8.5 14.9848 8.60536 14.7304 8.79289 14.5429C8.98043 14.3554 9.23478 14.25 9.5 14.25Z" style="fill: var(--fg)"/></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">GitHub Copilot CLI</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">terminal agent</text>
+  <rect x="366" y="60" width="250" height="114" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/openai/v1/responses</text>
+  <text x="416" y="150.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">GPT</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">openai responses</text>
+  <rect x="688" y="312" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,326.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="342.5" class="label" text-anchor="start">Other models</text>
+  <text x="738" y="362.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">shell, edits</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">providers.json</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">key command</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <path d="M616,123.5 L684,223" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <path d="M616,150 L684,349" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#github-copilot-cli-neon-ai-gateway-flow-g)"/>
+  <text x="322" y="206" class="small green" text-anchor="start">settings</text>
+</svg>

@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-15T21:25:48.581Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -117,7 +117,7 @@ neon branches create
 Branch
 Name           br-mute-sunset-123456
 ID             br-mute-sunset-123456
-Current State  ready
+Current State  init
 Created At     2026-09-30T20:07:27Z
 
 Compute
@@ -270,6 +270,8 @@ Create a [protected branch](/docs/guides/protected-branches):
 neon branches create --name production --protected
 ```
 
+To see how a branch's schema differs from its parent, run [`neon diff`](/docs/cli/diff) or [`neon branches schema-diff`](#schema-diff), for example `neon branches schema-diff my-branch ^parent`.
+
 ## neon branches reset (#reset)
 
 Resets a child branch to the latest data from its parent. The `<id|name>` is the branch ID or branch name; either works.
@@ -304,7 +306,7 @@ Restores a branch to a specified point in time in its own or another branch's hi
 
 <CliOptions command="branches restore" />
 
-The `--preserve-under-name` option is required when restoring to `^self`.
+The `--preserve-under-name` option is required when restoring to `^self`. The command doesn't ask for confirmation, so there's nothing to confirm with `--yes`: it replaces the target branch's data as soon as it runs. Restoring from `^parent` or another branch without `--preserve-under-name` keeps no copy of the previous state.
 
 Restore `main` to an earlier point in its own history, saving the previous state to a backup branch named `main_restore_backup_2026-09-29`:
 
@@ -379,12 +381,16 @@ Compares the latest schemas of any two branches, or compares against a specific 
 
 For a git-style shortcut that defaults to comparing a branch against its parent, see [`neon diff`](/docs/cli/diff).
 
-The `[base-branch]` is the branch to compare against. It's optional; if omitted, the command uses the branch from your `set-context` file, or the project's default branch if no context is configured.
+The `[base-branch]` is the branch to compare against. How the command reads its arguments depends on how many you pass:
+
+- **Two arguments:** the first is the base branch and the second is the compare source.
+- **One argument:** that argument is the compare source. The base branch is the branch from your `.neon` context file (written by [`neon link`](/docs/cli/link)), or the project's default branch if no context is configured. For example, `neon branches schema-diff development` compares your context branch to `development`.
+- **No arguments:** the command compares the branch from your `.neon` context file, or the project's default branch if no context is configured, to its parent.
 
 The `[compare-source]` specifies the branch or state to compare against. Options are:
 
 - `^self`: compares the selected branch to an earlier point in its own history. You must specify a timestamp or LSN.
-- `^parent`: compares the selected branch to the head of its parent branch. You can append `@timestamp` or `@lsn` to compare to an earlier point in the parent's history.
+- `^parent`: compares the selected branch to the head of its parent branch. You can append `@timestamp` or `@lsn` to compare to an earlier point in the parent's history. The parent is the `---` side and the selected branch is the `+++` side, so columns the branch added show as `+` lines. The selected branch must have a parent: on a root branch such as `main`, the command fails with `Branch has no parent`.
 - A branch ID or name: compares the selected branch to the head of another specified branch. Append `@timestamp` or `@lsn` to compare to an earlier point in the specified branch's history.
 
 <CliUsage command="branches schema-diff" />
@@ -416,6 +422,8 @@ The output indicates that in the table `public.playing_with_neon`, a new column 
 +    description character varying(255)
  );
 ```
+
+The command exits with code `0` whether or not the schemas differ. When they match, it prints `No schema differences` to stderr.
 
 Compare the schema of `feature/user-auth` to an earlier point in its own history at LSN `0/123456`:
 

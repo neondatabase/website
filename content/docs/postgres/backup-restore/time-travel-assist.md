@@ -13,7 +13,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/time-travel-assist
-updatedOn: '2026-08-24T14:50:50.826Z'
+updatedOn: '2026-12-30T14:27:37.403Z'
 ---
 
 To help review your data's history, Time Travel lets you connect to any selected point in time still covered by your project's **history window** (the retention configured for **instant restore**) and then run queries against that connection. Time Travel is part of Neon's **instant restore** feature, which maintains a history of changes through Write-Ahead Log (WAL) records.
@@ -101,7 +101,7 @@ Here is how to use Time Travel from the **SQL Editor**, from **Backup & Restore*
 <TabItem>
 
 1. In the Neon Console, select your branch, then open **Postgres database** > **Backup & Restore** and go to **Restore from history**.
-1. Select the branch you want to query against, then select a timestamp, the same as you would to [Restore a branch](#restore-a-branch-to-an-earlier-state).
+1. Select the branch you want to query against, then select a timestamp, the same as you would to [Restore a branch](/docs/postgres/backup-restore/branch-restore).
 
    ![time travel selection](/docs/guides/time_travel_restore_select.png)
 
@@ -137,6 +137,8 @@ Example:
 neon connection-string main@2024-04-21T00:00:00Z
 postgresql://alex:AbC123dEf@br-broad-mouse-123456.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require&options=neon_timestamp%3A2024-04-21T00%3A00%3A00Z
 ```
+
+The connection string includes the role's password. To connect without printing it, add `--psql`, as shown next.
 
 ### Connect directly with psql
 
@@ -178,13 +180,13 @@ Example:
 neon cs main@2024-01-01T00:00:00Z --project-id noisy-pond-12345678
 ```
 
-Alternatively, you can set a durable project context that remains active until you remove or change the context:
+Alternatively, link the folder to the project with `neon link`, so commands you run in that folder use it without `--project-id`:
 
 ```bash
-neon set-context --project-id <project id>
+neon link --org-id <org id> --project-id <project id> --branch main
 ```
 
-Read more about getting connection strings from the CLI in [Neon CLI commands — connection-string](/docs/cli/connection-string), and more about setting contexts in [CLI - set-context](/docs/cli/set-context).
+Read more about getting connection strings from the CLI in [Neon CLI commands — connection-string](/docs/cli/connection-string), and more about linking a folder in [CLI - link](/docs/cli/link).
 
 </TabItem>
 

@@ -7,7 +7,7 @@ summary: >-
   connection saturation, cache misses, or replication lag, and decide whether
   to scale up or enable pooling. Historical data retention depends on your plan.
 enableTableOfContents: true
-updatedOn: '2026-11-28T16:14:05.555Z'
+updatedOn: '2026-12-21T23:19:27.844Z'
 ---
 
 The **Monitoring** dashboard in the Neon console provides several graphs for monitoring system and database metrics. You can access the **Monitoring** dashboard from the sidebar in the Neon Console.
@@ -40,31 +40,31 @@ The values and plotted lines in your graphs will drop to `0` when your compute i
 
 ![Monitoring page RAM graph](/docs/introduction/monitor_ram.png)
 
-This graph shows allocated RAM and usage over time for the selected compute.
+This graph shows the RAM allocated to the selected compute and the RAM it uses over time. Values are a percentage of the max autoscaling size, so 100% is the RAM at the largest size the compute can scale to. The chart legend reads **% of max CU RAM**.
 
-**RAM allocated**: The amount of allocated RAM.
+**Allocated**: The share of the max RAM that's allocated.
 
-RAM is allocated according to the size of your compute or your [autoscaling](/docs/guides/autoscaling-guide) configuration, if applicable. For example, if your compute size is .25 CU (1 GB RAM), your allocated RAM is always 1 (GB). With autoscaling, allocated RAM increases and decreases as your compute size scales up and down in response to load. If [scale to zero](/docs/guides/scale-to-zero-guide) is enabled and your compute transitions to an idle state after a period of inactivity, allocated RAM drops to 0.
+RAM is allocated according to the size of your compute or your [autoscaling](/docs/guides/autoscaling-guide) configuration, if applicable. For example, if your autoscaling range is 0.5 to 2 CU and your compute is at 1 CU, allocated RAM is 50%. With autoscaling, allocated RAM increases and decreases as your compute scales up and down in response to load. If [scale to zero](/docs/guides/scale-to-zero-guide) is enabled and your compute transitions to an idle state after a period of inactivity, allocated RAM drops to 0%.
 
-**RAM usage**: The amount of RAM used.
+**Used**: The share of the max RAM that's used.
 
-The graph plots a line showing the amount of RAM used. If the line regularly reaches the maximum amount of allocated RAM, consider increasing your compute size to increase the amount of allocated RAM. To see the amount of RAM allocated for each Neon compute size, see [Compute size and autoscaling configuration](/docs/manage/computes#compute-size-and-autoscaling-configuration).
+If the used line regularly reaches the allocated line, consider increasing your compute size or your autoscaling maximum. To see the compute sizes available with Neon, see [Compute size and autoscaling configuration](/docs/manage/computes#compute-size-and-autoscaling-configuration).
 
-**RAM cached**: The amount of data cached in memory.
+**Cached**: The share of the max RAM that holds cached data.
 
 ## CPU
 
 ![Monitoring page CPU graph](/docs/introduction/monitor_cpu.png)
 
-This graph shows the amount of allocated CPU and usage over time for the selected compute.
+This graph shows the CPU allocated to the selected compute and the CPU it uses over time. Values are a percentage of the max autoscaling size, so 100% is the CPU at the largest size the compute can scale to. The chart legend reads **% of max CU**.
 
-**Allocated CU**: The amount of allocated CPU.
+**Allocated**: The share of the max CPU that's allocated.
 
-CPU is allocated according to the size of your compute or your [autoscaling](/docs/guides/autoscaling-guide) configuration, if applicable. For example, if your compute size is .25 CU (1 GB RAM), your allocated CPU scales proportionally. With autoscaling, allocated CPU increases and decreases as your compute size scales up and down in response to load. If [scale to zero](/docs/guides/scale-to-zero-guide) is enabled and your compute transitions to an idle state after a period of inactivity, allocated CPU drops to 0.
+CPU is allocated according to the size of your compute or your [autoscaling](/docs/guides/autoscaling-guide) configuration, if applicable. For example, if your autoscaling range is 0.5 to 2 CU and your compute is at 1 CU, allocated CPU is 50%. With autoscaling, allocated CPU increases and decreases as your compute scales up and down in response to load. If [scale to zero](/docs/guides/scale-to-zero-guide) is enabled and your compute transitions to an idle state after a period of inactivity, allocated CPU drops to 0%.
 
-**CU Usage**: The amount of CPU used, in [Compute Units (CU)](/docs/reference/glossary#compute-unit-cu).
+**Used**: The share of the max CPU that's used.
 
-If the plotted line regularly reaches the maximum amount of allocated CPU, consider increasing your compute size. To see the compute sizes available with Neon, see [Compute size and autoscaling configuration](/docs/manage/computes#compute-size-and-autoscaling-configuration).
+If the used line regularly reaches the allocated line, consider increasing your compute size or your autoscaling maximum. To see the compute sizes available with Neon, see [Compute size and autoscaling configuration](/docs/manage/computes#compute-size-and-autoscaling-configuration).
 
 ## Postgres connections count
 

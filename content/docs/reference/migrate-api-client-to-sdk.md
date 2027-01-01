@@ -7,7 +7,7 @@ summary: >-
   layer 1.0 breaking changes. Use this page when updating scripts, CI jobs, or
   apps that call the Neon Platform API with TypeScript.
 enableTableOfContents: true
-updatedOn: '2026-08-27T18:25:57.494Z'
+updatedOn: '2026-12-22T19:22:17.759Z'
 ---
 
 <Admonition type="note" title="@neondatabase/api-client still works">
@@ -18,15 +18,15 @@ This guide maps common `@neondatabase/api-client` patterns to [`@neon/sdk`](/doc
 
 ## What changes
 
-|               | `@neondatabase/api-client`                      | `@neon/sdk`                                                              |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------ |
-| HTTP client   | Axios                                           | `fetch` (zero runtime dependencies)                                      |
-| Factory       | `createApiClient({ apiKey })`                   | `createNeonClient({ apiKey })`                                           |
-| Method layout | Flat (`listProjects`, `createProjectBranch`, …) | Namespaced (`neon.projects.list()`, `neon.branches.create()`, …)         |
-| Success path  | `response.data` on Axios responses              | `{ data, error }` by default, or bare resource with `throwOnError: true` |
-| Errors        | `AxiosError` + `error.response`                 | Typed `NeonError` hierarchy (`kind`: `api`, `not_found`, `auth`, …)      |
-| Node.js       | Broader support                                 | **≥ 20.19** (or any runtime with global `fetch`)                         |
-| Low-level API | Generated methods on the client                 | `raw.*` functions + `neon.client`                                        |
+|               | `@neondatabase/api-client`                      | `@neon/sdk`                                                                |
+| ------------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| HTTP client   | Axios                                           | `fetch` (zero runtime dependencies)                                        |
+| Factory       | `createApiClient({ apiKey })`                   | `createNeonClient({ apiKey })`                                             |
+| Method layout | Flat (`listProjects`, `createProjectBranch`, …) | Namespaced (`neon.projects.list({ … })`, `neon.branches.create({ … })`, …) |
+| Success path  | `response.data` on Axios responses              | `{ data, error }` by default, or bare resource with `throwOnError: true`   |
+| Errors        | `AxiosError` + `error.response`                 | Typed `NeonError` hierarchy (`kind`: `api`, `not_found`, `auth`, …)        |
+| Node.js       | Broader support                                 | **≥ 20.19** (or any runtime with global `fetch`)                           |
+| Low-level API | Generated methods on the client                 | `raw.*` functions + `neon.client`                                          |
 
 ## Install and swap the package
 
@@ -71,24 +71,24 @@ const neon = createNeonClient({
 
 Common Platform API calls and their `@neon/sdk` equivalents:
 
-| `@neondatabase/api-client`             | `@neon/sdk`                                                                     |
-| -------------------------------------- | ------------------------------------------------------------------------------- |
-| `getCurrentUserOrganizations()`        | `neon.user.organizations()`                                                     |
-| `getCurrentUserInfo()`                 | `neon.user.me()`                                                                |
-| `listProjects({ org_id })`             | `neon.projects.list({ org_id }).page()` or `.all()`                             |
-| `createProject({ project })`           | `neon.projects.create({ name, region_id, … })`                                  |
-| `getProject(projectId)`                | `neon.projects.get(projectId)`                                                  |
-| `deleteProject(projectId)`             | `neon.projects.delete(projectId)`                                               |
-| `listProjectBranches({ projectId })`   | `neon.branches.list(projectId).page()` or `.all()`                              |
-| `createProjectBranch(projectId, body)` | `neon.branches.create(projectId, input)` or `neon.branches.createAndConnect(…)` |
-| `getConnectionUri(projectId, query)`   | `neon.postgres.connectionString({ projectId, … })`                              |
-| `listProjectBranchDatabases(…)`        | `neon.postgres.databases.list(…)`                                               |
-| `createProjectBranchDatabase(…)`       | `neon.postgres.databases.create(…)`                                             |
-| `listProjectBranchRoles(…)`            | `neon.postgres.roles.list(…)`                                                   |
-| `createProjectBranchRole(…)`           | `neon.postgres.roles.create(…)`                                                 |
-| `listProjectEndpoints(projectId)`      | `neon.postgres.endpoints.list(projectId)`                                       |
-| `listApiKeys()`                        | `neon.apiKeys.list()`                                                           |
-| `getActiveRegions()`                   | `neon.regions.list()`                                                           |
+| `@neondatabase/api-client`             | `@neon/sdk`                                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `getCurrentUserOrganizations()`        | `neon.user.organizations()`                                                                    |
+| `getCurrentUserInfo()`                 | `neon.user.me()`                                                                               |
+| `listProjects({ org_id })`             | `neon.projects.list({ org_id }).page()` or `.all()`                                            |
+| `createProject({ project })`           | `neon.projects.create({ name, region_id, … })`                                                 |
+| `getProject(projectId)`                | `neon.projects.get({ projectId })`                                                             |
+| `deleteProject(projectId)`             | `neon.projects.delete({ projectId })`                                                          |
+| `listProjectBranches({ projectId })`   | `neon.branches.list({ projectId }).page()` or `.all()`                                         |
+| `createProjectBranch(projectId, body)` | `neon.branches.create({ projectId, … })` or `neon.branches.createAndConnect({ projectId, … })` |
+| `getConnectionUri(projectId, query)`   | `neon.postgres.connectionString({ projectId, … })`                                             |
+| `listProjectBranchDatabases(…)`        | `neon.postgres.databases.list({ projectId, branchId })`                                        |
+| `createProjectBranchDatabase(…)`       | `neon.postgres.databases.create({ projectId, branchId, … })`                                   |
+| `listProjectBranchRoles(…)`            | `neon.postgres.roles.list({ projectId, branchId })`                                            |
+| `createProjectBranchRole(…)`           | `neon.postgres.roles.create({ projectId, branchId, … })`                                       |
+| `listProjectEndpoints(projectId)`      | `neon.postgres.endpoints.list({ projectId })`                                                  |
+| `listApiKeys()`                        | `neon.apiKeys.list()`                                                                          |
+| `getActiveRegions()`                   | `neon.regions.list()`                                                                          |
 
 Endpoints that are not wrapped in an ergonomic namespace remain available through [`raw`](/docs/reference/typescript-sdk#raw-layer).
 
@@ -108,7 +108,7 @@ try {
 **After** — default `{ data, error }` envelope:
 
 ```typescript
-const { data: project, error } = await neon.projects.get(projectId);
+const { data: project, error } = await neon.projects.get({ projectId });
 if (error) {
   if (error.kind === 'not_found') {
     // handle 404
@@ -122,7 +122,7 @@ console.log(project);
 
 ```typescript
 const neon = createNeonClient({ apiKey, throwOnError: true });
-const project = await neon.projects.get(projectId); // throws NeonError on failure
+const project = await neon.projects.get({ projectId }); // throws NeonError on failure
 ```
 
 ## Side-by-side examples
@@ -176,7 +176,8 @@ await apiClient.createProjectBranch(projectId, {
 });
 
 // After — read-write compute is attached by default
-const { data, error } = await neon.branches.create(projectId, {
+const { data, error } = await neon.branches.create({
+  projectId,
   name: 'dev-1',
   parent_id: parentBranchId,
 });
@@ -193,7 +194,9 @@ await apiClient.createProjectBranchDatabase(projectId, branchId, {
 });
 
 // After
-const { error } = await neon.postgres.databases.create(projectId, branchId, {
+const { error } = await neon.postgres.databases.create({
+  projectId,
+  branchId,
   name: 'mydb',
   owner_name: 'neondb_owner',
 });

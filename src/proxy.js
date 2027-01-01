@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 
-import { checkCookie, getReferer } from 'app/actions';
 import { SITEMAP_MD } from 'constants/agent-discovery';
 import { CONTENT_ROUTES, GENERATED_PAGE_MARKDOWN_PATHS } from 'constants/content';
-import LINKS from 'constants/links';
 import { NON_AGENT_FETCH_HEADERS } from 'constants/llm-analytics';
 import { STATIC_MD_PATHS } from 'constants/static-md-manifest';
 
@@ -22,11 +20,6 @@ import {
   markdownNotFoundResponse,
   markdownResponse,
 } from './utils/markdown-response';
-
-const SITE_URL =
-  process.env.VERCEL_ENV === 'preview'
-    ? `https://${process.env.VERCEL_BRANCH_URL}`
-    : process.env.NEXT_PUBLIC_DEFAULT_SITE_URL;
 
 const IMAGE_EXTENSION = /\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/i;
 const GUIDE_AUTHOR_PATH = /^\/guides\/authors\/[^/]+$/;
@@ -233,23 +226,22 @@ const SITEMAP_MD_PATHS = new Set([SITEMAP_MD.path, ...SITEMAP_MD.aliases]);
 // isContentRoute branch would otherwise apply (this short-circuit runs before it)
 // plus the LLM read beacon. Without this, static skill files would lose the
 // X-Robots-Tag: noindex they get on the isContentRoute path and become indexable.
-function servedStaticMarkdown(analytics) {
+function servedStaticMarkdown(analytics, response = NextResponse.next()) {
   analytics.track({ branch: 'static-markdown' });
-  const response = applyDocHeaders(NextResponse.next());
   response.headers.set('X-Robots-Tag', 'noindex');
-  return response;
+  return applyDocHeaders(response);
 }
 
 // Maps a skill-discovery alias to the real file a next.config rewrite sends it
 // to, or null if pathname isn't such an alias. These have no physical file at
-// the request path. Covers SKILL.md and its `references/` files: SKILL.md links
-// references relatively, so an agent that loaded it from a .well-known URL
+// the request path. Covers every .md in the skill, at any depth: SKILL.md links
+// its references relatively, so an agent that loaded it from a .well-known URL
 // requests the references there too. Keep in sync with the skill-discovery
 // rewrites in next.config.js.
 function skillAliasTarget(pathname) {
   if (pathname === '/skill.md') return '/docs/ai/skills/neon-postgres/SKILL.md';
   const match = pathname.match(
-    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/(SKILL\.md|references\/[^/]+\.md)$/
+    /^\/(?:docs\/)?\.well-known\/(?:agent-skills|skills)\/([^/]+)\/(.+\.md)$/
   );
   return match ? `/docs/ai/skills/${match[1]}/${match[2]}` : null;
 }
@@ -311,7 +303,8 @@ function trailingPunctuationRedirectResponse(req, pathname) {
   return NextResponse.redirect(url, 308);
 }
 
-function staticMarkdownResponse(pathname, analytics) {
+function staticMarkdownResponse(req, analytics) {
+  const { pathname } = req.nextUrl;
   if (!pathname.endsWith('.md') || pathname.startsWith('/md/')) return null;
 
   // /docs/sitemap.md is a route handler, not a file in public/, and its aliases
@@ -334,6 +327,14 @@ function staticMarkdownResponse(pathname, analytics) {
   // Checked before getMarkdownPath because some static files also have a
   // CUSTOM_MARKDOWN_PATHS mapping (e.g. /pricing.md) — the file is right here.
   if (STATIC_MD.has(pathname)) return servedStaticMarkdown(analytics);
+
+  // Relative links in /skill.md and /docs/skill.md resolve beside the shortcut.
+  const reference = pathname.match(/^\/(?:docs\/)?references\/([^/]+\.md)$/);
+  if (reference && STATIC_MD.has(SKILL_REFERENCE_BASE + reference[1])) {
+    const url = req.nextUrl.clone();
+    url.pathname = SKILL_REFERENCE_BASE + reference[1];
+    return servedStaticMarkdown(analytics, NextResponse.rewrite(url));
+  }
 
   // Has a generated /md sibling → let the existing fetch-based branch serve it
   // (or return its own markdown 404); both outcomes are tracked there.
@@ -481,7 +482,7 @@ async function handleProxy(req, analytics) {
 
     // Missing `.md` with no generated /md sibling → markdown 404 (real static
     // files pass through). Covers skills, .well-known, and arbitrary paths.
-    const staticMd = staticMarkdownResponse(pathname, analytics);
+    const staticMd = staticMarkdownResponse(req, analytics);
     if (staticMd) return staticMd;
 
     const isAgent = wantsNegotiatedMarkdown(req);
@@ -576,37 +577,8 @@ async function handleProxy(req, analytics) {
       return applyNegotiationVary(response);
     }
 
-    // Check if the user is logged in. Only / and /home use it, and the proxy
-    // runs on every page, so skip the cookie read everywhere else.
-    if (pathname !== '/' && pathname !== '/home') {
-      const response = NextResponse.next();
-      return getMarkdownPath(pathname) ? applyNegotiationVary(response) : response;
-    }
-
-    try {
-      const isLoggedIn = await checkCookie('neon_login_indicator');
-      if (pathname === '/' && isLoggedIn) {
-        try {
-          const referer = await getReferer();
-          // If user is already browsing the site, show them the homepage
-          if (
-            referer.includes(process.env.VERCEL_BRANCH_URL) ||
-            referer.includes(process.env.NEXT_PUBLIC_DEFAULT_SITE_URL)
-          ) {
-            return NextResponse.redirect(new URL('/home', req.url));
-          }
-        } catch (error) {
-          console.error('Error getting referer:', error);
-        }
-        // If user came from external source, redirect to console
-        return NextResponse.redirect(LINKS.console);
-      }
-      // If not logged in but on /home, redirect to main homepage
-      if (pathname === '/home' && !isLoggedIn) {
-        return NextResponse.redirect(new URL(SITE_URL));
-      }
-    } catch (error) {
-      console.error('Error checking login indicator:', error);
+    if (pathname === '/home') {
+      return NextResponse.redirect(new URL('/', req.url));
     }
 
     const response = NextResponse.next();
@@ -614,14 +586,14 @@ async function handleProxy(req, analytics) {
   } catch (error) {
     console.error('Middleware execution error:', error);
     // General error fallback
-    return NextResponse.redirect(new URL(SITE_URL));
+    return NextResponse.redirect(new URL('/', req.url));
   }
 }
 
 export const config = {
   matcher: [
-    '/', // Check if the user is logged in
-    '/home', // Check if the user is logged in
+    '/', // Homepage markdown negotiation
+    '/home', // Legacy homepage URL
     '/pricing', // Agent-friendly pricing page
     '/functions', // Agent-friendly Functions page
     '/functions/templates', // Agent-friendly Function Registry catalog
@@ -630,6 +602,7 @@ export const config = {
     '/object-storage', // Agent-friendly Object Storage page
     '/auth', // Agent-friendly Auth product page
     '/lakebase', // Agent-friendly Lakebase page
+    '/realtime', // Realtime product page
     '/software-factory', // Agent-friendly software factory hub
     '/case-studies', // Agent-friendly case studies index
     '/examples', // Agent-friendly example apps index
@@ -671,6 +644,7 @@ export const config = {
     '/autoscaling-report',
     '/faster',
     '/hipaa-contractors',
+    '/migration-assistance',
     '/platform-terms',
     '/platforms',
     '/storage',

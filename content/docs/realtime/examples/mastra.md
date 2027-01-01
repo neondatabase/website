@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with Mastra to keep users and agents in sync.'
 summary: >-
   Use Mastra with Neon Realtime: start agents from your writes, store their memory and traces in Postgres, sync them to the browser and restart them when users edit.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 To Realtime, a [Mastra](https://mastra.ai) agent is one more writer on your data. This example [triggers agents when users write data](#start-agents-from-your-writes) and [syncs agent activity](#sync-agent-activity-to-the-browser) and [agent sessions](#store-mastras-data-in-your-database) through the database.
@@ -133,13 +133,13 @@ export const sealSpans = createServerFn({ method: "POST" }).handler(async () => 
     })
     .from(mastraAiSpans)
     .where(eq(mastraAiSpans.resourceId, workspaceId))
-  return realtime.seal({ query })
+  return realtime.query(query).seal()
 })
 ```
 
 - `mastraAiSpans` declares only the columns you sync. Mastra creates and migrates the table, so keep it out of your Drizzle migrations
 - Mastra's timestamp column names differ from their Drizzle field names, so `startedAt` and `endedAt` need an [SQL alias](./drizzle#alias-renamed-and-computed-fields)
-- [`realtime.seal()`](../sdks/typescript/backend#backend-realtimeserverseal) seals the server's `workspaceId`, so a browser only gets its own workspace's spans
+- `realtime.query(query).seal()` seals the server's `workspaceId`, so a browser only gets its own workspace's spans
 
 ### Filter the spans in the browser
 
@@ -201,7 +201,7 @@ The abort reaches `generate()` through its `abortSignal` and the tools check the
 ## Next steps
 
 - read the guides on [queries](../guides/queries), [subscribing](../guides/subscribing) and [optimistic mutations](../guides/mutations)
-- look up `realtime.seal()` and `realtimeCollectionOptions()` in the [SDK reference](../sdks/typescript)
+- look up `createRealtime()` and `realtimeCollectionOptions()` in the [SDK reference](../sdks/typescript)
 - see the [Drizzle](./drizzle) and [TanStack](./tanstack) examples
 - read Mastra's docs on [storage](https://mastra.ai/docs/storage), [memory](https://mastra.ai/docs/memory/overview) and [tracing](https://mastra.ai/docs/observability/tracing/overview)
 - browse the [full source on GitHub](https://github.com/thruflo/livebase)

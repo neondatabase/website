@@ -16,7 +16,7 @@ redirectFrom:
   - /docs/guides/partner-consumption-metrics
   - /docs/manage/orgs-api-consumption
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:27:12.278Z'
+updatedOn: '2026-12-22T18:39:21.597Z'
 ---
 
 Using the Neon API, you can query consumption metrics to track your resource usage. This page covers the project and branch metrics endpoints for usage-based plans. To monitor usage in the Console instead, see [Monitor billing and usage](/docs/introduction/monitor-usage).
@@ -429,7 +429,7 @@ curl --request GET \
                 },
                 {
                   "metric_name": "ai_gateway_input_tokens",
-                  "model": "gpt-5-mini",
+                  "model": "gpt-5-4-mini",
                   "value": 51200
                 },
                 {
@@ -439,7 +439,7 @@ curl --request GET \
                 },
                 {
                   "metric_name": "ai_gateway_output_tokens",
-                  "model": "gpt-5-mini",
+                  "model": "gpt-5-4-mini",
                   "value": 9800
                 }
               ]

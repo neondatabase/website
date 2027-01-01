@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-09T16:34:20.004Z'
+updatedOn: '2026-12-30T08:08:26.276Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -146,6 +146,8 @@ const handleDiscordSignIn = async () => {
 ```
 
 </CodeTabs>
+
+You can't set Google's `prompt` parameter, so you can't force Google's account chooser with `prompt=select_account`. Managed Better Auth doesn't send `prompt` to Google, and it ignores a `prompt` value in the `signIn.social()` request. Google sign-in uses Google's default behavior. This applies with shared keys and with your own Google credentials.
 
 ## Handle the callback
 
@@ -356,6 +358,8 @@ Register an app in the [Microsoft Entra admin center](https://entra.microsoft.co
 6. Add the Client ID and Client Secret to the branch, as described in [Create OAuth apps and paste credentials into Neon](#3-create-oauth-apps-and-paste-credentials-into-neon).
 
 Microsoft client secrets expire. Create a new secret and update the provider in Neon before the old one expires.
+
+Managed Better Auth requests the `openid`, `profile`, `email`, `User.Read`, and `offline_access` scopes when a user signs in with Microsoft, and you can't change this list in the provider settings.
 
 ### Tenant
 
