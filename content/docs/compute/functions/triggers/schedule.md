@@ -7,7 +7,7 @@ summary: >-
   a five-field UTC cron reference, how to confirm a run in the logs, and the
   common errors.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 Schedule a function to run recurring work as your own code: a nightly report, a cleanup job, a periodic sync, or a health check. It runs next to your data and fires even when the compute is scaled to zero.
@@ -48,6 +48,8 @@ Docs: https://neon.com/docs/compute/functions/triggers/schedule.md
 ## Write a handler for the scheduled call
 
 A scheduled invocation is a `POST` whose JSON body carries the occurrence: `data.scheduled_at`, the `trigger` that fired, and an `invocation_id`. Neon delivers it to the function's public URL, so the route sits outside your auth middleware. You can confirm the call came from Neon with the `X-Neon-Trigger-Invocation-Id` header (see [Confirming a request came from Neon](/docs/compute/functions/triggers/overview#confirming-a-request-came-from-neon)); keep the handler idempotent and guard destructive actions regardless.
+
+The example below is TypeScript. For a Python handler, see [Handle Function Trigger deliveries](/docs/compute/functions/python#handle-function-trigger-deliveries).
 
 This [Hono](https://hono.dev) function checks a URL and records the result:
 
@@ -390,7 +392,7 @@ The request body is strict: any field not in the schema is rejected rather than 
 
 |                        | pg_cron                              | Function Triggers                                                                            |
 | ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Runs                   | A SQL statement or Postgres function | Your JavaScript or TypeScript function                                                       |
+| Runs                   | A SQL statement or Postgres function | Your Node.js or Python function                                                              |
 | Where                  | Inside the Postgres compute          | On Neon's compute, next to your data                                                         |
 | External APIs          | No                                   | Yes: HTTP, [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) |
 | Compute scaled to zero | Doesn't run                          | Runs; the invocation starts the function                                                     |

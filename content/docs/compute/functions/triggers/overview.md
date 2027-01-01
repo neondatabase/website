@@ -9,7 +9,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/compute/functions/triggers
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 A Function Trigger tells Neon to invoke a deployed [Neon Function](/docs/compute/functions/overview) in response to an event, so recurring or event-driven work runs as your own code next to your data. There's no scheduler or queue to operate and no compute kept running to watch for the event. Functions are long-running, so one trigger handles a quick health check or a table-scanning batch, and it fires even when the compute is scaled to zero.
@@ -79,6 +79,8 @@ When a trigger fires, Neon sends the function:
 
 Design your handler for the trigger type you use: it answers `POST` and reads what it needs from `data`.
 
+Triggers work the same for Node.js and Python functions. In a Python function, `parse_trigger_delivery` from `neon-functions` checks the header and parses the body for you. See [Handle Function Trigger deliveries](/docs/compute/functions/python#handle-function-trigger-deliveries).
+
 A trigger invocation can be slower on a cold start: if the function's runtime was idle and evicted, Neon spins it up first, and a query to a Postgres compute that has [scaled to zero](/docs/introduction/scale-to-zero) wakes that compute too.
 
 ### Confirming a request came from Neon
@@ -144,7 +146,7 @@ Triggers only fire from Neon's side against the deployed function, so a trigger 
    neon dev
    ```
 
-   It serves the functions declared in `neon.ts` with hot reload, injects `DATABASE_URL` and other Neon variables from the linked branch, and prints a local URL for each function (by default `http://localhost:8787`).
+   It serves the Node.js functions declared in `neon.ts` with hot reload, injects `DATABASE_URL` and other Neon variables from the linked branch, and prints a local URL for each function (by default `http://localhost:8787`).
 
 2. Send a `POST` to the local URL plus the trigger's `function_path`, with the same JSON envelope the trigger would send. Include an `X-Neon-Trigger-Invocation-Id` header if your handler checks for it, set to the body's `invocation_id`. A schedule replay carries `data.scheduled_at`:
 
@@ -163,6 +165,8 @@ Triggers only fire from Neon's side against the deployed function, so a trigger 
      -H "X-Neon-Trigger-Invocation-Id: local-2" \
      -d '{"version":1,"invocation_id":"local-2","trigger":{"type":"storage_object_created","id":"trigger-local","name":"local-upload"},"data":{"bucket_name":"my-bucket","object_key":"uploads/report.csv"},"previous_attempts":[],"previous_attempts_omitted":0}'
    ```
+
+`neon dev` doesn't run Python functions. To replay a payload against a Python function, run the app with your framework's server (for example, `uv run --with uvicorn uvicorn main:app --port 8787` for a FastAPI app) and send the same requests.
 
 Handler output appears in the `neon dev` terminal rather than in `neon logs query`. Leave off the `X-Neon-Trigger-Invocation-Id` header to confirm a guarded handler returns `401`. If the handler reads from Object Storage, the bucket and object live on the branch, so deploy first and make sure the object you replay exists there.
 

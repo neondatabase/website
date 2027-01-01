@@ -41,6 +41,14 @@ image-generation   AI image generation API                              Neon    
 
 The `ID` column is what you pass to `neon functions new`.
 
+## Node.js and Python templates
+
+Most templates are TypeScript functions that run on Node.js 24. Python templates run on Python 3.14. They differ in a few ways:
+
+- **Dependencies:** a Python template is a uv project. `neon functions new` locks its dependencies with `uv lock` instead of printing `npm install` lines. See [Python functions](/docs/compute/functions/python#start-from-a-template).
+- **Services:** the CLI can't declare the services a Python template uses, such as AI Gateway or a bucket. The template's README says which ones to add with [`neon config add`](/docs/cli/config#add).
+- **Local runs:** `neon dev` doesn't run Python functions. Run the app with its framework's server, or deploy it to a branch to try it.
+
 ## Before you start
 
 Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. Versions before 9.4.0 don't list new templates, so [update the CLI](/docs/cli/install#upgrade) to get them. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.

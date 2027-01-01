@@ -6,7 +6,7 @@ summary: >-
   the CLI, the Neon API, or neon.ts: a Hono handler for the upload event, the bucket
   and prefix filter, what your function receives, and how to confirm a run in the logs.
 enableTableOfContents: true
-updatedOn: '2026-11-30T15:23:25.092Z'
+updatedOn: '2026-12-23T11:09:05.360Z'
 ---
 
 A `storage_object_created` trigger tells Neon to invoke a deployed [Neon Function](/docs/compute/functions/overview) when an object is created in an [Object Storage](/docs/storage/overview) bucket. Optionally scope it to a key `prefix`, so only uploads under that path fire the function. There's no external event wiring and no compute kept running to watch the bucket.
@@ -47,6 +47,8 @@ Docs: https://neon.com/docs/compute/functions/triggers/object-storage.md
 ## Write a handler for the upload event
 
 An object-created invocation is a `POST` whose JSON body carries the occurrence: `data.bucket_name`, `data.object_key`, the `trigger` that fired, and an `invocation_id`. Neon delivers it to the function's public URL, so the route sits outside your auth middleware. You can confirm the call came from Neon with the `X-Neon-Trigger-Invocation-Id` header (see [Confirming a request came from Neon](/docs/compute/functions/triggers/overview#confirming-a-request-came-from-neon)); keep the handler idempotent and guard destructive actions regardless.
+
+The example below is TypeScript. For a Python handler, see [Handle Function Trigger deliveries](/docs/compute/functions/python#handle-function-trigger-deliveries).
 
 This [Hono](https://hono.dev) function records each uploaded object. From here you'd typically fetch and process the object, enqueue a job, or notify another service:
 
