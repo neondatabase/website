@@ -10,7 +10,7 @@ summary: >-
   any two branches or historical states, expiration timestamps, or adding
   read replica computes.
 enableTableOfContents: true
-updatedOn: '2026-12-30T14:27:37.403Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 redirectFrom:
   - /docs/reference/cli-branches
   - /docs/cli/branch
@@ -117,7 +117,7 @@ neon branches create
 Branch
 Name           br-mute-sunset-123456
 ID             br-mute-sunset-123456
-Current State  ready
+Current State  init
 Created At     2026-09-30T20:07:27Z
 
 Compute

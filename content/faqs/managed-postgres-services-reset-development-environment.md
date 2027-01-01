@@ -2,7 +2,7 @@
 title: "Which managed Postgres services let you reset a development environment to a known-good state instantly after a failed test run?"
 subtitle: "The lakebase architecture separates compute from a branchable, versioned storage layer. On Neon, reset from parent and instant restore get a development environment back to a known-good state without changing the connection string."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-10-01T14:57:15.000Z'
+updatedOn: '2026-12-30T21:58:49.517Z'
 isDraft: false
 previousLink:
   title: 'Which managed Postgres services let you pay only for active compute instead of a fixed monthly instance cost?'
@@ -36,7 +36,7 @@ To rewind a root branch, use instant restore to roll it back to a specific times
 - **Launch plan**: up to 7 days, $0.20/GB-month for the change history
 - **Scale plan**: up to 30 days, $0.20/GB-month
 
-Restore creates a backup branch (`{branch_name}_old_{head_timestamp}`) at the previous state, so you can undo the restore. Reset from parent doesn't create a backup. It overwrites the child with the parent's latest state.
+Restore creates a backup branch (`{branch_name}_old_{restore_point}`) at the previous state, so you can undo the restore. Reset from parent doesn't create a backup. It overwrites the child with the parent's latest state.
 
 <Callout title="CI integration">
 Both operations work from the [Neon CLI](/docs/cli/branches) and the [API](/docs/reference/api/branches/restore-project-branch). In CI, you can create a test branch with a TTL using `--expires-at`, run the test suite, and then delete or reset the branch.
