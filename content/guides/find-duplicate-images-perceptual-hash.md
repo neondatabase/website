@@ -6,21 +6,21 @@ enableTableOfContents: true
 createdAt: '2026-12-30T00:00:00.000Z'
 ---
 
-A file checksum tells you when two files are identical. It stops working as soon as someone resizes the picture, screenshots it, or saves it as WebP. To a checksum, those are different files.
+The usual way to block duplicate uploads is a checksum column with a `UNIQUE` constraint. Upload the same photo twice and Postgres refuses the second one:
 
-A perceptual hash describes what the picture looks like instead of which bytes it's made of. Two copies of one picture get hashes that differ in a few bits. Two unrelated pictures get hashes that differ in many. Postgres can store that hash in a `bit(256)` column and count the differing bits, so finding copies becomes a query.
+```text filename="Output"
+ERROR:  duplicate key value violates unique constraint "images_sha256_key"
+```
 
-On a site where the same picture arrives again and again in different sizes and formats, a hash comparison like this one is the first step of a duplicate check. The second step matters as much: a meme with a new caption is a new meme, and the hash alone can't tell.
+Now save that photo as a smaller WebP and upload it again. This time there's no error. The file has a new checksum, so your table has two rows for the same dog.
 
-In this guide you'll:
+![The same photo of a dog as the original, a smaller WebP, and a version with a caption, next to a different photo. All four SHA-256 checksums are different. Compared with the original, the WebP differs in 2 of 256 hash bits, the captioned version in 7, and the different photo in 114](/guides/images/find-duplicate-images-perceptual-hash/checksum-and-hash.jpg)
 
-- Compute a 256-bit perceptual hash in Node.js
-- Store it in Postgres and find close matches with the `<~>` operator from `pgvector`
-- Handle the pictures that break perceptual hashing, such as blank pages
-- Separate true copies from edited versions
-- Add an HNSW index when the table outgrows a full scan
+The last line under each picture comes from a perceptual hash, which is computed from what the picture looks like instead of the bytes in the file. The two copies of the dog are 2 and 7 bits away from the original. The other photo is 114 bits away. Postgres can store that hash in a `bit(256)` column and count the bits that differ, so finding copies takes one query.
 
-## Choose the right kind of comparison
+The third picture is the tricky one. If your users post memes, a new caption makes a new picture, and its hash is almost the same as the original's. This guide finds the copies first, then adds a second check that tells a copy from an edit. It uses Node.js, `sharp`, and the [`pgvector`](/docs/extensions/pgvector) extension, with no model to run.
+
+## Comparison methods
 
 | You want to find                            | Store                               | Cost per image             |
 | ------------------------------------------- | ----------------------------------- | -------------------------- |
@@ -33,7 +33,8 @@ These work well together. For the last row, see [Build image search over CLIP em
 ## Prerequisites
 
 - Node.js 22 or newer
-- A [Neon](https://console.neon.tech) account and a project
+- A [Neon](https://console.neon.tech/signup) account
+- The [Neon CLI](/docs/cli/install), installed with `npm i -g neon@latest`
 
 ## Set up the project
 
@@ -46,13 +47,26 @@ npm pkg set type=module
 npm install @neondatabase/serverless sharp
 ```
 
-Copy your connection string from the **Connect** dialog in the Neon Console into a `.env` file:
+## Create a Neon project
 
-```text filename=".env"
-DATABASE_URL="postgresql://alex:AbC123dEf@ep-cool-darkness-123456.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require"
+Log in to the Neon CLI. This opens a browser window:
+
+```bash filename="Terminal"
+neon login
 ```
 
-Then create the file that connects to the database:
+Then create a project and link the folder to it:
+
+```bash filename="Terminal"
+# If your account has more than one organization, add --org-id <org-id> (see neon orgs list).
+neon link --project-name image-duplicates --region-id aws-us-east-2
+```
+
+[`neon link`](/docs/cli/link) writes the project's connection string to `.env.local` as `DATABASE_URL`. It also writes a `.neon` file, so the other `neon` commands in this guide know which project to use.
+
+If your shell already has a `DATABASE_URL`, unset it before you run the scripts. Node.js doesn't let `--env-file` replace a variable that's already set, so the scripts would connect to that other database.
+
+Create the file that connects to the database:
 
 ```js filename="db.js"
 import { neon } from '@neondatabase/serverless';
@@ -60,23 +74,35 @@ import { neon } from '@neondatabase/serverless';
 export const sql = neon(process.env.DATABASE_URL);
 ```
 
-## Get some test images
+## Download the sample images
 
-This script downloads eight photos into `library`. It also makes four files in `uploads`. Three come from one photo: a small WebP copy, a captioned version, and a crop. The fourth is a blank page.
+The examples and measurements in this guide use 12 photos from [Lorem Picsum](https://picsum.photos), a placeholder service that serves photos from [Unsplash](https://unsplash.com). The number under each photo is its Lorem Picsum ID:
+
+![The 12 sample photos with their Lorem Picsum IDs: a forest by the sea (10), a waterfall (15), a river in a green valley (28), a cat's nose (40), a laptop on a table (48), a city street (57), a bicycle by a wooden wall (76), a game controller (96), a white desk (119), two people on a bench (129), a laptop with a notebook (180), and a black puppy (237)](/guides/images/find-duplicate-images-perceptual-hash/sample-photos.jpg)
+
+The photographers are Paul Jarvis (10 and 15), Jerry Adney (28), Ryan Mcguire (40), Luke Chesser (48), Nicholas Swanson (57), Alexander Shustov (76), Pawel Kadysz (96), Nadir Balcikli (119), Charlie Foster (129), Galymzhan Abdugalimov (180), and André Spieker (237).
+
+Two scripts in this guide add a caption to a picture, so that part gets its own file:
+
+```js filename="caption.js"
+// A line of white text across the top of a picture, as an SVG layer for sharp.
+export const caption = (text, width, height) =>
+  Buffer.from(
+    `<svg width="${width}" height="${height}"><text x="50%" y="${height * 0.11}" font-size="${width * 0.06}" font-family="Arial" font-weight="900" fill="#fff" stroke="#000" stroke-width="3" text-anchor="middle">${text}</text></svg>`
+  );
+```
+
+The next script downloads the photos into `library`. It also makes four files in `uploads`. Three come from photo 237: a small WebP copy, a captioned version, and a crop. The fourth is a blank page.
 
 ```js filename="samples.js"
 import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
-
-const caption = (text) =>
-  Buffer.from(
-    `<svg width="1200" height="800"><text x="600" y="90" font-size="72" font-family="Arial" font-weight="900" fill="#fff" stroke="#000" stroke-width="3" text-anchor="middle">${text}</text></svg>`
-  );
+import { caption } from './caption.js';
 
 await mkdir('library', { recursive: true });
 await mkdir('uploads', { recursive: true });
 
-for (const id of [10, 15, 28, 40, 57, 76, 96, 237]) {
+for (const id of [10, 15, 28, 40, 48, 57, 76, 96, 119, 129, 180, 237]) {
   const response = await fetch(`https://picsum.photos/id/${id}/1200/800.jpg`);
   if (!response.ok) throw new Error(`Photo ${id}: HTTP ${response.status}`);
   await writeFile(`library/${id}.jpg`, Buffer.from(await response.arrayBuffer()));
@@ -84,7 +110,7 @@ for (const id of [10, 15, 28, 40, 57, 76, 96, 237]) {
 
 await sharp('library/237.jpg').resize(400).webp({ quality: 50 }).toFile('uploads/small.webp');
 await sharp('library/237.jpg')
-  .composite([{ input: caption('MONDAY AGAIN') }])
+  .composite([{ input: caption('MONDAY AGAIN', 1200, 800) }])
   .jpeg()
   .toFile('uploads/captioned.jpg');
 await sharp('library/237.jpg')
@@ -100,7 +126,7 @@ await sharp({ create: { width: 1200, height: 800, channels: 3, background: '#fff
 node samples.js
 ```
 
-## Compute the hash
+## Compute the perceptual hash
 
 The hash in this guide is a difference hash, or dHash. It shrinks the picture to 17 by 16 gray pixels. Then it asks one question 256 times: is this pixel brighter than its neighbor on the right? Each answer is one bit.
 
@@ -138,13 +164,13 @@ Three settings keep the bits stable:
 - **`fastShrinkOnLoad: false`** makes `sharp` resize every format the same way. Its faster path for JPEG and WebP gives slightly different pixels.
 - **`kernel: 'linear'`** averages neighboring pixels without sharpening edges, which the default kernel does.
 
-I tested this on 12 photos, each resized to 300 pixels wide. With the default settings and no margin, a copy was up to 32 bits away from its original. With these three, the largest distance was 9.
+I tested this on the 12 sample photos, each resized to 300 pixels wide. With the default settings and no margin, a copy was up to 32 bits away from its original. With these three, the largest distance was 9.
 
-## Create the table
+## Create the database schema
 
-Run this in the **SQL Editor** in the Neon Console:
+Save the schema as a file:
 
-```sql
+```sql filename="schema.sql"
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE images (
@@ -156,13 +182,19 @@ CREATE TABLE images (
 );
 ```
 
+Run it with [`neon psql`](/docs/cli/psql), which works even if you don't have `psql` installed:
+
+```bash filename="Terminal"
+neon psql -- -f schema.sql
+```
+
 The `sha256` constraint rejects identical files before you compare anything. The `vector` extension is [`pgvector`](/docs/extensions/pgvector). It isn't limited to embeddings: it also adds `<~>`, which counts the bits that differ between two bit strings (the Hamming distance).
 
-The `usable` column handles the pictures that break this method. A blank page has no brightness differences, so its hash is all zeros. A line of black text on white isn't much better. I hashed two such images, one reading "Your order has shipped" and one reading "Error 502: bad gateway". Their hashes were 2 bits apart, which looks like a perfect match.
+The `usable` column handles the pictures that break this method. A blank page has no brightness differences, so its hash is all zeros. A line of black text on white isn't much better. I made two such images, one reading "Your order has shipped" and one reading "Error 502: bad gateway". Their hashes were 2 bits apart, which looks like a perfect match.
 
-Those hashes give themselves away because almost every bit is the same. Counting the set bits and accepting only 16 to 240 keeps them out of every comparison. In one collection of 22,000 images, about 4% fall outside that range.
+Those hashes give themselves away because almost every bit is the same. Counting the set bits and accepting only 16 to 240 keeps them out of every comparison. In my own collection of 22,000 images, about 4% fall outside that range.
 
-## Store the images
+## Load the images into Postgres
 
 ```js filename="load.js"
 import { createHash } from 'node:crypto';
@@ -190,34 +222,109 @@ console.log(`${count} images stored`);
 The hash travels as a string of zeros and ones, and `::bit(256)` turns it into a bit string.
 
 ```bash filename="Terminal"
-node --env-file=.env load.js
+node --env-file=.env.local load.js
 ```
 
 ```text filename="Output"
-8 images stored
+12 images stored
 ```
 
-## Pick a threshold
+## Choose a distance threshold
 
-To see how far apart copies are, I changed 12 photos in several ways and compared each result with its original:
+To see how far a copy drifts from its original, I changed each of the 12 sample photos in nine ways. This is photo 237 after each change, with the number of bits that differ from the original:
 
-| Change                     | Smallest | Median | Largest |
-| -------------------------- | -------- | ------ | ------- |
-| Converted to gray          | 0        | 2      | 7       |
-| JPEG at quality 30         | 0        | 2      | 7       |
-| Resized to 300 pixels wide | 1        | 5      | 9       |
-| Caption added              | 1        | 7      | 10      |
-| WebP at quality 50         | 3        | 6      | 13      |
-| 20% brighter               | 2        | 6      | 20      |
-| Cropped by 5% on each side | 22       | 48     | 66      |
-| Mirrored                   | 24       | 93     | 127     |
-| Two unrelated photos       | 79       | 111    | 136     |
+![Photo 237, a black puppy, after each change. Gray: 1 bit differs. JPEG at quality 30: 0. 300 pixels wide: 1. Caption added: 7. WebP at quality 50: 6. 20% brighter: 2. 5% cropped off each side: 48. 10% cropped off each side: 97. Mirrored: 67](/guides/images/find-duplicate-images-perceptual-hash/photo-changes.jpg)
+
+Across all 12 photos, the distances were:
+
+| Change                      | Smallest | Median | Largest |
+| --------------------------- | -------- | ------ | ------- |
+| Converted to gray           | 0        | 2      | 7       |
+| JPEG at quality 30          | 0        | 2      | 7       |
+| Resized to 300 pixels wide  | 1        | 5      | 9       |
+| Caption added               | 1        | 5      | 9       |
+| WebP at quality 50          | 3        | 5.5    | 13      |
+| 20% brighter                | 2        | 6      | 20      |
+| Cropped by 5% on each side  | 22       | 46     | 66      |
+| Cropped by 10% on each side | 50       | 77     | 103     |
+| Mirrored                    | 24       | 86     | 127     |
+| Two unrelated photos        | 79       | 111    | 136     |
 
 Everything that kept the picture's framing stayed at 20 bits or fewer. No two unrelated photos came closer than 79. This guide uses 24. A larger threshold works when a second check decides every match.
 
-Twelve photos can't settle this for your collection. Before you choose a number, run the same comparison on images like yours.
+Twelve photos can't settle this for your collection. The script below printed the table. Run it on a folder of your own images before you choose a number:
 
-## Find copies of an upload
+<details>
+<summary>distances.js</summary>
+
+```js filename="distances.js"
+import { readdir } from 'node:fs/promises';
+import sharp from 'sharp';
+import { caption } from './caption.js';
+import { perceptualHash } from './hash.js';
+
+const folder = process.argv[2];
+
+const crop = (image, { width, height }, share) =>
+  image.extract({
+    left: Math.round(width * share),
+    top: Math.round(height * share),
+    width: Math.round(width * (1 - 2 * share)),
+    height: Math.round(height * (1 - 2 * share)),
+  });
+
+const changes = {
+  'Converted to gray': (image) => image.grayscale().jpeg(),
+  'JPEG at quality 30': (image) => image.jpeg({ quality: 30 }),
+  'Resized to 300 pixels wide': (image) => image.resize(300).jpeg(),
+  'Caption added': (image, { width, height }) =>
+    image.composite([{ input: caption('MONDAY AGAIN', width, height) }]).jpeg(),
+  'WebP at quality 50': (image) => image.webp({ quality: 50 }),
+  '20% brighter': (image) => image.modulate({ brightness: 1.2 }).jpeg(),
+  'Cropped by 5% on each side': (image, size) => crop(image, size, 0.05).jpeg(),
+  'Cropped by 10% on each side': (image, size) => crop(image, size, 0.1).jpeg(),
+  Mirrored: (image) => image.flop().jpeg(),
+};
+
+const differingBits = (a, b) => [...a].filter((bit, i) => bit !== b[i]).length;
+
+function summarize(distances) {
+  const sorted = distances.sort((a, b) => a - b);
+  const middle = sorted.length / 2;
+  const median = (sorted[Math.ceil(middle) - 1] + sorted[Math.floor(middle)]) / 2;
+  return { smallest: sorted[0], median, largest: sorted.at(-1) };
+}
+
+const originals = [];
+for (const name of await readdir(folder)) {
+  const path = `${folder}/${name}`;
+  originals.push({ path, size: await sharp(path).metadata(), phash: await perceptualHash(path) });
+}
+
+const results = {};
+for (const [name, change] of Object.entries(changes)) {
+  const distances = [];
+  for (const { path, size, phash } of originals) {
+    const changed = await change(sharp(path), size).toBuffer();
+    distances.push(differingBits(phash, await perceptualHash(changed)));
+  }
+  results[name] = summarize(distances);
+}
+
+results['Two unrelated photos'] = summarize(
+  originals.flatMap((a, i) => originals.slice(i + 1).map((b) => differingBits(a.phash, b.phash)))
+);
+
+console.table(results);
+```
+
+</details>
+
+```bash filename="Terminal"
+node distances.js library
+```
+
+## Query for matching images
 
 The query below returns the closest stored images within 24 bits:
 
@@ -233,7 +340,7 @@ LIMIT 3;
 
 The `bit_count` condition applies the blank-page rule to the uploaded image too. If its own hash is unusable, the query returns nothing.
 
-### Tell a copy from an edit
+### Distinguish copies from edited versions
 
 The table above shows a problem. A photo with a caption is about as close to its original as a recompressed copy is. If you delete everything under the threshold, you delete the edits too.
 
@@ -274,7 +381,7 @@ export async function largestTileDifference(imageA, imageB) {
 }
 ```
 
-Looking at the worst tile matters because an edit is often local. A caption changes one strip and leaves the rest alone, so an average over the whole picture hides it. On the same 12 photos, copies that were only resized or only recompressed never went above 2.2. Added captions never went below 21.
+Looking at the worst tile matters because an edit is often local. A caption changes one strip and leaves the rest alone, so an average over the whole picture hides it. On the 12 sample photos, copies that were only resized or only recompressed never went above 2.2. Added captions never went below 19.5.
 
 Now put both steps together:
 
@@ -312,28 +419,28 @@ for (const { path, distance } of matches) {
 Try it on the four uploads:
 
 ```bash filename="Terminal"
-node --env-file=.env check.js uploads/small.webp
-node --env-file=.env check.js uploads/captioned.jpg
-node --env-file=.env check.js uploads/cropped.jpg
-node --env-file=.env check.js uploads/blank.png
+node --env-file=.env.local check.js uploads/small.webp
+node --env-file=.env.local check.js uploads/captioned.jpg
+node --env-file=.env.local check.js uploads/cropped.jpg
+node --env-file=.env.local check.js uploads/blank.png
 ```
 
 ```text filename="Output"
 library/237.jpg: same picture (distance 2, tile difference 2.8)
-library/237.jpg: edited version (distance 7, tile difference 44.9)
+library/237.jpg: edited version (distance 7, tile difference 43.0)
 No match
 No match
 ```
 
-The small WebP is a copy, the captioned one is flagged as an edit, and the blank page matches nothing. The crop is a real miss, covered in [What this method misses](#what-this-method-misses).
+The small WebP is a copy, the captioned one is flagged as an edit, and the blank page matches nothing. The crop is a real miss, covered in [Limitations](#limitations).
 
 The tile check is strict. A copy that's 20% brighter counts as edited, because every tile changed. That's the safer mistake if a match leads to a deletion. You can also try several offsets and scales before you compare, so a slightly shifted copy still lines up with its original.
 
-## List the duplicates you already have
+## Find duplicates in existing data
 
 To check a table against itself, join it to itself:
 
-```sql
+```sql filename="duplicates.sql"
 SELECT a.path, b.path AS copy, a.phash <~> b.phash AS distance
 FROM images AS a
 JOIN images AS b
@@ -343,18 +450,28 @@ WHERE a.usable AND b.usable
 ORDER BY distance;
 ```
 
+```bash filename="Terminal"
+neon psql -- -f duplicates.sql
+```
+
+The 12 sample photos are all different, so this returns no rows for them.
+
 The condition `b.id > a.id` lists each pair once. This compares every image with every other, so the work grows with the square of the table. 2,000 images need 2 million comparisons, and 20,000 need 200 million. For larger tables, add the index below first and look up each image's nearest neighbors instead.
 
-## Add an index when you need one
+## Add an HNSW index
 
-You may not need an index for a while. On a table of 22,000 images, comparing one hash against every row takes about 15 ms with a sequential scan.
+You may not need an index for a while. I added 20,000 random hashes to this table on Neon, and comparing one hash against every row took about 2 ms with a sequential scan. Wider rows take longer to scan.
 
 When a scan gets too slow, add an HNSW index for Hamming distance:
 
-```sql
+```sql filename="index.sql"
 CREATE INDEX images_phash_idx
 ON images USING hnsw (phash bit_hamming_ops)
 WHERE usable;
+```
+
+```bash filename="Terminal"
+neon psql -- -f index.sql
 ```
 
 The index can only help a query that sorts by distance and has a `LIMIT`. Fetch the nearest rows first, then apply the threshold outside:
@@ -374,12 +491,12 @@ ORDER BY distance;
 
 Keep `WHERE usable` in the inner query. The index covers only those rows, so Postgres can't use it without that condition. The check on the uploaded image's own bits moves to your application code or the outer query.
 
-HNSW is approximate, so it can miss a match that a full scan finds. In a test with 20,000 random hashes, it found 196 of 200 planted copies at the default settings. Raising `hnsw.ef_search` finds more and takes longer. See [Optimize pgvector search](/docs/ai/ai-vector-search-optimization) for how to tune it.
+HNSW is approximate, so it can miss a match that a full scan finds. To measure that, I took 200 of the 20,000 random hashes, flipped 12 bits in each, and looked them up. The index found 192 of the 200 originals at the default `hnsw.ef_search` of 40, and all 200 at 100. A higher value takes longer. See [Optimize pgvector search](/docs/ai/ai-vector-search-optimization) for how to tune it.
 
 Run `EXPLAIN ANALYZE` on your own query to confirm that Postgres chose `images_phash_idx`.
 
-## What this method misses
+## Limitations
 
-- **Crops.** Cutting 10% off each side moved the test photos 50 to 103 bits away. You can catch many of these by also storing the hash of the center 80% of each picture and comparing all four combinations.
+- **Crops.** Cutting 10% off each side moved the sample photos 50 to 103 bits away. You can catch many of these by also storing the hash of the center 80% of each picture and comparing all four combinations.
 - **Mirrored and rotated copies.** Hash the flipped version of the upload as well and run the query twice.
 - **Redrawn or restyled pictures.** Those need an embedding. [Build image search over CLIP embeddings with Lakebase Search](/guides/clip-image-search) shows how to store one in the same database.
