@@ -29,7 +29,7 @@ redirectFrom:
   - /docs/introduction/technical-preview-free-tier
   - /docs/introduction/usage-limits
   - /docs/reference/limits
-updatedOn: '2026-12-19T12:53:16.885Z'
+updatedOn: '2026-12-23T16:43:33.209Z'
 ---
 
 Neon offers plans to support you at every stage, from your first prototype to production at scale.
@@ -59,6 +59,7 @@ For AI agent platforms that provision thousands of databases, Neon offers an **A
 | [Public network transfer](#public-network-transfer)   | 5 GB per project included                                          | 500 GB per project included, then $0.09/GB | 500 GB per project included, then $0.09/GB                                                        |
 | [Monitoring](#monitoring)                             | 1 day                                                              | 3 days                                     | 14 days                                                                                           |
 | [Metrics/logs export](#metricslogs-export)            | Not available                                                      | Not available                              | ✅                                                                                                |
+| [Logs](#logs)                                         | Free during beta                                                   | Free during beta                           | Free during beta                                                                                  |
 | [Spending notifications](#spending-notifications)     | Not available                                                      | ✅                                         | ✅                                                                                                |
 | [Instant restore](#instant-restore)                   | No charge, up to 6 hours                                           | $0.20/GB-month                             | $0.20/GB-month                                                                                    |
 | [History window](#history-window)                     | 6 hours, up to 1 GB of changes                                     | Up to 7 days                               | Up to 30 days                                                                                     |
@@ -287,6 +288,10 @@ See [Monitoring dashboard](/docs/introduction/monitoring-page) for details.
 Export metrics and Postgres logs to [Datadog](/docs/guides/datadog) or any [OTel-compatible platform](/docs/guides/opentelemetry).  
 Available only on the **Scale** plan.
 
+### Logs
+
+The [Logs page](/docs/introduction/monitor-logs) and the telemetry data behind it, including [Postgres logs](/docs/introduction/postgres-logs), are free during the beta on every plan. Neon plans to charge for telemetry data after the beta and will announce pricing before charges start. Neon keeps the last 30 days of logs.
+
 ### Spending notifications
 
 Set a monthly spending limit for your organization. Neon emails organization admins at 80% and 100% of the limit and can suspend services when you reach it. Available on the **Launch** and **Scale** plans.
@@ -393,7 +398,7 @@ See [Neon Functions](/docs/compute/functions/overview) for what's included and c
 
 ### AI Gateway
 
-Neon AI Gateway provides access to open-weight and foundation models from multiple providers through a single Neon credential. It's available on all plans, including Free. On the Free plan, you add a payment card and buy prepaid credits without upgrading. Any account with prepaid credits can use every model in the catalog; see [Model access](/docs/ai-gateway/models#model-access) for details.
+Neon AI Gateway provides access to open-weight and foundation models from multiple providers through a single Neon credential. It's available on all plans, including Free. On the Free plan, you add a payment card and buy prepaid credits without upgrading. Any account with prepaid credits can use every model in the catalog, except models restricted in its billing country. See [Model access](/docs/ai-gateway/models#model-access) for details.
 
 Prices match each provider's published list prices, with no additional markup, and draw down a prepaid credit balance you buy from the **Billing** page in the Neon Console.
 

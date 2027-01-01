@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-20T18:00:00.000Z'
-updatedOn: '2026-12-21T19:37:48.749Z'
+updatedOn: '2026-12-28T13:40:34.812Z'
 ---
 
 [Pi](https://pi.dev) is an open-source coding agent that runs in your terminal. Its source and docs are in the [Pi repository](https://github.com/earendil-works/pi).
@@ -26,7 +26,7 @@ The tabs below show Pi 1.10.0 running through the gateway on Linux.
 
 **Session** shows Pi on Claude Sonnet 5.5 writing `primes.mjs` with its `write` tool, running it with its `bash` tool, and reporting the output. The footer shows input and output tokens, cache reads (`R`), the cache hit rate (`CH`), and the cost.
 
-![Pi on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/pi-neon-ai-gateway-session.png)
+![Pi on Claude Sonnet 5.5 writing and running primes.mjs through Neon AI Gateway](/docs/guides/pi-neon-ai-gateway/pi-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -34,7 +34,7 @@ The tabs below show Pi 1.10.0 running through the gateway on Linux.
 
 **Models** shows the `/model` picker with the gateway's models, each marked `[neon]`.
 
-![Pi /model picker listing the Neon AI Gateway models](/docs/guides/pi-neon-ai-gateway-models.png)
+![Pi /model picker listing the Neon AI Gateway models](/docs/guides/pi-neon-ai-gateway/pi-neon-ai-gateway-models.png)
 
 </TabItem>
 
@@ -42,7 +42,7 @@ The tabs below show Pi 1.10.0 running through the gateway on Linux.
 
 **Thinking** shows the `/thinking` picker for Claude Sonnet 5.5. The picker lists only the levels that the catalog gives the model, so `off` isn't there.
 
-![Pi /thinking picker for Claude Sonnet 5.5 showing low, medium, high, xhigh, and max](/docs/guides/pi-neon-ai-gateway-thinking.png)
+![Pi /thinking picker for Claude Sonnet 5.5 showing low, medium, high, xhigh, and max](/docs/guides/pi-neon-ai-gateway/pi-neon-ai-gateway-thinking.png)
 
 </TabItem>
 
@@ -50,7 +50,7 @@ The tabs below show Pi 1.10.0 running through the gateway on Linux.
 
 **Caching** shows the footer after a second prompt in the same Claude Sonnet 5.5 session, with cache reads (`R`) and the cache hit rate (`CH`).
 
-![Pi footer showing cache reads and the cache hit rate on Claude Sonnet 5.5](/docs/guides/pi-neon-ai-gateway-caching.png)
+![Pi footer showing cache reads and the cache hit rate on Claude Sonnet 5.5](/docs/guides/pi-neon-ai-gateway/pi-neon-ai-gateway-caching.png)
 
 </TabItem>
 
@@ -60,7 +60,7 @@ The tabs below show Pi 1.10.0 running through the gateway on Linux.
 
 Pi reads `models.json`, which names the gateway's models and the endpoint for each one. Before each request, Pi runs the key command in that file, which reads the token from your keychain or a token file. Each request carries Pi's system prompt, its tool definitions, and the conversation. The gateway streams the reply back. When the model calls a tool, such as `bash`, `edit`, or `write`, Pi runs it on your machine and sends the output in the next request. The gateway receives only the model requests:
 
-<InlineSvg src="/docs/guides/pi-neon-ai-gateway-flow.svg" title="Pi on your machine gets a Neon AI Gateway token by running the key command in models.json, which reads your keychain or a token file before each request. It sends each model request to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and all other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as bash, edit, or write, Pi runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/pi-neon-ai-gateway/pi-neon-ai-gateway-flow.svg" title="Pi on your machine gets a Neon AI Gateway token by running the key command in models.json, which reads your keychain or a token file before each request. It sends each model request to your branch's gateway host: Claude models to /anthropic/v1/messages, GPT models to /openai/v1/responses, and all other models to /v1/chat/completions. The gateway streams the reply back. When the reply is a tool call, such as bash, edit, or write, Pi runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 

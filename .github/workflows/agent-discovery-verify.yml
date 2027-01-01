@@ -57,7 +57,7 @@ jobs:
       NEON_MODELS_URL: https://neon.com/models.json
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -68,7 +68,7 @@ jobs:
       # for dependency downloads.
       - name: Setup JFrog CLI with OIDC
         id: setup-jfrog
-        uses: jfrog/setup-jfrog-cli@279b1f629f43dd5bc658d8361ac4802a7ef8d2d5 # v4.9.1
+        uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5.3.7
         env:
           JF_URL: https://databricks.jfrog.io
         with:

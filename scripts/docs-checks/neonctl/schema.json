@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "neonctlVersion": "9.22.5",
+  "neonctlVersion": "9.26.0",
   "binaries": [
     "neonctl",
     "neon"
@@ -909,7 +909,7 @@
       "options": {
         "create": {
           "type": "boolean",
-          "describe": "Create the named branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. An existing branch is checked out unchanged.",
+          "describe": "Create the named branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. neon.ts is applied to a new branch, including its Functions. While none of the variables they require is set, and without --env, they are left out with a warning. An existing branch is checked out unchanged.",
           "default": false
         },
         "env": {
@@ -1284,7 +1284,7 @@
               "options": {
                 "allowed-origin": {
                   "type": "array",
-                  "describe": "Allowed browser origin (repeatable). \"*\" allows every origin"
+                  "describe": "Allowed browser origin (repeatable), for every branch. \"*\" allows every origin"
                 }
               },
               "commands": {},
@@ -1346,7 +1346,7 @@
             },
             "update-existing": {
               "type": "boolean",
-              "describe": "Override branch settings that differ from neon.ts without asking",
+              "describe": "Override branch settings without asking and resend declared Auth secrets that Neon masks",
               "default": false
             },
             "wait": {
@@ -1356,7 +1356,7 @@
             },
             "yes": {
               "type": "boolean",
-              "describe": "Answer yes to every confirmation: --update-existing and --allow-protected",
+              "describe": "Approve overrides and protected branch changes without forcing a resend of masked Auth secrets",
               "default": false,
               "alias": "y"
             }
@@ -1892,7 +1892,7 @@
         },
         "update-existing": {
           "type": "boolean",
-          "describe": "Override branch settings that differ from neon.ts without asking",
+          "describe": "Override branch settings without asking and resend declared Auth secrets that Neon masks",
           "default": false
         },
         "wait": {
@@ -1902,7 +1902,7 @@
         },
         "yes": {
           "type": "boolean",
-          "describe": "Answer yes to every confirmation: --update-existing and --allow-protected",
+          "describe": "Approve overrides and protected branch changes without forcing a resend of masked Auth secrets",
           "default": false,
           "alias": "y"
         }
@@ -3002,6 +3002,11 @@
           "describe": "Offer to create neon.ts after interactive linking. Use --no-config to skip the offer",
           "default": true
         },
+        "create": {
+          "type": "boolean",
+          "describe": "Create the branch named by --branch if it does not exist, then check it out. New branches start from the parent set in neon.ts, else the project's default branch. An existing branch is checked out unchanged. Works with an existing project and with --project-name.",
+          "default": false
+        },
         "env-pull": {
           "type": "boolean",
           "describe": "Pull the linked branch's Neon env vars (DATABASE_URL, ...) into a local .env after linking. On by default; use --no-env-pull to skip, for example when injecting env at runtime with `neon-env run` (from `@neon/env`) or `neon dev`.",
@@ -3049,6 +3054,10 @@
         {
           "command": "$0 link --branch-id br-…",
           "description": "Pin a branch in the already-linked project"
+        },
+        {
+          "command": "$0 link --org-id org-… --project-name my-app --region-id aws-us-east-2 --branch dev --create",
+          "description": "Same, with a new branch dev checked out instead of the default branch"
         },
         {
           "command": "$0 link --org-id org-… --project-name my-app --region-id aws-us-east-2",

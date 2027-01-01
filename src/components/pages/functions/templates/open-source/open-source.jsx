@@ -31,7 +31,7 @@ const ITEMS = [
     icon: 'plus',
     title: 'Contribute your own',
     description:
-      'Open a pull request in neondatabase/examples. Once Neon reviews and merges it, it shows up here and in the CLI within about an hour.',
+      'Open a pull request in neondatabase/registry. Once Neon reviews and merges it, it shows up here and in the CLI within about an hour.',
     action: { label: 'Contribute a template', to: LINKS.functionsRegistry },
   },
   {

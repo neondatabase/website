@@ -4,7 +4,7 @@ subtitle: 'Bind live queries to component and agent state.'
 summary: >-
   Bind live queries to React component state with useLiveQuery, change their parameters and handle errors, or sync a broader live query into a TanStack DB collection and derive instant, local queries from it.
 enableTableOfContents: true
-updatedOn: '2026-12-22T18:58:34.171Z'
+updatedOn: '2026-12-31T18:01:37.640Z'
 ---
 
 Build reactive apps and agents using higher-level reactivity primitives that manage live query [subscriptions](./subscribing) for you.
@@ -131,7 +131,7 @@ In this example, the sealed query is a `SealedLiveQuery<Message>`, so `data` is 
 
 `refreshQuery` is how the `useLiveQuery` hook [renews the sealed query](./subscribing#renew-the-sealed-query).
 
-Sealed queries are [short-lived](./queries#renewing-sealed-queries), so the hook calls it 10 seconds before `expiresAt`. If a call fails, the hook retries every second until one succeeds. The callback has to return a sealed query for the same exact query, so `Channel` builds it from the same `channelId` the sealed query was sealed with, as [changing query parameters](#changing-query-parameters) shows. Changing only the callback doesn't restart the subscription, and `useCallback` keeps it stable across renders. Without `refreshQuery`, nothing renews the sealed query, and the rows go `stale` when it expires.
+Sealed queries are [short-lived](./queries#renewing-sealed-queries), so the hook calls it before `expiresAt`: 20 seconds early for the 60-second sealed queries `seal()` issues. If a call fails, the hook retries every second until one succeeds. The callback has to return a sealed query for the same exact query, so `Channel` builds it from the same `channelId` the sealed query was sealed with, as [changing query parameters](#changing-query-parameters) shows. Changing only the callback doesn't restart the subscription, and `useCallback` keeps it stable across renders. Without `refreshQuery`, nothing renews the sealed query, and the rows go `stale` when it expires.
 
 #### initialData
 
@@ -143,7 +143,7 @@ The `utils` in the return value give you access to the hook's underlying [materi
 
 This provides `getSnapshot()`, `getState()`, `awaitRows()`, the `onChange`, `onUpdate` and `onStateChange` listeners, `renew()` and `awaitTxId()`. It's stable for the life of the subscription, so register listeners in an effect and return the remover, as the `onUpdate` listener does.
 
-A `changes` update has already been applied by the time its listener runs, and it [carries the txids](../sdks/typescript/client#client-livequerybatchinfo) of the transactions in it, which the [mutations guide](./mutations#how-optimistic-mutations-work) uses to confirm optimistic writes.
+A `changes` update has already been applied by the time its listener runs, and it [carries the txids](../sdks/typescript/client-types#client-livequerybatchinfo) of the transactions in it, which the [mutations guide](./mutations#how-optimistic-mutations-work) uses to confirm optimistic writes.
 
 `utils` omits `unsubscribe()`, because React owns cleanup. The hook unsubscribes when the component unmounts or its sealed query changes. `getState()` and the listeners report the state of the underlying subscription, so they can differ from the hook's `status`.
 
@@ -396,6 +396,8 @@ export function Inbox({ messagesCollection, channelId }: Props) {
 ```
 
 Pass a different `channelId` and the query re-runs in the browser, against the rows the collection already holds. Local queries only see what the collection holds, so a channel whose messages fall outside the newest 500 shows fewer rows, or none. There's no new sealed query and no round trip to your server, unlike [changing the parameters](#changing-query-parameters) of a `useLiveQuery()` hook. Every view you add, like an unread count or a search across channels, is another local query over the same synced rows.
+
+If the rows a user needs don't fit in one broad query, an on-demand collection loads rows as your local queries need them. See [Query-driven sync with TanStack&nbsp;DB](./tanstack-on-demand).
 
 For server rendering, the [server-side rendering guide](./ssr#with-tanstack-db) seeds a collection on the server and hydrates it in the browser, and the [TanStack example](../examples/tanstack) builds a full app with TanStack&nbsp;Start.
 

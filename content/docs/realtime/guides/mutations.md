@@ -4,7 +4,7 @@ subtitle: 'Show writes instantly in apps and agents, before the server confirms 
 summary: >-
   Write through your own backend, return the transaction id, apply the change optimistically and drop the optimistic state once the change arrives on the live query. Without a framework, with React useOptimistic or with TanStack DB.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-31T18:01:37.640Z'
 ---
 
 Apply instant local writes using [optimistic mutations](#how-optimistic-mutations-work) that [automatically discard their optimistic state](#automatic-management-of-optimistic-state) when the changes [sync in through your live&nbsp;query subscriptions](./subscribing#listen-for-changes).
@@ -21,7 +21,7 @@ Realtime allows you to automate the management and lifecycle of your optimistic 
 
 1. apply the change to local, optimistic state, so the UI updates straight away
 2. send the write through your backend, with your normal validation, authorization and backend logic, which returns the [ID of the transaction](https://www.postgresql.org/docs/current/transaction-id.html) that made it
-3. wait until the subscription has synced that transaction, using [`awaitTxId()`](../sdks/typescript/client#client-materializedlivequerysubscriptionawaittxid)
+3. wait until the subscription has synced that transaction, using [`awaitTxId()`](../sdks/typescript/client-types#client-materializedlivequerysubscriptionawaittxid)
 4. drop the optimistic state
 5. if the write fails, or the transaction doesn't sync before the timeout, drop the optimistic state and show an error
 

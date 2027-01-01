@@ -7,17 +7,9 @@ metadata:
   source: https://github.com/neondatabase/agent-skills/tree/main/skills/neon-realtime
 ---
 
-**FIRST**: Use the parent `neon` skill for a Neon overview, getting started with Neon, Neon development best practices, and more.
-
-If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:
-
-```bash
-neon skills -s neon -y
-```
+**Read the `neon` skill first.** It covers where code runs and how to link a project. If it's missing, ask the user, then run `neon skills -s neon -y`, or read https://neon.com/docs/ai/skills/neon/SKILL.md.
 
 # Neon Realtime
-
-Neon's Realtime makes any SQL query live. Subscribe in realtime to your Lakebase Postgres database. Develop apps and agents with end-to-end reactivity using type-safe live queries and optimistic mutations.
 
 Realtime is new and in beta, so its APIs aren't in your training data. Start from the core pattern below, and read each section's reference file before writing that code.
 
@@ -26,22 +18,22 @@ Realtime is new and in beta, so its APIs aren't in your training data. Start fro
 Realtime's layers compose: a live query engine inside Postgres, the Live SQL API (a WebSocket API), lower-level client SDKs (`seal()`, `subscribe()`), and reactivity primitives such as `useLiveQuery`.
 
 1. In trusted backend code, **define** a live query (any read-only SQL, including joins, aggregates, ordering and limits), **seal** it with `NEON_REALTIME_SECRET` and **expose** it from an authenticated endpoint or server function. The client can't read or change a sealed query's SQL or parameters.
-2. The client **subscribes** with the sealed query. It receives the full initial result, then each committed transaction's changes as one batch. Results stay consistent, but delivery of every change event isn't guaranteed.
+2. The client **subscribes** directly to Realtime with the sealed query. It receives the full initial result, then each committed transaction's changes as one batch. Results stay consistent, but delivery of every change event isn't guaranteed.
 3. **Writes** go through your own API, which returns each write's `txid` for `awaitTxId()`.
 
 ## Core Pattern
 
-Keep sealing and writes in existing authenticated routes or use a Neon Function for a new API. To deploy this Hono example as a Function, default-export `app` and follow [Setup](#setup). The chat app checks `channel_members` before reading or writing `messages`:
+Use a Neon Function to authenticate requests, seal queries and handle writes (see `neon-functions`). In this Hono chat API, both routes check `channel_members` before reading or writing `messages`.
 
 ```ts
-import { createRealtime, rawSql } from "@neon/realtime/server"
+import { createRealtime } from "@neon/realtime/server"
 import { drizzleAdapter } from "@neon/realtime-drizzle"
 import { and, desc, eq, getTableColumns, sql } from "drizzle-orm"
 import { Hono } from "hono"
 import { HTTPException } from "hono/http-exception"
 import { requireUser } from "./auth"
 import { db } from "./db"
-import { channelMembers, messages, type Message } from "./schema"
+import { channelMembers, messages } from "./schema"
 
 export const realtime = createRealtime({ secret: process.env.NEON_REALTIME_SECRET!, db: "neondb", adapter: drizzleAdapter() })
 
@@ -54,13 +46,6 @@ export function messagesQuery(userId: string, channelId: number) {
     .orderBy(desc(messages.created_at))
     .limit(50)
 }
-
-// Or raw SQL
-const rawMessagesQuery = (userId: string, channelId: number) => rawSql<Message>(
-    `SELECT messages.author_id, messages.body, messages.channel_id, messages.created_at, messages.id FROM messages
-     INNER JOIN channel_members ON channel_members.channel_id = messages.channel_id WHERE channel_members.user_id = $1 AND messages.channel_id = $2 ORDER BY messages.created_at DESC LIMIT 50`,
-    [userId, channelId]
-  )
 
 // The id of the transaction that made the change, read in the write's own RETURNING
 const txid = sql<string>`pg_current_xact_id()::text`
@@ -87,6 +72,8 @@ const app = new Hono()
     if (!sent) throw new HTTPException(403, { message: "Not a member of this channel" })
     return c.json({ kind: "committed", txid: sent.txid })
   })
+
+export default app
 ```
 
 The React frontend subscribes and sends optimistic messages:
@@ -153,12 +140,14 @@ Migrating from Electric: Realtime is a drop-in replacement for Electric's role i
 
 ## Setup
 
-- **New app:** `neon bootstrap my-app --template realtime-react`, then `neon deploy` in `my-app`.
-- **Existing app:** follow the [Next.js example](https://neon.com/docs/realtime/examples/nextjs.md). Its setup declares Realtime with `neon config add realtime` and runs `neon deploy`, and [Adapt the example to your app](https://neon.com/docs/realtime/examples/nextjs.md#adapt-the-example-to-your-app) covers raw SQL with `createRealtime()` and no adapter, and apps with their own auth or none.
-- **Enable** it on the linked branch with [`neon realtime enable --allowed-origin <app origin>`](https://neon.com/docs/cli/realtime.md), or declare [`preview: { realtime: true }`](https://neon.com/docs/reference/neon-ts.md#realtime) in `neon.ts` (`neon config add realtime`) and run `neon deploy`. Child branches inherit it. It's unavailable outside the [supported regions](https://neon.com/docs/realtime/overview.md#which-regions-is-it-enabled-in).
+Needs a project in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, or `aws-ap-southeast-1`. A project can't change regions. Child branches inherit Realtime. Subscriptions fail when IP Allow covers the branch or the project blocks public connections (`references/network-controls.md` in the `neon` skill).
+
+- **For a new app**, run `neon bootstrap my-app --template realtime-react --agent <agent> -y`, then `neon deploy` in `my-app` to enable Realtime. If bootstrap prints project IDs instead of linking one, run `neon link --project-id <project-id> -y` first.
+- **For an existing app**, run `neon config add realtime` to declare [`preview: { realtime: true }`](https://neon.com/docs/reference/neon-ts.md#realtime) in `neon.ts`, then `neon deploy` (add `--env <file>` when Functions in `neon.ts` read secrets from that file). Alternatively, run [`neon realtime enable --allowed-origin <app origin>`](https://neon.com/docs/cli/realtime.md) on the linked branch.
+- The [Next.js example](https://neon.com/docs/realtime/examples/nextjs.md) shows how to [adapt the setup](https://neon.com/docs/realtime/examples/nextjs.md#adapt-the-example-to-your-app) for raw SQL with `createRealtime()` and no adapter, or for apps with their own auth or none.
 - **Tables** need a [stable replica identity](references/queries.md#table-requirements); a primary key is enough. Leave [row-level security](references/queries.md#why-not-row-level-security) off on every table a live query reads: Realtime rejects those subscriptions with `unsupported query: row security`. For per-user data, authorize in the sealed query instead (see below).
 - **Environment:** `neon env pull --service postgres --service realtime` writes `DATABASE_URL`, `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET`. Expose only the URL to the browser, under your framework's public prefix (like `VITE_`). `url` options take `NEON_REALTIME_URL`; `db` takes the database name from `DATABASE_URL`.
-- **Sealing in a Neon Function:** finish enabling Realtime and pulling the variables above **before** declaring the required secret. `neon deploy` checks required values before provisioning. Add `NEON_REALTIME_SECRET: { value: process.env.NEON_REALTIME_SECRET, required: true }` to the Function's `env` in `neon.ts`, then run `neon deploy --env <file>` with the target branch's file. Pull and redeploy on each preview branch and after secret rotation.
+- **For Neon Functions**, enable Realtime and pull the variables above **before** declaring the required secret, because `neon deploy` checks required values before provisioning. Add `NEON_REALTIME_SECRET: { value: process.env.NEON_REALTIME_SECRET, required: true }` to the Function's `env` in `neon.ts`, then run `neon deploy --env <file>` with the target branch's file. Pull and redeploy on each preview branch and after secret rotation.
 - **Install** `@neon/realtime` and the packages chosen above. Use these SDKs, not the still-evolving WebSocket protocol.
 
 ## Define and Seal Queries
@@ -197,12 +186,9 @@ Read [references/ssr.md](references/ssr.md) before rendering live queries on the
 
 ## More Docs
 
-| Task | Page |
-| --- | --- |
-| Beta scope, regions, pricing, FAQ, other systems | [Overview](https://neon.com/docs/realtime/overview.md) |
-| Architecture and consistency | [How it works](https://neon.com/docs/realtime/how-it-works.md) |
-| A first live query | [Quickstart](https://neon.com/docs/realtime/quickstart.md) |
-| Every SDK export, one page per module | [TypeScript SDK overview](https://neon.com/docs/realtime/sdks/typescript.md): [Backend](https://neon.com/docs/realtime/sdks/typescript/backend.md), [Client](https://neon.com/docs/realtime/sdks/typescript/client.md), [React](https://neon.com/docs/realtime/sdks/typescript/react.md), [TanStack DB](https://neon.com/docs/realtime/sdks/typescript/tanstack-db.md), [Drizzle and Drizzle client](https://neon.com/docs/realtime/sdks/typescript/drizzle.md), [Kysely](https://neon.com/docs/realtime/sdks/typescript/kysely.md) |
-| Full-stack apps with auth and SSR, or Realtime in an existing Next.js app | [Next.js](https://neon.com/docs/realtime/examples/nextjs.md), [TanStack](https://neon.com/docs/realtime/examples/tanstack.md) |
-| Live agent workflows | [Mastra](https://neon.com/docs/realtime/examples/mastra.md) |
-| ORM adapters | [Drizzle](https://neon.com/docs/realtime/examples/drizzle.md), [Kysely](https://neon.com/docs/realtime/examples/kysely.md) |
+- [Overview](https://neon.com/docs/realtime/overview.md): beta scope, pricing, and how it compares to other systems
+- [Quickstart](https://neon.com/docs/realtime/quickstart.md): a first live query
+- [TypeScript SDK](https://neon.com/docs/realtime/sdks/typescript.md): every export, with one page per package
+- Full-stack examples with auth and SSR: [Next.js](https://neon.com/docs/realtime/examples/nextjs.md), [TanStack](https://neon.com/docs/realtime/examples/tanstack.md)
+
+For anything else, run `neon docs "<terms>"` or use `search_docs` on the Neon MCP server.

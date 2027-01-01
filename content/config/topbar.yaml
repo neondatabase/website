@@ -1,4 +1,4 @@
-text: 'Neon Functions now supports Python - run FastAPI, Django, and pandas next to your data'
+text: 'Skip the dashboards: let your agent debug your entire Neon backend'
 link:
-  url: 'https://neon.com/blog/build-your-python-backend-on-neon'
+  url: 'https://neon.com/blog/debug-your-neon-backend-with-your-agent'
   target: '_blank'

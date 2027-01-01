@@ -13,7 +13,7 @@ author: neon-team
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-10-21T00:00:00.000Z'
-updatedOn: '2026-12-22T13:42:37.097Z'
+updatedOn: '2026-12-27T09:03:39.057Z'
 ---
 
 <InfoBlock>
@@ -38,7 +38,7 @@ Moving the database onto the lake has three consequences. Compute owns no data, 
 
 People and AI agents can create, branch, break, restore, and delete a database as easily as a Git branch, and run thousands of them without paying for idle servers.
 
-![Anatomy of a lakebase. Apps, coding agents, agent tasks, and analysts sit at the top. A layer of stateless Postgres compute (a main branch, an agent branch, an idle branch scaled to zero, and a read replica) sits beside a layer of lakehouse analytics engines. Compute reaches one object storage layer, the lake, through safekeepers and pageservers, and analytics engines read from the same lake. The lake holds transactional row data with full change history alongside analytical column tables](/guides/images/what-is-a-lakebase/lakebase-anatomy.svg 'no-border')
+![Anatomy of a lakebase. Apps, coding agents, agent tasks, and analysts sit at the top. A layer of stateless Postgres compute (a main branch, an agent branch, an idle branch scaled to zero, and a read replica) sits beside a layer of lakehouse analytics engines. Compute reaches one object storage layer, the lake, through safekeepers and pageservers, and analytics engines read from the same lake. The lake holds transactional row data with full change history alongside analytical column tables](https://cdn.neonapi.io/public/guides/images/what-is-a-lakebase/lakebase-anatomy.svg 'no-border')
 
 ## What makes a database a lakebase
 
@@ -82,7 +82,7 @@ Agents are already the biggest creators of databases on Neon: by 2025, [more tha
 
 Traditional databases tie each database to a provisioned server with its own disk. Copies mean copying data, idle databases still bill for compute, and every new database is a new piece of infrastructure to manage. At agent scale, that means paying for thousands of mostly idle servers.
 
-![A fleet of 24 databases compared. On always-on instances, each database is a provisioned server with its own disk, and all 24 bill for compute around the clock. On a lakebase, idle databases scale to zero, only the 5 that are running queries use compute, and all 24 share one object storage layer](/guides/images/what-is-a-lakebase/lakebase-fleet.svg 'no-border')
+![A fleet of 24 databases compared. On always-on instances, each database is a provisioned server with its own disk, and all 24 bill for compute around the clock. On a lakebase, idle databases scale to zero, only the 5 that are running queries use compute, and all 24 share one object storage layer](https://cdn.neonapi.io/public/guides/images/what-is-a-lakebase/lakebase-fleet.svg 'no-border')
 
 A lakebase fits how agents work:
 
@@ -91,7 +91,7 @@ A lakebase fits how agents work:
 - **An undo button for agent mistakes.** If an agent drops a table or runs a bad migration, [instant restore](/docs/postgres/backup-restore/branch-restore) takes the database back to the moment before it happened. [Protected branches](/docs/guides/protected-branches) and [snapshots](/docs/ai/ai-database-versioning) add guardrails on top.
 - **Managed through an API.** Agents can drive the entire lifecycle through an API, an SDK, or an [MCP server](/docs/ai/neon-mcp-server), without opening a console.
 
-![Branches are pointers into shared history. A main branch runs along a timeline, and any point on it can be restored. A preview branch and an agent task branch fork from main and continue independently, writing new storage only for the changes they make. A second agent task branch forks, finishes its work, and is deleted](/guides/images/what-is-a-lakebase/lakebase-branching.svg 'no-border')
+![Branches are pointers into shared history. A main branch runs along a timeline, and any point on it can be restored. A preview branch and an agent task branch fork from main and continue independently, writing new storage only for the changes they make. A second agent task branch forks, finishes its work, and is deleted](https://cdn.neonapi.io/public/guides/images/what-is-a-lakebase/lakebase-branching.svg 'no-border')
 
 ## Lakebase vs. lakehouse vs. traditional database
 

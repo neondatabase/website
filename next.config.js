@@ -2444,6 +2444,7 @@ const defaultConfig = {
         ['gpt-5', 'gpt-5-5'],
         ['gpt-5-mini', 'gpt-5-4-mini'],
         ['gpt-5-nano', 'gpt-5-4-nano'],
+        ['gemini-3-6-flash', 'gemini-3-8-flash'],
       ].flatMap(([from, to]) => [
         {
           source: `/docs/ai-gateway/models/${from}`,
@@ -2534,11 +2535,6 @@ const defaultConfig = {
       {
         source: '/docs/import/migration-assistant',
         destination: '/docs/import/import-data-assistant',
-        permanent: true,
-      },
-      {
-        source: '/migration-assistance',
-        destination: '/docs/import/migrate-intro',
         permanent: true,
       },
       {

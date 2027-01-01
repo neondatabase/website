@@ -3,7 +3,7 @@ title: 'TypeScript SDK: Client'
 subtitle: Subscribe to sealed queries from the browser with @neon/realtime/client
 summary: Reference for the Realtime Client module, @neon/realtime/client, which subscribes to sealed live queries over one shared WebSocket, materializes their results and runs in browsers and React Native.
 enableTableOfContents: true
-updatedOn: '2026-12-21T14:31:26.265Z'
+updatedOn: '2026-12-31T18:01:37.640Z'
 ---
 
 Import the Client module from `@neon/realtime/client`. It runs in the browser, where it subscribes to sealed queries over one shared WebSocket and keeps their results up to date. It's taught in the [Subscribing to queries](/docs/realtime/guides/subscribing) guide.
@@ -56,5 +56,7 @@ const stopRenewing = subscription.autoRenew()
 The [React and TanStack DB bindings](/docs/realtime/guides/reactivity) retain their `refreshQuery` option and delegate renewal to the same subscription layer.
 
 ## API reference
+
+This page covers the client's functions, classes and variables, plus [`RealtimeClient`](#client-realtimeclient) and its options. The interfaces and type aliases the module exports are on the [Client types](/docs/realtime/sdks/typescript/client-types) page.
 
 <RealtimeSdkClient />

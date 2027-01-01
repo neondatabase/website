@@ -6,7 +6,7 @@ summary: >-
   directory to a Neon project, including interactive and non-interactive
   workflows for CI, scripts, and AI agents.
 enableTableOfContents: true
-updatedOn: '2026-12-10T00:54:52.853Z'
+updatedOn: '2026-12-31T17:48:31.136Z'
 redirectFrom:
   - /docs/reference/cli-link
 ---
@@ -63,7 +63,7 @@ Use flags or a `--params` JSON blob for scripts, CI, and AI agents:
 # Link to an existing project (pin a branch, or pass -y for the default)
 neon link --org-id org-abc123 --project-id polished-snowflake-12345678 --branch main
 
-# Create a new project and link
+# Create a new project and link (don't pass --branch; link pins the new project's only branch)
 neon link --org-id org-abc123 --project-name my-app --region-id aws-us-east-2
 
 # Same payload, one JSON blob
@@ -73,6 +73,10 @@ neon link --params '{"orgId":"org-abc123","projectName":"my-app","regionId":"aws
 Flags take precedence over fields in `--params`.
 
 Because `link` writes a complete context, a non-interactive run needs a branch: pass `--branch` (or `--branch-id`), or use `-y` to pin the project's default branch. `link` pins the only branch automatically when a project has just one.
+
+Passing `--branch` with `--project-name` fails with `Conflicting inputs`, because `--branch` pins a branch of an existing project. Add `--create` to create that branch in the new project instead. `link` then checks it out after it creates the project, and the branch starts from the parent in `neon.ts`, or the project's default branch. Each run with `--project-name` creates a new project and relinks the directory to it, even if the directory is already linked. The earlier project isn't deleted.
+
+To check out a branch that doesn't exist yet in an existing project, pass `--create` with `--branch`. An existing branch is checked out unchanged.
 
 Agents find the IDs with `neon orgs list --output json` and `neon projects list --org-id <org-id> --output json`, then link with `--project-id` (or create a project with `--org-id`, `--project-name`, and `--region-id`).
 

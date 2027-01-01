@@ -5,7 +5,7 @@ author: rishi-raj-jain
 enableTableOfContents: true
 excludeFromBlog: true
 createdAt: '2026-12-10T00:00:00.000Z'
-updatedOn: '2026-12-22T20:08:17.396Z'
+updatedOn: '2026-12-29T19:40:56.003Z'
 ---
 
 Claude Code can use your Claude subscription or an Anthropic API key. [Neon AI Gateway](/docs/ai-gateway/overview) gives you an [Anthropic Messages endpoint](/docs/ai-gateway/anthropic-messages) for each branch of your project, so Claude Code can send requests to it with a Neon credential instead.
@@ -24,7 +24,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Session** shows Claude Code writing and running a script on Opus 5.5. The header says `API Usage Billing` because the requests are billed per token, here from your Neon balance, and not from a Claude subscription.
 
-![Claude Code creating and running primes.mjs on Opus 5.5 through Neon AI Gateway](/docs/guides/claude-code-neon-ai-gateway-session.png)
+![Claude Code creating and running primes.mjs on Opus 5.5 through Neon AI Gateway](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-session.png)
 
 </TabItem>
 
@@ -32,7 +32,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Status** shows the credential source, `apiKeyHelper`, and the gateway's Anthropic base URL for the branch.
 
-![Claude Code /status showing apiKeyHelper and the Neon AI Gateway base URL](/docs/guides/claude-code-neon-ai-gateway-status.png)
+![Claude Code /status showing apiKeyHelper and the Neon AI Gateway base URL](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-status.png)
 
 </TabItem>
 
@@ -40,7 +40,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **Models** shows the `/model` picker with Claude Code's default model roles.
 
-![Claude Code /model picker listing Opus 5.5, Fable 5.2, Sonnet 5.5, and Haiku 5.5](/docs/guides/claude-code-neon-ai-gateway-model.png)
+![Claude Code /model picker listing Opus 5.5, Fable 5.2, Sonnet 5.5, and Haiku 5.5](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model.png)
 
 </TabItem>
 
@@ -48,7 +48,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 **More models** shows the same picker with gateway model discovery turned on. Claude Code adds the gateway's other Claude models, such as Opus 4.8, labeled `From gateway`.
 
-![Claude Code /model picker with models labeled From gateway](/docs/guides/claude-code-neon-ai-gateway-model-discovery.png)
+![Claude Code /model picker with models labeled From gateway](/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-model-discovery.png)
 
 </TabItem>
 
@@ -58,7 +58,7 @@ The tabs below show Claude Code 2.1.340 running through the gateway:
 
 Claude Code gets the token by running the `apiKeyHelper` command in its settings file, which reads the token from your keychain or a token file. It sends each model request with its tool definitions to the gateway's Anthropic Messages endpoint, and the gateway streams the reply back from the Claude model. When the model asks for a tool, like a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request:
 
-<InlineSvg src="/docs/guides/claude-code-neon-ai-gateway-flow.svg" title="Claude Code on your machine reads the gateway base URL and an apiKeyHelper command from settings.json. The command prints the Neon AI Gateway token from your keychain or a token file. Claude Code sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host, which routes Fable, Opus, Sonnet, and Haiku requests to the model and streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request." />
+<InlineSvg src="/docs/guides/claude-code-neon-ai-gateway/claude-code-neon-ai-gateway-flow.svg" title="Claude Code on your machine reads the gateway base URL and an apiKeyHelper command from settings.json. The command prints the Neon AI Gateway token from your keychain or a token file. Claude Code sends each model request with its tools to /anthropic/v1/messages on your branch's gateway host, which routes Fable, Opus, Sonnet, and Haiku requests to the model and streams the reply back. When the reply is a tool call, such as a shell command or a file edit, Claude Code runs it on your machine and sends the output in the next request." />
 
 ## Prerequisites
 
@@ -75,10 +75,10 @@ Log in to the Neon CLI, then create a project in a [region that supports AI Gate
 ```bash filename="Terminal"
 neon login
 mkdir claude-code-neon && cd claude-code-neon
-neon link --project-name claude-code --region-id aws-us-east-2
+neon link --project-name claude-code --region-id aws-us-east-2 --no-env-pull
 ```
 
-`neon link` creates a `.neon` file so the following commands know which project and branch to use. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link` without flags and choose it.
+`neon link` creates a `.neon` file so the following commands know which project and branch to use. `--no-env-pull` keeps your Postgres connection strings out of this folder, where Claude Code runs; this guide doesn't need them. AI Gateway is enabled by default on new projects. If you want to use an existing project, run `neon link --no-env-pull` and choose it.
 
 ## Create a credential for Claude Code
 
@@ -283,7 +283,7 @@ claude -p "Reply with only the word: pong"
 pong
 ```
 
-Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `--allowedTools` to specify the tools it can use, like `--allowedTools 'Read,Edit,Bash(npm test)'`.
+Since Claude Code doesn't prompt for permissions in `-p` mode, you should pass `--allowedTools` to specify the tools it can use. Put the prompt first, since `--allowedTools` takes several values: `claude -p "Fix the failing test" --allowedTools 'Read,Edit,Bash(npm test)'`.
 
 ## Usage limits
 

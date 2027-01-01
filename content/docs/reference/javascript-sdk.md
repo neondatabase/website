@@ -16,7 +16,7 @@ layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
   - /docs/auth/reference/nextjs-client
-updatedOn: '2026-12-02T09:52:10.457Z'
+updatedOn: '2026-12-27T14:26:48.176Z'
 ---
 
 This page documents `@neon/neon-js`, which combines Managed Better Auth and the Data API in a single client. Neon also publishes standalone packages:
@@ -530,6 +530,8 @@ try {
 Verifies an email address using a token from a verification email link.
 Used for email change verification.
 
+Leave out `callbackURL` in this call. A `callbackURL` makes Managed Better Auth answer with a redirect instead of the result. In a browser, the call then fails if the `callbackURL` is on another origin that doesn't allow the request with CORS. Go to the next page yourself after the call.
+
 ### Parameters (#parameters-10)
 
 <details>
@@ -548,8 +550,7 @@ Used for email change verification.
 try {
   await client.auth.verifyEmail({
     query: {
-      token: 'verification-token-from-email',
-      callbackURL: 'https://yourapp.com/email-verified'
+      token: 'verification-token-from-email'
     }
   })
 } catch (error) {

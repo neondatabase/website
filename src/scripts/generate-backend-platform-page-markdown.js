@@ -162,7 +162,10 @@ const renderBackedBy = ({ label, title, highlightedTitle, trustedByLabel, metric
     highlightedTitle,
     ...metrics.map(({ value, description }) => `- **${value}** ${description}`),
     `### ${trustedByLabel}`,
-    ...quotes.map(({ text, author, post }) => `#### ${author}\n\n> ${text.join('')}\n> — ${post}`),
+    ...quotes.map(({ text, author, post, source }) => {
+      const attribution = source ? renderLink(post, source) : post;
+      return `#### ${author}\n\n> ${text.join('')}\n> — ${attribution}`;
+    }),
   ].join('\n\n');
 
 const renderPlatformFooter = (links) => {
@@ -177,14 +180,11 @@ const renderPlatformFooter = (links) => {
   ].join('\n\n');
 };
 
-const renderSharedSections = (links, backendServicesTitle) => {
+const renderSharedSections = (links, serviceOverrides) => {
   const { backendServices, builtForAgents } = sharedBackendPlatformContent;
 
   return [
-    renderBackendServices({
-      ...backendServices,
-      title: backendServicesTitle ?? backendServices.title,
-    }),
+    renderBackendServices({ ...backendServices, ...serviceOverrides }),
     renderBuiltForAgents(builtForAgents),
     renderPlatformFooter(links),
   ].join('\n\n');
@@ -212,14 +212,24 @@ const renderFeedbackFooter = (slug) =>
   ].join('\n');
 
 const renderFunctionsMarkdown = (links) => {
-  const { hero, backendCompute, branching, faqItems } = functionsPageContent;
-  const { connectedServices, longRunning } = backendCompute;
-  const { backendServices, builtForAgents } = sharedBackendPlatformContent;
+  const {
+    hero,
+    setup,
+    backendCompute,
+    branching,
+    templates,
+    learn,
+    faqTitleLines,
+    faqItems,
+    deepDives,
+  } = functionsPageContent;
+  const { connectedServices, longRunning, triggers } = backendCompute;
 
   const sections = [
     renderPageHeader(functionsPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${backendCompute.label}`,
     `${backendCompute.title} ${backendCompute.highlightedTitle}`,
     `### ${connectedServices.title}`,
@@ -227,7 +237,11 @@ const renderFunctionsMarkdown = (links) => {
     `### ${longRunning.title}`,
     longRunning.description,
     `### ${backendCompute.workloadsLabel}`,
-    backendCompute.workloads.map(({ label }) => `- ${label}`).join('\n'),
+    backendCompute.workloads.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    ...triggers.flatMap(({ title, url, description }) => [
+      `### ${renderLink(title, url)}`,
+      description,
+    ]),
     `## ${branching.title}`,
     branching.description,
     ...branching.items.flatMap((item) => {
@@ -237,10 +251,14 @@ const renderFunctionsMarkdown = (links) => {
         : item.description;
       return [`### ${title}`, description];
     }),
-    renderFaq(faqItems),
-    renderBackendServices({ ...backendServices, ...functionsPageContent.backendServices }),
-    renderBuiltForAgents(builtForAgents),
-    renderPlatformFooter(links),
+    renderLink(branching.guide.label, branching.guide.url),
+    `## ${templates.title}`,
+    templates.description,
+    renderLink(templates.linkLabel, links.functionsTemplates),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, functionsPageContent.backendServices),
     renderFeedbackFooter(functionsPageContent.slug),
   ];
 
@@ -296,8 +314,17 @@ const renderAiGatewayMarkdown = (links) => {
 };
 
 const renderObjectStorageMarkdown = (links) => {
-  const { hero, storageBenefits, isolatedEnvironments, configuration, faqItems } =
-    objectStoragePageContent;
+  const {
+    hero,
+    storageBenefits,
+    setup,
+    isolatedEnvironments,
+    branchingGuide,
+    learn,
+    deepDives,
+    faqTitleLines,
+    faqItems,
+  } = objectStoragePageContent;
 
   const sections = [
     renderPageHeader(objectStoragePageContent),
@@ -309,21 +336,19 @@ const renderObjectStorageMarkdown = (links) => {
       `### ${label}: ${title}`,
       description,
     ]),
+    renderAgentSetup(setup),
     `## ${isolatedEnvironments.title}`,
     isolatedEnvironments.highlightedTitle,
     ...isolatedEnvironments.items.flatMap(({ title, description }) => [
       `### ${title}`,
       description,
     ]),
-    `## ${configuration.title}`,
-    `### ${configuration.filename}`,
-    `\`\`\`typescript\n${configuration.code}\n\`\`\``,
-    ...configuration.items.flatMap(({ title, description }) => [
-      `### ${title}`,
-      htmlToMarkdown(description),
-    ]),
-    renderFaq(faqItems),
-    renderSharedSections(links, objectStoragePageContent.backendServicesTitle),
+    `### ${renderLink(branchingGuide.title, branchingGuide.url)}`,
+    branchingGuide.description,
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, objectStoragePageContent.backendServices),
     renderFeedbackFooter(objectStoragePageContent.slug),
   ];
 
@@ -331,13 +356,15 @@ const renderObjectStorageMarkdown = (links) => {
 };
 
 const renderAuthMarkdown = (links) => {
-  const { hero, benefits, identity, branching, setupSteps, faqItems } = authPageContent;
+  const { hero, benefits, identity, branching, setup, learn, faqItems, faqTitleLines, deepDives } =
+    authPageContent;
   const { inspectAuth, identityData } = identity;
 
   const sections = [
     renderPageHeader(authPageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
     `## ${benefits.title}`,
     benefits.highlightedTitle,
     ...benefits.items.flatMap(({ label, title, description, badges }) => [
@@ -345,25 +372,21 @@ const renderAuthMarkdown = (links) => {
       description,
       badges.map(({ label: badgeLabel }) => `- ${badgeLabel}`).join('\n'),
     ]),
+    `## ${branching.title}`,
+    branching.description,
+    `**Diagram:** ${branching.diagramAlt}`,
+    renderLink(branching.caption, branching.guideUrl),
+    branching.capabilities.map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
     `## ${identity.title}`,
     identity.highlightedTitle,
     `### ${inspectAuth.title}`,
     `${inspectAuth.descriptionBeforeCode} ${renderInlineCode(inspectAuth.code)} ${inspectAuth.descriptionAfterCode}`,
     `### ${identityData.title}`,
     identityData.description,
-    `## ${branching.title}`,
-    branching.description,
-    `**Diagram:** ${branching.diagramAlt}`,
-    branching.caption,
-    branching.capabilities.map(({ label }) => `- ${label}`).join('\n'),
-    `## ${setupSteps.title}`,
-    setupSteps.highlightedTitle,
-    ...setupSteps.items.flatMap(({ title, description }, index) => [
-      `### ${index + 1}. ${title}`,
-      description,
-    ]),
-    renderFaq(faqItems),
-    renderSharedSections(links, authPageContent.backendServicesTitle),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderSharedSections(links, authPageContent.backendServices),
     renderFeedbackFooter(authPageContent.slug),
   ];
 
@@ -373,12 +396,16 @@ const renderAuthMarkdown = (links) => {
 const renderLakebaseMarkdown = (links) => {
   const {
     hero,
+    setup,
+    results,
     architecture,
     autoscaling,
-    configuration,
     dynamicDatabases,
-    fromFirstLine,
+    ltap,
+    learn,
     faqItems,
+    faqTitleLines,
+    deepDives,
   } = lakebasePageContent;
   const { backendServices } = sharedBackendPlatformContent;
 
@@ -386,6 +413,14 @@ const renderLakebaseMarkdown = (links) => {
     renderPageHeader(lakebasePageContent),
     '## Get started',
     renderActionLinks(hero, links),
+    renderAgentSetup(setup),
+    `## ${results.title}`,
+    ...results.items.flatMap(({ company, metric, outcome, detail, quote, author, role, url }) => [
+      `### ${company}: ${metric} ${outcome}`,
+      detail,
+      `> “${quote}”\n>\n> ${author}, ${role}, ${company}`,
+      renderLink(`Read the ${company} case study`, url),
+    ]),
     `## ${architecture.title} ${architecture.highlightedTitle} ${architecture.titleAfterHighlight}`,
     `${architecture.description} ${architecture.secondaryDescription}`,
     ...architecture.features.flatMap(({ title, description }) => [
@@ -395,36 +430,29 @@ const renderLakebaseMarkdown = (links) => {
     `## ${autoscaling.label}`,
     autoscaling.title,
     autoscaling.description,
-    ...autoscaling.tabs.flatMap(({ label, prefix = '', number, text }) => [
-      `### ${label}`,
-      `${prefix}${number.toLocaleString('en-US')} ${text}`,
-    ]),
-    autoscaling.caption,
-    ...autoscaling.features.flatMap(({ title, description }) => [`### ${title}`, description]),
-    `## ${dynamicDatabases.title}`,
-    ...dynamicDatabases.capabilities.flatMap(({ label, primary, secondary, benefits = [] }) => [
-      `### ${label}`,
-      `${primary} ${secondary}`,
-      ...benefits.flatMap(({ title, description }) => [`#### ${title}`, description]),
-    ]),
-    `## ${configuration.title}`,
-    `### ${configuration.filename}`,
-    `\`\`\`typescript\n${configuration.code}\n\`\`\``,
-    ...configuration.items.flatMap(({ title, description }) => [
-      `### ${title}`,
-      htmlToMarkdown(description),
-    ]),
-    `## ${fromFirstLine.title}`,
-    fromFirstLine.description,
-    ...fromFirstLine.slides.flatMap(({ title, description, tags, testimonial }) => [
-      `### ${title}`,
+    ...autoscaling.tabs.flatMap(({ label, description }) => [`### ${label}`, description]),
+    ...autoscaling.features.flatMap(({ title, description, url }) => [
+      `### ${renderLink(title, url)}`,
       description,
-      tags.map(({ label }) => `- ${label}`).join('\n'),
-      `> ${testimonial.quote}\n> — ${testimonial.author}, ${testimonial.company}`,
-      renderLink(testimonial.caseStudyLabel, testimonial.caseStudyUrl),
     ]),
-    renderFaq(faqItems, `${sharedBackendPlatformContent.faqTitle}.`),
-    renderBackendServices(backendServices),
+    `## ${dynamicDatabases.title}`,
+    ...dynamicDatabases.capabilities.flatMap(
+      ({ label, primary, secondary, benefits = [], guide }) => [
+        `### ${label}`,
+        `${primary} ${secondary}`,
+        ...benefits.flatMap(({ title, description }) => [`#### ${title}`, description]),
+        renderLink(guide.label, guide.url),
+      ]
+    ),
+    `## ${ltap.title}`,
+    ltap.label,
+    ltap.description,
+    ltap.benchmark,
+    [ltap.docs, ...ltap.posts].map(({ label, url }) => `- ${renderLink(label, url)}`).join('\n'),
+    renderCollections(learn),
+    renderFaq(faqItems, faqTitleLines.join(' ')),
+    renderCollections(deepDives),
+    renderBackendServices({ ...backendServices, ...lakebasePageContent.backendServices }),
     renderPlatformFooter(links),
     renderFeedbackFooter(lakebasePageContent.slug),
   ];
@@ -435,6 +463,28 @@ const renderLakebaseMarkdown = (links) => {
 const renderCollectionItem = ({ type, title, description, url, date, author }) => {
   const details = [type, date, author].filter(Boolean).join(', ');
   return `- ${renderLink(title, url)} (${details}): ${description}`;
+};
+
+const renderCollections = (collections) =>
+  collections
+    .filter(({ items }) => items?.length > 0)
+    .flatMap(({ title, description, hideHeader, items }) => [
+      ...(hideHeader ? [] : [`## ${title.replace(/\.$/, '')}`, description]),
+      items.map(renderCollectionItem).join('\n'),
+    ])
+    .join('\n\n');
+
+const renderAgentSetup = ({ title, description, prompt, quickstart }) => {
+  const promptText = readFileSync(path.resolve(__dirname, '../..', prompt.src), 'utf8').trim();
+
+  return [
+    `## ${title.replace(/\.$/, '')}`,
+    description,
+    `### ${prompt.title}`,
+    prompt.description,
+    `\`\`\`text\n${promptText}\n\`\`\``,
+    renderLink(quickstart.label, quickstart.url),
+  ].join('\n\n');
 };
 
 const renderSoftwareFactoryMarkdown = () => {
@@ -552,6 +602,7 @@ const renderRealtimeMarkdown = (links) => {
       ]),
     renderFaq(faqItems, faqTitleLines.join(' ')),
     renderBackendServices({ ...sharedBackendPlatformContent.backendServices, ...backendServices }),
+    renderBackedBy(sharedBackendPlatformContent.backedBy),
     `## ${cta.title}`,
     cta.description,
     renderLink(cta.buttonText, cta.buttonUrl),
