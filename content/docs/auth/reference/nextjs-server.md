@@ -197,8 +197,11 @@ The middleware automatically:
 | --------------------- | -------- | -------- | --------------------------------------------------- |
 | <tt>loginUrl</tt>     | string   |          | `/auth/sign-in`                                     |
 | <tt>publicRoutes</tt> | string[] |          | `/api/auth` and the Better Auth UI signed-out views |
+| <tt>basePath</tt>     | string   |          | `/api/auth`                                         |
 
 `publicRoutes` adds routes that don't require a session, on top of the defaults. An entry matches the exact path and its subpaths, so `/pricing` also matches `/pricing/enterprise`. `"/"` matches only `/`. An invalid entry throws. `/auth` itself and `/settings/*` stay protected.
+
+`basePath` is the path your auth handler is mounted at. Requests under it skip authentication, and the middleware leaves their session verifiers to the handler. Set it when the handler isn't at `/api/auth`. Adding the path to `publicRoutes` isn't enough, because `publicRoutes` only skips authentication. The value must start with `/`, can't be `/` alone, and can't end with `/` or contain `?` or `#`. Requires `@neon/auth` 0.9.0 or later.
 
 </details>
 

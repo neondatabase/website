@@ -179,6 +179,66 @@ await authClient.signIn.social({
 });
 ```
 
+A relative URL resolves against the request's `Origin`, so that `Origin` must be a [trusted domain](/docs/auth/guides/configure-domains). If it isn't trusted, or it's `null` (as from a sandboxed iframe or a `file://` page), `signIn.social()` fails with `403` `INVALID_ORIGIN`. For a `null` `Origin`, pass `callbackURL` and any other redirect URLs as absolute URLs on a trusted domain.
+
+## Link a social account
+
+A signed-in user can add a social provider to their account with `linkSocial()`. Afterward, they can sign in with either method.
+
+```jsx filename="src/Settings.jsx"
+import { authClient } from './auth';
+
+await authClient.linkSocial({
+  provider: "github", // or "google", "vercel", "microsoft", "apple", "discord"
+  callbackURL: "/settings",
+});
+```
+
+Managed Better Auth checks the request before it starts the link:
+
+- The request must come from a [trusted domain](/docs/auth/guides/configure-domains). A relative `callbackURL` resolves against that `Origin`.
+- The user must be signed in.
+- The user's email must be verified. This applies even when your project doesn't require email verification for sign-in. An unverified user gets `403` `EMAIL_NOT_VERIFIED`. See [Email verification](/docs/auth/guides/email-verification).
+- With [shared keys](#about-shared-keys), you can't pass `scopes` or `additionalParams`, because one Neon OAuth app serves every project. The request fails with `400` `SHARED_PROVIDER_PARAMS_NOT_ALLOWED`. To request extra scopes, [use your own OAuth app](#replace-shared-google-keys).
+
+`linkSocial()` returns a start URL and the SDK sends the browser there. The start URL works once. Opening it again returns `409` `LINK_INIT_ALREADY_USED`, so call `linkSocial()` again to retry.
+
+### Complete the link in your app
+
+The provider account isn't linked when the provider redirects back. Managed Better Auth sends the browser to your `callbackURL` with a `neon_auth_session_verifier` query parameter, and the link is saved only when your app redeems that verifier. It must be redeemed from the same browser and the same session that started the link.
+
+Use `@neon/auth` 0.9.0 or later. The SDK redeems the verifier for you in either setup:
+
+- The [auth handler](/docs/auth/reference/nextjs-server#auth-handler) redeems it when the page calls `getSession()`.
+- The [middleware](/docs/auth/reference/nextjs-server#auth-middleware) redeems it when the browser loads the page.
+
+If you mount the auth handler somewhere other than `/api/auth` and use the middleware, set the middleware's `basePath` to that path. See the middleware [parameters](/docs/auth/reference/nextjs-server#parameters-2).
+
+### Handle link errors
+
+A failed link doesn't sign the user out. Your app hears about it with an `error` query parameter on the page the browser returns to:
+
+- **The provider step fails.** Managed Better Auth redirects to `errorCallbackURL`, or to `callbackURL` if you didn't set one, with `?error=<code>`. Nothing is linked. For example, `email_does_not_match` means the provider account uses a different email, and `account_already_linked_to_different_user` means another user already linked it.
+- **Your app can't redeem the verifier.** On a page load, the middleware removes the verifier and redirects to the same URL with `?error=<code>`, such as `?error=LINK_SESSION_MISMATCH`. If the URL already has an `error` parameter, the middleware leaves it as it is. Without the middleware, `getSession()` returns the error, and the browser client removes the verifier from the URL.
+
+In rare cases, the link is refused while the verifier is redeemed, because something changed after the provider step. For example, another user linked the same provider account in the meantime. `getSession()` still succeeds, and no error parameter is added. To confirm a link, check for the provider in `authClient.listAccounts()`.
+
+### Link error codes
+
+| Status | Code                                 | Cause                                                                               |
+| ------ | ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `403`  | `INVALID_ORIGIN`                     | The request's `Origin` isn't a trusted domain                                       |
+| `401`  | `UNAUTHORIZED`                       | No signed-in session                                                                |
+| `403`  | `EMAIL_NOT_VERIFIED`                 | The user's email isn't verified                                                     |
+| `404`  | `PROVIDER_NOT_FOUND`                 | The provider isn't enabled on this branch                                           |
+| `400`  | `SHARED_PROVIDER_PARAMS_NOT_ALLOWED` | `scopes` or `additionalParams` sent with shared keys                                |
+| `409`  | `LINK_INIT_ALREADY_USED`             | The start URL was already opened                                                    |
+| `401`  | `LINK_SESSION_NOT_FOUND`             | The verifier was redeemed without a signed-in session                               |
+| `403`  | `LINK_SESSION_MISMATCH`              | The verifier was redeemed by a different session than the one that started the link |
+| `400`  | `LINK_CALLBACK_NOT_FOUND`            | The provider step didn't finish before the verifier was redeemed                    |
+| `400`  | `VERIFICATION_NOT_FOUND`             | The verifier is unknown, expired, or already used                                   |
+| `400`  | `SESSION_CHALLENGE_COOKIE_NOT_FOUND` | The verifier was redeemed from a different browser                                  |
+
 ## Production setup
 
 For production, configure your own OAuth app credentials. GitHub, Vercel, Microsoft, Apple, and Discord OAuth require custom credentials. Replace Google's shared keys with your own too, because the Neon Google client isn't for production apps.
