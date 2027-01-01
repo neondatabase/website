@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/email-otp
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides full support for Email OTP plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Email OTP plugin.
@@ -28,7 +28,7 @@ Managed Better Auth UI and Neon SDK are client-side SDKs, so you only invoke the
 ## Prerequisites
 
 - A Neon project with **Auth enabled**
-- **Sign-up and Sign-in with Email** enabled in your project's **Settings** → **Better Auth**.
+- **Sign-up and Sign-in with Email** configured in your project's **Settings** → **Better Auth**. Both Email OTP and email and password sign-up require **Sign-in with Email**. Turning it off makes all Email OTP endpoints unavailable, including verification codes and OTP password reset. **Sign-up with Email** is also required for new users to register with Email OTP.
 
   <Admonition type="note" title="Email verification during sign-up">
   To use Email OTP for sign-up verification, enable **Verify at Sign-up** and select **Verification code** under **Verification method**.
