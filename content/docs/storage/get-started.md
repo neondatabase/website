@@ -330,7 +330,7 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 
 ## Deploy to Vercel
 
-`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
+`neon deploy` and `neon env pull` write storage variables to your local env file only. The [Vercel-Managed Integration](/docs/guides/vercel-managed-integration#environment-variables-set-by-the-integration) sets them on your Vercel deployments. The Neon-Managed Integration sets them only if you select them in its settings. With a manual connection, to add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
 
 ## Next steps
 
