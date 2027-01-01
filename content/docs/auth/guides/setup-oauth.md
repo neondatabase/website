@@ -149,6 +149,8 @@ const handleDiscordSignIn = async () => {
 
 You can't set Google's `prompt` parameter, so you can't force Google's account chooser with `prompt=select_account`. Managed Better Auth doesn't send `prompt` to Google, and it ignores a `prompt` value in the `signIn.social()` request. Google sign-in uses Google's default behavior. This applies with shared keys and with your own Google credentials.
 
+A signed-in user can also link a provider account to their existing account. The user's email must be verified before the link starts. If it isn't, the request fails with a `403` response and the code `EMAIL_NOT_VERIFIED`, and no provider is linked. This applies even when verification is optional in the Console. To fix it, [verify the email](/docs/auth/guides/email-verification) first.
+
 ## Handle the callback
 
 After the OAuth exchange completes, Managed Better Auth redirects the browser to your **`callbackURL`**. Then load or refresh session state in your client:
