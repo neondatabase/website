@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-22T23:29:29.937Z'
+updatedOn: '2027-01-01T14:35:00.030Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -197,8 +197,25 @@ The middleware automatically:
 | --------------------- | -------- | -------- | --------------------------------------------------- |
 | <tt>loginUrl</tt>     | string   |          | `/auth/sign-in`                                     |
 | <tt>publicRoutes</tt> | string[] |          | `/api/auth` and the Better Auth UI signed-out views |
+| <tt>basePath</tt>     | string   |          | `/api/auth`                                         |
 
 `publicRoutes` adds routes that don't require a session, on top of the defaults. An entry matches the exact path and its subpaths, so `/pricing` also matches `/pricing/enterprise`. `"/"` matches only `/`. An invalid entry throws. `/auth` itself and `/settings/*` stay protected.
+
+`basePath` is the path your auth handler is mounted at. Requests under it skip authentication, and the middleware leaves their session verifiers to the handler. Set it when the handler isn't at `/api/auth`. Adding the path to `publicRoutes` isn't enough, because `publicRoutes` only skips authentication. The value must start with `/`, can't be `/` alone, and can't end with `/` or contain `?` or `#`. Requires `@neon/auth` 0.9.0 or later.
+
+Use the same path for the handler directory, the middleware `basePath`, and the browser client. `createAuthClient()` from `@neon/auth/next` always calls `/api/auth`, so for a custom mount, create the client with `createAuthClient` from `@neon/auth` and the full URL, including the path:
+
+```typescript filename="lib/auth/client.ts"
+'use client';
+
+import { createAuthClient } from '@neon/auth';
+import { BetterAuthReactAdapter } from '@neon/auth/react/adapters';
+
+// Handler at app/api/identity/[...path]/route.ts, middleware basePath: '/api/identity'
+export const authClient = createAuthClient('https://app.example.com/api/identity', {
+  adapter: BetterAuthReactAdapter(),
+});
+```
 
 </details>
 
