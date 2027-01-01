@@ -11,7 +11,7 @@ summary: >-
   return values.
 tag: new
 enableTableOfContents: true
-updatedOn: '2027-01-01T14:05:42.844Z'
+updatedOn: '2027-01-01T14:06:48.888Z'
 ---
 
 `@neon/verify` gives your tests a way to check things that ordinary assertions miss: a race between two writes, a query that sends one statement too many, a migration that locks a busy table, or a query that slows down as the table grows. The helpers run inside your tests and go through a [node-postgres](https://node-postgres.com) pool, so they work with any Postgres database. On Neon, give the tests a branch of their own, because the helpers write rows and, in one case, commit migrations.
@@ -160,6 +160,7 @@ Only statements that go through `pool` are counted. Statements sent by another p
 import { countQueries } from "@neon/verify";
 import { expect, test } from "vitest";
 import { pool } from "./book";
+import { listTasks } from "./tasks"; // your own function that reads tasks through `pool`
 
 test("listing tasks takes the same queries for 5 or 50", async () => {
   const small = await countQueries(pool, () => listTasks({ limit: 5 }));
