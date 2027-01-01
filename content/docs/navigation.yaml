@@ -1807,6 +1807,10 @@
               slug: reference/typescript-sdk
             - title: Effect bindings
               slug: reference/effect-sdk
+            - title: '@neon/verify'
+              slug: reference/verify
+              tag: new
+              tagTheme: green
             - title: Migrate to @neon/sdk
               slug: reference/migrate-api-client-to-sdk
             - title: Python SDK (Neon API)
