@@ -8,7 +8,7 @@ summary: >-
   Start in development, and tests.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-12-31T20:13:20.394Z'
+updatedOn: '2027-01-01T13:09:04.680Z'
 ---
 
 The `@neon/vite` plugin runs the [Neon Functions](/docs/compute/functions/overview) declared in your `neon.ts` while you develop a Vite app. It gives browser code the URLs of those Functions and types calls to an [Effect](https://effect.website) `HttpApi`. This page covers local development. To deploy Functions, see [Deploy and manage](/docs/compute/functions/deploy).
@@ -156,7 +156,7 @@ For a complete example of a Vite app that calls a function, see [Add a backend A
 
 ## TanStack Start in development
 
-A [TanStack Start](https://tanstack.com/start) app needs no option. Add `neon()` to its plugins:
+Add `neon()` to the plugins of a [TanStack Start](https://tanstack.com/start) app. By default, the server that renders the pages gets the session cookie of `api`, so a server function or a server route can read the session of the visitor. A page with a component that fails on the server can also answer 200. Pass `anonymousPages: true` to render every page as if nobody were signed in, and to refuse server functions and server routes:
 
 ```ts filename="vite.config.ts"
 import { neon } from "@neon/vite";
@@ -164,8 +164,12 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-export default defineConfig({ plugins: [tanstackStart(), react(), neon()] });
+export default defineConfig({
+  plugins: [tanstackStart(), react(), neon({ anonymousPages: true })],
+});
 ```
+
+When `neon.ts` declares `api` and `anonymousPages` is off, the build logs a note about the cookie. Without the option, a CDN or host that keeps a page can show one visitor's data to others.
 
 A route can load its data with `call`, on the server and in the browser:
 
@@ -179,9 +183,10 @@ export const Route = createFileRoute("/projects/$id")({
 });
 ```
 
-- **The server renders without the visitor's session.** The request that Start gives your code has no `cookie` and no `authorization` header, also when the development server receives them. On the server, `call` requests `api` without the cookies of the visitor, so the loader gets the same data for everybody. Render what depends on the user in the browser, with `ssr: false` on the route.
-- **Server functions and server routes are refused.** Start's `createServerFn` and routes with `server.handlers` can't get the session, so development refuses them. The page answers 500, and the terminal names the file. Add an endpoint to `api` and request it with `call` instead.
-- **Missing files get 404.** As in a single-page app, a script, an image or a `fetch` call for a path without a file gets 404. A route can end like a file, such as `/users/ana.smith`, and still render.
+With `anonymousPages: true`:
+
+- **The pages render without the visitor's session.** The request that Start gives your code has no `cookie` and no `authorization` header, also when the development server receives them. On the server, `call` requests `api` without the cookies of the visitor, so the loader gets the same data for everybody. Render what depends on the user in the browser, with `ssr: false` on the route.
+- **Server functions and server routes are refused.** Start's `createServerFn` and routes with `server.handlers` can't get the session, so development and the build refuse them. In development, the page answers 500, and the terminal names the file. Add an endpoint to `api` and request it with `call` instead.
 - **Use curl to see a component error.** A client that sends no `Sec-Fetch-Dest` header gets a 500 with the error in the HTML.
 
 ## Frontend on another host
