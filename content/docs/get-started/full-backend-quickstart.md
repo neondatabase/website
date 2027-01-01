@@ -730,6 +730,44 @@ The upload trigger fires right away, so upload an image through `/upload` and wa
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Step>
 
+<TwoColumnLayout.Step title="Deploy to Vercel">
+<TwoColumnLayout.Block>
+
+Ship the front end to [Vercel](https://vercel.com), which hosts Next.js apps. Neon stays the backend: your Vercel deployment queries Postgres, reads and writes Object Storage, and calls the Neon Function directly for AI.
+
+The browser calls the Neon Function directly for the streaming assistant, so the long-running AI request never runs on Vercel and can't hit Vercel's serverless function timeout. Vercel serves the app and its Server Actions; the Function serves the stream.
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+Install the Vercel CLI and link the project. `vercel link` connects the folder to a Vercel project without deploying it yet:
+
+```bash filename="Terminal"
+npm i -g vercel
+vercel link
+```
+
+Connect the [Neon-Managed Vercel integration](/docs/guides/neon-managed-vercel-integration) to the project before you add any variables. The integration sets `DATABASE_URL` for Production and gives each preview deployment its own Neon branch, so don't add `DATABASE_URL` by hand. If you already added it, remove it in Vercel first, or the integration setup fails with "Failed to set environment variables." See the [troubleshooting section](/docs/guides/neon-managed-vercel-integration#troubleshooting).
+
+Add the remaining variables the app reads. The `--environment production,preview` flag sets each one for Production and Preview deployments:
+
+```bash filename="Terminal"
+vercel env add AWS_ACCESS_KEY_ID --environment production,preview
+vercel env add AWS_SECRET_ACCESS_KEY --environment production,preview
+vercel env add AWS_ENDPOINT_URL_S3 --environment production,preview
+vercel env add AWS_REGION --environment production,preview
+vercel env add NEXT_PUBLIC_POSTS_FN_URL --environment production,preview
+```
+
+Then deploy to production. The variables are already set, so the first build has them:
+
+```bash filename="Terminal"
+vercel --prod
+```
+
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Step>
+
 </TwoColumnLayout>
 
 ## What you built
@@ -740,7 +778,7 @@ You now have a Next.js app where:
 - Images upload to a Neon Storage bucket through a Server Action and the Files SDK
 - A Neon Function generates posts and runs a streaming, tool-calling AI assistant on compute next to your database
 - The whole backend is declared in one `neon.ts` and provisioned with `neon deploy`, which injects every credential into `.env.local`
-- The Next.js app deploys to any App Router host that supports server actions, including Vercel, Netlify, and self-hosted Node, while the long-running AI lives on the Neon Function
+- The Next.js app deploys to [Vercel](https://vercel.com) (any App Router host that supports Server Actions also works, such as Netlify or self-hosted Node), while the long-running AI lives on the Neon Function, so the stream never hits the host's serverless timeout
 - Scheduled and event-driven work run as the same function code through Function Triggers, with no scheduler or queue to operate
 
 ## Next steps
