@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-12-22T23:29:29.937Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -406,7 +406,7 @@ const { data, error } = await auth.signIn.social({
 <TwoColumnLayout.Item title="auth.signIn.emailOtp()" method="auth.signIn.emailOtp(credentials)" id="auth-signin-emailotp">
 <TwoColumnLayout.Block>
 
-Sign in with email OTP (one-time password). First call `emailOtp.sendVerificationOtp()` to send the code.
+Sign in with email OTP (one-time password). Requires **Sign-in with Email** to be enabled in your project's **Settings** → **Better Auth**. First call `emailOtp.sendVerificationOtp()` to send the code.
 
 ### Parameters (#parameters-5)
 
@@ -590,7 +590,7 @@ A project administrator can delete a user with the [Neon API](/docs/auth/guides/
 <TwoColumnLayout.Item title="auth.emailOtp.sendVerificationOtp()" method="auth.emailOtp.sendVerificationOtp(options)" id="auth-emailotp-sendverificationotp">
 <TwoColumnLayout.Block>
 
-Send a one-time password via email. Available when Email OTP authentication is enabled.
+Send a one-time password via email. Requires **Sign-in with Email** (email and password sign-in) to be enabled. Turning it off makes all Email OTP endpoints unavailable, including verification codes and OTP password reset.
 
 ### Parameters (#parameters-10)
 
