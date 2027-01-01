@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-12-30T23:48:07.326Z'
+updatedOn: '2027-01-01T13:34:29.081Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -194,8 +194,9 @@ use std::env;
 use dotenv::dotenv;
 
 fn main() -> Result<(), Box<dyn error::Error>> {
-    // Load environment variables from .env file
-    dotenv().ok();
+    // Load DATABASE_URL from the env file `neon link` wrote
+    dotenv::from_filename(".env.local").ok(); // in a new folder
+    dotenv().ok();                            // or .env, if you already had one
 
     // Get the connection string from the environment variable
     let conn_str = env::var("DATABASE_URL")?;

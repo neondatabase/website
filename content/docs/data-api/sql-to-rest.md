@@ -10,7 +10,7 @@ summary: >-
   RESTful API from a PostgreSQL schema; this converter makes that translation
   immediate and explorable.
 enableTableOfContents: false
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2027-01-01T13:34:29.081Z'
 ---
 
 <InfoBlock>
@@ -29,4 +29,4 @@ This tool supports common SELECT statements with filtering, sorting, pagination,
 
 PostgREST automatically generates a RESTful API from your PostgreSQL schema.
 It supports filtering, sorting, pagination, joins, and many other SQL features through URL parameters.
-Learn more about PostgREST at [postgrest.org](https://postgrest.org/)
+Learn more about PostgREST at [postgrest.org](https://docs.postgrest.org/)
