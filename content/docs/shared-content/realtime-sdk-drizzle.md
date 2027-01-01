@@ -9,7 +9,7 @@
 ### drizzleAdapter (#drizzle-drizzleadapter)
 
 ```ts
-function drizzleAdapter(): RealtimeAdapter<ConcretePgSelectQuery>
+function drizzleAdapter(): RealtimeAdapter<ConcretePgSelectQuery, DrizzleSubsetTypes>
 ```
 
 Prepare concrete Drizzle PostgreSQL selects as live queries.
@@ -22,4 +22,4 @@ proxy returns result metadata when it accepts the subscription.
 
 #### Returns (#drizzle-drizzleadapter-returns)
 
-`RealtimeAdapter<ConcretePgSelectQuery>`
+`RealtimeAdapter<ConcretePgSelectQuery, DrizzleSubsetTypes>`
