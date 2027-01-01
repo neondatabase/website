@@ -6,13 +6,13 @@ author: carlota-soto
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2027-01-01T00:00:00.000Z'
-updatedOn: '2027-01-01T15:35:04.589Z'
+updatedOn: '2027-01-01T15:47:29.283Z'
 ---
 
 ## TL;DR
 
 - Pick **Neon** if your production database has traffic that changes during the day, holds enough data that copies and restores are slow, or needs staging and development environments. Compute follows the load, and a branch or a restore takes seconds at any size.
-- Pick **Amazon RDS** if the database has to run inside your own VPC or in an AWS region Neon doesn't offer.
+- Pick **Amazon RDS** if you run a single production database with very steady traffic, especially if your team is already heavily invested in the AWS ecosystem.
 - For a 1 TB production app with a staging and a development environment, Neon costs [about $1,150 a month and RDS about $3,879](#cost-examples).
 - You can move a production database from RDS with logical replication. RDS keeps serving traffic during the copy, and the downtime is a reboot to turn on replication, if needed, and the cutover.
 
@@ -103,7 +103,7 @@ An RDS read replica is a separate instance with its own copy of the data, <a hre
 | :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Data durability**              | Changes are replicated [across Availability Zones](/docs/introduction/high-availability) on every plan, and stored in object storage              | Across Availability Zones <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html" target="_blank" rel="nofollow noopener noreferrer">with Multi-AZ</a>, at about twice the price  |
 | **If the database server fails** | Compute is replaced automatically, typically in [seconds to a few minutes](/docs/introduction/high-availability), with the same connection string | With Multi-AZ, fails over to a standby, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html" target="_blank" rel="nofollow noopener noreferrer">typically in 60 to 120 seconds</a> |
-| **Private access**               | [Private Networking](/docs/guides/neon-private-networking) through AWS PrivateLink, on Scale                                                      | Runs in your VPC                                                                                                                                                                                                              |
+| **Private access**               | Connects to your VPC through AWS PrivateLink with [Private Networking](/docs/guides/neon-private-networking), on Scale                            | Runs in your VPC                                                                                                                                                                                                              |
 | **Compliance**                   | SOC 2, ISO 27001, GDPR, and [HIPAA](/docs/security/hipaa) on Scale                                                                                | <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/RDS-compliance.html" target="_blank" rel="nofollow noopener noreferrer">AWS compliance programs</a>, including SOC, PCI, FedRAMP, and HIPAA                   |
 | **Regions**                      | [8 AWS regions](/docs/introduction/regions)                                                                                                       | Most AWS regions                                                                                                                                                                                                              |
 
@@ -175,9 +175,9 @@ Choose **Neon** if:
 
 Choose **Amazon RDS** if:
 
-- The database has to run inside your own VPC, or in an AWS region that Neon doesn't support.
+- Your production traffic is very steady, so an instance you size once stays well used, and you can commit to reserved instances.
+- Your team is heavily invested in the AWS ecosystem, and manages its databases with the same AWS tools, permissions, and contracts as everything else.
 - You require a dedicated standby instance, or automated backups that go back more than 30 days.
-- You run a single database with flat load, a nearly full volume, and no other environments, and you can commit to reserved instances.
 
 ## How to migrate from RDS to Neon
 
