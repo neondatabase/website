@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2027-01-01T14:31:05.984Z'
+updatedOn: '2027-01-01T15:16:14.615Z'
 ---
 
 ## Authentication errors
@@ -85,7 +85,6 @@ You called a Claude, GPT, or Gemini model that isn't available for your organiza
 
 - **Free plan:** on the **Billing** page, in **AI gateway credits**, select **Add a card**. Checkout asks for your billing address. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits).
 - **Paid plan:** on the **Billing** page, in **Payment info**, edit **Billing Info** and set your address.
-- **Trial, sponsored, or marketplace-billed organizations** (Vercel, AWS, or Azure Marketplace): there's no billing address to edit in the Console. [Contact Support](/docs/introduction/support) with your organization ID.
 
 Access returns within a few minutes of saving the address.
 
