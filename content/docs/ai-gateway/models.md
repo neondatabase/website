@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:55:03.981Z'
+updatedOn: '2027-01-01T15:39:23.565Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -39,11 +39,11 @@ Neon AI Gateway gives you one credential for both open-weight and foundation mod
 
 AI Gateway checks your organization's billing country before it serves a Claude, GPT, or Gemini model. Every other model, including Llama, Qwen, Kimi, Grok, GLM, Gemma, and the open-weight `gpt-oss` models, isn't restricted.
 
-| Billing country                           | Models you can't use                                              |
-| ----------------------------------------- | ----------------------------------------------------------------- |
-| China (CN), Macao (MO)                    | All Claude, GPT, and Gemini models                                |
-| Hong Kong (HK)                            | All Claude and GPT models, plus Gemini 4 Carbon and Gemini 4 Neon |
-| India (IN), Malaysia (MY), Singapore (SG) | Gemini 4 Carbon and Gemini 4 Neon                                 |
+| Billing country                           | Models you can't use                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| China (CN), Macao (MO)                    | All Claude, GPT, and Gemini models                                                |
+| Hong Kong (HK)                            | All Claude and GPT models, plus Gemini 4 Carbon, Gemini 4 Neon, and Gemini Helium |
+| India (IN), Malaysia (MY), Singapore (SG) | Gemini 4 Carbon, Gemini 4 Neon, and Gemini Helium                                 |
 
 If your organization has no billing country on file, all Claude, GPT, and Gemini models stay locked until you add a billing address.
 
