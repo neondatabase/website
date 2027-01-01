@@ -1,0 +1,71 @@
+<svg viewBox="0 50 880 234" width="880" height="234" xmlns="http://www.w3.org/2000/svg" data-name="jog-neon-branch-per-pull-request-ip-allow" role="img" aria-label="A Jog runner has no fixed IP address. With the allowlist applied to protected branches only, the protected main branch refuses its connections, and the unprotected preview/pr-N branch accepts them.">
+<defs><marker id="jog-neon-branch-per-pull-request-ip-allow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="jog-neon-branch-per-pull-request-ip-allow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="jog-neon-branch-per-pull-request-ip-allow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .code, svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .green { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .code.ok { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .mark.no { stroke: var(--no); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .ln.green { stroke: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .tick { fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="jog-neon-branch-per-pull-request-ip-allow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="130" width="200" height="74" rx="10" class="box"/>
+  <g transform="translate(32.76,136.87) scale(0.035417)" style="fill: var(--fg)"><g transform="translate(474.8 650.3) scale(0.6)"><g transform="scale(1 -1)" style="fill: var(--fg)"><path transform="translate(0 0)" d="M12.1 -248.6Q-16.4 -248.6 -36.1 -240.6Q-55.8 -232.5 -66.6 -219.1Q-77.5 -205.7 -80.7 -190.2Q-74.9 -166.9 -58.8 -155.3Q-42.8 -143.7 -19.3 -143.7Q1.6 -143.7 18.9 -152.4Q36.1 -161.1 53.1 -179.9L91.3 -218.2V-223.6H59.7V-212.1Q68.9 -206.3 75.1 -198Q81.4 -189.8 86.9 -174.3Q94.7 -151.1 97.9 -115.1Q101.2 -79.2 101.8 -28.9Q102.4 21.4 102.4 88.2V256.3Q102.4 298.1 101.9 326Q101.4 354 99.4 384.4L26.4 395.4V426.3L189.8 484.8L203.9 475L200.7 339.1V71.8Q200.7 -0.4 196.1 -50.1Q191.6 -99.8 178.4 -133.6Q165.2 -167.4 140.2 -192.8Q111.9 -221.1 81.7 -234.9Q51.4 -248.6 12.1 -248.6Z"/></g><circle cx="148.6" cy="-644" r="66" style="fill: var(--fg)"/></g></g>
+  <text x="74" y="160.5" class="label" text-anchor="start">Jog runner</text>
+  <text x="74" y="180.5" class="code" text-anchor="start">no fixed IP address</text>
+  <rect x="310" y="70" width="300" height="74" rx="10" class="box"/>
+  <g transform="translate(326,84.5) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="360" y="100.5" class="label" text-anchor="start">main</text>
+  <text x="360" y="120.5" class="code" text-anchor="start">protected, behind the allowlist</text>
+  <rect x="310" y="190" width="300" height="74" rx="10" class="box accent"/>
+  <g transform="translate(326,204.5) scale(0.9167)" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+  <text x="360" y="220.5" class="label" text-anchor="start">preview/pr-N</text>
+  <text x="360" y="240.5" class="code" text-anchor="start">not protected</text>
+  <path d="M224,155 L306,110" class="ln dash" marker-end="url(#jog-neon-branch-per-pull-request-ip-allow-a)"/>
+  <path d="M224,179 L306,224" class="ln green" marker-end="url(#jog-neon-branch-per-pull-request-ip-allow-g)"/>
+  <rect x="650" y="90" width="206" height="34" rx="17" class="pill no"/>
+  <path d="M666 102 l9 10 M675 102 l-9 10" class="mark no"/>
+  <text x="686" y="112" class="small no" text-anchor="start">Connection refused</text>
+  <rect x="650" y="210" width="206" height="34" rx="17" class="pill ok"/>
+  <path d="M666 227 l4 4 l8 -8" class="mark ok"/>
+  <text x="686" y="232" class="small ok" text-anchor="start">Connects</text>
+</svg>
