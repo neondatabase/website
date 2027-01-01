@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/6-best-practices-for-running-neon-in-production/cover.jpg
-  alt: null
+  alt: 'Production Checklist card with items like disabling cold starts on the production branch, 33% completed'
 isFeatured: false
 seo:
   title: Best Practices for Running Neon in Production - Neon
@@ -38,7 +38,7 @@ In Neon, we’re always trying to strike a balance between out-of-the-box config
 This flexibility naturally raises configuration questions. Teams that started on Neon with side projects often come to us for guidance as they grow into real companies serving customers. We’ve distilled our core advice into a simple “production checklist” sent straight to your inbox, highlighting the key steps we recommend to avoid common pitfalls.
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/6-best-practices-for-running-neon-in-production/ad4nxduzar4joahinh4phlxjr8xy3u0ppgq5nmd1ljdn4kfdenfj5dzd5rlmu0xl4dmpz139ejnqsejmmjvhmbvoebou10dfbfkdeynyvk0gxgikgbbhn7m4-spuxcubltz4t73-1b359a8c.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/6-best-practices-for-running-neon-in-production/ad4nxduzar4joahinh4phlxjr8xy3u0ppgq5nmd1ljdn4kfdenfj5dzd5rlmu0xl4dmpz139ejnqsejmmjvhmbvoebou10dfbfkdeynyvk0gxgikgbbhn7m4-spuxcubltz4t73-1b359a8c.png" alt="Neon production checklist email covering compute settings, a read replica, a 7-day restore window and an IP allow list" />
 <figcaption><em>When running Neon in production, you may receive a checklist similar to this in your inbox, reminding you of good practices</em><br/></figcaption>
 </figure>
 

@@ -27,23 +27,11 @@ cover:
 isFeatured: false
 seo:
   title: Postgres at your fingertips with the Neon CLI - Neon
-  description: >-
-    Today, we are releasing Neon CLI, a command-line interface that enables
-    developers to manage Neon resources directly from the terminal! With Neon
-    CLI, you can handle authentication, and manage projects, branches,
-    databases, roles, and much more without leaving your command line. Get
-    started by installing the CLI using the following command: Use neonctl auth
-    command […]
+  description: 'The Neon CLI (neonctl) launch: install it with npm, create projects, branches, and connection strings in the terminal, and run it in CI/CD with an API key.'
   keywords: []
   noindex: false
   ogTitle: Postgres at your fingertips with the Neon CLI - Neon
-  ogDescription: >-
-    Today, we are releasing Neon CLI, a command-line interface that enables
-    developers to manage Neon resources directly from the terminal! With Neon
-    CLI, you can handle authentication, and manage projects, branches,
-    databases, roles, and much more without leaving your command line. Get
-    started by installing the CLI using the following command: Use neonctl auth
-    command […]
+  ogDescription: 'The Neon CLI (neonctl) launch: install it with npm, create projects, branches, and connection strings in the terminal, and run it in CI/CD with an API key.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/cli/social.png'
 ---
 

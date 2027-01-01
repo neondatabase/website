@@ -17,7 +17,7 @@ summary: >-
 redirectFrom:
   - /docs/guides/vercel-previews-integration
 enableTableOfContents: true
-updatedOn: '2026-11-18T20:38:42.000Z'
+updatedOn: '2026-12-04T13:07:54.836Z'
 ---
 
 <InfoBlock>
@@ -226,6 +226,16 @@ By default, the integration sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for 
 3. Click **Save changes**
 
 ![Select Vercel variables](/docs/guides/vercel_select_variables.png)
+
+### Custom environment mappings
+
+Each Vercel custom environment should map to one Neon branch. If two or more Neon branches share the same custom environment, the integration can't tell which branch is current. It then stops updating the variables you selected for that environment and keeps their current values in Vercel. Object Storage variables you deselected are still removed. Sync resumes once only one branch maps to the environment.
+
+Production, Development, and Preview variables, and custom environments that map to one branch, keep syncing as usual.
+
+When this happens, the Neon Console shows a warning titled **Custom environment mapping conflicts** on the **Branches** and **Settings** tabs of the integration drawer. The same warning appears in **Project Settings > Vercel**. It lists each custom environment ID with links to the conflicting branches. Remove the duplicate mappings so that each custom environment maps to a single Neon branch. [Contact support](/docs/introduction/support) if you need help.
+
+If the Console can't check the mappings, it shows **Custom environment mappings unavailable** instead. Refresh the page to try again.
 
 ### Password rotation behavior
 

@@ -8,7 +8,7 @@ summary: >-
   choosing a branch, getting your connection details, storing credentials, and
   using each service.
 enableTableOfContents: true
-updatedOn: '2026-11-06T20:35:55.000Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 For all backend services, you connect your app to a particular branch. Each branch can serve whichever services you have enabled: Lakebase Postgres, Object Storage, Managed Better Auth, and AI Gateway.
@@ -149,7 +149,7 @@ const client = new OpenAI({
   baseURL: `${process.env.NEON_AI_GATEWAY_BASE_URL}/v1`,
 });
 const response = await client.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 console.log(response.choices[0].message.content);

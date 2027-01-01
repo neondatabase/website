@@ -9,11 +9,10 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-11-30T20:49:30.082Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
-  - /docs/auth/quick-start/nextjs/
   - /docs/auth/quick-start
   - /docs/neon-auth/quick-start
 ---
@@ -24,16 +23,16 @@ This guide shows you how to integrate Managed Better Auth into a [Next.js](https
 
 <TwoColumnLayout>
 
-<TwoColumnLayout.Step title="Enable Auth in your Neon project">
+<TwoColumnLayout.Step title="Enable Managed Better Auth in your Neon project">
 <TwoColumnLayout.Block>
 
 If you don't have a Neon project yet, create one at [console.neon.tech](https://console.neon.tech).
 
-In the Neon Console, open the **Better Auth** page and click **Enable Auth**, then copy your Auth URL from **Settings** > **Better Auth** > **Project Info**.
+In the Neon Console, open the **Better Auth** page and click **enable it yourself**, then copy your Auth URL from **Settings** > **Better Auth** > **Project Info**.
 
 **Console path:** **Settings** > **Better Auth** > **Project Info**
 
-To enable it from a terminal instead, in a directory linked to your project with `neon link` or `neon init`, set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth).
+To enable it from a terminal instead, in a directory linked to your project with `neon link` or `neon init`, set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth), then `neon env pull`.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block label="Console">
@@ -46,7 +45,7 @@ To enable it from a terminal instead, in a directory linked to your project with
 <TwoColumnLayout.Step title="Install the Neon SDK">
 <TwoColumnLayout.Block>
 
-Install the Neon SDK into your Next.js app.
+Install the Neon SDK into your Next.js app. `@neon/auth` needs Next.js 16 or later; on an earlier version, upgrade with `npm install next@16` first.
 
 <details>
 <summary>_If you don't have a Next.js project_</summary>
@@ -402,7 +401,7 @@ export default function SignInForm() {
 <TwoColumnLayout.Step title="Create home page">
 <TwoColumnLayout.Block>
 
-Finally, create the home page and show whether the user is signed in.
+Create the home page and show whether the user is signed in.
 
 Reading the session reads cookies, so the part of the page that does it renders at request time inside `<Suspense>`. See [getSession](/docs/auth/reference/nextjs-server#auth-getsession) for why, and why not to use `force-dynamic`.
 
@@ -461,12 +460,44 @@ export default function Home() {
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Step>
 
+<TwoColumnLayout.Step title="Create a protected account page">
+<TwoColumnLayout.Block>
+
+The `proxy.ts` you created earlier protects `/account`, so create that page. It shows the signed-in user's email, and the proxy redirects anyone without a session to the sign-in page.
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+```typescript filename="app/account/page.tsx"
+import { auth } from '@/lib/auth/server';
+import { Suspense } from 'react';
+
+async function Account() {
+  const { data: session } = await auth.getSession();
+
+  return <h1 className="text-4xl">Logged in as {session?.user.email}</h1>;
+}
+
+export default function AccountPage() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gray-900 text-white">
+      <Suspense fallback={<p className="text-gray-400">Loading…</p>}>
+        <Account />
+      </Suspense>
+    </div>
+  );
+}
+```
+
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Step>
+
 <TwoColumnLayout.Step title="Start your app">
 <TwoColumnLayout.Block>
 
 Start the development server:
 
-Open your browser to [http://localhost:3000](http://localhost:3000) and test sign-up and sign-in.
+Open your browser to [http://localhost:3000](http://localhost:3000) and test sign-up and sign-in. Then open `/account`: signed out, it redirects to `/auth/sign-in`.
 
 <Admonition type="note" title="Safari users">
 Safari blocks third-party cookies on non-HTTPS connections. Use `npm run dev -- --experimental-https` and open `https://localhost:3000` instead.

@@ -2,11 +2,11 @@
 title: "How do I keep Postgres metadata in sync with files in a bucket?"
 subtitle: "On Neon, write the object before the row, record uploads with a storage_object_created Function Trigger, and run a scheduled Function to catch drift. Postgres and Object Storage branch together, so every branch starts consistent."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-13T22:54:32.784Z'
+updatedOn: '2026-12-07T16:00:28.768Z'
 isDraft: false
 previousLink:
-  title: 'How do I keep LLM API keys out of preview deployments and CI?'
-  slug: keep-llm-api-keys-out-of-preview-deployments-ci
+  title: 'Can I keep my Postgres data in the EU with Neon?'
+  slug: keep-postgres-data-eu-neon
 nextLink:
   title: 'How do I let an AI agent change my database schema safely?'
   slug: let-ai-agent-change-database-schema-safely

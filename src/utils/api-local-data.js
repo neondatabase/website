@@ -58,22 +58,24 @@ export const getCaseStudiesData = () => {
 
     if (!Array.isArray(items)) return [];
 
-    return items.map((item) => ({
-      id: item.id,
-      title: item.title,
-      caseStudyPost: {
-        isFeatured: item.isFeatured,
-        logo: item.logo,
-        quote: formatQuote(item.quote),
-        author: item.author,
-        isInternal: item.isInternal,
-        externalUrl: item.externalUrl,
-        post: item.isInternal && item.internalPostSlug ? { slug: item.internalPostSlug } : null,
-      },
-      caseStudiesCategories: {
-        nodes: item.categories || [],
-      },
-    }));
+    return items
+      .filter((item) => item.caseStudiesPage?.hideFromGrid !== true)
+      .map((item) => ({
+        id: item.id,
+        title: item.title,
+        caseStudyPost: {
+          isFeatured: item.isFeatured,
+          logo: item.logo,
+          quote: formatQuote(item.quote),
+          author: item.author,
+          isInternal: item.isInternal,
+          externalUrl: item.externalUrl,
+          post: item.isInternal && item.internalPostSlug ? { slug: item.internalPostSlug } : null,
+        },
+        caseStudiesCategories: {
+          nodes: item.categories || [],
+        },
+      }));
   } catch (_e) {
     return [];
   }

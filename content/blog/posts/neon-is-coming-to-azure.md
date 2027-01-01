@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-coming-to-azure/cover.jpg
-  alt: null
+  alt: 'Microsoft Azure and Neon logos on two glowing blue tiles on a dark background'
 isFeatured: false
 seo:
   title: "Neon is coming to Azure - Neon"
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-coming-to-azure/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-is-coming-to-azure/neon-azure-1-2-1024x576-265e70e9.jpg)
+![Azure and Neon logos on two glowing blue tiles, marking Neon's partnership with Microsoft](https://cdn.neonapi.io/public/images/pages/blog/neon-is-coming-to-azure/neon-azure-1-2-1024x576-265e70e9.jpg)
 
 <Admonition type="important" title="Neon Azure regions are deprecated">
 Neon's Azure regions (`azure-eastus2`, `azure-westus3`, `azure-gwc`) were deprecated on April 7, 2026, and you can no longer create new projects in them. Active and paid projects in those regions keep running. See [Azure regions deprecation](/docs/import/azure-regions-deprecation) for your options and [regions](/docs/introduction/regions) for where you can create projects today.
@@ -70,5 +70,5 @@ _This section was updated on December 3, 2024._
 
 For all of you interested in using Neon on Azure, you have two routes:
 
-- **Accessing Azure regions via the Neon Console**. [Go to the Neon console](https://neon.tech/signup) and select Azure when creating a new project.
+- **Accessing Azure regions via the Neon Console**. [Go to the Neon console](https://neon.com/signup) and select Azure when creating a new project.
 - **Deploy Neon via the Azure Marketplace**. Neon is an Azure Native Service and you can find it directly in the Azure Portal. [Get started](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/neon1722366567200.neon_serverless_postgres_azure_prod?tab=overview).

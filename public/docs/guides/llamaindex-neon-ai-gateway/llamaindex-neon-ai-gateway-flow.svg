@@ -1,0 +1,104 @@
+<svg viewBox="0 40 928 618" width="928" height="618" xmlns="http://www.w3.org/2000/svg" data-name="llamaindex-neon-ai-gateway-flow" role="img" aria-label="A Python script on your machine reads the gateway base URL and token from a .env file. LlamaIndex sends each model request with its tool definitions to the matching endpoint of your branch, and the gateway streams the reply back. When the reply asks for a tool, the script runs your Python function and sends the result in the next request. Embeddings go to the /v1/embeddings endpoint, and the vectors are stored in Neon Postgres.">
+<defs><marker id="llamaindex-neon-ai-gateway-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="llamaindex-neon-ai-gateway-flow"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="llamaindex-neon-ai-gateway-flow"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .code, svg[data-name="llamaindex-neon-ai-gateway-flow"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .green { fill: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .code.ok { fill: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .pill.ok { stroke: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .mark.ok { stroke: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .mark.no { stroke: var(--no); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .tick { fill: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="llamaindex-neon-ai-gateway-flow"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="60" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,73.5) scale(1)" style="fill: var(--fg)"><path d="M15.855 17.122c-2.092.924-4.358.545-5.23.24 0 .21-.01.857-.048 1.78-.038.924-.332 1.507-.475 1.684.016.577.029 1.837-.047 2.26a1.93 1.93 0 01-.476.914H8.295c.114-.577.555-.946.761-1.058.114-1.193-.11-2.229-.238-2.597-.126.449-.437 1.49-.665 2.068a6.418 6.418 0 01-.713 1.299h-.951c-.048-.578.27-.77.475-.77.095-.177.323-.731.476-1.54.152-.807-.064-2.324-.19-2.981v-2.068c-1.522-.818-2.092-1.636-2.473-2.55-.304-.73-.222-1.843-.142-2.308-.096-.176-.373-.625-.476-1.25-.142-.866-.063-1.491 0-1.828-.095-.096-.285-.587-.285-1.78 0-1.192.349-1.811.523-1.972v-.529c-.666-.048-1.331-.336-1.712-.721-.38-.385-.095-.962.143-1.154.238-.193.475-.049.808-.145.333-.096.618-.192.76-.48C4.512 1.403 4.287.448 4.16 0c.57.077.935.577 1.046.818V0c.713.337 1.997 1.154 2.425 2.934.342 1.424.586 4.409.665 5.723 1.823.016 4.137-.26 6.229.193 1.901.412 2.757 1.25 3.755 1.25.999 0 1.57-.577 2.282-.096.714.481 1.094 1.828.999 2.838-.076.808-.697 1.074-.998 1.106-.38 1.27 0 2.485.237 2.934v1.827c.111.16.333.655.333 1.347 0 .693-.222 1.154-.333 1.299.19 1.077-.08 2.18-.238 2.597h-1.283c.152-.385.412-.481.523-.481.228-1.193.063-2.293-.048-2.693-.722-.424-1.188-1.17-1.331-1.491.016.272-.029 1.029-.333 1.875-.304.847-.76 1.347-.95 1.491v1.01h-1.284c0-.615.348-.737.523-.721.222-.4.76-1.01.76-2.212 0-1.015-.713-1.492-1.236-2.405-.248-.434-.127-.978-.047-1.203z"></path></g>
+  <text x="74" y="90.5" class="label" text-anchor="start">LlamaIndex</text>
+  <text x="74" y="110.5" class="code" text-anchor="start">your Python app</text>
+  <rect x="366" y="60" width="250" height="154" rx="10" class="box accent"/>
+  <g transform="translate(382,74.5) scale(1.3750)" fill="none"><path d="M5.19884 2.73009L4.03014 2.34052L3.64057 1.17182C3.5138 0.794288 2.8892 0.794288 2.76243 1.17182L2.37286 2.34052L1.20416 2.73009C1.01539 2.79301 0.887695 2.96975 0.887695 3.1687C0.887695 3.36765 1.01539 3.54439 1.20416 3.60731L2.37286 3.99688L2.76243 5.16558C2.82535 5.35434 3.00301 5.48204 3.20196 5.48204C3.40091 5.48204 3.57765 5.35434 3.6415 5.16558L4.03106 3.99688L5.19976 3.60731C5.38853 3.54439 5.51623 3.36765 5.51623 3.1687C5.51623 2.96975 5.38761 2.79301 5.19884 2.73009Z" fill="var(--brand)"/><path d="M8.75383 2.50781L10.5231 6.98366L14.9999 8.75383L10.5231 10.524L8.75383 14.9999L6.98366 10.524L2.50781 8.75383L6.98366 6.98366L8.75383 2.50781Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="416" y="90.5" class="label" text-anchor="start">Neon AI Gateway</text>
+  <text x="416" y="110.5" class="code" text-anchor="start">/anthropic/v1/messages</text>
+  <text x="416" y="130.5" class="code" text-anchor="start">/openai/v1/responses</text>
+  <text x="416" y="150.5" class="code" text-anchor="start">/gemini/v1beta</text>
+  <text x="416" y="170.5" class="code" text-anchor="start">/v1/chat/completions</text>
+  <text x="416" y="190.5" class="code" text-anchor="start">/v1/embeddings</text>
+  <rect x="688" y="60" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,74.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="90.5" class="label" text-anchor="start">Claude</text>
+  <text x="738" y="110.5" class="code" text-anchor="start">anthropic messages</text>
+  <rect x="688" y="186" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,200.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="216.5" class="label" text-anchor="start">GPT</text>
+  <text x="738" y="236.5" class="code" text-anchor="start">openai responses</text>
+  <rect x="688" y="312" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,326.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="342.5" class="label" text-anchor="start">Gemini</text>
+  <text x="738" y="362.5" class="code" text-anchor="start">gemini api</text>
+  <rect x="688" y="438" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,452.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="468.5" class="label" text-anchor="start">Kimi, GLM, others</text>
+  <text x="738" y="488.5" class="code" text-anchor="start">chat completions</text>
+  <rect x="688" y="564" width="216" height="74" rx="10" class="box"/>
+  <g transform="translate(704,578.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></g>
+  <text x="738" y="594.5" class="label" text-anchor="start">Embeddings</text>
+  <text x="738" y="614.5" class="code" text-anchor="start">qwen3 embedding</text>
+  <rect x="24" y="250" width="232" height="74" rx="10" class="box"/>
+  <g transform="translate(40,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+  <text x="74" y="280.5" class="label" text-anchor="start">Tools</text>
+  <text x="74" y="300.5" class="code" text-anchor="start">functions, MCP tools</text>
+  <rect x="366" y="250" width="250" height="74" rx="10" class="box"/>
+  <g transform="translate(382,264.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4"/></g>
+  <text x="416" y="280.5" class="label" text-anchor="start">.env file</text>
+  <text x="416" y="300.5" class="code" text-anchor="start">token from env var</text>
+  <path d="M256,86 L362,86" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <text x="309" y="77" class="small green" text-anchor="middle">request, tools</text>
+  <path d="M362,118 L260,118" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <text x="311" y="136" class="small green" text-anchor="middle">streamed reply</text>
+  <path d="M616,97 L684,97" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <path d="M616,120.25 L684,223" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <path d="M616,143.5 L684,349" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <path d="M616,166.75 L684,475" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <path d="M616,190 L684,601" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <path d="M104,134 L104,246" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <text x="94" y="196" class="small green" text-anchor="end">tool call</text>
+  <path d="M144,250 L144,138" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <text x="154" y="196" class="small green" text-anchor="start">output</text>
+  <path d="M366,274 L262,150" class="ln green" marker-end="url(#llamaindex-neon-ai-gateway-flow-g)"/>
+  <text x="338" y="236" class="small green" text-anchor="start">settings</text>
+</svg>

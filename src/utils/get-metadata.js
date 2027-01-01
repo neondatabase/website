@@ -29,6 +29,8 @@ const assertAbsoluteHttpUrl = (value, fieldName) => {
 export default function getMetadata({
   title,
   description,
+  openGraphTitle,
+  openGraphDescription,
   keywords,
   robotsNoindex,
   rssPathname = null,
@@ -39,6 +41,7 @@ export default function getMetadata({
   modifiedTime = null,
   authors = [],
   imagePath = DEFAULT_IMAGE_PATH,
+  imageAlt,
   isPostgres = false,
   currentSlug = null,
   markdownPath = null,
@@ -97,13 +100,14 @@ export default function getMetadata({
       ],
     },
     openGraph: {
-      title: metaTitle,
-      description: metaDescription,
+      title: openGraphTitle || metaTitle,
+      description: openGraphDescription || metaDescription,
       url: canonicalUrl,
       siteName,
       images: [
         {
           url: metaImageUrl,
+          ...(imageAlt && { alt: imageAlt }),
         },
       ],
       type,

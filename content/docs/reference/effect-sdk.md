@@ -9,7 +9,7 @@ summary: >-
   rest of your Effect program. Provide the client with layer(config) or
   layerConfig, or create one directly with make(config).
 enableTableOfContents: true
-updatedOn: '2026-10-02T15:24:52.000Z'
+updatedOn: '2026-12-04T00:02:11.026Z'
 ---
 
 <InfoBlock>
@@ -123,17 +123,17 @@ Retries for `423`, `429`, and `503` (including `Retry-After` handling), readines
 
 `NeonEffectError` is the union of the tagged error classes below. Each class's `_tag` matches its name, and every error carries `message` and `cause` (the original `@neon/sdk` error), so you can branch on them with `Effect.catchTag`.
 
-| Class / `_tag`            | Fields                                            |
-| ------------------------- | ------------------------------------------------- |
-| `NeonApiError`            | `status`, `code`, `requestId`, `response`, `body` |
-| `NeonNotFoundError`       | Same HTTP fields; 404                             |
-| `NeonAuthError`           | Same HTTP fields; 401/403                         |
-| `NeonRateLimitError`      | Same HTTP fields; 429 after retries               |
-| `NeonOperationError`      | `operationId`, `status`                           |
-| `NeonRequestTimeoutError` | `timeoutMs`                                       |
-| `NeonWaitTimeoutError`    | `timeoutMs`, `operations`                         |
-| `NeonNetworkError`        | `reason`                                          |
-| `NeonClientError`         | `message`, `cause`                                |
+| Class / `_tag`            | Fields                                                     |
+| ------------------------- | ---------------------------------------------------------- |
+| `NeonApiError`            | `status`, `code`, `requestId`, `cfRay`, `response`, `body` |
+| `NeonNotFoundError`       | Same HTTP fields; 404                                      |
+| `NeonAuthError`           | Same HTTP fields; 401/403                                  |
+| `NeonRateLimitError`      | Same HTTP fields; 429 after retries                        |
+| `NeonOperationError`      | `operationId`, `status`                                    |
+| `NeonRequestTimeoutError` | `timeoutMs`                                                |
+| `NeonWaitTimeoutError`    | `timeoutMs`, `operations`                                  |
+| `NeonNetworkError`        | `reason`                                                   |
+| `NeonClientError`         | `message`, `cause`                                         |
 
 A wait timeout means the mutation was accepted. Continue waiting on its outstanding operations:
 

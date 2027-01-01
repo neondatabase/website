@@ -4,7 +4,7 @@ subtitle: Ship hybrid keyword and vector retrieval, reciprocal rank fusion, and 
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-08-25T00:00:00.000Z'
-updatedOn: '2026-11-30T15:38:54.685Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
 When you start building retrieval-augmented generation (RAG), the typical first step is to choose an embedding model, turn on [pgvector](/docs/extensions/pgvector), add some chunks, and query with `ORDER BY embedding <=> query_vector LIMIT 5`. This vector search works for paraphrased questions, but has two main limitations as your project grows:
@@ -137,7 +137,7 @@ CREATE INDEX chat_messages_session_idx ON chat_messages (session_id, created_at 
 Always include a `tenant_id` filter in every retrieval query. If you leave it out, you risk showing one tenant's data in another tenant's results, since the model will use that data immediately before any other checks catch the mistake. To keep tenant data separate at the database level, see [Adopt Postgres RLS for Multi-Tenant Apps](/guides/rls-multi-tenant-apps).
 
 <Callout title="Shared table vs project per customer">
-The use of a `tenant_id` column keeps all customers in one set of tables, so you'll need a filter on every query against it. You'll also have to account for the ANN recall caveat outlined above. A [Neon project per customer](/use-cases/database-per-user) is the other option. Each customer gets isolated tables, so you drop the `tenant_id` filters entirely, each HNSW index holds only one customer's vectors (which removes that recall problem), and a delete is just dropping a project. The cost moves to routing connections per request and running migrations across many projects. For B2B with a bounded number of substantial tenants, the per-project model is often the better fit.
+The use of a `tenant_id` column keeps all customers in one set of tables, so you'll need a filter on every query against it. You'll also have to account for the ANN recall caveat outlined above. A [Neon project per customer](/platforms) is the other option. Each customer gets isolated tables, so you drop the `tenant_id` filters entirely, each HNSW index holds only one customer's vectors (which removes that recall problem), and a delete is just dropping a project. The cost moves to routing connections per request and running migrations across many projects. For B2B with a bounded number of substantial tenants, the per-project model is often the better fit.
 </Callout>
 
 ## Chunking: how to maximize retrieval quality

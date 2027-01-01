@@ -1,11 +1,16 @@
-export const REGISTRY_SOURCE_BASE =
-  'https://raw.githubusercontent.com/neondatabase/examples/main/registry/';
+import NEON_SERVICES from 'constants/neon-services';
 
-export const EXAMPLES_REGISTRY_TREE = 'https://github.com/neondatabase/examples/tree/main/registry';
+const REGISTRY_SOURCE_BASE = 'https://raw.githubusercontent.com/neondatabase/registry/main/';
+
+// neon 8.11.0 to 9.3.2 list templates from neon.com's registry.json and download their files from
+// this frozen copy, so that URL has to serve the copy's index. A newer index would list templates
+// those versions can't download.
+const FROZEN_REGISTRY_INDEX_URL =
+  'https://raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json';
+
+const REGISTRY_TREE = 'https://github.com/neondatabase/registry/tree/main';
 
 export const REGISTRY_TEMPLATE_PAGE_BASE = 'functions/templates';
-
-export const REGISTRY_PAGE_SIZE = 9;
 
 const REGISTRY_USER_AGENT = { 'User-Agent': 'neon-website-function-registry' };
 
@@ -23,11 +28,13 @@ export const registryFetchInit = () =>
 
 const JSON_TYPE = 'application/json; charset=utf-8';
 
+export const registrySourceUrl = (path) => new URL(path, REGISTRY_SOURCE_BASE).href;
+
 // Allowlist before GitHub: catalog and schemas only.
 const ALLOWED = new Map([
-  ['registry.json', JSON_TYPE],
-  ['schemas/registry.schema.json', JSON_TYPE],
-  ['schemas/template.schema.json', JSON_TYPE],
+  ['registry.json', FROZEN_REGISTRY_INDEX_URL],
+  ['schemas/registry.schema.json', registrySourceUrl('schemas/registry.schema.json')],
+  ['schemas/template.schema.json', registrySourceUrl('schemas/template.schema.json')],
 ]);
 
 export const REGISTRY_PUBLIC_PATHS = [...ALLOWED.keys()];
@@ -35,13 +42,10 @@ export const REGISTRY_PUBLIC_PATHS = [...ALLOWED.keys()];
 export const resolveRegistryPath = (segments) => {
   if (!Array.isArray(segments) || segments.length === 0) return null;
   if (!segments.every((segment) => typeof segment === 'string')) return null;
-  const path = segments.join('/');
-  const contentType = ALLOWED.get(path);
-  if (!contentType) return null;
-  return { path, contentType };
+  const sourceUrl = ALLOWED.get(segments.join('/'));
+  if (!sourceUrl) return null;
+  return { sourceUrl, contentType: JSON_TYPE };
 };
-
-export const registrySourceUrl = (path) => new URL(path, REGISTRY_SOURCE_BASE).href;
 
 export const registryTemplatePageHref = (id) => `/${REGISTRY_TEMPLATE_PAGE_BASE}/${id}`;
 
@@ -139,7 +143,7 @@ export const toRawGithubImageUrl = (url) => {
 
 const isGithubName = (value) => safePathSegments(value)?.length === 1;
 
-const examplesRegistryFolder = (template) => {
+const registryFolder = (template) => {
   if (isSafeTemplateJsonPath(template?.path)) return template.path.split('/').slice(0, -1);
   if (typeof template?.id === 'string' && REGISTRY_ID_PATTERN.test(template.id)) {
     return [template.id];
@@ -159,7 +163,7 @@ const githubSourceLocation = (github) => {
 };
 
 // Where a template's files live on GitHub: its `source.github` repo or own `owner`/`repo` (and
-// optional `folder`) for external templates, otherwise its folder in the examples registry.
+// optional `folder`) for external templates, otherwise its folder in neondatabase/registry.
 const registryTemplateLocation = (template) => {
   if (template?.source != null) {
     const location = githubSourceLocation(template.source.github);
@@ -171,13 +175,13 @@ const registryTemplateLocation = (template) => {
     const folder = template.folder ? safePathSegments(template.folder) : [];
     return folder && { owner: template.owner, repo: template.repo, ref: 'HEAD', folder };
   }
-  const folder = examplesRegistryFolder(template);
+  const folder = registryFolder(template);
   return (
     folder && {
       owner: 'neondatabase',
-      repo: 'examples',
+      repo: 'registry',
       ref: 'main',
-      folder: ['registry', ...folder],
+      folder,
     }
   );
 };
@@ -219,7 +223,7 @@ export const getFunctionRegistryTemplateReadme = async (template) => {
 export const registryTemplateSourceUrl = (template) => {
   const location = registryTemplateLocation(template);
   if (location) return githubTreeUrl(location);
-  return template?.source == null ? EXAMPLES_REGISTRY_TREE : null;
+  return template?.source == null ? REGISTRY_TREE : null;
 };
 
 export const matchesRegistryTemplateQuery = (template, query) => {
@@ -230,6 +234,7 @@ export const matchesRegistryTemplateQuery = (template, query) => {
     template.description,
     template.provider,
     ...registryTemplateCategories(template).map(registryCategoryLabel),
+    ...registryTemplateServices(template).map((id) => registryService(id).label),
   ]
     .filter(Boolean)
     .join(' ')
@@ -279,7 +284,10 @@ const humanizeRegistryId = (id) =>
     })
     .join(' ');
 
-export const registryCategoryLabel = (id) => REGISTRY_CATEGORY_LABELS[id] ?? humanizeRegistryId(id);
+export const registryCategoryLabel = (id) =>
+  Object.hasOwn(REGISTRY_CATEGORY_LABELS, id)
+    ? REGISTRY_CATEGORY_LABELS[id]
+    : humanizeRegistryId(id);
 
 export const normalizeRegistryCategories = (value) => {
   if (!Array.isArray(value)) return [];
@@ -325,6 +333,47 @@ export const registryCategoryIds = (templates) => {
   );
 };
 
+// Every template is a Neon Function, so `functions` says nothing about a template and is dropped.
+export const REGISTRY_IMPLICIT_SERVICE = 'functions';
+
+const NEON_SERVICE_BY_ID = new Map(NEON_SERVICES.map((service) => [service.id, service]));
+
+// Services are open-ended too: an id we don't know yet still gets a humanized label, without an
+// icon, description, or link.
+export const registryService = (id) =>
+  NEON_SERVICE_BY_ID.get(id) ?? {
+    id,
+    label: Object.hasOwn(REGISTRY_FEATURES, id)
+      ? REGISTRY_FEATURES[id].label
+      : humanizeRegistryId(id),
+    description: null,
+    href: null,
+  };
+
+export const registryTemplateServices = (template) =>
+  normalizeRegistryFeatures(template?.features)
+    .map(({ id }) => id)
+    .filter((id) => id !== REGISTRY_IMPLICIT_SERVICE);
+
+const registryServiceRank = (id) => {
+  const index = NEON_SERVICES.findIndex((service) => service.id === id);
+  return index === -1 ? NEON_SERVICES.length : index;
+};
+
+// Every known service, even one no template uses yet (it shows the empty state), then any
+// unknown ids from the data. Known ones keep Console order, unknown ones sort by label.
+export const registryServiceIds = (templates) => {
+  const ids = new Set([
+    ...NEON_SERVICES.map(({ id }) => id).filter((id) => id !== REGISTRY_IMPLICIT_SERVICE),
+    ...templates.flatMap(registryTemplateServices),
+  ]);
+  return [...ids].sort(
+    (a, b) =>
+      registryServiceRank(a) - registryServiceRank(b) ||
+      registryService(a).label.localeCompare(registryService(b).label)
+  );
+};
+
 export const registryTemplateFilters = (
   templates,
   categoryIds = registryCategoryIds(templates)
@@ -339,31 +388,28 @@ export const registryTemplateFilters = (
 
 export const filterRegistryTemplates = (
   templates,
-  { query = '', filter = REGISTRY_ALL_FILTER } = {}
+  { query = '', filter = REGISTRY_ALL_FILTER, categories = [filter], services = [] } = {}
 ) => {
   const q = query.trim().toLowerCase();
-  return templates.filter(
-    (template) =>
-      matchesRegistryTemplateQuery(template, q) && matchesRegistryTemplateFilter(template, filter)
-  );
-};
+  const categoryIds = categories.filter((id) => id && id !== REGISTRY_ALL_FILTER);
+  const selectedSources = categoryIds.filter((id) => REGISTRY_SOURCE_CATEGORIES.includes(id));
+  const selectedTopics = categoryIds.filter((id) => !REGISTRY_SOURCE_CATEGORIES.includes(id));
+  const selectedServices = services.filter(Boolean);
 
-export const paginateRegistryTemplates = (
-  templates,
-  { page = 1, pageSize = REGISTRY_PAGE_SIZE } = {}
-) => {
-  const total = templates.length;
-  const size = pageSize > 0 ? pageSize : REGISTRY_PAGE_SIZE;
-  const pageCount = Math.max(1, Math.ceil(total / size) || 1);
-  const currentPage = Math.min(Math.max(Number(page) || 1, 1), pageCount);
-  const start = (currentPage - 1) * size;
-  return {
-    items: templates.slice(start, start + size),
-    total,
-    pageCount,
-    currentPage,
-    pageSize: size,
-  };
+  return templates.filter((template) => {
+    if (!matchesRegistryTemplateQuery(template, q)) return false;
+
+    const templateCategories = registryTemplateCategories(template);
+    return (
+      (selectedSources.length === 0 ||
+        selectedSources.some((id) => templateCategories.includes(id))) &&
+      (selectedTopics.length === 0 ||
+        selectedTopics.some((id) => templateCategories.includes(id))) &&
+      // Unlike the other groups, a template must use every selected service.
+      (selectedServices.length === 0 ||
+        selectedServices.every((id) => registryTemplateServices(template).includes(id)))
+    );
+  });
 };
 
 export const normalizeRegistryTemplates = (data) => {
@@ -383,13 +429,55 @@ export const normalizeRegistryTemplates = (data) => {
       ...template,
       categories: normalizeRegistryCategories(template.categories),
       website: registryWebsiteUrl(template.website),
-    }));
+      featured: template.featured === true,
+    }))
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
 };
 
 const fetchRegistryJson = async (path) => {
   const response = await fetch(registrySourceUrl(path), registryFetchInit());
   if (!response.ok) return null;
   return response.json();
+};
+
+// registry.schema.json defines an entry's `path` as relative to the index unless the entry has a
+// `source`, so these are the template.json files served next to registry.json.
+const isIndexRelativeTemplate = (template) =>
+  template?.source == null && isSafeTemplateJsonPath(template?.path);
+
+const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
+
+// Each index-relative template's template.json, and the README.md in the same folder.
+const indexRelativeTemplateFiles = (data) =>
+  normalizeRegistryTemplates(data)
+    .filter(isIndexRelativeTemplate)
+    .flatMap(({ path }) => [
+      { path, contentType: JSON_TYPE },
+      {
+        path: `${path.slice(0, -TEMPLATE_JSON_FILE_NAME.length)}${README_FILE_NAME}`,
+        contentType: MARKDOWN_TYPE,
+      },
+    ]);
+
+export const getRegistryTemplateFilePaths = async () =>
+  indexRelativeTemplateFiles(await fetchRegistryJson('registry.json')).map(({ path }) => path);
+
+const TEMPLATE_FILE_NAMES = new Set([TEMPLATE_JSON_FILE_NAME, README_FILE_NAME]);
+
+// Serves only the template.json and README.md of templates the index lists, so the route can't be
+// used to read other files from the registry repo. Throws when the index is unreachable, so a
+// GitHub outage answers 502 instead of caching a 404 for a template that exists.
+export const resolveRegistryTemplateFilePath = async (segments) => {
+  if (!Array.isArray(segments) || !segments.every((segment) => typeof segment === 'string')) {
+    return null;
+  }
+  const path = segments.join('/');
+  if (!safePathSegments(path) || !TEMPLATE_FILE_NAMES.has(segments.at(-1))) return null;
+  const response = await fetch(registrySourceUrl('registry.json'), registryFetchInit());
+  if (!response.ok) throw new Error(`Function Registry index returned ${response.status}`);
+  const files = indexRelativeTemplateFiles(await response.json());
+  const file = files.find((item) => item.path === path);
+  return file ? { sourceUrl: registrySourceUrl(path), contentType: file.contentType } : null;
 };
 
 const TEMPLATE_JSON_MAX_BYTES = 256 * 1024;
@@ -417,7 +505,7 @@ const fetchTemplateJson = async (template) => {
   return text === null ? null : JSON.parse(text);
 };
 
-const withTemplateJsonCategories = async (entry) => {
+const withTemplateJsonMetadata = async (entry) => {
   try {
     const data = await fetchTemplateJson(entry);
     if (!data) return entry;
@@ -425,7 +513,8 @@ const withTemplateJsonCategories = async (entry) => {
       (id) => !REGISTRY_SOURCE_CATEGORIES.includes(id)
     );
     const categories = normalizeRegistryCategories([...entry.categories, ...topicalCategories]);
-    return { ...entry, categories };
+    const features = normalizeRegistryFeatures(data.features ?? entry.features);
+    return { ...entry, categories, features };
   } catch {
     return entry;
   }
@@ -434,7 +523,7 @@ const withTemplateJsonCategories = async (entry) => {
 export const getFunctionRegistryCatalog = async () => {
   try {
     const templates = normalizeRegistryTemplates(await fetchRegistryJson('registry.json'));
-    return await Promise.all(templates.map(withTemplateJsonCategories));
+    return await Promise.all(templates.map(withTemplateJsonMetadata));
   } catch {
     return [];
   }
@@ -542,9 +631,9 @@ const pickTemplateJsonFields = (data) => {
   return picked;
 };
 
-export const getFunctionRegistryTemplate = async (id) => {
+export const getFunctionRegistryTemplate = async (id, catalog = null) => {
   if (typeof id !== 'string' || !REGISTRY_ID_PATTERN.test(id)) return null;
-  const templates = await getFunctionRegistryCatalog();
+  const templates = catalog ?? (await getFunctionRegistryCatalog());
   const entry = templates.find((template) => template.id === id);
   if (!entry) return null;
 
@@ -568,14 +657,12 @@ export const getFunctionRegistryTemplate = async (id) => {
 // Returns null for an unknown id. Throws when the catalog itself is unreachable,
 // so a transient GitHub failure doesn't get cached as a 404.
 export const getFunctionRegistryTemplatePage = async (id) => {
-  const [template, templates] = await Promise.all([
-    getFunctionRegistryTemplate(id),
-    getFunctionRegistryCatalog(),
-  ]);
+  const templates = await getFunctionRegistryCatalog();
+  const template = await getFunctionRegistryTemplate(id, templates);
   if (!template) {
     if (templates.length === 0) throw new Error('Function Registry catalog is unavailable');
     return null;
   }
   const index = templates.findIndex((item) => item.id === template.id);
-  return { template, previous: templates[index - 1], next: templates[index + 1] };
+  return { template, templates, previous: templates[index - 1], next: templates[index + 1] };
 };

@@ -17,7 +17,9 @@ redirectFrom:
   - /docs/guides/connection-pooling
   - /docs/introduction/connection-pooling
   - /docs/manage/connection-pooling
-updatedOn: '2026-11-26T17:18:03.547Z'
+  - /docs/guides/neon-connection-pooling
+  - /docs/connect/serverless-connection-pooling
+updatedOn: '2026-12-22T21:05:40.940Z'
 ---
 
 For most apps, use a pooled connection. It reuses database connections to help you avoid connection limits. Direct connections are typically used for schema migrations, backups, and other work that needs a single continuous session.
@@ -169,6 +171,14 @@ To work around this, you have a few options:
    SELECT * FROM mytable;
    COMMIT;
    ```
+   For per-request values, such as a tenant ID used by [Row-Level Security](/docs/guides/rls-query-execution) policies, call `set_config` with `true` as the third argument. The value applies only to the current transaction and clears on commit or rollback, so it can't leak to another client on the same pooled connection:
+   ```sql
+   BEGIN;
+   SELECT set_config('app.tenant_id', 'tenant-a', true);
+   SELECT * FROM orders;  -- Policies can read current_setting('app.tenant_id')
+   COMMIT;
+   ```
+   Don't use `set_config('app.tenant_id', 'tenant-a', false)` on a pooled connection. It sets the value for the whole session, like `SET`, and a later client can inherit it.
 2. Specify the schema explicitly in your queries: `SELECT * FROM myschema.mytable`
 3. Set it at the role level (applies to new server connections, so pooled connections that are already open keep the old value until they close):
    ```sql
@@ -228,7 +238,7 @@ For compute sizes 9 CU and above, `max_connections` is capped at 4000 regardless
 </Admonition>
 
 <Admonition type="note">
-Seven connections are reserved for the Neon superuser account. For a 0.25 CU compute, this means 105 connections are available for your application (112 total - 7 reserved).
+Four connections are reserved for the Neon superuser account, and Neon's own monitoring sessions use a few more. On a 0.25 CU compute (112 `max_connections`), your application can open about 105 direct connections.
 </Admonition>
 
 Workloads that commonly exceed `max_connections` on a direct connection:
@@ -259,19 +269,21 @@ You can also view active connections on the [Monitoring page](/docs/introduction
 
 Connection pooling adds two more limits on top of `max_connections`:
 
-| Limit               | Value                    | What it controls                                 | When you hit it                            |
-| ------------------- | ------------------------ | ------------------------------------------------ | ------------------------------------------ |
-| `max_client_conn`   | 10,000                   | Maximum client connections to PgBouncer          | Client gets: "no more connections allowed" |
-| `default_pool_size` | 90% of `max_connections` | Maximum active connections per user per database | Client waits in the queue                  |
-| `max_connections`   | Varies by compute        | Direct connections to Postgres                   | Client gets: "too many connections"        |
+| Limit               | Value                    | What it controls                                 | When you hit it                                        |
+| ------------------- | ------------------------ | ------------------------------------------------ | ------------------------------------------------------ |
+| `max_client_conn`   | 10,000                   | Maximum client connections to PgBouncer          | Client gets: "no more connections allowed"             |
+| `default_pool_size` | 90% of `max_connections` | Maximum active connections per user per database | Client waits in the queue                              |
+| `max_connections`   | Varies by compute        | Direct connections to Postgres                   | Client gets: "remaining connection slots are reserved" |
 
 The 10,000 client connection limit is not 10,000 concurrent queries. For a 1 CU compute (`max_connections` = 450), you can have up to 10,000 client connections to PgBouncer, about 405 concurrent active transactions per user per database (`default_pool_size`, 90% of 450), and 450 concurrent connections to Postgres. The 10,000 limit is useful for applications with many idle or short-lived connections, such as serverless functions that open and close connections frequently.
 
 ### What happens when you hit a limit
 
+To diagnose which limit an application hit, see [Connection pool exhaustion](/docs/connect/connection-errors#connection-pool-exhaustion).
+
 - **Per-user, per-database pool full**: on a 1 CU compute (`default_pool_size` = 405), if `user1` holds 405 active connections to `database1` with long-running queries, connection 406 waits in the queue and fails with `query_wait_timeout` after 2 minutes. Keep transactions short, or move to a larger compute to raise the pool size. A second database user gets its own pool, but all pools share `max_connections`, so it helps only when `max_connections` still has headroom. After a full pool, the remaining headroom is small and varies (Neon's own sessions also use connection slots), so a second user's pool helps only a little.
 - **Client connection limit reached**: the 10,001st client connection to PgBouncer fails with `no more connections allowed (max_client_conn)`. Fix connection leaks, add client-side pooling, or reduce the number of application instances.
-- **`max_connections` reached on a direct connection**: on a 0.25 CU compute (112 `max_connections`), connection 106 on a non-pooled string fails with `FATAL: remaining connection slots are reserved`. Switch to the pooled connection string (add `-pooler` to the hostname), increase the compute size, or add connection pooling in your application.
+- **`max_connections` reached on a direct connection**: on a 0.25 CU compute (112 `max_connections`), a non-pooled string fails after about 105 connections with `remaining connection slots are reserved for roles with the SUPERUSER attribute`. Switch to the pooled connection string (add `-pooler` to the hostname), increase the compute size, or add connection pooling in your application.
 
 ## Reference
 

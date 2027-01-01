@@ -12,6 +12,7 @@ import authIcon from 'images/pages/claimable-neon/hero/auth.svg';
 import copyIcon from 'images/pages/claimable-neon/hero/copy.svg';
 import dataApiIcon from 'images/pages/claimable-neon/hero/data-api.svg';
 import postgresIcon from 'images/pages/claimable-neon/hero/postgres.svg';
+import realtimeIcon from 'images/pages/claimable-neon/hero/realtime.svg';
 import formPattern from 'images/pages/contact-sales/form-pattern.png';
 import { cn } from 'utils/cn';
 
@@ -30,12 +31,20 @@ const SERVICES = [
     icon: authIcon,
     iconClassName: 'size-7',
   },
+  {
+    id: 'realtime',
+    title: 'Realtime',
+    description: 'Live SQL queries. Stays enabled after claim.',
+    icon: realtimeIcon,
+    iconClassName: 'size-7',
+  },
 ];
 
 const CAPABILITY_LABELS = {
   postgres: 'Lakebase Postgres',
   data_api: 'Data API',
   auth: 'Managed Better Auth',
+  realtime: 'Realtime',
 };
 
 const INCLUDED_CAPABILITY_LABELS = {
@@ -160,13 +169,16 @@ const ProvisionResult = ({ result, onReset }) => {
   const stayEnabled = [
     granted.has('auth') ? 'Managed Better Auth' : null,
     granted.has('data_api') ? 'the Data API' : null,
+    granted.has('realtime') ? 'Realtime' : null,
   ].filter(Boolean);
+  const stayEnabledList = capabilityListFormatter.format(stayEnabled);
   const stayEnabledSentence =
     stayEnabled.length === 0
       ? ''
-      : stayEnabled.length === 1
-        ? ` ${stayEnabled[0][0].toUpperCase()}${stayEnabled[0].slice(1)} stays enabled.`
-        : ` ${stayEnabled.join(' and ')} stay enabled.`;
+      : ` ${stayEnabledList[0].toUpperCase()}${stayEnabledList.slice(1)} ${
+          stayEnabled.length === 1 ? 'stays' : 'stay'
+        } enabled.`;
+  const hasRealtime = granted.has('realtime');
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -206,6 +218,12 @@ const ProvisionResult = ({ result, onReset }) => {
         )}
         {credentials.services.auth?.base_url && (
           <Credential label="NEON_AUTH_BASE_URL" value={credentials.services.auth.base_url} />
+        )}
+        {credentials.services.realtime?.url && (
+          <Credential label="NEON_REALTIME_URL" value={credentials.services.realtime.url} />
+        )}
+        {credentials.services.realtime?.secret && (
+          <Credential label="NEON_REALTIME_SECRET" value={credentials.services.realtime.secret} />
         )}
       </div>
 
@@ -253,8 +271,16 @@ const ProvisionResult = ({ result, onReset }) => {
         >
           If the claim link expires, create another project from this page. Opening the claim link
           does not freeze access. Continuing to Neon on the claim page rotates{' '}
-          <code>DATABASE_URL</code>. After the transfer finishes, pull a new one from the Neon
-          console.
+          <code>DATABASE_URL</code>
+          {hasRealtime ? (
+            <>
+              {' '}
+              and <code>NEON_REALTIME_SECRET</code>. After the transfer finishes, pull new ones from
+              the Neon console.
+            </>
+          ) : (
+            '. After the transfer finishes, pull a new one from the Neon console.'
+          )}
           {stayEnabledSentence}
         </Tooltip>
       </div>
@@ -281,6 +307,7 @@ ProvisionResult.propTypes = {
       services: PropTypes.shape({
         data_api: PropTypes.shape({ url: PropTypes.string }),
         auth: PropTypes.shape({ base_url: PropTypes.string }),
+        realtime: PropTypes.shape({ url: PropTypes.string, secret: PropTypes.string }),
       }).isRequired,
     }).isRequired,
     project: PropTypes.shape({

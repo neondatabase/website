@@ -3,24 +3,29 @@
 import PropTypes from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 
+import scenarios from 'components/pages/pricing/backend-scenarios/data/scenarios';
 import useClickOutside from 'hooks/use-click-outside';
 import ChevronIcon from 'icons/chevron-down.inline.svg';
 import { cn } from 'utils/cn';
 
-export const LAUNCH_RESOURCE_SIZES = [
-  { id: 'small', cu: 140, storage: 1 },
-  { id: 'medium', cu: 190, storage: 5 },
-  { id: 'large', cu: 720, storage: 10 },
-  { id: 'xlarge', cu: 3000, storage: 100 },
-];
+const SIZE_IDS = ['small', 'medium', 'large', 'xlarge', '2xlarge'];
 
-export const SCALE_RESOURCE_SIZES = [
-  { id: 'small', cu: 140, storage: 1 },
-  { id: 'medium', cu: 190, storage: 5 },
-  { id: 'large', cu: 720, storage: 10 },
-  { id: 'xlarge', cu: 3000, storage: 100 },
-  { id: '2xlarge', cu: 6000, storage: 1000 },
-];
+const toSizes = (planId) =>
+  scenarios
+    .map((scenario, index) => ({ ...scenario, id: SIZE_IDS[index], plan: scenario[planId] }))
+    .filter(({ plan }) => plan)
+    .map(({ id, name, load, cu, storage, plan }) => ({
+      id,
+      label: name,
+      load,
+      cu,
+      storage,
+      total: plan.total,
+    }));
+
+export const LAUNCH_RESOURCE_SIZES = toSizes('launch');
+
+export const SCALE_RESOURCE_SIZES = toSizes('scale');
 
 const getLoadType = (cuHours) => {
   if (cuHours < 187.5) return 'Intermittent load';
@@ -71,7 +76,8 @@ const ResourceSizeSelect = ({ value, onChange, sizes = LAUNCH_RESOURCE_SIZES }) 
           onClick={() => setIsOpen(!isOpen)}
         >
           <span className="truncate whitespace-nowrap text-gray-new-80">
-            {getLoadType(selectedOption.cu)}, {selectedOption.storage} GB
+            {selectedOption.label ||
+              `${getLoadType(selectedOption.cu)}, ${selectedOption.storage} GB`}
           </span>
           <ChevronIcon
             className={cn(
@@ -88,7 +94,7 @@ const ResourceSizeSelect = ({ value, onChange, sizes = LAUNCH_RESOURCE_SIZES }) 
           <ul className="flex flex-col" role="listbox">
             {sizes.map((option) => {
               const isSelected = option.id === value;
-              const loadType = getLoadType(option.cu);
+              const loadType = option.load || getLoadType(option.cu);
 
               return (
                 <li
@@ -102,7 +108,16 @@ const ResourceSizeSelect = ({ value, onChange, sizes = LAUNCH_RESOURCE_SIZES }) 
                     aria-selected={isSelected}
                     onClick={() => handleSelect(option.id)}
                   >
-                    {loadType} / {option.storage} GB Storage
+                    {option.label ? (
+                      <>
+                        {option.label}
+                        <span className="block text-[13px] text-gray-new-50">
+                          {loadType} · ${option.total}/mo
+                        </span>
+                      </>
+                    ) : (
+                      `${loadType} / ${option.storage} GB Storage`
+                    )}
                   </button>
                 </li>
               );

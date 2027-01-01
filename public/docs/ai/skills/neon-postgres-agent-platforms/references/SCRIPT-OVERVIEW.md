@@ -1,7 +1,7 @@
 # References
 
 Doc index for `skills/neon-postgres-agent-platforms/references/`.
-For clone, install, and quick start, see the [root README](../../../README.md).
+For setup, see the [quick start](https://github.com/neondatabase/neon-for-agent-platforms#quick-start).
 
 ## Reading order
 
@@ -9,7 +9,7 @@ For clone, install, and quick start, see the [root README](../../../README.md).
 2. **[COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md](COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md)** — what belongs in a compound checkpoint **record** (dimensions: revision, Neon ids, secrets, URLs, metadata).
 3. **[CHECKPOINT_ORCHESTRATION_PATTERN.md](CHECKPOINT_ORCHESTRATION_PATTERN.md)** — how meta DB, workflows, Neon API calls, and **restore ordering** usually fit together. Read **after** (2) when you need architecture, not before.
 
-Optional: **[application-rest-api/](application-rest-api/)** (curl against **your** app API, not Neon console), **[pricing-and-plan-features.md](pricing-and-plan-features.md)**, **[LICENSE](../../../LICENSE)**.
+See also [application REST examples](application-rest-api/CURL_REFERENCE.md) and [Agent Plan limits and consumption](pricing-and-plan-features.md).
 
 ## TypeScript samples (`../scripts/`)
 
@@ -33,7 +33,7 @@ The canonical sample files live under **`scripts/`** in this skill.
 | [snapshot.ts](../scripts/snapshot.ts) | Create logical snapshot on default branch. |
 | [transfer-project.ts](../scripts/transfer-project.ts) | Move project between orgs (personal key). **422** if GitHub/Vercel integration is installed on a project. |
 | [versioning-flow.ts](../scripts/versioning-flow.ts) | Snapshot → branch → restore demo. |
-| [utils.ts](../scripts/utils.ts) | Shared polling helpers for async Management API ops. |
+| [utils.ts](../scripts/utils.ts) | Configure SDK readiness polling and resolve the default branch. |
 
 **Run:** from **`scripts/`**, **`npm run build`** (or any **`npm run <sample>`**, which runs **`build`** first) emits **`dist/scripts/*.js`**. Then **`node dist/scripts/<name>.js`** or **`npm run …`**.
 

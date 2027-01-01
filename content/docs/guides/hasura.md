@@ -12,7 +12,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/quickstart/hasura
   - /docs/integrations/hasura
-updatedOn: '2026-11-16T20:29:13.000Z'
+updatedOn: '2026-12-04T17:32:02.335Z'
 ---
 
 Hasura Cloud is a hosted service for the open source Hasura GraphQL Engine. It provides a scalable, highly available, globally distributed, secure GraphQL API for your data sources.
@@ -95,7 +95,7 @@ To view the newly created tables from the Neon Console:
 
 1. In the Hasura Console, select **Data** > **Manage your Neon databases** to open the Neon Console.
 2. In the Neon Console, select your project.
-3. Select the **Tables** tab. The newly created `customer` and `order` tables should appear under the **Tables** heading in the sidebar.
+3. In the sidebar, select **Postgres database** > **Tables**. The newly created `customer` and `order` tables should appear under your database's `public` schema in the **Tables** page sidebar.
 
 ## Import existing data to Neon
 

@@ -7,7 +7,7 @@ summary: >-
   details that go stale, the Core Neon terms section, and aliases for
   renamed terms.
 enableTableOfContents: true
-updatedOn: '2026-11-29T23:08:21.389Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 The [glossary](/docs/reference/glossary) is a reference that AI agents load often, so each entry has to be correct on its own and cheap to keep correct. These rules apply on top of the [style guide](/docs/community/style-guide).
@@ -21,7 +21,7 @@ The [glossary](/docs/reference/glossary) is a reference that AI agents load ofte
 ## Headings
 
 - Use sentence case, as for any heading. Write a [Neon feature name](/docs/community/style-guide#product-name-casing) the way `.claude/neon-terminology.md` capitalizes it: "Root branch", "Scale to Zero", "IP Allow".
-- Use the singular noun form: "Read replica", not "Read replicas".
+- Use the singular noun form: "Read replica", not "Read replicas". Keep the plural for units and for feature names that are plural: "CU-hours", "Protected branches".
 - Put an acronym in parentheses after the full name: "Point-in-time restore (PITR)". Add an alias entry under the acronym if readers search for it.
 - Keep entries in alphabetical order, ignoring case.
 - Renaming a heading changes its anchor. Update the links to the old anchor in the same change.

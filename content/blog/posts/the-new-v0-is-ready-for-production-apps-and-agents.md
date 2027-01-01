@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-new-v0-is-ready-for-production-apps-and-agents/cover.jpg
-  alt: null
+  alt: 'v0 window building an app with Database: Postgres connected, UI in progress and Preview steps'
 isFeatured: false
 seo:
   title: The New v0 Is Ready for Production Apps and Agents - Neon
@@ -43,7 +43,7 @@ v0 is no longer about generating code – it’s about helping teams ship. With 
 
 ## What’s new in v0
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/the-new-v0-is-ready-for-production-apps-and-agents/screenshot-2026-02-04-at-30534-pm-1024x1009-9955381d.png)
+![Grid of new v0 features: sync with a GitHub repo, deploy to Vercel, design mode, templates, agentic by default and iOS app](https://cdn.neonapi.io/public/images/pages/blog/the-new-v0-is-ready-for-production-apps-and-agents/screenshot-2026-02-04-at-30534-pm-1024x1009-9955381d.png)
 
 ### Build directly against real codebases
 

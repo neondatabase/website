@@ -4,7 +4,7 @@ subtitle: 'Learn how to build a secure LLM proxy backend that authenticates requ
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-07-22T00:00:00.000Z'
-updatedOn: '2026-11-09T23:20:10.000Z'
+updatedOn: '2027-01-01T13:09:51.184Z'
 ---
 
 If you’re building a web application that uses large language models (LLMs), you need a secure way to handle requests from the frontend to the model endpoints. Exposing LLM API keys directly to the browser is a serious security risk. Secret keys can leak through browser DevTools or network logs. Without server-side controls, there’s also nothing stopping a user from sending unlimited requests, driving up costs, or bypassing access restrictions entirely.
@@ -324,8 +324,10 @@ const authMiddleware = async (c: Context<{ Variables: AppVariables }>, next: Nex
     const token = authHeader.split(' ')[1];
 
     try {
+        const origin = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
         const { payload } = await jose.jwtVerify(token, JWKS, {
-            issuer: new URL(process.env.NEON_AUTH_BASE_URL!).origin,
+            issuer: origin,
+            audience: origin,
         });
 
         if (!payload.sub) {
@@ -388,7 +390,7 @@ export default app;
 Here's what this server code handles:
 
 - **JWKS setup**: `jose.createRemoteJWKSet` fetches the public keys from Managed Better Auth's JWKS URL and caches them. When a JWT arrives, `jose` automatically picks the right key to verify the signature based on the key ID embedded in the token.
-- **Auth middleware**: Runs before every `/api/*` route. It extracts the Bearer token from the `Authorization` header, verifies it against the cached JWKS, and checks that the `iss` (issuer) claim matches the expected origin. If verification succeeds, the `sub` (subject) claim, which contains the user's ID, is stored in the request context via `c.set('userId', payload.sub)` so downstream handlers can access it without re-parsing the token.
+- **Auth middleware**: Runs before every `/api/*` route. It extracts the Bearer token from the `Authorization` header, verifies it against the cached JWKS, and checks that the `iss` (issuer) and `aud` (audience) claims match the expected origin. If verification succeeds, the `sub` (subject) claim, which contains the user's ID, is stored in the request context via `c.set('userId', payload.sub)` so downstream handlers can access it without re-parsing the token.
 - **Rate limit check**: Calls `checkRateLimit(userId)` from the module you created earlier. This single call atomically increments the user's counter and returns whether the request is allowed. If the user has exceeded their quota, the server responds with a `429 Too Many Requests` status and includes `X-RateLimit-*` headers to inform the client of their limit, remaining requests, and reset time.
 - **CORS configuration**: The `cors()` middleware allows the React frontend (running on a different origin during development) to make authenticated requests to the proxy. `origin: '*'` is permissive for development; in production, you'd restrict this to your actual frontend domain.
 - **AI streaming**: The `streamText` function from the Vercel AI SDK sends prompts to the Neon AI Gateway and streams back text tokens in real time. `createUIMessageStreamResponse` and `toUIMessageStream` wrap the streaming response in a format that the frontend's `useChat` hook can consume incrementally, creating a typing effect in the chat UI. See the [AI SDK docs](https://ai-sdk.dev/docs) for more details.
@@ -799,7 +801,7 @@ The proxy you built counts requests per user, which is a good starting point. Bu
 
   Update the `MAX_REQUESTS` and `WINDOW_MS` constants to reflect token limits instead of request counts. For example, you might allow 10,000 tokens per minute for free users and 50,000 for paid users.
 
-- **Model tiering**: Inspect user subscription tiers in Postgres (for example, free vs. paid). Direct free users to smaller, cost-effective models (`gpt-oss-120b`) and allow paid users access to advanced models (`gpt-5`). This lets you control costs while offering premium features to paying users.
+- **Model tiering**: Inspect user subscription tiers in Postgres (for example, free vs. paid). Direct free users to smaller, cost-effective models (`gpt-oss-120b`) and allow paid users access to advanced models (`gpt-5-5`). This lets you control costs while offering premium features to paying users.
 - **Audit logging & analytics**: Store all prompts, completion metadata, latency metrics, and user IDs in a Postgres table for compliance and usage tracking.
 
 ## Resources

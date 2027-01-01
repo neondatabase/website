@@ -4,7 +4,7 @@ subtitle: 'Learn how to migrate your data and applications from Tembo.io to Lake
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-05-08T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 ---
 
 [Tembo.io](https://legacy.tembo.io/cloud) announced in 2025 that it was sunsetting its managed Postgres service. If you've decided to migrate your service from Tembo.io to Neon, follow the steps in this guide.
@@ -56,7 +56,7 @@ Before you begin any migration method, complete these steps:
       ```
       This provides a list of your installed extensions, their versions, and descriptions. Compare this list to the [Postgres extensions supported on Neon](/docs/extensions/pg-extensions). For any unsupported extensions, find alternatives or modify your application.
 
-2.  **Set up your Neon project:** If you don't have one, [create a Neon account and project](/docs/get-started/signing-up#sign-up).
+2.  **Set up your Neon project:** If you don't have one, [create a Neon account and project](/docs/get-started/signing-up).
 
 ## Option 1: Use Neon's Import Data Assistant
 
@@ -120,7 +120,7 @@ The command options used are:
 ### Restore data to Neon using `pg_restore`
 
 - The role performing the `pg_restore` operation in Neon becomes the owner of restored objects by default.
-- Roles created in the Neon Console are members of `neon_superuser`. This role can create objects but is not a full Postgres `SUPERUSER` and cannot run `ALTER OWNER` for objects it doesn't own.
+- Roles created in the Neon Console are members of `neon_superuser`. This role can create objects but is not a full Postgres `SUPERUSER`, and by default it can't use `ALTER OWNER` to make another role an object's owner.
 - If your Tembo database uses multiple roles for object ownership, your dump file will contain `ALTER OWNER` commands. These may cause non-fatal errors during restore to Neon.
 - To avoid ownership errors, you can use the `--no-owner` option with `pg_restore`. All objects will then be owned by the Neon role executing the restore.
 

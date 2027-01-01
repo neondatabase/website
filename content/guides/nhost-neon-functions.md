@@ -4,7 +4,7 @@ subtitle: Replace the http, file_fdw, and pgmq Postgres extensions in a self-hos
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-30T06:00:00.000Z'
-updatedOn: '2026-12-02T00:01:24.534Z'
+updatedOn: '2026-12-09T09:16:06.326Z'
 ---
 
 Self-hosted Nhost apps use Postgres extensions to call APIs from triggers, queue jobs, and read files. Lakebase Postgres doesn't support `http`, `file_fdw`, or `pgmq`, so this guide replaces them with a [Neon Function](/docs/compute/functions/overview) that Hasura and Neon triggers call.
@@ -18,7 +18,7 @@ In this guide, you'll:
 
 By the end, a CSV file uploaded through Nhost Storage is imported into a Lakebase Postgres table:
 
-![Nhost Dashboard table browser showing the contacts table filled from an uploaded CSV](/guides/images/self-host-nhost-neon/nhost-dashboard-contacts.png)
+![Nhost Dashboard table browser showing the contacts table filled from an uploaded CSV](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-contacts.png)
 
 The following table lists each extension and what replaces it on Neon:
 
@@ -406,7 +406,7 @@ received_at | 2026-11-30 14:44:28.296405+00
 
 In the [Nhost Dashboard](/guides/nhost-neon-dashboard), the **Events** page for `todo_created` lists each delivery to the function:
 
-![Nhost Dashboard Events page for the todo_created event trigger, with each delivery to the Neon Function marked delivered after one try](/guides/images/self-host-nhost-neon/nhost-dashboard-event-trigger.png)
+![Nhost Dashboard Events page for the todo_created event trigger, with each delivery to the Neon Function marked delivered after one try](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-event-trigger.png)
 
 Call the action. Hasura forwards the caller's session, so the function returns that user's summary:
 
@@ -474,7 +474,7 @@ done    | t
 
 With more jobs in the queue, the Dashboard's SQL Console shows when the function processed each one:
 
-![Nhost Dashboard SQL Console listing three jobs, each with a created_at and a done_at time set by the schedule trigger](/guides/images/self-host-nhost-neon/nhost-dashboard-jobs.png)
+![Nhost Dashboard SQL Console listing three jobs, each with a created_at and a done_at time set by the schedule trigger](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-jobs.png)
 
 If a job fails, the function rolls back, so the job stays in the queue and the next run tries it again.
 

@@ -17,19 +17,15 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sql-template-tags/cover.jpg'
-  alt: null
+  alt: 'Black and white photo of a beetle and a vintage computer module over a pink ribbon on a dark background'
 isFeatured: false
 seo:
-  title: Why SQL template tags are not vulnerable to SQL injection attacks - Neon
-  description: >-
-    Learn what SQL template tags are, how they work under the hood, and why the
-    are not vulnerable to SQL injection attacks
+  title: Why SQL template tags are not vulnerable to SQL injection
+  description: 'How tagged template literals in the Neon serverless driver turn sql`...` queries into parameterized queries, and why that blocks SQL injection attacks.'
   keywords: []
   noindex: false
   ogTitle: Why SQL template tags are not vulnerable to SQL injection attacks - Neon
-  ogDescription: >-
-    Learn what SQL template tags are, how they work under the hood, and why the
-    are not vulnerable to SQL injection attacks
+  ogDescription: 'How tagged template literals in the Neon serverless driver turn sql`...` queries into parameterized queries, and why that blocks SQL injection attacks.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/sql-template-tags/social.jpg'
 ---
 

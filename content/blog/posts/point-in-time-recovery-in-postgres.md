@@ -19,8 +19,8 @@ cover:
   alt: Time Recovery
 isFeatured: false
 seo:
-  title: Point In Time Recovery Under the Hood in Serverless Postgres - Neon
-  description: Disaster recovery and Time Travel queries in Neon Postgres
+  title: Point In Time Recovery Under the Hood in Serverless Postgres
+  description: 'How Postgres point-in-time recovery works with WAL archiving and base backups, and how Neon pageservers and ephemeral branches enable Time Travel queries.'
   keywords: []
   noindex: false
   ogTitle: Point In Time Recovery Under the Hood in Serverless Postgres - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/time-recovery-1024x538-802945ae.jpg)
+![Neon cover titled Point in time recovery under the hood in Postgres, with a clock labeled WAL archiving and GetPage@LSN](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/time-recovery-1024x538-802945ae.jpg)
 
 **We are Neon, the serverless Postgres. We separate storage and compute, allowing developers to query their database at any point in its history. In this article, Raouf explains how Neon’s storage system enables Time Travel queries to confidently run your Point In Time Restore processes.**
 
@@ -67,13 +67,13 @@ With these two elements combined, you define a strategy to restore your database
 1. **Setting up WAL archiving:** By defining an `archive_command` and setting `archive_mode` to `on` in your `postgresql.conf`.
 2. **Creating base backups:** You can use the `pg_basebackup` to create daily backups.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/understanding-the-basics-of-point-in-time-recovery-in-postgres-1024x559-6daf0b24.jpg)
+![Diagram: a Postgres instance with an archivedir holding daily backups from 01/02/2024 and 02/02/2024 and WAL files](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/understanding-the-basics-of-point-in-time-recovery-in-postgres-1024x559-6daf0b24.jpg)
 
 If, for any reason, you need to restore your database, you need to recover the latest backup and replay the WAL on top of it. The same logic applies to restoring from a point in time in the retention period.
 
 Let’s say we want to restore the database to its state on February 1st at 14:30. We first locate the last backup file created before that target time, restore it, and then replay the WAL up to that time.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/the-basics-of-point-in-time-recovery-in-postgres-1024x559-aa7107b0.jpg)
+![Diagram: PITR in Postgres restores the 01/02/2024 backup from archivedir and replays the following WAL up to the target time](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/the-basics-of-point-in-time-recovery-in-postgres-1024x559-aa7107b0.jpg)
 
 Great! We now know how to perform a PITR in Postgres. However, there are a few limitations to this approach:
 
@@ -83,7 +83,7 @@ Great! We now know how to perform a PITR in Postgres. However, there are a few l
 
 We can enhance our architecture by adopting disaster recovery tools like [Barman](https://pgbarman.org/) to avoid SPOF and downtime. With Barman, Postgres streams base backups and WAL archives to an external backup server. Or, if you know what you’re doing, you can configure Postgres to stream base backups and WAL archives to an AWS S3 bucket, and add a standby, which serves as an exact copy of your database, to avoid downtime. Your setup would look like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/setup-1024x442-73cec1e7.jpg)
+![Diagram: primary Postgres replicates WAL to a standby and sends WAL and daily backups to S3, used to build a restored database](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/setup-1024x442-73cec1e7.jpg)
 
 To sum it up and to perform a PITR in Postgres without downtime, you need to:
 
@@ -114,7 +114,7 @@ As a result, we no longer require:
 
 The data flow would look like the following:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/the-data-flow-1024x237-201d7dcf.jpg)
+![Diagram: Neon data flow where Postgres sends WAL to safekeepers, which feed pageservers and S3, and pageservers return pages](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/the-data-flow-1024x237-201d7dcf.jpg)
 
 Check out the [_Architecture decisions in Neon_ article by Heikki Linnakangas](https://neon.com/blog/architecture-decisions-in-neon) to learn more.
 
@@ -126,7 +126,7 @@ Each transaction in the WAL is associated with a Log Sequence Number (LSN), mark
 
 The Pageserver can be represented by a 2-dimensional graph, where the Y-axis is the `LSN`, and the X-axis is the `key` that points to the database, relation, and then block number. A key for example can point to certain rows in your database.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/pageservers-under-the-hood-1024x592-6285293c.jpg)
+![Diagram: pageserver layers on a key vs LSN graph, with rectangular delta layers and thin image layers](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/pageservers-under-the-hood-1024x592-6285293c.jpg)
 
 When data is written in Neon, the role of Pageservers is to accumulate WAL records. Then, when these records reach approximately 1GB in size, Pageservers create two types of immutable layer files:
 
@@ -143,7 +143,7 @@ We mentioned previously that, in Postgres, each WAL record is associated with an
 
 When Postgres requests a page from the Pageserver, it triggers the [GetPage@LSN](https://github.com/neondatabase/neon/blob/main/pageserver/pagebench/src/cmd/getpage_latest_lsn.rs) function, which returns the state of a given key at that specific LSN.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/87-1024x456-ab2b2049.jpg)
+![Diagram: Postgres calls GetPage@LSN with LSN-1 and Key-1, and the pageserver finds the image layer and replays WAL to return the page](https://cdn.neonapi.io/public/images/pages/blog/point-in-time-recovery-in-postgres/87-1024x456-ab2b2049.jpg)
 
 Read the [Deep dive in Neon’s storage engine](https://neon.com/blog/get-page-at-lsn) article to learn more about Neon’s architecture.
 

@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/mixtral-8x7b-what-you-need-to-know-about-mistral-ais-latest-model/cover.jpg
-  alt: null
+  alt: 'Chrome cloud with the Mistral AI logo on a green and dark background'
 isFeatured: false
 seo:
-  title: 'Mixtral 8x7B: What you need to know about Mistral AI’s latest model - Neon'
-  description: 'Text generation, embedding models and more'
+  title: 'Mixtral 8x7B: What to know about Mistral AI''s latest model'
+  description: 'Mixtral 8x7B from Mistral AI: benchmarks against GPT-3.5 and Llama 2 70B, hardware needs, the Mistral API, the mistral-embed model, and pricing vs OpenAI.'
   keywords: []
   noindex: false
   ogTitle: 'Mixtral 8x7B: What you need to know about Mistral AI’s latest model - Neon'
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/mixtral-8x7b-what-you-need-to-know-about-mistral-ais-latest-model/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/mixtral-8x7b-what-you-need-to-know-about-mistral-ais-latest-model/neon-mixtral8x7b-1-1024x576-b71e00cc.jpg)
+![Illustration of a metallic cloud bearing the Mistral AI logo against a green gradient](https://cdn.neonapi.io/public/images/pages/blog/mixtral-8x7b-what-you-need-to-know-about-mistral-ais-latest-model/neon-mixtral8x7b-1-1024x576-b71e00cc.jpg)
 
 **We’re Neon, and we’re redefining the database experience with our cloud-native serverless Postgres solution. If you’ve been looking for a database for your RAG apps that adapts to your application loads, you’re in the right place. [Give Neon a try](https://console.neon.tech/signup), and let us know what you think. Neon is cloud-native Postgres and scales your AI apps to millions of users with pgvector. In this post, Raouf is going to tell you what you need to know about Mixtral 8x7B, the new LLM by MistralAI**.
 

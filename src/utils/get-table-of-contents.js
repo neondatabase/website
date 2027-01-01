@@ -1,12 +1,17 @@
-const fs = require('fs');
+import getHeadingId, { createHeadingIdClaimer } from './get-heading-id';
 
-const slugify = require('slugify');
+const fs = require('fs');
 
 const sharedMdxComponents = require('../../content/docs/shared-content');
 
 const parseMDXHeading = require('./parse-mdx-heading');
 
 const TOC_ONLY_PATTERN = /\s*\[toc-only\]\s*$/i;
+// Wrap inlined shared content so its headings can be told apart from the page's own
+const SHARED_CONTENT_START = '\u0000shared-content-start\u0000';
+const SHARED_CONTENT_END = '\u0000shared-content-end\u0000';
+const LINE_BREAK = /\r\n|[\n\r\u2028\u2029]/;
+const HEADING_LINE = /^(#+)\s(.*)$/;
 
 const extractCustomId = (text) => {
   const match = text.match(/\(#([^)]+)\)$/);
@@ -56,9 +61,7 @@ const buildNestedToc = (headings, currentLevel, currentIndex = 0) => {
 
       const tocItem = {
         title: titleWithInlineCode,
-        id:
-          customId ||
-          slugify(cleanedTitle, { lower: true, strict: true, remove: /[*+~.()'"!:@]/g }),
+        id: currentHeading.id,
         level: depth,
         numberedStep: isNumbered ? numberedStep + 1 : null,
         index: localIndex,
@@ -110,6 +113,87 @@ const parseProps = (propsString) => {
   return props;
 };
 
+// Same reading of `labels={["CLI", "API"]}` as remark-unique-tab-heading-ids: an array
+// literal of strings. Anything else (a variable, a plain string) has no labels.
+const getTabLabels = (tag) => {
+  const match = tag.match(/\blabels=\{\s*\[([^\]]*)\]\s*\}/);
+  if (!match) return [];
+  return [...match[1].matchAll(/"([^"]*)"|'([^']*)'/g)].map(
+    ([, double, single]) => double ?? single
+  );
+};
+
+// Returns the page's headings in document order, each with the id it renders with.
+// Ids follow the same rules as remark-unique-tab-heading-ids, so a heading repeated
+// in another tab panel links to its own copy. That plugin only sees the page's MDX:
+// shared content is rendered separately (IncludeBlock), so its headings keep their
+// plain ids and don't take part.
+const getHeadings = (content) => {
+  const tabsStack = [];
+  let sharedContentDepth = 0;
+  const headings = [];
+
+  content.split(LINE_BREAK).forEach((line) => {
+    if (line === SHARED_CONTENT_START) {
+      sharedContentDepth += 1;
+      return;
+    }
+    if (line === SHARED_CONTENT_END) {
+      sharedContentDepth = Math.max(sharedContentDepth - 1, 0);
+      return;
+    }
+
+    const tag = line.trimStart();
+    const tabs = tabsStack[tabsStack.length - 1];
+
+    if (/^<Tabs\b/.test(tag) && !/\/>\s*$/.test(tag)) {
+      tabsStack.push({ labels: getTabLabels(tag), panelIndex: -1, inPanel: false });
+      return;
+    }
+    if (/^<\/Tabs>/.test(tag)) {
+      tabsStack.pop();
+      return;
+    }
+    if (tabs && /^<TabItem\b/.test(tag)) {
+      tabs.panelIndex += 1;
+      tabs.inPanel = !/(\/>|<\/TabItem>)\s*$/.test(tag);
+      return;
+    }
+    if (tabs && /^<\/TabItem>/.test(tag)) {
+      tabs.inPanel = false;
+      return;
+    }
+
+    const match = line.match(HEADING_LINE);
+    if (!match) return;
+
+    const panel = [...tabsStack].reverse().find(({ inPanel }) => inPanel);
+
+    headings.push({
+      title: match[0],
+      id: getHeadingId(stripTocOnlyMarker(match[2])),
+      tabLabel: panel ? (panel.labels[panel.panelIndex] ?? '') : null,
+      // `[toc-only]` headings don't render, so like shared content they don't take part
+      isRendered: sharedContentDepth === 0 && !TOC_ONLY_PATTERN.test(match[2]),
+    });
+  });
+
+  const isPageHeading = ({ id, isRendered }) => Boolean(id) && isRendered;
+  const claim = createHeadingIdClaimer(
+    headings
+      .filter((heading) => isPageHeading(heading) && heading.tabLabel === null)
+      .map(({ id }) => id)
+  );
+
+  return headings.map((heading) => ({
+    title: heading.title,
+    id:
+      isPageHeading(heading) && heading.tabLabel !== null
+        ? claim(heading.id, heading.tabLabel)
+        : heading.id,
+  }));
+};
+
 const getTableOfContents = (content) => {
   const mdxComponentRegex = /<(\w+)(?:\s+([^>]*))?\/>/g;
   let match;
@@ -132,24 +216,23 @@ const getTableOfContents = (content) => {
       );
       content = content.replace(
         new RegExp(`<${componentName}\\s*${propsString}\\/>`, 'g'),
-        processedContent
+        `\n${SHARED_CONTENT_START}\n${processedContent}\n${SHARED_CONTENT_END}\n`
       );
     }
   }
 
   const codeBlockRegex = /```[\s\S]*?```/g;
-  const headingRegex = /^(#+)\s(.*)$/gm;
   const contentWithoutCodeBlocks = content.replace(codeBlockRegex, '');
 
   // Get all headings first
-  const allHeadings = contentWithoutCodeBlocks.match(headingRegex) || [];
+  const allHeadings = getHeadings(contentWithoutCodeBlocks);
 
   // Find steps sections
   const stepsRegex = /<Steps>([\s\S]*?)<\/Steps>/g;
   const stepsMatches = [...content.matchAll(stepsRegex)];
 
   // Convert headings to objects while preserving order
-  const arr = allHeadings.map((heading) => {
+  const arr = allHeadings.map(({ title: heading, id }) => {
     // Check if this heading is inside any Steps section and is h2
     let stepsIndex = -1;
     const isInSteps = stepsMatches.some((match, index) => {
@@ -163,6 +246,7 @@ const getTableOfContents = (content) => {
 
     return {
       title: heading,
+      id,
       isNumbered: isInSteps,
       stepsIndex: isInSteps ? stepsIndex : -1,
     };

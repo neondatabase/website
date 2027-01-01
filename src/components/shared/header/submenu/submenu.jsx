@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import Tag from 'components/pages/doc/tag';
 import Container from 'components/shared/container';
 import Link from 'components/shared/link';
 import MENUS from 'constants/menus.js';
@@ -57,7 +58,7 @@ const Submenu = ({
                 size="1920"
               >
                 <ul className="flex gap-x-[128px] pl-[195px] xl:gap-x-14 xl:pl-[143px]" role="menu">
-                  {sections.map(({ title, items, variant }, sectionIndex) => (
+                  {sections.map(({ title, items, variant, footerLink }, sectionIndex) => (
                     <li
                       key={sectionIndex}
                       className={cn(variant === 'cards' && 'flex flex-col')}
@@ -75,6 +76,7 @@ const Submenu = ({
                         <MenuFeatureCards
                           className="w-[330px] xl:w-[290px]"
                           items={items}
+                          footerLink={footerLink}
                           withMenuSemantics
                           ariaLabelledBy={
                             title ? `submenu-${index}-section-${sectionIndex}` : undefined
@@ -93,7 +95,7 @@ const Submenu = ({
                             title ? `submenu-${index}-section-${sectionIndex}` : undefined
                           }
                         >
-                          {items?.map(({ title, description, to, isExternal }) => (
+                          {items?.map(({ title, description, to, isExternal, tag }) => (
                             <li key={title} role="none">
                               <Link
                                 className={`group ${submenuLinkClassName} -mx-1 -my-3 grid min-w-[224px] gap-y-2 rounded px-1 py-3 text-[13px] leading-tight tracking-extra-tight text-gray-new-40 dark:text-gray-new-60`}
@@ -105,8 +107,9 @@ const Submenu = ({
                                 tabIndex={isActive ? 0 : -1}
                                 onKeyDown={handleSubmenuNavigation(index)}
                               >
-                                <span className="text-lg leading-none font-medium text-black-pure transition-colors duration-200 group-hover:text-gray-new-20 dark:text-white dark:group-hover:text-gray-new-80">
+                                <span className="flex items-center gap-x-2 text-lg leading-none font-medium text-black-pure transition-colors duration-200 group-hover:text-gray-new-20 dark:text-white dark:group-hover:text-gray-new-80">
                                   {title}
+                                  {tag && <Tag label={tag} size="xs" theme="green" />}
                                 </span>
                                 {description}
                               </Link>

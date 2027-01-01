@@ -16,12 +16,12 @@ layout: wide
 redirectFrom:
   - /docs/auth/reference/javascript-sdk
   - /docs/auth/reference/nextjs-client
-updatedOn: '2026-12-01T22:04:40.081Z'
+updatedOn: '2026-12-27T14:26:48.176Z'
 ---
 
 This page documents `@neon/neon-js`, which combines Managed Better Auth and the Data API in a single client. Neon also publishes standalone packages:
 
-- [`@neon/postgrest-js`](/docs/data-api/get-started#any-authentication-provider): Data API with any authentication provider
+- [`@neon/postgrest-js`](/docs/data-api/get-started#option-1-using-a-client-library): Data API with any authentication provider
 - [`@neon/auth`](https://www.npmjs.com/package/@neon/auth): Managed Better Auth without the Data API
 
 Authentication is provided through an adapter-based architecture, letting you work more easily with your existing code or preferred framework. Available adapters:
@@ -530,6 +530,8 @@ try {
 Verifies an email address using a token from a verification email link.
 Used for email change verification.
 
+Leave out `callbackURL` in this call. A `callbackURL` makes Managed Better Auth answer with a redirect instead of the result. In a browser, the call then fails if the `callbackURL` is on another origin that doesn't allow the request with CORS. Go to the next page yourself after the call.
+
 ### Parameters (#parameters-10)
 
 <details>
@@ -548,8 +550,7 @@ Used for email change verification.
 try {
   await client.auth.verifyEmail({
     query: {
-      token: 'verification-token-from-email',
-      callbackURL: 'https://yourapp.com/email-verified'
+      token: 'verification-token-from-email'
     }
   })
 } catch (error) {
@@ -632,7 +633,7 @@ const { data, error } = await client.from('todos').select('*, owner:users(*)');
 
 - Authentication token is included automatically
 - Can insert single or multiple rows
-- Returns inserted data by default
+- Returns the inserted rows only when you chain `.select()`
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>

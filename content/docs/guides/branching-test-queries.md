@@ -11,10 +11,12 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/tutorial/test-queries
-updatedOn: '2026-11-13T10:54:02.000Z'
+updatedOn: '2026-12-31T20:09:53.211Z'
 ---
 
 Queries that modify data or alter schemas can be destructive, so test them before you run them in production. On other database systems, testing takes time and resources, such as a separate database instance with replicated data. With Neon, you create a branch with a copy-on-write clone of your production data. When you finish, you delete the branch just as easily.
+
+To run automated tests against a branch, use the [`@neon/verify` helpers](/docs/reference/verify).
 
 <Admonition type="tip" title="working with sensitive data?">
 Neon also supports schema-only branching. [Learn more](/docs/guides/branching-schema-only).

@@ -91,7 +91,7 @@ For current Neon users, nothing changes: every user will retain their current ac
 Ready to get started? Tell your agents to spin up on Neon:
 
 ```bash
-npm create neon@latest
+npx neon@latest init
 ```
 
 Or [sign up for the free plan](https://console.neon.tech/signup) and start building.

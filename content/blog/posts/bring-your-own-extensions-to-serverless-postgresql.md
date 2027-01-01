@@ -18,11 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/cover.png
-  alt: null
+  alt: 'Metallic puzzle piece over a green and yellow swirl on a dark background'
 isFeatured: false
 seo:
   title: Bring Your Own Extensions to Serverless PostgreSQL - Neon
-  description: Announcing Dynamic Extension Loading
+  description: 'Neon''s Dynamic Extension Loading adds private and custom Postgres extensions in beta, storing extension files in S3 and loading them on demand at runtime.'
   keywords: []
   noindex: false
   ogTitle: Bring Your Own Extensions to Serverless PostgreSQL - Neon
@@ -37,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/cover.png)
+![Metallic puzzle piece over a green and yellow swirl, representing Postgres extensions](https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/cover.png)
 
 Extensions in PostgreSQL are comparable to libraries in programming languages or plugins in web browsers. They are pivotal in the PostgreSQL ecosystem, providing additional functionalities ranging from encryption and AI to handling time series and geospatial data. More complex extensions can transform PostgreSQL into a graph or analytical database, and some companies even create custom private extensions for specific business logic.
 
@@ -47,7 +47,7 @@ This feature is currently in beta on request only. You need to [have an account]
 
 ## Extensions in PostgreSQL
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/image-14-1024x511-63c80259.png)
+![Diagram: Postgres elephant logo orbited by extensions such as pgvector, PostGIS, pg_stat_statements, pgcrypto and Timescale](https://cdn.neonapi.io/public/images/pages/blog/bring-your-own-extensions-to-serverless-postgresql/image-14-1024x511-63c80259.png)
 
 PostgreSQL is a robust and versatile database system that is further enhanced by its support for extensions. Some of the most popular extensions are [PostGIS](https://postgis.net/) for geolocation, [pg_stat_statement](https://www.postgresql.org/docs/current/pgstatstatements.html), or [pgvector](https://github.com/pgvector/pgvector) for vector similarity search.
 

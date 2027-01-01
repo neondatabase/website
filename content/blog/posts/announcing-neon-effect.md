@@ -23,15 +23,11 @@ cover:
 isFeatured: false
 seo:
   title: "Announcing @neon/effect - Neon"
-  description: >-
-    Effect 4 bindings for the Neon SDK, with typed errors, cancellable requests
-    and Streams for paginated lists.
+  description: '@neon/effect brings the Neon SDK to Effect 4: API calls return Effects, SDK errors become tagged errors, and paginated lists become Streams with timeouts.'
   keywords: []
   noindex: false
   ogTitle: "Announcing @neon/effect - Neon"
-  ogDescription: >-
-    Effect 4 bindings for the Neon SDK, with typed errors, cancellable requests
-    and Streams for paginated lists.
+  ogDescription: '@neon/effect brings the Neon SDK to Effect 4: API calls return Effects, SDK errors become tagged errors, and paginated lists become Streams with timeouts.'
   image: 'https://cdn.neonapi.io/public/images/pages/blog/announcing-neon-effect/cover.png'
 ---
 

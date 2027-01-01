@@ -10,7 +10,7 @@ summary: >-
   automatic retries, readiness polling, and auto-pagination built in. A raw
   1:1 layer exposes every endpoint and is generated from the Neon OpenAPI spec.
 enableTableOfContents: true
-updatedOn: '2026-11-27T10:44:55.897Z'
+updatedOn: '2026-12-18T09:18:53.285Z'
 ---
 
 <InfoBlock>
@@ -120,16 +120,18 @@ const { data } = await neon.projects.get({ projectId: "my-project" }, { throwOnE
 
 The error channel, and what `throwOnError` throws, is one hierarchy of `Error` subclasses, discriminated on `kind`:
 
-| kind         | Class                | Raised when                                                     |
-| ------------ | -------------------- | --------------------------------------------------------------- |
-| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `body` |
-| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                    |
-| `auth`       | `NeonAuthError`      | 401 or 403                                                      |
-| `rate_limit` | `NeonRateLimitError` | 429, after retries                                              |
-| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`    |
-| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                       |
-| `network`    | `NeonNetworkError`   | Transport failure, no response received                         |
-| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection   |
+| kind         | Class                | Raised when                                                                 |
+| ------------ | -------------------- | --------------------------------------------------------------------------- |
+| `api`        | `NeonApiError`       | Non-2xx response; carries `status`, `code`, `requestId`, `cfRay`, `body`    |
+| `not_found`  | `NeonNotFoundError`  | 404 (extends `NeonApiError`)                                                |
+| `auth`       | `NeonAuthError`      | 401 or 403                                                                  |
+| `rate_limit` | `NeonRateLimitError` | 429, after retries                                                          |
+| `operation`  | `NeonOperationError` | An awaited operation failed; carries `operationId`, `status`                |
+| `timeout`    | `NeonTimeoutError`   | A readiness or wait deadline was exceeded                                   |
+| `network`    | `NeonNetworkError`   | Transport failure: no response received, or the connection dropped mid-body |
+| `client`     | `NeonError`          | SDK-side error, such as ambiguous connection-string selection               |
+
+`cfRay` is the Cloudflare Ray ID from the `CF-Ray` response header. A response that Cloudflare generates itself, such as a 524 timeout, never reaches Neon and has no `requestId`, so include `cfRay`, and `requestId` when present, when you [contact support](/docs/introduction/support).
 
 ```ts
 const { error } = await neon.branches.get({ projectId, branchId: "nope" });
@@ -210,7 +212,7 @@ The client groups the API into resource namespaces. Projects and branches are th
 
 Branch-scoped platform services include [`storage`](#neonstorage) (S3-compatible object storage), [`functions`](#neonfunctions), [`credentials`](#neoncredentials), [`aiGateway`](#neonaigateway), and [`auth`](#neonauth) (Managed Better Auth, OAuth providers, and users). For data lifecycle and async work, use [`snapshots`](#neonsnapshots) for point-in-time snapshots and restore, and [`operations`](#neonoperations) to poll asynchronous operations.
 
-Account-level surfaces round out the client: [`consumption`](#neonconsumption) for billing metrics, [`apiKeys`](#neonapikeys), and [`regions` / `user`](#neonregions--user).
+Account-level surfaces round out the client: [`consumption`](#neonconsumption) for billing metrics, [`apiKeys`](#neonapikeys), and [`regions` / `user`](#neonregions-neonuser).
 
 ## neon.projects
 
@@ -412,13 +414,13 @@ await fetch(presign.url, {
 
 Branch-scoped Neon Functions. <small>REST: [Functions API](/docs/reference/api/functions)</small>
 
-| Method                                       | Returns                                                   | Arguments                                                                                                                                               |
-| -------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list({ projectId, branchId, ...query })`    | [`Paginated`](#lazy-auto-paginated-lists)`<NeonFunction>` | `query`: `{ limit? }`                                                                                                                                   |
-| `get({ projectId, branchId, slug })`         | `NeonFunction`                                            |                                                                                                                                                         |
-| `update({ projectId, branchId, slug, ... })` | `NeonFunction`                                            | Fields: `{ name: string \| null }`. `null` clears the display name                                                                                      |
-| `delete({ projectId, branchId, slug })`      | `void`                                                    |                                                                                                                                                         |
-| `deploy({ projectId, branchId, slug, ... })` | `NeonFunctionDeployment`                                  | Multipart. Fields: `{ zip?: Blob \| File, runtime?: "nodejs24", environment?: string }`, where `environment` is a JSON-encoded `Record<string, string>` |
+| Method                                       | Returns                                                   | Arguments                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list({ projectId, branchId, ...query })`    | [`Paginated`](#lazy-auto-paginated-lists)`<NeonFunction>` | `query`: `{ limit? }`                                                                                                                                                                                                                                                                                                                   |
+| `get({ projectId, branchId, slug })`         | `NeonFunction`                                            |                                                                                                                                                                                                                                                                                                                                         |
+| `update({ projectId, branchId, slug, ... })` | `NeonFunction`                                            | Fields: `{ name: string \| null }`. `null` clears the display name                                                                                                                                                                                                                                                                      |
+| `delete({ projectId, branchId, slug })`      | `void`                                                    |                                                                                                                                                                                                                                                                                                                                         |
+| `deploy({ projectId, branchId, slug, ... })` | `NeonFunctionDeployment`                                  | Multipart. Fields: `{ zip?: Blob \| File, runtime?: "nodejs24", environment?: string, config?: string }`. `environment` is a JSON-encoded `Record<string, string>` of write-only secrets, and `config` one of readable [config variables](/docs/compute/functions/environment-variables#secrets-and-config-variables) (7.21.0 or later) |
 
 ```ts
 // Deploy a bundled index.mjs inside a zip (first deploy must include the zip)

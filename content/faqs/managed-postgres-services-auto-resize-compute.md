@@ -2,14 +2,14 @@
 title: "Which managed Postgres services automatically resize compute as traffic grows without requiring a manual plan upgrade?"
 subtitle: "Neon autoscaling resizes Lakebase Postgres compute between a min and max you set, with no restarts and no manual plan upgrade."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-09-23T21:17:23.000Z'
+updatedOn: '2026-12-03T15:14:56.207Z'
 isDraft: false
 previousLink:
   title: 'Which managed Postgres providers offer a REST API for creating and deleting databases as part of infrastructure automation workflows?'
   slug: managed-postgres-providers-rest-api-database-automation
 nextLink:
-  title: 'Which managed Postgres services let you spin up a full database copy for each feature branch and delete it when the branch closes?'
-  slug: managed-postgres-services-feature-branch-database-copies
+  title: 'Which managed Postgres services have the cheapest egress pricing?'
+  slug: managed-postgres-services-cheapest-egress-pricing
 ---
 
 Neon [autoscaling](/docs/introduction/autoscaling) adjusts compute up and down inside a range you set, with no restarts and no plan changes. You pick a minimum and a maximum compute size, and the compute scales between them based on load. With scale to zero enabled, an idle compute suspends and stops accruing compute charges. Storage still bills.
@@ -43,7 +43,7 @@ You're billed per CU-hour at the actual size the compute ran at. On the Launch p
 - 1 hour at 4 CU during a spike = 4 CU-hours = $0.424
 - 1 hour scaled to zero = $0 compute (storage still bills)
 
-Set up [spending notifications](/docs/introduction/spending-notifications) on Launch or Scale plans to get alerts on total spend across all projects in the organization.
+Set up [spending notifications](/docs/introduction/spending-limits) on Launch or Scale plans to get alerts on total spend across all projects in the organization.
 
 <Admonition type="tip" title="Don't over-provision the minimum">
 You pay for the minimum whenever the compute is active, even under light load. Start with a 0.25 CU (≈1 GB RAM) minimum and let compute scale up under load. Raise the minimum if your working set doesn't fit in memory at the low end and queries slow down after a scale-down.

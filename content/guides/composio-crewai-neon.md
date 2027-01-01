@@ -4,7 +4,7 @@ subtitle: A step-by-step guide to building AI agents using CrewAI, Composio, and
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-01-31T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 This guide shows how to build AI agents that can query your database, manage resources, and perform tasks on your Neon account. It uses **CrewAI** for agent orchestration, **Composio** for tool integration, and the **Neon API** for database management.
@@ -377,7 +377,7 @@ As a next step, add more Neon actions. For example, you could create projects wi
 You can find the source code for the application described in this guide on GitHub.
 
 <DetailIconCards>
-    <a href="https://github.com/neondatabase-labs/composio-tool-example" description="CrewAI + Composio + Neon Example" icon="github">Build AI agents with CrewAI, Composio, and Neon</a>
+    <a href="https://github.com/neondatabase/composio-tool-example" description="CrewAI + Composio + Neon Example" icon="github">Build AI agents with CrewAI, Composio, and Neon</a>
 </DetailIconCards>
 
 ## Resources

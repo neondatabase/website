@@ -11,7 +11,7 @@ redirectFrom:
   - /docs/functions
   - /docs/functions/overview
   - /docs/compute/functions
-updatedOn: '2026-11-27T02:52:35.356Z'
+updatedOn: '2026-12-31T20:10:32.979Z'
 layout: wide
 hideCopyPage: true
 ---
@@ -74,8 +74,8 @@ Functions run on Neon's own compute platform, the same infrastructure that runs 
 
 > Functions are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`). Create your project in one of these regions to use them. Support is expanding toward [all regions](/docs/introduction/regions). Functions are available on any plan, subject to [usage limits](/docs/compute/functions/reference/runtime-limits). See [plans and pricing](/docs/introduction/plans#functions) for rates.
 
-<Admonition type="important" title="JavaScript and TypeScript only">
-Neon Functions currently run JavaScript or TypeScript on the Node.js runtime. Deploy JS/TS handlers, or code that bundles to JS for Node.js 24. Other runtimes and language targets aren't currently supported.
+<Admonition type="note" title="Runtimes">
+Neon Functions run JavaScript or TypeScript on Node.js 24, or a Python ASGI app (FastAPI, Django, and others) on Python 3.14. See [Python functions](/docs/compute/functions/python).
 </Admonition>
 
 ## When to use Neon Functions
@@ -101,14 +101,14 @@ A function is where the rest of your Neon backend comes together. Each service y
 | [Managed Better Auth](/docs/auth/overview)   | Verifies the signed-in user's JWT before doing any work                                                                                | `NEON_AUTH_JWKS_URL`, injected                                                                                                |
 | [Realtime](/docs/realtime/overview)          | Seals live queries for your frontend; rows the function writes show up live in subscribed clients                                      | Add `NEON_REALTIME_SECRET` as an [environment variable](/docs/compute/functions/environment-variables#user-defined-variables) |
 
-For example, one function can verify the user, save an uploaded image to Object Storage, ask a vision model on AI Gateway to describe it, and store the description in Postgres. The [image analysis template](/functions/templates/image-analysis) shows the AI Gateway step. Declare the services in [`neon.ts`](/docs/reference/config-runtime), run `neon deploy`, and the function picks up the credentials on every branch. See [Environment variables](/docs/compute/functions/environment-variables) for the full list.
+For example, one function can verify the user, save an uploaded image to Object Storage, ask a vision model on AI Gateway to describe it, and store the description in Postgres. The [image analysis template](/functions/templates/image-analysis) shows the AI Gateway step. Declare the services in [`neon.ts`](/docs/reference/neon-ts), run `neon deploy`, and the function picks up the credentials on every branch. See [Environment variables](/docs/compute/functions/environment-variables) for the full list.
 
 ## How Functions fit with your app
 
 Functions are backend primitives, not full-stack app hosting. Host your app on Vercel, Netlify, or another frontend host; reach for a function for the long-running, stateful slice of your backend that belongs next to your data. Two common shapes:
 
 - **Add a function to a full-stack app.** Your Next.js or TanStack Start app owns the UI, auth, and most routes. When one workload outgrows the host's short serverless limit (a WebSocket or SSE server, or a long-running agent), move only that piece onto a function and call it directly from the client. See [Authentication](/docs/compute/functions/authentication) for the direct-call pattern.
-- **Run the backend on functions.** When the frontend is client-only (a React or TanStack SPA), the client calls functions directly: REST APIs, request/response agents, MCP servers, and anything stateful that belongs close to Postgres and Object Storage.
+- **Run the backend on functions.** When the frontend is client-only (a React or TanStack SPA), the client calls functions directly: REST APIs, request/response agents, MCP servers, and anything stateful that belongs close to Postgres and Object Storage. To run the functions next to a Vite app during development, see the [Vite plugin](/docs/compute/functions/vite).
 
 <Admonition type="note">
 Neon Functions do not support hosting websites.

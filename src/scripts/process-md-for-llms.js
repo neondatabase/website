@@ -51,6 +51,7 @@ const {
 } = require('../components/pages/doc/ai-gateway-model-index/model-markdown');
 const { agentHeaderLines } = require('../constants/agent-directives');
 const { isUnusedOrSharedContent } = require('../constants/content');
+const { SPONSORED_PROJECTS } = require('../constants/sponsored-projects');
 
 // AI Gateway model catalog: <AiGatewayModelIndex/> renders an interactive table
 // with Text/Image tabs and links to per-model copy-paste quickstarts on the web page.
@@ -115,6 +116,8 @@ const SHARED_CONTENT_COMPONENTS = {
   PrivatePreviewEnquire: 'private-preview-enquire',
   PublicPreview: 'public-preview',
   MigrationAssistant: 'migration-assistant',
+  MigrationHelp: 'migration-help',
+  MigrationHelpSupabase: 'migration-help-supabase',
   NextSteps: 'next-steps',
   NewPricing: 'new-pricing',
   AzureRegionsDeprecation: 'azure-regions-deprecation',
@@ -125,6 +128,7 @@ const SHARED_CONTENT_COMPONENTS = {
   NeonPluginContents: 'neon-plugin-contents',
   RealtimeSdkBackend: 'realtime-sdk-backend',
   RealtimeSdkClient: 'realtime-sdk-client',
+  RealtimeSdkClientTypes: 'realtime-sdk-client-types',
   RealtimeSdkReact: 'realtime-sdk-react',
   RealtimeSdkTanstackDb: 'realtime-sdk-tanstack-db',
   RealtimeSdkDrizzle: 'realtime-sdk-drizzle',
@@ -607,6 +611,24 @@ const componentHandlers = {
   },
 
   /**
+   * StatGroup -> its title as a bold line, then each StatBlock
+   * <StatGroup title="Cost on Lakebase">...</StatGroup>
+   */
+  StatGroup(node) {
+    const title = getAttr(node, 'title');
+    const children = node.children || [];
+    if (!title) return children;
+
+    return [
+      {
+        type: 'paragraph',
+        children: [{ type: 'strong', children: [{ type: 'text', value: title }] }],
+      },
+      ...children,
+    ];
+  },
+
+  /**
    * StatBlock -> the figure inlined as one sentence
    * <StatBlock value="59%">of companies saw a failure.</StatBlock>
    * -> **59%** of companies saw a failure.
@@ -615,6 +637,15 @@ const componentHandlers = {
    */
   StatBlock(node) {
     const value = getAttr(node, 'value');
+    const linkText = getAttr(node, 'linkText');
+    const linkUrl = getAttr(node, 'linkUrl');
+    const link =
+      linkText && linkUrl
+        ? [
+            { type: 'text', value: ' ' },
+            { type: 'link', url: linkUrl, children: [{ type: 'text', value: linkText }] },
+          ]
+        : [];
     const children = node.children || [];
     if (!value) return children;
 
@@ -626,14 +657,17 @@ const componentHandlers = {
       return [
         {
           ...first,
-          children: [valueNode, { type: 'text', value: ' ' }, ...(first.children || [])],
+          children: [valueNode, { type: 'text', value: ' ' }, ...(first.children || []), ...link],
         },
         ...rest,
       ];
     }
 
     return [
-      { type: 'paragraph', children: [valueNode, { type: 'text', value: ' ' }, ...children] },
+      {
+        type: 'paragraph',
+        children: [valueNode, { type: 'text', value: ' ' }, ...children, ...link],
+      },
     ];
   },
 
@@ -789,7 +823,13 @@ const componentHandlers = {
         const linkText = a.children?.length > 0 ? childrenToMarkdown(a.children) : href;
 
         const linkChildren = [
-          { type: 'link', url: toAbsoluteUrl(href), children: [{ type: 'text', value: linkText }] },
+          href
+            ? {
+                type: 'link',
+                url: toAbsoluteUrl(href),
+                children: [{ type: 'text', value: linkText }],
+              }
+            : { type: 'strong', children: [{ type: 'text', value: linkText }] },
         ];
         if (description) {
           linkChildren.push({ type: 'text', value: `: ${description}` });
@@ -1254,6 +1294,21 @@ const componentHandlers = {
   },
 
   /**
+   * SponsoredProjects -> the label followed by a link to each sponsored project
+   * <SponsoredProjects />
+   * -> Proudly sponsoring: [Alchemy](https://github.com/alchemy-run/alchemy), [Better-T-Stack](...), ...
+   */
+  SponsoredProjects() {
+    const children = [{ type: 'text', value: 'Proudly sponsoring: ' }];
+    SPONSORED_PROJECTS.forEach(({ name, url }, index) => {
+      if (index > 0) children.push({ type: 'text', value: ', ' });
+      children.push({ type: 'link', url, children: [{ type: 'text', value: name }] });
+    });
+    children.push({ type: 'text', value: '.' });
+    return { type: 'paragraph', children };
+  },
+
+  /**
    * ProgramForm -> hardcoded text based on form type
    * <ProgramForm type="agent" />
    */
@@ -1274,6 +1329,28 @@ const componentHandlers = {
     }
 
     return null; // Remove for other form types
+  },
+
+  /**
+   * MigrationForm -> describe the form fields so markdown stays in parity with HTML
+   * <MigrationForm />
+   */
+  MigrationForm() {
+    return {
+      type: 'paragraph',
+      children: [
+        {
+          type: 'text',
+          value:
+            'Request migration help with the form on this page: your name, work email, company website, current database, database size, and anything else the Neon team should know. ',
+        },
+        {
+          type: 'link',
+          url: `${BASE_URL}/migration-assistance`,
+          children: [{ type: 'text', value: 'Open the migration assistance form' }],
+        },
+      ],
+    };
   },
 
   /**
@@ -1633,6 +1710,23 @@ const componentHandlers = {
     }
 
     return { type: 'blockquote', children: paragraphs };
+  },
+
+  // Preserve the screenshot and its copyable command, not the image layout props.
+  ImageWithCommand(node) {
+    const src = getAttr(node, 'src');
+    const alt = getAttr(node, 'alt') || '';
+    const description = getAttr(node, 'description');
+    const command = getAttr(node, 'command');
+    const blocks = [];
+    if (src) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'image', url: src, alt }] });
+    }
+    if (description) {
+      blocks.push({ type: 'paragraph', children: [{ type: 'text', value: description }] });
+    }
+    if (command) blocks.push({ type: 'code', lang: 'bash', value: command });
+    return blocks;
   },
 
   /**
@@ -2552,7 +2646,11 @@ function buildNavigationFooter(slug, navMap) {
   const lines = ['\n---\n', `## Related docs (${entry.sectionName})\n`];
 
   for (const sibling of entry.siblings) {
-    const url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    // Nav entries can link outside the section's prefix with an absolute URL
+    // (https://neon.com/guides/...) or a root-relative path (/guides/...).
+    let url = `${BASE_URL}/${entry.urlPrefix}/${sibling.slug}`;
+    if (/^https?:\/\//.test(sibling.slug)) url = sibling.slug;
+    else if (sibling.slug.startsWith('/')) url = `${BASE_URL}${sibling.slug}`;
     lines.push(`- [${sibling.title}](${url})`);
   }
 
@@ -2819,6 +2917,35 @@ const throwIfProcessingErrors = () => {
 };
 
 /**
+ * Convert single MDX pages outside CONTENT_ROUTES to public/md/<route>.md.
+ * @param {Object<string, string>} pages - Map of public route to source path
+ * @param {string} rootDir - Project root directory
+ * @returns {Promise<string[]>} Paths of the files written
+ */
+async function processStandalonePages(pages, rootDir) {
+  if (!navigationMap) {
+    navigationMap = buildNavigationMap(rootDir);
+  }
+
+  const outputDir = path.join(rootDir, 'public/md');
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const written = [];
+  for (const [route, srcPath] of Object.entries(pages)) {
+    const relativePath = `${route}.md`;
+    const outputPath = path.join(outputDir, relativePath);
+    const { content } = await processFile(
+      path.join(rootDir, srcPath),
+      `${BASE_URL}/${route}`,
+      rootDir
+    );
+    await fs.writeFile(outputPath, addNavigationContext(content, relativePath, navigationMap));
+    written.push(outputPath);
+  }
+  return written;
+}
+
+/**
  * Process all content routes (sequential mode)
  */
 async function processAllContent(contentRoutes, rootDir) {
@@ -2916,6 +3043,7 @@ async function processAllContentParallel(contentRoutes, rootDir, options = {}) {
 module.exports = {
   processFile,
   processDirectory,
+  processStandalonePages,
   processAllContent,
   processAllContentParallel,
   processContentRoute,

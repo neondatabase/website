@@ -4,7 +4,7 @@ subtitle: Learn how to authenticate requests using Managed Better Auth JWTs in a
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2025-12-30T00:00:00.000Z'
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-31T20:09:48.900Z'
 ---
 
 This guide shows how to connect a **standalone React frontend** to a **custom backend API**, with [Managed Better Auth](/docs/auth/overview) handling identity.
@@ -271,8 +271,10 @@ const authMiddleware = async (c: Context<{ Variables: AppVariables }>, next: Nex
   const token = authHeader.split(' ')[1];
 
   try {
+    const origin = new URL(process.env.NEON_AUTH_URL!).origin;
     const { payload } = await jose.jwtVerify(token, JWKS, {
-      issuer: new URL(process.env.NEON_AUTH_URL!).origin,
+      issuer: origin,
+      audience: origin,
     });
     if (!payload.sub) {
       return c.json({ error: 'Invalid Token' }, 401);

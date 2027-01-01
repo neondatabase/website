@@ -19,7 +19,7 @@ cover:
 isFeatured: false
 seo:
   title: Deep dive into Neon storage engine - Neon
-  description: GetPage@LSN
+  description: 'Inside the Neon storage engine: how safekeepers and pageservers separate compute from storage, and how GetPage@LSN rebuilds pages from image and delta layers.'
   keywords: []
   noindex: false
   ogTitle: Deep dive into Neon storage engine - Neon
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/cover.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/deep-dive-into-neon-storage-engine-1024x538-e4149a07.jpg)
+![Neon cover: GetPage@LSN: Deep dive into Neon storage engine, with a database icon labeled postgres-primary and read-only](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/deep-dive-into-neon-storage-engine-1024x538-e4149a07.jpg)
 
 Neon is a single writer, multiple readers, and multi-tenant system that runs in Kubernetes containers. The two cornerstones of Neon’s architecture are:
 
@@ -45,11 +45,11 @@ In a [previous article](https://neon.com/blog/architecture-decisions-in-neon), I
 
 Traditionally, databases like PostgreSQL have a single instance controlling the storage on a single node. This can be a local SSD, an EBS volume on the cloud, or something else. However, this setup becomes complex as you introduce backups, log streaming, and replicas.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31558percente2percent80percentafpm-1024x564-987acde7.png)
+![Diagram: traditional storage, with Primary and Replica on local SSDs and backups and WAL shipping to cloud storage like S3](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31558percente2percent80percentafpm-1024x564-987acde7.png)
 
 Neon splits up the system so that only one copy of your database is needed, and it lives in the Neon storage engine. This single storage system can serve the primary, and as many read-only nodes as you want. It also acts as an archive and natively supports time-travel queries and branches, which makes traditional WAL shipping and backups unnecessary. This simplifies the setup quite a lot because now you only have one storage system to worry about.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31618percente2percent80percentafpm-1024x564-ce0e87ab.png)
+![Diagram: Postgres primary, read-only and inspect old data computes all connect to a single Neon Storage](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31618percente2percent80percentafpm-1024x564-ce0e87ab.png)
 
 By separating compute and storage, Neon can be serverless. When a database is inactive for more than five minutes, it is shut down, and the compute node is removed. When you connect to it again, a new compute node is spun up in a Kubernetes container. This is quick because it doesn’t need to restore the data; it only needs to connect to the existing storage system.
 
@@ -83,7 +83,7 @@ Cloud storage is useful because it offers virtually bottomless storage, so you n
 
 The non-overwriting storage format makes it easy to support copy-on-write branching. When a new branch is created, the branch is empty at first, but the incoming WAL on the branch is stored separately from the parent branch. If you access a part of the database that hasn’t been modified on the branch, the storage system fetches the data from the parent branch instead.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31644percente2percent80percentafpm-1024x564-f9e091f9.png)
+![Diagram: Postgres compute writes WAL to Safekeepers and reads from Pageservers, which sync with S3 inside Neon Storage](https://cdn.neonapi.io/public/images/pages/blog/get-page-at-lsn/screenshot-2025-07-11-at-31644percente2percent80percentafpm-1024x564-f9e091f9.png)
 
 ### Read path
 

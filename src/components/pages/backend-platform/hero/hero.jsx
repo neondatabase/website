@@ -86,19 +86,27 @@ const Hero = ({
           </div>
         </div>
 
+        {content.description && (
+          <p className="mt-6 max-w-200 text-[1.25rem] leading-normal tracking-extra-tight text-pretty text-gray-new-60 lg:text-[1.125rem] md:mt-5">
+            {content.description}
+          </p>
+        )}
+
         <div className={cn('mt-12 md:mt-10', illustrationClassName)}>{illustration}</div>
 
-        <div
-          className={cn('mt-14 select-none lg:mt-12 md:mt-10', logosClassName)}
-          data-figma-node-id={logosDataFigmaNodeId}
-        >
-          <Logos
-            className="max-w-full p-0!"
-            logos={logos}
-            size="md"
-            staticDesktop={logosStaticDesktop}
-          />
-        </div>
+        {logos.length > 0 && (
+          <div
+            className={cn('mt-14 select-none lg:mt-12 md:mt-10', logosClassName)}
+            data-figma-node-id={logosDataFigmaNodeId}
+          >
+            <Logos
+              className="max-w-full p-0!"
+              logos={logos}
+              size="md"
+              staticDesktop={logosStaticDesktop}
+            />
+          </div>
+        )}
       </Container>
     </section>
   );
@@ -107,6 +115,7 @@ const Hero = ({
 Hero.propTypes = {
   className: PropTypes.string.isRequired,
   content: PropTypes.shape({
+    description: PropTypes.string,
     label: PropTypes.string.isRequired,
     primaryAction: PropTypes.shape({
       label: PropTypes.string.isRequired,

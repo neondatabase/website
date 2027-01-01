@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/cover.jpg
-  alt: null
+  alt: 'Two pinned notes: Rule 01, Keep your context clean, and Rule 02, Plan before you code'
 isFeatured: false
 seo:
   title: Our Claude Code Cheatsheet - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/neon-claude-code-1024x576-e4ec1202.jpg)
+![Two pinned notes: Rule 01, Keep your context clean, and Rule 02, Plan before you code](https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/neon-claude-code-1024x576-e4ec1202.jpg)
 
 Many of us at Neon use Claude Code almost every day: for debugging, for scaffolding new features, or keeping the flow going when context-switching between projects. I noticed pretty quickly that everyone seemed to have their own way of working with it though.
 
@@ -102,7 +102,7 @@ This is all powered by the `/statusline` command. You can add anything you want:
 
 The cool part is you can script it. Claude can generate the bash script for you, drop it into your machine, and run it on startup. That means every time I open Claude Code, I get instant feedback on where I am and what resources I’m using.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/screenshot-2025-10-14-at-112723percente2percent80percentafam-1024x236-0c076308.png)
+![Terminal output: Claude Code with a custom status line showing the project, git branch main and Sonnet 4.5](https://cdn.neonapi.io/public/images/pages/blog/our-claude-code-cheatsheet/screenshot-2025-10-14-at-112723percente2percent80percentafam-1024x236-0c076308.png)
 
 ## Sub-Agents & Code Surgeons
 

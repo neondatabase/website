@@ -11,7 +11,7 @@ authors:
   - eduard-dyckman
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/cover.jpg'
-  alt: null
+  alt: 'Robotic hand holding a martini glass with an olive on an orange and yellow background'
 isFeatured: false
 seo:
   title: How to be AI-fancy - Neon
@@ -28,7 +28,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/how-to-be-ai-fancy-1-1024x576-6fffd498.jpg)
+![Robot hand raising a martini with an olive, illustrating AI features added to the Neon SQL Editor](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/how-to-be-ai-fancy-1-1024x576-6fffd498.jpg)
 
 Despite the fact that Postgres has been around for almost 30 years, Neon has always been an innovative company supporting experimental ideas. So, obviously, we couldn’t miss the AI fever. 🙂
 
@@ -54,13 +54,13 @@ This feature heavily relies on LLM capabilities, so we tried multiple models (mo
 
 A second feature: Now, the query history block will contain meaningful names for your queries. We take the executed query and generate a name for it by asking the LLM model to predict the best-fitting name.
 
-![](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/ad4nxcqpcljbjch5g4zzvgex0uibllajxe25ytnlbyvljtc6j5wdjiaxvjmefwuzu6t01g4yez9z39nvy6rzasiueh-7zkc4xubd27s6gjlgl7rylakohk60-ubxgekuepnklofla0o2gem0pzno0eyqady-fcd1cb12.png)
+![Neon SQL Editor history showing an AI-generated query name: retrieve all data from playing_with_neon table](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/ad4nxcqpcljbjch5g4zzvgex0uibllajxe25ytnlbyvljtc6j5wdjiaxvjmefwuzu6t01g4yez9z39nvy6rzasiueh-7zkc4xubd27s6gjlgl7rylakohk60-ubxgekuepnklofla0o2gem0pzno0eyqady-fcd1cb12.png)
 
 ### Error fixing
 
 It’s common to make a typo or confuse some parts of your database when you write a complex query. Or maybe you have a wider park of different databases and don’t exactly remember all Postgres operators and functions. So, in some cases, the execution may result in an error.
 
-![](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/ad4nxd-sqqbkbffnkrxpenyv-fym6ebwh2kwyqprdzwphplimxrabwbpgb6qywyyodki4s9sd2hdm9efm4kh8quakmams2jlrcbovctdztmgtx0un4015v7g-4q5myxjhqtjeoqczcoow0saz0nqbre4cnbw-e2952013.png)
+![Neon SQL Editor with a syntax error near FORM, the Fix with AI button, and the corrected SELECT query](https://cdn.neonapi.io/public/images/pages/blog/how-to-be-ai-fancy/ad4nxd-sqqbkbffnkrxpenyv-fym6ebwh2kwyqprdzwphplimxrabwbpgb6qywyyodki4s9sd2hdm9efm4kh8quakmams2jlrcbovctdztmgtx0un4015v7g-4q5myxjhqtjeoqczcoow0saz0nqbre4cnbw-e2952013.png)
 
 Now, we provide a single button that will take your query and Postgres errors, pass it to the LLM and ask it to fix the query. After that, we will stream the fixed query into the editor box. This can work nicely along the SQL generation: if the generated SQL contains some errors, this step can potentially fix them. This feature also adds the database schema to the request context.
 

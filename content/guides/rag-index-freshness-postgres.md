@@ -4,7 +4,7 @@ subtitle: 'Keep a pgvector index on Postgres in sync with a scheduled Neon Funct
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-11-18T00:00:00.000Z'
-updatedOn: '2026-11-24T19:28:59.224Z'
+updatedOn: '2026-12-11T23:44:57.985Z'
 ---
 
 If you've built RAG workflows, you've probably run into this problem: someone updates a price in your documentation, but your assistant keeps quoting the old one for days. Nothing errors and no alert fires. Your application is working as expected, but your vector index is out of date.
@@ -435,7 +435,7 @@ const { rows } = await pool.query(
 const context = rows.map((row) => row.content).join('\n\n---\n\n');
 
 const response = await ai.chat.completions.create({
-  model: 'gpt-5-mini',
+  model: 'gpt-5-4-mini',
   messages: [
     {
       role: 'system',

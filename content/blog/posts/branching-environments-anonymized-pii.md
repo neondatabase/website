@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/cover.png
-  alt: null
+  alt: 'Purple card with a mask icon over a database and the text Anonymized Branch created'
 isFeatured: true
 seo:
   title: 'Branching With or Without PII: The Future of Environments - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/screenshot-2025-11-10-at-102516-am-1024x577-a34cc153.png)
+![Card with a mask icon over a database and the text Anonymized Branch created, on a purple background](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/screenshot-2025-11-10-at-102516-am-1024x577-a34cc153.png)
 
 [Branching](https://neon.com/docs/introduction/branching) lets developers spin up isolated environments that perfectly mirror production in a single click or API call. This is a major upgrade for developer experience: teams can skip the tedious work of keeping databases in sync and focus on shipping code.
 
@@ -182,11 +182,11 @@ Adopting the branching workflows above could get tricky for teams handling sensi
 
 [When you create a new Neon branch, you can now choose “Anonymized data” as the data option:](https://neon.com/docs/workflows/data-anonymization#create-a-branch-with-anonymized-data)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/image-5-1024x798-37a9264f.png)
+![Neon Console Create new branch dialog with the Anonymized data (beta) option selected for a branch of production](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/image-5-1024x798-37a9264f.png)
 
 Neon copies your schema and data from the parent branch (e.g. prod) and immediately applies masking rules using the [PostgreSQL Anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) extension. The anonymization process is all handled by the platform: all you have to do is wait until the masking is done. This will be fast for tables with small PII columns, and it might take longer if you have a lot of PII to mask.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/image-7-1024x633-61214834.png)
+![Neon Console Data Masking page for the AnonUsers branch, with dummy name, email and phone rules on the users table](https://cdn.neonapi.io/public/images/pages/blog/branching-environments-anonymized-pii/image-7-1024x633-61214834.png)
 
 Regardless of if you have few or lots of PII, **this gives you a database branch that behaves completely like production but holds no sensitive information.** Fields such as names, emails, phone numbers, and addresses are replaced with safe, dummy equivalents, keeping foreign key relationships and constraints intact. You can pick exactly the masking rule you want to apply to each column, e.g.
 

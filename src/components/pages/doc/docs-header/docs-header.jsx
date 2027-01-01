@@ -8,6 +8,7 @@ import Link from 'components/shared/link';
 import LINKS from 'constants/links';
 import { cn } from 'utils/cn';
 import { getDocsHeaderLanes } from 'utils/get-docs-nav-href';
+import getVisibleLaneCount from 'utils/get-visible-lane-count';
 
 import DocsNavigation from '../docs-navigation';
 
@@ -15,26 +16,35 @@ import DocsHeaderMenu from './docs-header-menu';
 import LogoDivider from './images/logo-divider.inline.svg';
 import LogoLightIcon from './images/neon-logo.inline.svg';
 
-// Lanes collapse into the overflow menu whenever they don't fit between the
-// lockup and the right cluster (the spec's "< 1000px" case, and long lane sets
-// such as /postgresql at narrow desktop widths). The list stays mounted but
-// invisible while collapsed so it can be re-measured as the bar widens.
-const useIsNavCollapsed = (navRef, lanes) => {
-  const [state, setState] = useState({ isMeasured: false, isCollapsed: false });
+// Lanes that don't fit between the lockup and the right cluster move into a More
+// lane, last lane first. Overflowed lanes stay mounted (out of the flow) so they
+// can be re-measured as the bar widens. The list's width comes from its flex
+// parent, not its content, so showing or hiding lanes doesn't resize it.
+const useLaneOverflow = (navRef, lanes) => {
+  const [state, setState] = useState({ isMeasured: false, visibleCount: null });
 
   useLayoutEffect(() => {
     const nav = navRef.current;
     if (!nav) return undefined;
 
-    // Compare the last lane's edge, not scrollWidth: the lanes' hidden dropdown
-    // panels overflow the list and would count as width.
     const update = () => {
-      const lastLane = nav.lastElementChild;
-      const isCollapsed =
-        !!lastLane &&
-        lastLane.getBoundingClientRect().right > nav.getBoundingClientRect().right + 1;
+      const laneWidths = Array.from(nav.querySelectorAll(':scope > [data-docs-lane]')).map(
+        (lane) => lane.getBoundingClientRect().width
+      );
+      const more = nav.querySelector(':scope > [data-docs-lane-more]');
+      const gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
+      const visibleCount = getVisibleLaneCount(
+        laneWidths,
+        gap,
+        more?.getBoundingClientRect().width ?? 0,
+        nav.getBoundingClientRect().width
+      );
 
-      setState({ isMeasured: true, isCollapsed });
+      setState((prev) =>
+        prev.isMeasured && prev.visibleCount === visibleCount
+          ? prev
+          : { isMeasured: true, visibleCount }
+      );
     };
 
     update();
@@ -51,7 +61,8 @@ const useIsNavCollapsed = (navRef, lanes) => {
 const DocsHeader = ({ customType = null, docPageType = null, basePath, navigation }) => {
   const lanes = useMemo(() => getDocsHeaderLanes(navigation), [navigation]);
   const navRef = useRef(null);
-  const { isMeasured, isCollapsed } = useIsNavCollapsed(navRef, lanes);
+  const { isMeasured, visibleCount } = useLaneOverflow(navRef, lanes);
+  const isCollapsed = visibleCount === -1;
 
   return (
     <div
@@ -91,6 +102,7 @@ const DocsHeader = ({ customType = null, docPageType = null, basePath, navigatio
             )}
             navigation={lanes}
             basePath={basePath}
+            visibleCount={isCollapsed ? null : visibleCount}
             ref={navRef}
             aria-hidden={isCollapsed || undefined}
           />

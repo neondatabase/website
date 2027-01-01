@@ -8,7 +8,8 @@ summary: >-
 redirectFrom:
   - /docs/introduction/billing-overview
   - /docs/introduction/how-billing-works
-updatedOn: '2026-11-06T23:11:22.000Z'
+  - /docs/manage/billing-overview
+updatedOn: '2026-12-19T12:53:16.885Z'
 ---
 
 ## Neon plans

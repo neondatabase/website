@@ -101,10 +101,15 @@ FROM
 
 Note that in PostgreSQL, you use the `||` as the concatenating operator that concatenates one or more strings into a single string.
 
-![PostgreSQL Alias Example](/postgresqltutorial/PostgreSQL-Alias-Example.png)
-As you can see clearly from the output, the heading of the column is not meaningful `?column?` .
+![Full names under the default column heading](/postgresqltutorial/PostgreSQL-Alias-Example.png)
 
-To fix this, you can assign the expression `first_name || ' ' || last_name` a column alias e.g., `full_name`:
+Without an alias, Postgres gives this expression the following column heading:
+
+```text
+?column?
+```
+
+Add `AS full_name` to change the heading without changing the values:
 
 ```sql
 SELECT
@@ -113,7 +118,7 @@ FROM
     customer;
 ```
 
-![PostgreSQL Column Alias Example](/postgresqltutorial/PostgreSQL-Alias-column-alias-example.png)
+![The same full names under the full_name heading](/postgresqltutorial/PostgreSQL-Alias-column-alias-example.png)
 
 ### 3\) Column aliases that contain spaces
 

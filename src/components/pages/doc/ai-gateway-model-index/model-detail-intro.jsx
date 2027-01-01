@@ -23,7 +23,7 @@ const ModelDetailIntro = ({ row, languagesByMode, initialMode }) => (
     ) : row.hasMeasuredCapabilities ? (
       <p>
         Neon AI Gateway provides {row.name} by {row.labName}. The model supports {row.inputsLabel}{' '}
-        inputs and a {row.contextLabel} context window.
+        inputs and a {row.contextLabel}-token context window.
       </p>
     ) : (
       <p>

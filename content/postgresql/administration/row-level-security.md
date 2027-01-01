@@ -105,7 +105,7 @@ IN SCHEMA public
 TO managers;
 ```
 
-7\) Create three new roles `alice`, `bob`, `peter` and assign them as members of the `managers` group role:
+7\) Create three new roles `alice`, `bob`, `jack` and assign them as members of the `managers` group role:
 
 ```sql
 CREATE ROLE alice WITH LOGIN PASSWORD 'SecurePass1'

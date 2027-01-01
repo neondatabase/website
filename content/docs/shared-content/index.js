@@ -7,6 +7,8 @@ const sharedMdxComponents = {
   FeatureBeta: 'shared-content/feature-beta',
   FeatureBetaProps: 'shared-content/feature-beta-props',
   MigrationAssistant: 'shared-content/migration-assistant',
+  MigrationHelp: 'shared-content/migration-help',
+  MigrationHelpSupabase: 'shared-content/migration-help-supabase',
   NeonRLSDeprecation: 'shared-content/neon-rls-deprecation',
   LinkAPIKey: 'shared-content/manage-api-keys',
   NextSteps: 'shared-content/next-steps',
@@ -24,6 +26,7 @@ const sharedMdxComponents = {
   // Realtime SDK reference components
   RealtimeSdkBackend: 'shared-content/realtime-sdk-backend',
   RealtimeSdkClient: 'shared-content/realtime-sdk-client',
+  RealtimeSdkClientTypes: 'shared-content/realtime-sdk-client-types',
   RealtimeSdkReact: 'shared-content/realtime-sdk-react',
   RealtimeSdkTanstackDb: 'shared-content/realtime-sdk-tanstack-db',
   RealtimeSdkDrizzle: 'shared-content/realtime-sdk-drizzle',

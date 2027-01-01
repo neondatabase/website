@@ -1,4 +1,4 @@
-text: 'Egress is now 10% cheaper, and every paid project still includes 500 GB a month'
+text: 'Skip the dashboards: let your agent debug your entire Neon backend'
 link:
-  url: 'https://neon.com/blog/were-lowering-egress-prices'
+  url: 'https://neon.com/blog/debug-your-neon-backend-with-your-agent'
   target: '_blank'

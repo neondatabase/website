@@ -7,7 +7,7 @@ summary: >-
   to connect, `disable` to remove it, `rotate-secret` to replace its shared
   secret, and `subscribe` to stream a live SQL query.
 enableTableOfContents: true
-updatedOn: '2026-11-19T18:35:00.025Z'
+updatedOn: '2026-12-29T20:26:14.988Z'
 redirectFrom:
   - /docs/cli/subscribe
 ---
@@ -16,7 +16,7 @@ The `realtime` command enables and disables [Neon Realtime](/docs/realtime/overv
 
 <CliSubcommands command="realtime" />
 
-If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cli/link) or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+If `--project-id` is omitted, the CLI reads it from your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 ## neon realtime enable (#enable)
 
@@ -32,7 +32,7 @@ Enabling Realtime turns on [logical replication](/docs/guides/logical-replicatio
 
 `--allowed-origin` sets the browser origins allowed to connect. Repeat the flag for each origin, up to 16. Each value must be `*`, which allows every origin, or an `http` or `https` origin with no path, query, or fragment, such as `https://app.example.com`. `*` can't be combined with other origins. The CLI checks the values before it sends the request.
 
-By default, any browser origin can connect. Pass `--allowed-origin` to limit connections to the origins you list. A new branch starts with its parent's list. Child branches created from a Realtime-enabled branch have Realtime enabled automatically. A new list can take about a minute to apply after the change finishes. Allowed origins only restrict browsers: a client that sends no `Origin` header, such as a server, can connect either way.
+By default, any browser origin can connect. Pass `--allowed-origin` to limit connections to the origins you list. A new branch starts with its parent's list. To give each branch its own list, use a function in [`neon.ts`](/docs/reference/neon-ts#realtime). Child branches created from a Realtime-enabled branch have Realtime enabled automatically. A new list can take about a minute to apply after the change finishes. Allowed origins only restrict browsers: a client that sends no `Origin` header, such as a server, can connect either way.
 
 ```bash
 neon realtime enable --allowed-origin https://app.example.com --allowed-origin http://localhost:3000
@@ -100,7 +100,7 @@ Runs a `SELECT` query as a live subscription and prints its results as they chan
 
 <CliOptions command="realtime subscribe" />
 
-The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads it from your [context file](/docs/cli/link) or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
+The CLI resolves the branch's Realtime URL, secret, and database name for you, the same values [`neon env pull`](/docs/cli/env) writes, so you don't need a `.env` file first. If Realtime is still provisioning, it waits until it's ready. Quote the query so your shell passes it as one argument. If `--project-id` is omitted, it reads it from your [context file](/docs/cli/link) or the `NEON_PROJECT_ID` environment variable, or auto-selects your only project. If `--branch` is omitted, it uses the context file's branch, or the project's default branch.
 
 The subscription runs until you press Ctrl+C, or until the server closes it or reports an error.
 
@@ -118,7 +118,7 @@ Every entry starts with a UTC timestamp. The server can send a complete `rows` r
 
 With `--changes`, it prints the raw events instead: a `rows` event with the complete current result, each row carrying a row ID, followed by `changes` events that list each change's type (`upsert`, `remove`, or `move`), row ID, and row. In table output, a `move` also shows `after_row_id`, the ID of the row it now follows, or `(head)` when it moved to the first position. A `rows` event replaces the full row set and invalidates earlier row IDs.
 
-With `--output json`, each event is one JSON object per line. With `--output yaml`, each event is a separate YAML document. Each event has a `type` of `snapshot` (the default mode), or `rows` or `changes` (with `--changes`). Machine-readable output carries only the events: the header and connection states are terminal-only.
+With `--output json`, each event is one JSON object per line. With `--output yaml`, each event is a separate YAML document. Each event has a `type` of `snapshot` (the default mode), or `rows` or `changes` (with `--changes`). A `snapshot` event holds the complete current result, so every change prints all rows again. Machine-readable output carries only the events: the header and connection states are terminal-only.
 
 ### Examples
 

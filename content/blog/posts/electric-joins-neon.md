@@ -20,11 +20,11 @@ cover:
 isFeatured: true
 seo:
   title: Electric is joining team Neon at Databricks - Neon
-  description: Together we're building the complete backend for agentic apps.
+  description: 'Electric, the team behind PGlite and the Electric sync engine, joins Neon at Databricks to bring WASM Postgres and real-time sync to the Neon backend.'
   keywords: []
   noindex: false
   ogTitle: Electric is joining team Neon at Databricks - Neon
-  ogDescription: Together we're building the complete backend for agentic apps.
+  ogDescription: 'Electric, the team behind PGlite and the Electric sync engine, joins Neon at Databricks to bring WASM Postgres and real-time sync to the Neon backend.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/electric-joins-neon/neon-electric.jpg
 ---

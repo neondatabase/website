@@ -11,7 +11,7 @@ summary: >-
   Schema Diff to see exactly which tables, sequences, and constraints differ
   before merging or restoring.
 enableTableOfContents: true
-updatedOn: '2026-11-12T18:50:33.000Z'
+updatedOn: '2026-12-09T11:05:49.951Z'
 ---
 
 In this guide we will create an initial schema on a new database called `people` on our `production` branch. We'll then create a development branch called `feature/address`, following one possible convention for naming feature branches. After making schema changes on `feature/address`, we'll use the **Schema Diff** tool on the **Branches** page to get a side-by-side, GitHub-style visual comparison between the `feature/address` development branch and `production`.
@@ -437,13 +437,13 @@ curl --request GET \
      --header "authorization: Bearer $NEON_API_KEY" | jq -r '.diff'
 ```
 
-| Parameter          | Description                                                                | Required | Example                   |
-| ------------------ | -------------------------------------------------------------------------- | -------- | ------------------------- |
-| `<project_id>`     | The ID of your Neon project.                                               | Yes      | `royal-band-06902338`     |
-| `<branch_id>`      | The ID of the target branch to compare.                                    | Yes      | `br-mute-dew-a5930esi`    |
-| `<base_branch_id>` | The ID of the base branch for comparison (the parent branch in this case). | Yes      | `br-bitter-bird-a56n6lh4` |
-| `<db_name>`        | The name of the database in the target branch.                             | Yes      | `people`                  |
-| `Authorization`    | Bearer token for API access (your [Neon API key](/docs/manage/api-keys))   | Yes      | `$NEON_API_KEY`           |
+| Parameter          | Description                                                                                                                                               | Required | Example                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------- |
+| `<project_id>`     | The ID of your Neon project.                                                                                                                              | Yes      | `royal-band-06902338`     |
+| `<branch_id>`      | The ID of the target branch to compare.                                                                                                                   | Yes      | `br-mute-dew-a5930esi`    |
+| `<base_branch_id>` | The ID of the base branch for comparison (the parent branch in this case). If you omit it, the endpoint compares against the parent of the target branch. | No       | `br-bitter-bird-a56n6lh4` |
+| `<db_name>`        | The name of the database in the target branch.                                                                                                            | Yes      | `people`                  |
+| `Authorization`    | Bearer token for API access (your [Neon API key](/docs/manage/api-keys))                                                                                  | Yes      | `$NEON_API_KEY`           |
 
 <Admonition type="note">
 The optional `jq -r '.diff'` command extracts the diff field from the JSON response and outputs it as plain text to make it easier to read. This command would not be necessary when using the endpoint programmatically.

@@ -16,7 +16,7 @@ authors:
   - mahmoud-abdelwahab
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/cover.jpg'
-  alt: null
+  alt: 'Metal gears showing the Qovery and Neon logos meshing together on a teal and black background'
 isFeatured: false
 seo:
   title: Fullstack preview environments using Neon and Qovery - Neon
@@ -28,13 +28,13 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/neon-fullstack-preview-2-1-1024x576-37845621.jpg)
+![Interlocking metal gears with the Qovery and Neon logos, illustrating the Neon and Qovery integration](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/neon-fullstack-preview-2-1-1024x576-37845621.jpg)
 
 In this guide, you will learn how to create a Neon branch for every [Qovery](https://qovery.com/) preview environment.
 
 ## What are preview environments?
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/what-are-preview-environments-1024x576-2707b84c.png)
+![Diagram: three local dev environments each deploy to their own preview environment, then merge into production](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/what-are-preview-environments-1024x576-2707b84c.png)
 
 This enables developers to build new features in parallel without affecting each other. It also makes it possible to do frequent small releases, making it easier to revert changes if something goes wrong.
 
@@ -65,7 +65,7 @@ After signing up, you can create a project, which is a container for the differe
 
 To create a project, you pick a Postgres version and select a region.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/creating-a-neon-project-1024x550-c1ab911b.png)
+![Neon Console Project Creation dialog with Postgres version 15, region US East (Ohio) and a Create project button](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/creating-a-neon-project-1024x550-c1ab911b.png)
 
 After you click “Create project”, you are immediately presented with a database connection string you can use. Under the hood, Neon creates a Postgres cluster that contains a ready-to-use database called “neondb”. Within this Postgres cluster, you can create as many databases as you need.
 
@@ -237,11 +237,11 @@ To create a lifecycle job, you first need an [environment on Qovery.](https://hu
 
 To get started, navigate into your environment, click on the “New service” button and choose “Create lifecycle job”
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/create-lifecycle-job-1024x640-6cb1b0e1.png)
+![Qovery environment page with the New service menu open and Create lifecycle job highlighted](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/create-lifecycle-job-1024x640-6cb1b0e1.png)
 
 Next, you will need to give your lifecycle job a name and select the source.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/creating-the-lifecycle-job-on-qovery-1024x640-c5bbc023.png)
+![Qovery Create new job form: application name Create Neon branch, Git provider source, Docker mode and Dockerfile path](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/creating-the-lifecycle-job-on-qovery-1024x640-c5bbc023.png)
 
 After selecting a Git repository, you will need to specify which branch Qovery should use to deploy your code and the base folder in which the code resides in your repository.
 
@@ -249,13 +249,13 @@ In the next step, you will need to configure the job and specify which environme
 
 For the “Start” event, choose \`Dockerfile\` as the image entry point and [“create-branch.sh”] as the CMD argument. As for the “Delete” event, choose \`Dockerfile\` as the image entry point and [“delete-branch.sh”] as the CMD argument. You can then leave the remaining default configuration options and click “Continue”.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/job-configuration-1024x640-7d394c92.png)
+![Qovery job configuration with Start running create-branch.sh and Delete running delete-branch.sh as CMD arguments](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/job-configuration-1024x640-7d394c92.png)
 
 You can configure the resources allocated for the lifecycle job. Our job doesn’t require a lot of resources, so the default configuration works.
 
 The last step is specifying the environment variables used by the lifecycle job. These will be the same environment variables mentioned in the previous section.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/set-env-variables-1024x640-292d7040.png)
+![Qovery environment variables step with NEON_API_KEY, NEON_DATABASE_NAME, NEON_PROJECT_ID and PGUSERNAME set as secrets](https://cdn.neonapi.io/public/images/pages/blog/neon-qovery/set-env-variables-1024x640-292d7040.png)
 
 After reviewing the lifecycle job configuration, choose “Create and deploy”. That’s it! You now have a Neon branch for every preview environment on Qovery.
 

@@ -4,7 +4,7 @@ subtitle: Run the Nhost Dashboard next to a self-hosted Nhost backend on Lakebas
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-11-30T12:00:00.000Z'
-updatedOn: '2026-12-02T00:01:24.534Z'
+updatedOn: '2026-12-09T09:16:06.326Z'
 ---
 
 The [Nhost Dashboard](https://github.com/nhost/nhost/tree/main/dashboard) is Nhost's admin UI for users, tables, files, and GraphQL. When you self-host, it runs as a container next to your stack. A second container runs the Hasura CLI console, which the Dashboard uses to create and edit tables.
@@ -16,7 +16,7 @@ In this guide, you'll:
 
 By the end, the Dashboard shows the users, tables, and files from your Neon branch:
 
-![Nhost Dashboard Users page with two users stored in Lakebase Postgres](/guides/images/self-host-nhost-neon/nhost-dashboard-users.png)
+![Nhost Dashboard Users page with two users stored in Lakebase Postgres](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-users.png)
 
 ## Prerequisites
 
@@ -110,15 +110,15 @@ The Dashboard sends `GRAPHQL_ADMIN_SECRET` to the browser, so anyone who can ope
 
 **Database** lets you browse and edit rows in Lakebase Postgres. **New Table** saves a migration to `nhost/migrations/default` and applies it to the branch:
 
-![Database table browser in the Nhost Dashboard showing the todos table](/guides/images/self-host-nhost-neon/nhost-dashboard-database.png)
+![Database table browser in the Nhost Dashboard showing the todos table](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-database.png)
 
 **Storage** lists the files in each Nhost bucket. The metadata comes from `storage.files`, and the file contents from Neon Object Storage:
 
-![Storage page in the Nhost Dashboard listing contacts.csv and hello.txt in the default bucket](/guides/images/self-host-nhost-neon/nhost-dashboard-storage.png)
+![Storage page in the Nhost Dashboard listing contacts.csv and hello.txt in the default bucket](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-storage.png)
 
 **GraphQL** runs queries against Hasura as the admin or as any role:
 
-![GraphQL playground in the Nhost Dashboard returning todos and contacts](/guides/images/self-host-nhost-neon/nhost-dashboard-graphql.png)
+![GraphQL playground in the Nhost Dashboard returning todos and contacts](https://cdn.neonapi.io/public/guides/images/self-host-nhost-neon/nhost-dashboard-graphql.png)
 
 The **Settings**, **Logs**, **Metrics**, and **Deployments** pages depend on Nhost Cloud and aren't available when you self-host.
 

@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-postgres-on-vercel/cover.jpg
-  alt: null
+  alt: 'Neon logo and Vercel triangle logo side by side on a dark background split by a diagonal line'
 isFeatured: false
 seo:
   title: Neon is now powering serverless Vercel Postgres - Neon
-  description: >-
-    Vercel and Neon Unlock the First Serverless Postgres database for the
-    Frontend Cloud.
+  description: 'Vercel Postgres launches as a serverless Postgres database powered by Neon, integrated with Vercel and Next.js App Router, with scale to zero pricing.'
   keywords: []
   noindex: false
   ogTitle: Neon is now powering serverless Vercel Postgres - Neon
-  ogDescription: >-
-    Vercel and Neon Unlock the First Serverless Postgres database for the
-    Frontend Cloud.
+  ogDescription: 'Vercel Postgres launches as a serverless Postgres database powered by Neon, integrated with Vercel and Next.js App Router, with scale to zero pricing.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-postgres-on-vercel/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-postgres-on-vercel/image-1-1024x538-f67c450a.jpg)
+![Neon logo and Vercel triangle logo side by side, marking the partnership behind Vercel Postgres](https://cdn.neonapi.io/public/images/pages/blog/neon-postgres-on-vercel/image-1-1024x538-f67c450a.jpg)
 
 Neon, a leading provider of Serverless Postgres in the Cloud, has partnered with Vercel, a frontend cloud provider, to introduce Vercel Postgres, the first serverless Postgres database built for the frontend. This strategic partnership will provide developers with the ability to deploy high-performing, low-latency web applications with serverless Postgres capabilities.
 

@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/cdc-with-materialize/cover.png
-  alt: null
+  alt: 'Metallic stacked discs with the Materialize and Neon logos on an orange and purple background'
 isFeatured: false
 seo:
   title: Change Data Capture with Neon and Materialize - Neon
-  description: 'Replicate Neon data in real time to build better, faster products'
+  description: 'Set up change data capture from Neon to Materialize with Postgres logical replication: enable it, create a publication, and build real-time views in SQL.'
   keywords: []
   noindex: false
   ogTitle: Change Data Capture with Neon and Materialize - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/cdc-with-materialize/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/cdc-with-materialize/image-10-1024x576-8d261962.png)
+![Two metallic disc stacks, a small one with the Materialize logo and a larger one with the Neon logo](https://cdn.neonapi.io/public/images/pages/blog/cdc-with-materialize/image-10-1024x576-8d261962.png)
 
 Now that [Neon supports logical replication](https://neon.com/blog/change-data-capture-with-serverless-postgres), your head might be filled with questions about how to turn this new feature into interactive data apps, better customer experiences, and other use cases ripe for **fresh data**. Do you need to rethink your architecture? Does your team need to catch up with all the streaming jargon? In this blog post, we’ll walk through how you can use Materialize to replicate data from Neon in real-time without needing to rethink much.
 

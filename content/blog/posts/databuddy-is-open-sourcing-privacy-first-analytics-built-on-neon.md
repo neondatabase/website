@@ -16,10 +16,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/cover.jpg
-  alt: null
+  alt: 'Databuddy analytics dashboard with visitors, sessions and page views, and a shield with the Neon logo'
 isFeatured: false
 seo:
-  title: 'Databuddy Is Open-Sourcing Privacy-First Analytics, Built on Neon - Neon'
+  title: Databuddy Open-Sources Privacy-First Analytics Built on Neon
   description: >-
     Databuddy is a new privacy-first web and product analytics platform that
     balances power and simplicity. It's open-source and built on Neon.
@@ -34,7 +34,7 @@ seo:
 ---
 
 <figure className="wp-block-image size-large">
-<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg" alt="" srcset="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg 1024w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-300x169-817f2505.jpg 300w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-768x432-5e032c0b.jpg 768w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1536x864-0be1fef4.jpg 1536w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-2048x1152-8a3b899a.jpg 2048w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-288x162-617aec8f.jpg 288w" sizes="auto, (max-width: 1024px) 100vw, 1024px" />
+<img loading="lazy" decoding="async" width="1024" height="576" src="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg" alt="Databuddy dashboard showing 3.6K unique visitors, 7.7K sessions and 9.4K page views behind a Neon shield" srcset="https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1024x576-3d49c950.jpg 1024w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-300x169-817f2505.jpg 300w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-768x432-5e032c0b.jpg 768w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-1536x864-0be1fef4.jpg 1536w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-2048x1152-8a3b899a.jpg 2048w, https://cdn.neonapi.io/public/images/pages/blog/databuddy-is-open-sourcing-privacy-first-analytics-built-on-neon/neon-databuddy-288x162-617aec8f.jpg 288w" sizes="auto, (max-width: 1024px) 100vw, 1024px" />
 </figure>
 
 <blockquote>

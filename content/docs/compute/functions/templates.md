@@ -8,10 +8,10 @@ summary: >-
   locally with neon dev, and deploy it. Also explains how registry templates
   differ from neon bootstrap starter apps.
 enableTableOfContents: true
-updatedOn: '2026-11-03T12:00:00.000Z'
+updatedOn: '2026-12-29T02:56:26.880Z'
 ---
 
-Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
+Function templates are ready-made [Neon Functions](/docs/compute/functions/overview) you can add to your project instead of writing one from scratch. There are templates for [software factories](/software-factory), REST APIs, MCP servers, authenticated APIs, AI agents, image generation and analysis, and chat bots. Some are built by Neon and some by partners such as Mastra, TanStack, and Telegram.
 
 A template adds one function to the project in your current directory. The source lands in your repo, so you can read it, change it, and deploy it like any function you wrote yourself.
 
@@ -21,6 +21,7 @@ Browse the full catalog at [neon.com/functions/templates](/functions/templates).
 
 <DetailIconCards>
 <a href="/functions/templates" description="Search and filter every template in the Function Registry" icon="code">Browse function templates</a>
+<a href="/functions/templates/software-factory" description="Turn Sentry errors, GitHub issues, and pull requests into coding-agent jobs on one Neon Function" icon="sparkle">Software factory</a>
 </DetailIconCards>
 
 You can also list them from the terminal:
@@ -42,9 +43,9 @@ The `ID` column is what you pass to `neon functions new`.
 
 ## Before you start
 
-Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
+Templates need the [Neon CLI](/docs/cli/install) 8.11.0 or later. Versions before 9.4.0 don't list new templates, so [update the CLI](/docs/cli/install#upgrade) to get them. To deploy one, you also need a Neon project and a directory [linked](/docs/cli/link) to it.
 
-Read the template's README before you install it. Open **Template source** on the template's page, or browse [`registry/`](https://github.com/neondatabase/examples/tree/main/registry) in `neondatabase/examples`. The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
+Read the template's README before you install it. Open **Source code** on the template's page, or browse [`neondatabase/registry`](https://github.com/neondatabase/registry). The README lists what the template needs, such as other Neon services or third-party API keys, and how to call the function once it's running.
 
 <Steps>
 
@@ -74,7 +75,9 @@ Run the `npm install` lines. Dependencies are pinned to the versions Neon review
 
 ## Enable the services the template uses
 
-The `Next:` list doesn't enable other Neon services for you. If the template uses [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview), or [Managed Better Auth](/docs/auth/overview), declare them in `neon.ts`. The template's README says which ones it needs. For `image-generation`, that's AI Gateway and a private bucket named `images`:
+With Neon CLI 9.14.0 or later, `neon functions new` declares the services the template uses in `neon.ts` for you, such as [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) buckets, and [Managed Better Auth](/docs/auth/overview), along with any Function Triggers. For `image-generation`, that's AI Gateway and a private bucket named `images`. It only turns services on, and it keeps any bucket or trigger your `neon.ts` already declares.
+
+On an older CLI, declare the services yourself. The template's README says which ones it needs. For `image-generation`:
 
 ```bash
 neon config add ai-gateway
@@ -87,7 +90,7 @@ If the template reads its own environment variables, such as an API key for a th
 
 ## Deploy to provision services
 
-If you added services in the previous step, deploy once so Neon provisions them on your branch:
+If services were added to `neon.ts` in the previous step, by the CLI or by you, deploy once so Neon provisions them on your branch:
 
 ```bash
 neon deploy
@@ -110,6 +113,8 @@ curl -X POST http://localhost:8787/ \
   -H "content-type: application/json" \
   -d '{"prompt":"An astronaut drinking coffee in a neon-lit cafe"}'
 ```
+
+`neon dev` doesn't run [Python templates](/docs/compute/functions/python#start-from-a-template) yet. Deploy one to a branch to try it.
 
 ## Deploy
 
@@ -143,6 +148,6 @@ Use a function template to add a capability to a project you already have. Use a
 
 ## Contribute a template
 
-Anyone can propose a template by opening a pull request on `neondatabase/examples`. Neon reviews each one before it's published. See [Contribute a function template](/docs/compute/functions/registry).
+Anyone can propose a template by opening a pull request on `neondatabase/registry`. Neon reviews each one before it's published. See [Contribute a function template](/docs/compute/functions/registry).
 
 <NeedHelp/>

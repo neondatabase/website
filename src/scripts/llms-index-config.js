@@ -29,7 +29,7 @@ module.exports = {
     '```bash',
     'npm i -g neon',
     '# oauth signup - use --help for other auth options',
-    'neon auth',
+    'neon login',
     '# in the project folder init Neon',
     'neon init',
     '```',
@@ -57,6 +57,10 @@ module.exports = {
       url: 'https://neon.com/case-studies.md',
     },
     {
+      label: 'Example apps built on Neon, with live demos and source code, grouped by service',
+      url: 'https://neon.com/examples.md',
+    },
+    {
       label: 'Declare a whole backend in one file',
       url: 'https://neon.com/docs/reference/neon-ts.md',
     },
@@ -67,6 +71,16 @@ module.exports = {
     {
       label: 'Explore the full platform: functions, object storage, AI Gateway, and more',
       url: 'https://neon.com/docs/get-started/backend-overview.md',
+    },
+    {
+      label:
+        'Build an AI software factory on Neon: architecture, coding agent examples, and a starter prompt for isolated Postgres branches',
+      url: 'https://neon.com/software-factory.md',
+    },
+    {
+      label:
+        'Install the software factory template: turn GitHub issues and Sentry errors into pull requests and automate code review',
+      url: 'https://neon.com/functions/templates/software-factory.md',
     },
     {
       label: 'Choose a connection method (drivers, pooling, serverless)',
@@ -251,6 +265,7 @@ module.exports = {
           'ai-gateway/get-started.md',
           'ai-gateway/models.md',
           'ai-gateway/chat-completions.md',
+          'ai-gateway/coding-agents.md',
         ],
       },
     },
@@ -481,8 +496,17 @@ module.exports = {
       description:
         'Short answers about building on Neon: Postgres, Auth, Object Storage, Functions, AI Gateway, pricing, and comparisons',
     },
-    'use-cases': null,
-    programs: null,
+    'use-cases': {
+      title: 'Use cases',
+      url: 'https://neon.com/use-cases.md',
+      description:
+        'How teams use Neon: full-stack apps built with coding agents, branching workflows, bursty workloads, large databases, and AI agent platforms',
+    },
+    programs: {
+      title: 'Programs',
+      url: 'https://neon.com/programs.md',
+      description: 'The Agent Plan for AI agent platforms, and the open source program',
+    },
   },
 
   // Extra entries appended to the Additional Resources section.
@@ -499,9 +523,21 @@ module.exports = {
       description: 'Every docs page as Markdown links, grouped by the docs navigation',
     },
     {
+      title: 'Embedded Postgres and backends for platforms',
+      url: 'https://neon.com/platforms.md',
+      description:
+        'Give every user of your product their own Postgres database or full backend: integration paths, quotas, and usage metrics',
+    },
+    {
       title: 'Blog',
       url: 'https://neon.com/blog.md',
       description: 'Engineering, product, and community posts from the Neon team',
+    },
+    {
+      title: 'Enterprise case studies',
+      url: 'https://neon.com/faqs/does-neon-have-enterprise-customers.md',
+      description:
+        "Enterprises such as Retool, Procore, and PRADA Group run Neon's database, Lakebase Postgres, on Databricks",
     },
     // Public source repos. Each has an AGENTS.md for coding agents.
     {

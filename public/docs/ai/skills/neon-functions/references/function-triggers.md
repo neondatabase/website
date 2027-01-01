@@ -2,7 +2,7 @@
 
 A Function Trigger is a branch-scoped rule that POSTs to a Neon Function so recurring work does not need a separate scheduler. The request is a normal `fetch` invocation: same public URL, same 15-minute time-to-first-byte limit, same injected env (`DATABASE_URL`, …).
 
-Same regions as Functions: `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Needs Neon CLI 4.21 or newer to declare triggers in `neon.ts`.
+Same regions as Functions: `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`.
 
 If `neon deploy` returns 404 `function triggers not available for this project`, the project does not have Function Triggers yet. Deploy the function without applying the trigger (`neon functions deploy <slug> --src <entry>`) and retry `neon deploy` once the project has them.
 
@@ -15,7 +15,7 @@ If `neon deploy` returns 404 `function triggers not available for this project`,
 | `schedule`               | On a five-field UTC cron expression                | `function`, `cron`                       | `neon triggers create --cron '…'`               |
 | `storage_object_created` | When an object is created in a declared bucket     | `function`, `bucket`, optional `prefix`  | `neon triggers create --bucket <name>`          |
 
-`create` takes `--cron` or `--bucket`, not both. `@neon/functions` ≥ 0.11.0: `parseTriggerDelivery` accepts both types; `parseTriggerInvocation` and Hono `parseTrigger(c)` stay schedule-only (`storage_object_created` is `invalid_body` there).
+`create` takes `--cron` or `--bucket`, not both. `parseTriggerDelivery` accepts both types; `parseTriggerInvocation` and Hono `parseTrigger(c)` stay schedule-only (`storage_object_created` is `invalid_body` there).
 
 ## Fields
 
@@ -66,7 +66,7 @@ export default defineConfig({
 neon deploy
 ```
 
-Change the cron string, bucket, or prefix and deploy again to reschedule. Starter: `neon bootstrap --template cron-job`.
+Change the cron string, bucket, or prefix and deploy again to reschedule. Starter: `neon bootstrap my-app --template cron-job --agent <agent> -y`.
 
 ## CLI
 
@@ -143,34 +143,32 @@ Storage-object-created wire JSON:
 }
 ```
 
-Parsed (`@neon/functions` ≥ 0.11.0) is camelCase. `parseTriggerDelivery` also sets a top-level `type`. Schedule: `data.scheduledAt`. Storage: `data.bucketName`, `data.objectKey`. Narrow on `invocation.type` (or `isScheduleTriggerInvocation` / `isStorageObjectCreatedTriggerInvocation`) before reading `data` — a check on `trigger.type` does not narrow the sibling `data` field.
+The parsed delivery is camelCase. `parseTriggerDelivery` also sets a top-level `type`. Schedule: `data.scheduledAt`. Storage: `data.bucketName`, `data.objectKey`. Narrow on `invocation.type` (or `isScheduleTriggerInvocation` / `isStorageObjectCreatedTriggerInvocation`) before reading `data` — a check on `trigger.type` does not narrow the sibling `data` field.
 
 ### `parseTriggerDelivery` (both types)
 
 ```typescript
 import { parseTriggerDelivery } from "@neon/functions/triggers";
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    const parsed = await parseTriggerDelivery(request);
-    if (!parsed.ok) {
-      const status = parsed.error === "invalid_body" ? 400 : 401;
-      return new Response(parsed.error, { status });
-    }
+export default async function handler(request: Request): Promise<Response> {
+  const parsed = await parseTriggerDelivery(request);
+  if (!parsed.ok) {
+    const status = parsed.error === "invalid_body" ? 400 : 401;
+    return new Response(parsed.error, { status });
+  }
 
-    const invocation = parsed.invocation;
-    if (invocation.type === "storage_object_created") {
-      return Response.json({
-        bucketName: invocation.data.bucketName,
-        objectKey: invocation.data.objectKey,
-      });
-    }
-
+  const invocation = parsed.invocation;
+  if (invocation.type === "storage_object_created") {
     return Response.json({
-      scheduledAt: invocation.data.scheduledAt,
+      bucketName: invocation.data.bucketName,
+      objectKey: invocation.data.objectKey,
     });
-  },
-};
+  }
+
+  return Response.json({
+    scheduledAt: invocation.data.scheduledAt,
+  });
+}
 ```
 
 `parseTriggerDelivery(request)` clones the Request before `json()`, so `request.json()` still works. If you already have the body: `parseTriggerDelivery({ headers, body })` (sync). `parsed.error` is `missing_header`, `invalid_body`, or `invocation_id_mismatch`. Unknown `trigger.type` values fail as `invalid_body`.
@@ -201,19 +199,17 @@ app.post("/cron", async (c) => {
 ```typescript
 import { parseTriggerInvocation } from "@neon/functions/triggers";
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    const parsed = await parseTriggerInvocation(request);
-    if (!parsed.ok) {
-      const status = parsed.error === "invalid_body" ? 400 : 401;
-      return new Response(parsed.error, { status });
-    }
-    return Response.json({
-      ok: true,
-      invocationId: parsed.invocation.invocationId,
-    });
-  },
-};
+export default async function handler(request: Request): Promise<Response> {
+  const parsed = await parseTriggerInvocation(request);
+  if (!parsed.ok) {
+    const status = parsed.error === "invalid_body" ? 400 : 401;
+    return new Response(parsed.error, { status });
+  }
+  return Response.json({
+    ok: true,
+    invocationId: parsed.invocation.invocationId,
+  });
+}
 ```
 
 ## Local `neon dev`

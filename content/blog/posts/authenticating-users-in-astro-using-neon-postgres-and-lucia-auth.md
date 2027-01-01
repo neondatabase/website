@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/cover.png
-  alt: null
+  alt: 'Access card with the Astro logo held against a contactless card reader on a blue background'
 isFeatured: false
 seo:
-  title: Authenticating users in Astro using Neon Postgres and Lucia Auth - Neon
-  description: >-
-    Step-by-step guide to building user authentication in Astro application with
-    Lucia Auth and Postgres powered by Neon
+  title: Astro authentication with Neon Postgres and Lucia Auth
+  description: 'Build sign up, sign in, and sign out in an Astro app with Lucia Auth, Argon2id password hashing, and a Neon Postgres database, then deploy it to Vercel.'
   keywords: []
   noindex: false
   ogTitle: Authenticating users in Astro using Neon Postgres and Lucia Auth - Neon
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-16-1024x576-08142efa.png)
+![Access card with the Astro logo held against a contactless card reader on a blue background](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-16-1024x576-08142efa.png)
 
 This guide covers the step-by-step process of building user authentication APIs and HTML pages in Astro application with Lucia Auth and Postgres, powered by Neon. User authentication provides a way to manage user identities and access control in your application. Upon completing the guide, you would have an understanding of how to perform user authentication using Lucia Auth and protect a page from unauthorized access.
 
@@ -69,11 +67,11 @@ Using Serverless Postgres database powered by Neon helps you scale down to zero.
 
 To get started, go to the [Neon console](https://console.neon.tech/app/projects) and enter the name of your choice as the project name. You can pick a region near where you will deploy your Astro application. By default, version 16 of Postgres is used. Finally, click on **Create Project** to create the Postgres database named `neondb` (by default).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-12-1024x555-864791b2.png)
+![Neon Console Create project form with the project name lucia-auth, Postgres 16 and US East (Ohio)](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-12-1024x555-864791b2.png)
 
 You will then be presented with a dialog that provides a connecting string of your database. Click on **Pooled connection** on the top right of the dialog and the connecting string automatically updates in the box below it.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-13-1024x556-631daa2d.png)
+![Neon connection details dialog for the lucia-auth project with Pooled connection checked](https://cdn.neonapi.io/public/images/pages/blog/authenticating-users-in-astro-using-neon-postgres-and-lucia-auth/image-13-1024x556-631daa2d.png)
 
 All Neon connection strings have the following format:
 

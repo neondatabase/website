@@ -15,22 +15,16 @@ authors:
   - roman-zaynetdinov
 cover:
   image: https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg
-  alt: null
+  alt: 'Text: An AI agent cloned GitHub in one sitting using the Neon backend, beside a printer and a neon deploy label'
 isFeatured: false
 draft: false
 seo:
   title: "My agent cloned GitHub (sort of) using the Neon backend - Neon"
-  description: >-
-    An experiment building a working Git host on the Neon backend, with every
-    Git object stored as rows in Postgres and large blobs offloaded to object
-    storage, all served from a single function.
+  description: 'How an agent built a working Git host on the Neon backend, storing Git objects as Postgres rows and large blobs in Object Storage, run from one Function.'
   keywords: []
   noindex: false
   ogTitle: "My agent cloned GitHub (sort of) using the Neon backend - Neon"
-  ogDescription: >-
-    An experiment building a working Git host on the Neon backend, with every
-    Git object stored as rows in Postgres and large blobs offloaded to object
-    storage, all served from a single function.
+  ogDescription: 'How an agent built a working Git host on the Neon backend, storing Git objects as Postgres rows and large blobs in Object Storage, run from one Function.'
   image: https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg
 ---
 ![cloning github in neon functions](https://cdn.neonapi.io/public/images/pages/blog/my-agent-cloned-github-using-the-neon-backend/neon-experiment.jpg)
@@ -178,5 +172,5 @@ Your agent will provision the services, declare them in [neon.ts](https://neon.c
 
 You can also explore these guides:
 
-- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-beta) (starter)
+- [Get started with the Neon backend suite](https://neon.com/docs/get-started/backend-overview) (starter)
 - [Build a full backend with Next.js and Neon](https://neon.com/docs/get-started/full-backend-quickstart) (extended)

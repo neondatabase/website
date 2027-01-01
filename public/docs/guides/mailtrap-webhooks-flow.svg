@@ -1,0 +1,78 @@
+<svg viewBox="0 0 688 534" width="688" height="534" xmlns="http://www.w3.org/2000/svg" data-name="mailtrap-webhooks-flow" role="img" aria-label="Mailtrap sends a POST request with up to 500 events and a Mailtrap-Signature header to the mailtrapevents Neon Function, which checks the signature and inserts the batch into the mailtrap_events table in Postgres. A repeated event_id adds no row, and Mailtrap retries any other response than 200 every 5 minutes, up to 35 times. To test on a branch, a second webhook points at the branch&#x27;s function, and Mailtrap sends each event to both webhooks, so the branch and main each store it.">
+<defs><marker id="mailtrap-webhooks-flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="mailtrap-webhooks-flow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="mailtrap-webhooks-flow"] { --heading: #111214; --text: #303236; --muted: #5F636A; --line: #B5B8BE; --arrow: #8A8F98; --green: #12865F; --brand: #16A06D; --fg: #000000; }
+  :where(.dark) svg[data-name="mailtrap-webhooks-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C; --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { svg:root[data-name="mailtrap-webhooks-flow"] { --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C; --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; } }
+  svg[data-name="mailtrap-webhooks-flow"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="mailtrap-webhooks-flow"] .label { font-size: 17px; font-weight: 600; fill: var(--text); }
+  svg[data-name="mailtrap-webhooks-flow"] .code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 14px; fill: var(--muted); }
+  svg[data-name="mailtrap-webhooks-flow"] .small { font-size: 15.5px; fill: var(--muted); }
+  svg[data-name="mailtrap-webhooks-flow"] .small.green { fill: var(--green); font-weight: 600; }
+  svg[data-name="mailtrap-webhooks-flow"] .lane { font-size: 13.5px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="mailtrap-webhooks-flow"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="mailtrap-webhooks-flow"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="mailtrap-webhooks-flow"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="mailtrap-webhooks-flow"] .ln.green { stroke: var(--green); }
+  svg[data-name="mailtrap-webhooks-flow"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="mailtrap-webhooks-flow"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+</style>
+  <text x="24" y="38" class="lane" text-anchor="start">Each batch of events</text>
+  <rect x="24" y="52" width="160" height="80" rx="10" class="box"/>
+  <g transform="translate(38,75.21) scale(0.4583)"><path d="M43.5651 9.83722C40.7892 8.17097 37.5872 8.0095 34.5502 9.38029C32.6434 10.2461 30.9154 11.6718 29.4449 13.5442C29.2663 13.1629 29.067 12.7952 28.8472 12.4517C27.3149 10.0434 24.831 8.65538 21.4607 8.32557C19.3409 8.11943 17.0425 8.60385 14.7613 9.56924C13.8956 6.90324 12.3461 3.40239 9.62169 0.152344H2.02565C6.66367 3.45736 8.85901 8.05759 9.8725 11.2011C9.97557 11.5206 10.0718 11.8402 10.1611 12.1597C5.3822 15.5265 1.36947 20.5184 0.297571 24.8197C-0.726229 28.9321 0.926282 32.3162 4.72259 33.8759C7.26147 34.9238 9.89655 34.4359 11.9476 32.5395C15.5274 29.231 17.0219 21.9888 15.95 14.6917C17.7331 13.7984 19.4818 13.3106 20.9591 13.4549C23.2437 13.6782 24.0511 14.513 24.4977 15.2173C24.91 15.8632 25.3257 16.997 25.3807 18.9484C25.2879 22.8924 24.0442 27.9255 22.1856 33.5289H27.6997L30.1664 24.1464L30.1836 24.0811C31.5406 18.2853 34.3681 15.1211 36.6734 14.0767C38.1644 13.4033 39.5936 13.4617 40.9163 14.2554C43.8915 16.0384 43.4483 23.4077 39.7757 33.5289H45.2383C49.4949 21.02 48.9315 13.0529 43.5651 9.83722ZM9.98586 26.2936C9.98586 26.2936 9.95839 26.3623 9.90685 26.4791C9.60452 27.1594 8.43643 29.4818 6.67055 29.0524C4.99743 28.647 5.18639 26.7437 5.2551 26.297C5.25853 26.2661 5.26196 26.2421 5.26883 26.2112C5.27227 26.2009 5.27227 26.1974 5.27227 26.1974C5.27914 26.1562 5.28945 26.1115 5.29976 26.0668C5.89755 23.5761 8.25091 20.5047 11.1127 18.007C11.2811 21.2536 10.8276 24.1945 9.98586 26.2936Z" fill="var(--fg)"/></g>
+  <text x="70" y="89.0" class="label">Mailtrap</text>
+  <text x="70" y="111.0" class="code">webhook</text>
+  <rect x="240" y="52" width="206" height="80" rx="10" class="box accent"/>
+  <g transform="translate(254,72.0) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="286" y="89.0" class="label">Neon Function</text>
+  <text x="286" y="111.0" class="code">mailtrapevents</text>
+  <rect x="468" y="52" width="196" height="80" rx="10" class="box"/>
+  <g transform="translate(482,72.0) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="514" y="89.0" class="label">Postgres</text>
+  <text x="514" y="111.0" class="code">mailtrap_events</text>
+  <path d="M184,81.0 L237,81.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <path d="M240,105.0 L187,105.0" class="ln dash" marker-end="url(#mailtrap-webhooks-flow-a)"/>
+  <path d="M446,92.0 L465,92.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <text x="212.0" y="73.0" class="small green" text-anchor="middle">POST</text>
+  <text x="212.0" y="125.0" class="small" text-anchor="middle">200</text>
+  <text x="24" y="166" class="small" text-anchor="start">Each request has up to 500 events and a Mailtrap-Signature header.</text>
+  <text x="24" y="190" class="small" text-anchor="start">The function checks the signature and inserts the batch.</text>
+  <text x="24" y="214" class="small" text-anchor="start">A repeated event_id adds no row.</text>
+  <text x="24" y="238" class="small" text-anchor="start">Mailtrap retries other responses every 5 minutes, up to 35 times.</text>
+  <line x1="24" y1="264" x2="664" y2="264" class="rule"/>
+  <text x="24" y="300" class="lane" text-anchor="start">Test on a branch</text>
+  <rect x="24" y="359.0" width="160" height="74" rx="10" class="box"/>
+  <g transform="translate(38,379.21) scale(0.4583)"><path d="M43.5651 9.83722C40.7892 8.17097 37.5872 8.0095 34.5502 9.38029C32.6434 10.2461 30.9154 11.6718 29.4449 13.5442C29.2663 13.1629 29.067 12.7952 28.8472 12.4517C27.3149 10.0434 24.831 8.65538 21.4607 8.32557C19.3409 8.11943 17.0425 8.60385 14.7613 9.56924C13.8956 6.90324 12.3461 3.40239 9.62169 0.152344H2.02565C6.66367 3.45736 8.85901 8.05759 9.8725 11.2011C9.97557 11.5206 10.0718 11.8402 10.1611 12.1597C5.3822 15.5265 1.36947 20.5184 0.297571 24.8197C-0.726229 28.9321 0.926282 32.3162 4.72259 33.8759C7.26147 34.9238 9.89655 34.4359 11.9476 32.5395C15.5274 29.231 17.0219 21.9888 15.95 14.6917C17.7331 13.7984 19.4818 13.3106 20.9591 13.4549C23.2437 13.6782 24.0511 14.513 24.4977 15.2173C24.91 15.8632 25.3257 16.997 25.3807 18.9484C25.2879 22.8924 24.0442 27.9255 22.1856 33.5289H27.6997L30.1664 24.1464L30.1836 24.0811C31.5406 18.2853 34.3681 15.1211 36.6734 14.0767C38.1644 13.4033 39.5936 13.4617 40.9163 14.2554C43.8915 16.0384 43.4483 23.4077 39.7757 33.5289H45.2383C49.4949 21.02 48.9315 13.0529 43.5651 9.83722ZM9.98586 26.2936C9.98586 26.2936 9.95839 26.3623 9.90685 26.4791C9.60452 27.1594 8.43643 29.4818 6.67055 29.0524C4.99743 28.647 5.18639 26.7437 5.2551 26.297C5.25853 26.2661 5.26196 26.2421 5.26883 26.2112C5.27227 26.2009 5.27227 26.1974 5.27227 26.1974C5.27914 26.1562 5.28945 26.1115 5.29976 26.0668C5.89755 23.5761 8.25091 20.5047 11.1127 18.007C11.2811 21.2536 10.8276 24.1945 9.98586 26.2936Z" fill="var(--fg)"/></g>
+  <text x="70" y="393.0" class="label">Mailtrap</text>
+  <text x="70" y="415.0" class="code">two webhooks</text>
+  <rect x="240" y="314" width="206" height="74" rx="10" class="box"/>
+  <g transform="translate(254,331.0) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="286" y="348.0" class="label">Neon Function</text>
+  <text x="286" y="370.0" class="code">main</text>
+  <rect x="468" y="314" width="196" height="74" rx="10" class="box"/>
+  <g transform="translate(482,331.0) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="514" y="348.0" class="label">Postgres</text>
+  <text x="514" y="370.0" class="code">main</text>
+  <rect x="240" y="404" width="206" height="74" rx="10" class="box accent"/>
+  <g transform="translate(254,421.0) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="286" y="438.0" class="label">Neon Function</text>
+  <text x="286" y="460.0" class="code">preview branch</text>
+  <rect x="468" y="404" width="196" height="74" rx="10" class="box"/>
+  <g transform="translate(482,421.0) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="514" y="438.0" class="label">Postgres</text>
+  <text x="514" y="460.0" class="code">preview branch</text>
+  <path d="M184,386.0 L237,351.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <path d="M184,406.0 L237,441.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <path d="M446,351.0 L465,351.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <path d="M446,441.0 L465,441.0" class="ln green" marker-end="url(#mailtrap-webhooks-flow-g)"/>
+  <text x="24" y="512" class="small" text-anchor="start">Mailtrap sends each event to every webhook for its domain and stream.</text>
+</svg>

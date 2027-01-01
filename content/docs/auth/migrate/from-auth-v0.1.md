@@ -346,8 +346,8 @@ export const auth = createNeonAuth({
 
 The v0.2 SDK includes automatic session caching that reduces API calls by 95-99%:
 
-- Session data is cached in a signed cookie (`__Secure-neon-auth.next.session_data`)
-- Cache is valid for 5 minutes by default (configurable via `sessionDataTtl`)
+- Session data is cached in a signed cookie (`__Secure-neon-auth.local.session_data`)
+- Cache is valid for 5 minutes by default (configurable with `cookies.sessionDataTtl`)
 - Automatically refreshed when the session token is refreshed
 - Falls back to API calls if cache is stale or missing
 

@@ -47,7 +47,7 @@ Run each numbered check on each page where it applies.
 5. **Request body.** On `create-project` / `update-project-branch`: the required
    summary reads correctly — it lists the required leaf fields ("N required ...") or
    states no field is required (and whether an empty body is valid). Grouped section
-   cards render when the operation is configured in `field-group-config.mjs`,
+   cards render when the operation is configured in `scripts/lib/field-group-config.mjs`,
    otherwise a flat field tree renders. Each field row shows a type badge, enum
    pills, default, and description. Cards and nested fields expand/collapse via the
    chevron and toggle `aria-expanded` / `aria-controls`.

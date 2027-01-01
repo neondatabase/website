@@ -12,7 +12,7 @@ summary: >-
   structured upstream error codes, and migration from v0.1.
 enableTableOfContents: true
 layout: wide
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Reference documentation for the Managed Better Auth Next.js server SDK (`@neon/auth/next/server`). This package provides server-side authentication for Next.js applications using React Server Components, API routes, middleware, and server actions.
@@ -70,6 +70,7 @@ Returns an `auth` object with:
 - `handler()` - Creates API route handlers
 - `middleware()` - Creates Next.js middleware for route protection
 - `getSession()` - Retrieves current session
+- [`token()`](#auth-token) - Retrieves a JWT for the signed-in user
 - All Better Auth server methods (signIn, signUp, signOut, etc.)
 
 ### Parameters
@@ -80,7 +81,7 @@ Returns an `auth` object with:
 | <tt>cookies.secret</tt>         | string | ✓        | -                     |
 | <tt>cookies.sessionDataTtl</tt> | number |          | 300                   |
 | <tt>cookies.domain</tt>         | string |          | -                     |
-| <tt>cookies.sameSite</tt>       | string |          | `strict`              |
+| <tt>cookies.sameSite</tt>       | string |          | `lax`                 |
 | <tt>logLevel</tt>               | string |          | `warn`                |
 | <tt>logger</tt>                 | object |          | `console` (per level) |
 
@@ -309,6 +310,30 @@ export async function GET() {
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 
+<TwoColumnLayout.Item title="auth.token()" method="auth.token()" id="auth-token">
+<TwoColumnLayout.Block>
+
+Call `auth.token()` when your Next.js server needs to call another service on behalf of the signed-in user. The method reads the session cookie from the current request and returns `{ data, error }`. On success, `data.token` is a JWT string.
+
+If TypeScript reports `auth.token` as `unknown` with `@neon/auth` 0.8.2, [upgrade to 0.9.0 or later](#installation).
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+```typescript filename="lib/auth/get-jwt.ts"
+import 'server-only';
+import { auth } from '@/lib/auth/server';
+
+export async function getJwt(): Promise<string> {
+  const { data, error } = await auth.token();
+  if (error) throw new Error(error.message);
+  return data.token;
+}
+```
+
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Item>
+
 <TwoColumnLayout.Item title="auth.signIn.email()" method="auth.signIn.email(credentials)" id="auth-signin-email">
 <TwoColumnLayout.Block>
 
@@ -381,7 +406,7 @@ const { data, error } = await auth.signIn.social({
 <TwoColumnLayout.Item title="auth.signIn.emailOtp()" method="auth.signIn.emailOtp(credentials)" id="auth-signin-emailotp">
 <TwoColumnLayout.Block>
 
-Sign in with email OTP (one-time password). First call `emailOtp.sendVerificationOtp()` to send the code.
+Sign in with email OTP (one-time password). Requires **Sign-in with Email** to be enabled in your project's **Settings** → **Better Auth**. First call `emailOtp.sendVerificationOtp()` to send the code.
 
 ### Parameters (#parameters-5)
 
@@ -552,17 +577,12 @@ const { data, error } = await auth.sendVerificationEmail({
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
 
-<TwoColumnLayout.Item title="auth.deleteUser()" method="auth.deleteUser()" id="auth-deleteuser">
+<TwoColumnLayout.Item title="Account deletion" id="auth-deleteuser">
 <TwoColumnLayout.Block>
 
-Delete the current user account. This action is irreversible.
+Managed Better Auth doesn't support self-service account deletion. The SDK exposes `auth.deleteUser()`, but the managed service returns HTTP 404 and leaves the account in place.
 
-</TwoColumnLayout.Block>
-<TwoColumnLayout.Block>
-
-```typescript
-const { data, error } = await auth.deleteUser();
-```
+A project administrator can delete a user with the [Neon API](/docs/auth/guides/manage-auth-api#related-auth-endpoints) or the [Neon CLI](/docs/cli/neon-auth#user-delete). Confirm the project, branch, and user ID before deleting the account.
 
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Item>
@@ -570,7 +590,7 @@ const { data, error } = await auth.deleteUser();
 <TwoColumnLayout.Item title="auth.emailOtp.sendVerificationOtp()" method="auth.emailOtp.sendVerificationOtp(options)" id="auth-emailotp-sendverificationotp">
 <TwoColumnLayout.Block>
 
-Send a one-time password via email. Available when Email OTP authentication is enabled.
+Send a one-time password via email. Requires **Sign-in with Email** (email and password sign-in) to be enabled. Turning it off makes all Email OTP endpoints unavailable, including verification codes and OTP password reset.
 
 ### Parameters (#parameters-10)
 
@@ -643,25 +663,33 @@ const { data, error } = await auth.listSessions();
 <TwoColumnLayout.Item title="auth.revokeSession()" method="auth.revokeSession(options)" id="auth-revokesession">
 <TwoColumnLayout.Block>
 
-Revoke a specific session by ID.
+Revoke a session using its token. If your UI sends a session ID, look up the matching session on the server with `auth.listSessions()`. Keep the token on the server.
 
 ### Parameters (#parameters-12)
 
 <details>
 <summary>View parameters</summary>
 
-| Parameter          | Type   | Required |
-| ------------------ | ------ | -------- |
-| <tt>sessionId</tt> | string | ✓        |
+| Parameter      | Type   | Required |
+| -------------- | ------ | -------- |
+| <tt>token</tt> | string | ✓        |
 
 </details>
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
 
+In this example, `selectedSessionId` is the ID of the session the signed-in user selected.
+
 ```typescript
+const { data: sessions, error: listError } = await auth.listSessions();
+if (listError) throw listError;
+
+const session = sessions.find((s) => s.id === selectedSessionId);
+if (!session) throw new Error('Session not found');
+
 const { data, error } = await auth.revokeSession({
-  sessionId: 'session-id',
+  token: session.token,
 });
 ```
 
@@ -696,7 +724,7 @@ Create a new organization. Available when the organizations plugin is enabled.
 | Parameter     | Type   | Required |
 | ------------- | ------ | -------- |
 | <tt>name</tt> | string | ✓        |
-| <tt>slug</tt> | string |          |
+| <tt>slug</tt> | string | ✓        |
 
 </details>
 
@@ -742,7 +770,7 @@ Invite a member to an organization.
 | ----------------------- | ------ | -------- |
 | <tt>organizationId</tt> | string | ✓        |
 | <tt>email</tt>          | string | ✓        |
-| <tt>role</tt>           | string |          |
+| <tt>role</tt>           | string | ✓        |
 
 </details>
 
@@ -942,7 +970,7 @@ Complete configuration options for `createNeonAuth()`:
 | `cookies.secret`         | string | Yes      | -         |
 | `cookies.sessionDataTtl` | number | No       | 300       |
 | `cookies.domain`         | string | No       | undefined |
-| `cookies.sameSite`       | string | No       | `strict`  |
+| `cookies.sameSite`       | string | No       | `lax`     |
 | `logLevel`               | string | No       | `warn`    |
 | `logger`                 | object | No       | `console` |
 
@@ -950,7 +978,7 @@ Complete configuration options for `createNeonAuth()`:
 - **cookies.secret**: Secret for HMAC-SHA256 signing (32+ characters)
 - **cookies.sessionDataTtl**: Cache TTL in seconds for the signed `session_data` cookie
 - **cookies.domain**: For cross-subdomain sessions (for example, ".example.com")
-- **cookies.sameSite**: `strict` (default), `lax`, or `none`. Use `lax` or `none` if you embed the app in a third-party iframe or need cookies on cross-site navigations
+- **cookies.sameSite**: `lax` (default), `strict`, or `none`. `lax` supports OAuth callbacks and top-level cross-site navigations; use `strict` to prevent cross-site sending; use `none` for third-party iframe embedding (requires Secure)
 - **logLevel**: `silent`, `error`, `warn`, `info`, or `debug` — see [Server logging](#server-logging)
 - **logger**: Optional custom logger; see [Server logging](#server-logging)
 

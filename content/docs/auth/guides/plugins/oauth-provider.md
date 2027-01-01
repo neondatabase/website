@@ -11,8 +11,10 @@ summary: >-
   and refresh tokens, and how a resource server verifies the issuer, audience,
   and signature of access tokens.
 enableTableOfContents: true
-updatedOn: '2026-11-06T04:30:42.649Z'
+updatedOn: '2026-12-08T17:49:43.959Z'
 ---
+
+<FeatureBetaProps feature_name="The OAuth provider plugin" />
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and can act as an OAuth 2.1 authorization server for your own apps. With the OAuth provider plugin enabled, Managed Better Auth issues access tokens to OAuth clients on behalf of your signed-in users, and your MCP server or API verifies those tokens.
 

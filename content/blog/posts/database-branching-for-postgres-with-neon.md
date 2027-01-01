@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/cover.jpg
-  alt: null
+  alt: 'Cactus with GitHub, Vercel and Hasura logos on its arms, with two developer avatars on either side'
 isFeatured: false
 seo:
   title: ketteQ uses Neon branching for scenario analysis - Neon
-  description: Testing hundreds of scenarios on production databases cleanly with zero risk
+  description: 'ketteQ is a supply chain planning company that creates a Neon branch for each customer scenario so users can model many scenarios at once.'
   keywords: []
   noindex: false
   ogTitle: ketteQ uses Neon branching for scenario analysis - Neon
@@ -34,7 +34,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/neon-database-branching-with-neon-1-1024x576-5b08fe13.jpg)
+<Admonition type="info" title="At a glance">
+ketteQ is a supply chain planning company that creates a Neon branch for each customer scenario so users can model many scenarios at once.
+
+- **Use case:** [Branching workflows](/use-cases/branching-workflows)
+- **Neon features:** Lakebase Postgres, branching
+- **From the story:**
+  - With Neon and database branching, ketteQ creates a branch for each user’s scenario to allow its customers to model many different scenarios simultaneously and compare the results of their analysis to find the optimal business outcome.
+  - They can create hundreds of branches to scale to meet the customers’ demands without provisioning additional resources.
+</Admonition>
+
+![Cactus with GitHub, Vercel and Hasura logos and two developer avatars, illustrating ketteQ's branching workflow](https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/neon-database-branching-with-neon-1-1024x576-5b08fe13.jpg)
 
 [ketteQ](https://www.ketteq.com) is a supply chain planning and automation platform built on Salesforce and AWS. Its scenario management framework allows its users to model capacity, forecast demand, plan operations, manage orders and handle disruptions by enabling them to model various scenarios in their business. For example, a Supply Chain Manager could run a scenario to understand how a 30% uplift in demand would affect their stock and their ability to meet their customers’ needs. She could tweak different parameters for each scenario and run simulations.
 
@@ -71,9 +81,9 @@ So, how does branching address the common pain points we discussed above? Before
 
 The space complexity of creating a branch is _O(parent-branch-metadata),_ which makes branching computationally inexpensive. Neon uses the copy-on-write technique to create branches. This means that when you create a branch, you only increase your storage when you update and insert data in the branch.
 
-![Branching](https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/branching-1024x690-8e7b7e72.png)
+![Diagram: Production branch splitting into Staging and test-546 branches, beside Integrate, Develop, Test and Restore](https://cdn.neonapi.io/public/images/pages/blog/database-branching-for-postgres-with-neon/branching-1024x690-8e7b7e72.png)
 
-Neon separates storage and compute, which enables branching. Our co-founder Heikki Linnakangas [discusses Neon’s architecture](https://neon.com/blog/architecture-decisions-in-neon/) in a different blog post. In addition to branching, one of the benefits of Neon’s architecture is the ability to scale compute nodes to zero.
+Neon separates storage and compute, which enables branching. Our co-founder Heikki Linnakangas [discusses Neon’s architecture](https://neon.com/blog/architecture-decisions-in-neon) in a different blog post. In addition to branching, one of the benefits of Neon’s architecture is the ability to scale compute nodes to zero.
 
 Copy-on-write combined with scale-to-zero works well for development teams that only want to consume the necessary resources—no more VMs with development databases that run 24/7 but are used only 10% of the time.
 
@@ -91,7 +101,7 @@ In your Neon account, you can create multiple projects. Every project comes with
 
 `project xyz -> main branch -> neondb database`
 
-You can learn more about [Neon account hierarchy](https://neon.com/docs/manage/overview/) in the documentation.
+You can learn more about [Neon account hierarchy](https://neon.com/docs/concepts/the-object-model) in the documentation.
 
 ## Recap
 

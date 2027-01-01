@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-11-11T12:31:00.000Z'
+updatedOn: '2026-12-31T15:48:43.199Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -30,7 +30,7 @@ The Data API has no permission layer of its own. Every request is authorized ent
 ## Enable the Data API
 
 <Admonition type="tip" title="Enable programmatically">
-You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), declaratively in `neon.ts` with [`neon config add data-api`](/docs/cli/config#add), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool).
+You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), declaratively in `neon.ts` with [`neon config add data-api`](/docs/cli/config#add), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool). `neon data-api create --auth-provider neon_auth --add-default-grants` also enables Managed Better Auth on the branch if it isn't enabled yet, and applies the grants from step 3.
 </Admonition>
 
 ### 1. Navigate to the Data API page
@@ -41,31 +41,34 @@ In the Neon Console, select your project and select **Postgres database** > **Da
 
 ### 2. Configure authentication
 
-The Data API uses JWTs for access control. Configure a provider now or later from the **Settings** tab. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
+The Data API uses JWTs for access control. Configure a provider now or later: click **Configure Data API** on the **Data API** page. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
 
 - **Managed Better Auth**: Check the **Use Neon Auth** checkbox to enable [Managed Better Auth](/docs/auth/overview) as your provider. Managed Better Auth manages sign-up, login, and account access, issuing the JWTs required for API requests.
 - **Other providers**: Leave the checkbox unchecked and configure your provider (such as Auth0, Clerk, or Firebase Auth) later. See [Custom authentication providers](/docs/data-api/custom-authentication-providers) for setup instructions.
 
 ### 3. Configure schema access (optional)
 
-The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema.
+The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema and call its functions.
 
 <details>
 <summary>View the GRANT statements applied</summary>
 
 ```sql
--- Schema usage
-GRANT USAGE ON SCHEMA public TO authenticated;
-
--- For existing tables
+-- Existing tables, sequences, and functions
 GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
 
--- For future tables
+-- Future tables, sequences, and functions
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT, UPDATE, INSERT, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT EXECUTE ON FUNCTIONS TO authenticated;
 
--- For sequences (for identity columns)
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+-- Schema usage
+GRANT USAGE ON SCHEMA public TO authenticated;
 ```
 
 </details>
@@ -88,7 +91,7 @@ On the **API** tab, you'll see:
 If you have tables without RLS enabled, you'll see a warning that authenticated users can view all rows in those tables. We'll show you how to add RLS in the next step.
 </Admonition>
 
-For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, see the **Settings** tab or refer to [Managing the Data API](/docs/data-api/manage).
+For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, click **Configure Data API** on the **Data API** page, or see [Managing the Data API](/docs/data-api/manage).
 
 Next, you'll create a table with **Row-Level Security (RLS)** policies to define which rows users can access.
 
@@ -107,9 +110,8 @@ For more on Drizzle RLS, see our [Drizzle RLS guide](/docs/guides/rls-drizzle).
 <CodeTabs labels={["SQL", "Drizzle (crudPolicy)", "Drizzle (pgPolicy)"]}>
 
 ```sql
--- This script creates a posts table, enables RLS, and defines two policies:
--- one allows authenticated users to read published posts, and the other
--- gives users full access (read, insert, update, delete) to their own posts.
+-- Creates a posts table with RLS. Signed-in users read published posts and their own,
+-- and change only their own. One policy per operation keeps the Data API advisors clean.
 
 -- 1. Create the table
 CREATE TABLE posts (
@@ -123,21 +125,29 @@ CREATE TABLE posts (
 -- 2. Enable RLS
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
--- 3. Read published posts
-CREATE POLICY read_published_posts ON posts
+-- 3. Read published posts and your own posts
+CREATE POLICY read_posts ON posts
 FOR SELECT TO authenticated
-USING (is_published = true);
+USING (is_published = true OR (select auth.user_id()) = user_id);
 
--- 4. Full access to own posts
-CREATE POLICY manage_own_posts ON posts
-FOR ALL TO authenticated
-USING (auth.user_id() = user_id)
-WITH CHECK (auth.user_id() = user_id);
+-- 4. Insert, update, and delete your own posts
+CREATE POLICY insert_own_posts ON posts
+FOR INSERT TO authenticated
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY update_own_posts ON posts
+FOR UPDATE TO authenticated
+USING ((select auth.user_id()) = user_id)
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY delete_own_posts ON posts
+FOR DELETE TO authenticated
+USING ((select auth.user_id()) = user_id);
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM. The crudPolicy
-// helper generates equivalent RLS: `read` allows published posts or own posts,
+// This schema defines the same rules using Drizzle ORM. The crudPolicy helper generates
+// one policy per operation: `read` allows published posts or own posts,
 // and `modify` restricts insert, update, and delete to own posts.
 
 import { sql } from 'drizzle-orm';
@@ -158,7 +168,7 @@ export const posts = pgTable(
   (table) => [
     crudPolicy({
       role: authenticatedRole,
-      read: sql`is_published OR (auth.user_id() = ${table.userId})`,
+      read: sql`is_published OR ${authUid(table.userId)}`,
       modify: authUid(table.userId),
     }),
   ]
@@ -166,8 +176,8 @@ export const posts = pgTable(
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM with pgPolicy.
-// One policy allows reading published posts; the other gives full access to own posts.
+// This schema defines the same policies using Drizzle ORM with pgPolicy,
+// one per operation, as in the SQL tab.
 
 import { sql } from 'drizzle-orm';
 import { authenticatedRole, authUid } from 'drizzle-orm/neon';
@@ -185,16 +195,26 @@ export const posts = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    pgPolicy('read_published_posts', {
+    pgPolicy('read_posts', {
       to: authenticatedRole,
       for: 'select',
-      using: sql`is_published = true`,
+      using: sql`is_published OR ${authUid(table.userId)}`,
     }),
-    pgPolicy('manage_own_posts', {
+    pgPolicy('insert_own_posts', {
       to: authenticatedRole,
-      for: 'all',
+      for: 'insert',
+      withCheck: authUid(table.userId),
+    }),
+    pgPolicy('update_own_posts', {
+      to: authenticatedRole,
+      for: 'update',
       using: authUid(table.userId),
       withCheck: authUid(table.userId),
+    }),
+    pgPolicy('delete_own_posts', {
+      to: authenticatedRole,
+      for: 'delete',
+      using: authUid(table.userId),
     }),
   ]
 );
@@ -328,7 +348,7 @@ Query the Data API directly using any HTTP client. Include the `Authorization` h
 **Where to get the JWT token:**
 
 - **Your auth provider's SDK**: Retrieve the token using your provider's API (for example, `getAccessToken()` in Auth0, `getToken()` in Clerk).
-- **Managed Better Auth**: Retrieve the token using `client.auth.getSession()` from the `@neon/neon-js` library (see [Get current session](/docs/reference/javascript-sdk#auth-getsession)), or use the Auth API reference UI for manual testing (see [Testing with Managed Better Auth](#testing-with-neon-auth) below).
+- **Managed Better Auth**: Retrieve the token using `client.auth.getSession()` from the `@neon/neon-js` library (see [Get current session](/docs/reference/javascript-sdk#auth-getsession)), or use the Auth API reference UI for manual testing (see [Testing with Managed Better Auth](#testing-with-managed-better-auth) below).
 
 **About the `sub` claim:**
 
@@ -355,7 +375,9 @@ curl -X POST 'https://your-data-api-endpoint/rest/v1/posts' \
   -d '{"content": "Hello world"}'
 ```
 
-> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://postgrest.org/en/stable/references/api.html).
+A PATCH or DELETE on a row that RLS hides from you, such as another user's row, doesn't fail. It changes nothing and returns `204`, the same as a successful write. To see which rows changed, add `-H 'Prefer: return=representation'`: the response is `200` with the changed rows, or `[]` if no row matched. A PATCH that violates a policy's `WITH CHECK`, such as setting `user_id` to another user, returns `403`.
+
+> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://docs.postgrest.org/en/stable/references/api.html).
 
 </Steps>
 
@@ -411,7 +433,7 @@ The following steps walk through signing up, obtaining a JWT, and querying the D
 Create a test user. The `-c` flag saves the session cookie returned by Managed Better Auth:
 
 ```bash shouldWrap
-curl -X POST 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
+curl -X POST 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
   -c cookies.txt \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
@@ -425,7 +447,7 @@ To sign in with an existing user instead, replace `/sign-up/email` with `/sign-i
 Call `get-session` using the saved cookie (`-b`). The `-D -` flag prints response headers to your terminal. Look for the `set-auth-jwt` header and copy its value:
 
 ```bash shouldWrap
-curl 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
+curl 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
   -b cookies.txt \
   -H 'Origin: http://localhost:3000' \
   -D - -o /dev/null

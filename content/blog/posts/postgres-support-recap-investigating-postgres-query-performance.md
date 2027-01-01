@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/cover.png
-  alt: null
+  alt: 'Magnifying glass over a window showing file_cache hit and miss stats and an area chart'
 isFeatured: false
 seo:
-  title: 'Postgres Support Recap: Investigating Postgres Query Performance - Neon'
-  description: Where to begin when your Postgres queries start to perform poorly
+  title: 'Postgres Support Recap: Investigating Query Performance'
+  description: 'Three ways to investigate slow Postgres queries: pg_stat_statements, cache hit ratio via neon_stat_file_cache, and table and index bloat, plus PgHero.'
   keywords: []
   noindex: false
   ogTitle: 'Postgres Support Recap: Investigating Postgres Query Performance - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/image-5-1024x576-39ac3b58.png)
+![Magnifying glass over file_cache metrics with a 98.08 hit ratio and a performance chart, illustrating query investigation](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-recap-investigating-postgres-query-performance/image-5-1024x576-39ac3b58.png)
 
 Neon Support often receives support tickets related to Postgres query performance. Such issues could result from a myriad of factors ranging from missing indexes or lack of database maintenance to ineffective queries and joins or system resource limitations. Where should you start when trying to get to the bottom of an issue with such a wide range of potential causes? In this **Postgres Support Recap**, we outline three strategies we often recommend and ones you can use in your Postgres query performance investigations.
 
@@ -197,7 +197,7 @@ file_cache_hit_ratio = (file_cache_hits / (file_cache_hits + file_cache_misses))
 
 If the `file_cache_hit_ratio` is below 99%, your working set (your most frequently accessed data) may not be adequately in memory. This could be due to your Postgres instance not having sufficient memory.
 
-If it’s a lack of memory, you can consider allocating more. In Postgres, this requires increasing your shared_buffers setting, assuming your system has memory resources to support it. In Neon, shared_buffers is always set to 128 MB. To increase available memory in Neon, you can increase the size of your compute. Larger computes have larger local file caches. For information about selecting an appropriate compute size in Neon, please refer to [How to size your compute](https://neon.com/docs/manage/endpoints#how-to-size-your-compute).
+If it’s a lack of memory, you can consider allocating more. In Postgres, this requires increasing your shared_buffers setting, assuming your system has memory resources to support it. In Neon, shared_buffers is always set to 128 MB. To increase available memory in Neon, you can increase the size of your compute. Larger computes have larger local file caches. For information about selecting an appropriate compute size in Neon, please refer to [How to size your compute](https://neon.com/docs/manage/computes#how-to-size-your-compute).
 
 Please remember that the local file cache statistics are for the entire compute, not specific databases or tables. A Neon compute runs an instance of Postgres, which can have multiple databases and tables.
 

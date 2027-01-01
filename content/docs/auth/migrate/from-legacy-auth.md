@@ -9,7 +9,7 @@ summary: >-
   SPA project off Stack Auth, or when ejecting to a self-managed Stack Auth
   project.
 enableTableOfContents: true
-updatedOn: '2026-11-30T12:59:23.642Z'
+updatedOn: '2026-12-02T09:37:00.309Z'
 redirectFrom:
   - /docs/neon-auth/quick-start/nextjs
   - /docs/neon-auth/quick-start/react
@@ -39,7 +39,7 @@ If you're using legacy Neon Auth with Stack Auth, you can continue using it. We'
 
 - **Simplified Configuration**
 
-  One environment variable instead of four. Easier setup, fewer moving parts.
+  Fewer environment variables: two for Next.js and one for a React SPA, instead of three for Stack Auth. Easier setup, fewer moving parts.
 
 - **Open-Source Foundation**
 
@@ -56,7 +56,7 @@ STACK_SECRET_SERVER_KEY=your-server-secret
 ```
 
 ```env filename=".env (after - Better Auth)"
-NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.build/neondb/auth
+NEON_AUTH_BASE_URL=https://ep-xxx.neonauth.us-east-2.aws.neon.tech/neondb/auth
 NEON_AUTH_COOKIE_SECRET=your-secret-at-least-32-characters-long
 ```
 
@@ -219,10 +219,10 @@ export function MyComponent() {
 
 ```tsx
 'use client';
-import { useSession } from '@/lib/auth/client';
+import { authClient } from '@/lib/auth/client';
 
 export function MyComponent() {
-  const { data } = useSession();
+  const { data } = authClient.useSession();
   const user = data?.user;
 
   return <div>{user ? `Hello, ${user.name || user.email}` : 'Not logged in'}</div>;
@@ -498,10 +498,10 @@ export function MyComponent() {
 ```
 
 ```tsx
-import { useSession } from './auth';
+import { authClient } from './auth';
 
 export function MyComponent() {
-  const { data } = useSession();
+  const { data } = authClient.useSession();
   const user = data?.user;
 
   return <div>{user ? `Hello, ${user.name || user.email}` : 'Not logged in'}</div>;

@@ -11,7 +11,7 @@ enableTableOfContents: true
 agentPrompt: I use Codex.
 redirectFrom:
   - /docs/ai/ai-codex-plugin
-updatedOn: '2026-11-05T23:08:56.000Z'
+updatedOn: '2026-12-21T09:46:11.056Z'
 ---
 
 The Neon plugin gives [OpenAI Codex](https://developers.openai.com/codex/) Neon's [agent skills](https://developers.openai.com/codex/skills/), so it knows how to build on Neon. It also adds the Neon MCP Server, so Codex can act on your Neon account. In Codex, the MCP Server appears as the **Neon** app.
@@ -66,6 +66,8 @@ This adds a `neon` entry to `.codex/config.toml` (add `-g` to write `~/.codex/co
 
 Or run [`npx neon@latest mcp --agent codex`](/docs/cli/mcp). For read-only mode and other access controls, see the [Neon MCP Server](/docs/ai/neon-mcp-server) reference.
 
+Codex reads a project's `.codex/config.toml` only for folders you trust in Codex. In an untrusted folder, Codex skips the file, and the Neon MCP Server doesn't load. If you run `npx neon@latest mcp --project --agent codex` in an untrusted folder, the CLI prints a warning that names the folder. To fix it, open Codex in that folder and choose to trust it, or add the folder with `trust_level = "trusted"` to `~/.codex/config.toml`.
+
 ### Skills only
 
 ```bash
@@ -73,5 +75,9 @@ npx neon@latest skills --agent codex
 ```
 
 For a schema refactoring walkthrough, see [Safe AI-powered schema refactoring with OpenAI Codex and Neon](/guides/openai-codex-neon-mcp). If something isn't working, see [MCP troubleshooting](/docs/ai/neon-mcp-server#troubleshooting).
+
+## Run the Codex CLI on Neon AI Gateway
+
+The Codex CLI can also use [Neon AI Gateway as its model provider](/guides/codex-neon-ai-gateway), with a Neon credential instead of an OpenAI API key or a ChatGPT plan.
 
 <NeedHelp/>

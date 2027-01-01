@@ -24,12 +24,8 @@ cover:
   alt: Neon Postgres with Cloudflare Hyperdrive
 isFeatured: false
 seo:
-  title: >-
-    Build and Deploy a Global Serverless Nuxt SSR App with Cloudflare Hyperdrive
-    and Postgres - Neon
-  description: >-
-    Deploy a Nuxt app on Cloudflare using Neon Postgres, Drizzle, and Cloudflare
-    Hyperdrive
+  title: Serverless Nuxt SSR with Cloudflare Hyperdrive and Postgres
+  description: 'Deploy a Nuxt SSR app to Cloudflare Pages that queries Neon Postgres through a Worker with Cloudflare Hyperdrive, using Drizzle''s HTTP proxy and Hono.'
   keywords: []
   noindex: false
   ogTitle: >-

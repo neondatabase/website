@@ -7,10 +7,10 @@ summary: >-
   Neon's GitHub repositories. Find the right entry point for contributing or
   connecting with other Neon users on Discord, X (Twitter), or YouTube.
 enableTableOfContents: true
-updatedOn: '2026-09-17T16:33:54.884Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
-Neon is [open source](/docs/get-started/why-neon#neon-is-open-source) and has an enthusiastic user community worldwide. Here's how you can get involved:
+Neon is [open source](https://github.com/neondatabase/neon) and has an enthusiastic user community worldwide. Here's how you can get involved:
 
 ## Contribute
 
