@@ -1836,6 +1836,8 @@
                   slug: guides/auth-okta
                 - title: WorkOS
                   slug: guides/auth-workos
+                - title: WorkOS SSO
+                  slug: guides/auth-workos-sso
             - title: Deploy
               items:
                 - title: Cloudflare
