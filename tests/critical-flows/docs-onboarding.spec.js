@@ -10,8 +10,8 @@ const {
 } = require('./helpers');
 
 // The docs home's guided-setup affordance is the Agent-prompt / CLI composer.
-// Its Copy button copies the active tab; the default (Agent prompt) tab copies
-// this setup prompt verbatim.
+// Its copy button copies the active tab. On the default Agent prompt tab it reads
+// "Copy prompt" and copies this setup prompt verbatim; the CLI tab's reads "Copy".
 const AGENT_PROMPT =
   'Set me up for Neon. Fetch https://neon.com/prompts/agent-setup.md and follow it.';
 
@@ -26,7 +26,7 @@ test.describe('critical documentation onboarding', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Neon Docs' })).toBeVisible();
 
-    const copyButton = page.getByRole('button', { name: 'Copy', exact: true });
+    const copyButton = page.getByRole('button', { name: 'Copy prompt', exact: true });
     await expect(copyButton).toBeVisible();
     await expectReactHandlerReady(copyButton, 'onClick');
     await copyButton.click();
@@ -49,9 +49,10 @@ test.describe('critical documentation onboarding', () => {
     // Phone widths collapse the category chips into a single menu.
     if (isMobile) {
       const categoryMenu = searchDialog.locator('[data-test="search-category-menu"]');
-      await expect(categoryMenu).toHaveText('Search in: Docs');
+      // Docs pages search Docs and API Docs by default.
+      await expect(categoryMenu).toHaveText('Search in: Docs, API Docs');
       await categoryMenu.click();
-      const options = page.getByRole('listbox', { name: 'Search in: Docs' });
+      const options = page.getByRole('listbox', { name: 'Search in: Docs, API Docs' });
       await expect(options.getByRole('option', { name: 'Docs', exact: true })).toHaveAttribute(
         'aria-selected',
         'true'

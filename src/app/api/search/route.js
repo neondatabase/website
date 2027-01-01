@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { pinnedSiteSearchHits, pinsAboveResults } from 'utils/site-search-pinned';
+import { mergePinnedHits, pinnedSiteSearchHits, pinsAboveResults } from 'utils/site-search-pinned';
 import {
   composeServerTiming,
   parseSiteSearchHits,
@@ -113,7 +113,7 @@ async function search(request) {
   }
 
   if (aboveResults) {
-    hits = [...pinned, ...hits].slice(0, body.limit);
+    hits = mergePinnedHits(pinned, hits).slice(0, body.limit);
   }
 
   return NextResponse.json(

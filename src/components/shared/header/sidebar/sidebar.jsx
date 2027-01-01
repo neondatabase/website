@@ -45,9 +45,21 @@ const SOCIALS = [
   },
 ];
 
-const Sidebar = ({ isClient, isDocs, className }) => (
-  <div className={cn('flex items-center lg:hidden', isDocs ? 'gap-x-6' : 'gap-x-8', className)}>
-    <div className={cn('flex items-center', isDocs ? 'gap-x-4' : 'gap-x-6')}>
+// isCompact makes room for the search button in the marketing header: below
+// 1128px (lt) the Discord label hides (the link keeps its aria-label) and the
+// gaps shrink, so the nav, search, socials and buttons all fit down to 1024px.
+const Sidebar = ({ isClient, isDocs, isCompact = false, className }) => (
+  <div
+    className={cn(
+      'flex items-center lg:hidden',
+      isDocs ? 'gap-x-6' : 'gap-x-8',
+      isCompact && 'lt:gap-x-5',
+      className
+    )}
+  >
+    <div
+      className={cn('flex items-center', isDocs ? 'gap-x-4' : 'gap-x-6', isCompact && 'lt:gap-x-4')}
+    >
       {SOCIALS.map(({ id, to, icon: Icon, label, hasStars }) => (
         <Link
           className={cn(
@@ -73,7 +85,12 @@ const Sidebar = ({ isClient, isDocs, className }) => (
             )}
           />
           {!isDocs && (
-            <span className="text-sm leading-none tracking-extra-tight">
+            <span
+              className={cn(
+                'text-sm leading-none tracking-extra-tight',
+                isCompact && !hasStars && 'lt:hidden'
+              )}
+            >
               {!hasStars && label}
               {hasStars && !isClient && <GitHubStars />}
             </span>
@@ -109,6 +126,7 @@ const Sidebar = ({ isClient, isDocs, className }) => (
 Sidebar.propTypes = {
   isClient: PropTypes.bool,
   isDocs: PropTypes.bool,
+  isCompact: PropTypes.bool,
   className: PropTypes.string,
 };
 

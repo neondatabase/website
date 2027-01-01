@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const {
   chunkReindexPages,
   mapCompareFiles,
+  MARKETING_PAGES,
   SITE_REINDEX_MAX_PAGES,
 } = require('./site-reindex-map.js');
 
@@ -66,6 +67,71 @@ describe('mapCompareFiles', () => {
       { url: 'https://neon.com/guides/old-name.md', deleted: true },
       { url: 'https://neon.com/guides/new-name.md', deleted: false },
     ]);
+  });
+});
+
+describe('mapCompareFiles for blog, PostgreSQL and FAQs', () => {
+  it('maps a blog post, a PostgreSQL tutorial page and an FAQ', () => {
+    expect(
+      mapCompareFiles([
+        { filename: 'content/blog/posts/10x-projects-on-free-plan.md', status: 'modified' },
+        {
+          filename: 'content/postgresql/postgresql-tutorial/postgresql-select.md',
+          status: 'added',
+        },
+        { filename: 'content/faqs/what-is-neon.md', status: 'removed' },
+      ]).pages
+    ).toEqual([
+      { url: 'https://neon.com/blog/10x-projects-on-free-plan.md', deleted: false },
+      {
+        url: 'https://neon.com/postgresql/postgresql-tutorial/postgresql-select.md',
+        deleted: false,
+      },
+      { url: 'https://neon.com/faqs/what-is-neon.md', deleted: true },
+    ]);
+  });
+
+  it('skips blog authors, categories and nested files that are not pages', () => {
+    const result = mapCompareFiles([
+      { filename: 'content/blog/authors/nikita-shamgunov.md', status: 'modified' },
+      { filename: 'content/blog/categories/company.md', status: 'modified' },
+      { filename: 'content/blog/posts/drafts/idea.md', status: 'added' },
+      { filename: 'content/faqs/nested/answer.md', status: 'added' },
+    ]);
+    expect(result.pages).toEqual([]);
+    expect(result.skipped.notSite).toBe(4);
+  });
+
+  it('skips PostgreSQL shared content and the pages folder', () => {
+    const result = mapCompareFiles([
+      { filename: 'content/postgresql/shared-content/intro.md', status: 'modified' },
+      { filename: 'content/pages/storage.md', status: 'modified' },
+    ]);
+    expect(result.pages).toEqual([]);
+    expect(result.skipped).toMatchObject({ sharedContent: 1, notSite: 1 });
+  });
+});
+
+describe('MARKETING_PAGES', () => {
+  it('lists the product pages with their generated markdown mirrors', () => {
+    expect(MARKETING_PAGES).toEqual(
+      expect.arrayContaining([
+        { url: 'https://neon.com/ai-gateway', markdownUrl: 'https://neon.com/md/ai-gateway.md' },
+        { url: 'https://neon.com/functions', markdownUrl: 'https://neon.com/md/functions.md' },
+        {
+          url: 'https://neon.com/object-storage',
+          markdownUrl: 'https://neon.com/md/object-storage.md',
+        },
+        { url: 'https://neon.com/lakebase', markdownUrl: 'https://neon.com/md/lakebase.md' },
+      ])
+    );
+  });
+
+  it('uses the Auth product page mirror, not the Claimable Neon /auth.md protocol', () => {
+    expect(MARKETING_PAGES.find((page) => page.url === 'https://neon.com/auth')).toEqual({
+      url: 'https://neon.com/auth',
+      markdownUrl: 'https://neon.com/md/auth-page.md',
+    });
   });
 });
 

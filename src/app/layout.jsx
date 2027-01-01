@@ -4,8 +4,9 @@ import { GeistMono } from 'geist/font/mono';
 import Script from 'next/script';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
-import SectionScroll from 'components/shared/inkeep-trigger/section-scroll';
+import CommandPaletteProvider from 'components/shared/command-palette/command-palette-provider';
 import RiveWasm from 'components/shared/rive-wasm';
+import SectionScroll from 'components/shared/site-search/section-scroll';
 import WebMcpTools from 'components/shared/webmcp-tools';
 import LINKS from 'constants/links';
 import { CodeTabsProvider } from 'contexts/code-tabs-context';
@@ -52,15 +53,17 @@ const RootLayout = ({ children }) => (
     </head>
     <body>
       <ThemeProvider>
-        <HomepageVisitProvider>
-          <TopbarProvider>
-            <TabsProvider>
-              <CodeTabsProvider>
-                <NuqsAdapter>{children}</NuqsAdapter>
-              </CodeTabsProvider>
-            </TabsProvider>
-          </TopbarProvider>
-        </HomepageVisitProvider>
+        <CommandPaletteProvider>
+          <HomepageVisitProvider>
+            <TopbarProvider>
+              <TabsProvider>
+                <CodeTabsProvider>
+                  <NuqsAdapter>{children}</NuqsAdapter>
+                </CodeTabsProvider>
+              </TabsProvider>
+            </TopbarProvider>
+          </HomepageVisitProvider>
+        </CommandPaletteProvider>
       </ThemeProvider>
       <SectionScroll />
       <WebMcpTools />

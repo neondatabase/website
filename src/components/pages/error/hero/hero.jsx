@@ -6,15 +6,30 @@ import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 
 import Button from 'components/shared/button';
+import CommandPaletteTrigger from 'components/shared/command-palette/command-palette-trigger';
+import { isCommandPaletteEnabled } from 'components/shared/command-palette/is-command-palette-enabled';
 import Container from 'components/shared/container';
-import InkeepTrigger from 'components/shared/inkeep-trigger';
 import Link from 'components/shared/link';
+import InkeepTrigger from 'components/shared/site-search';
 
 import illustration from './images/illustration.png';
 
+const DOCS_CATEGORIES = ['docs', 'api'];
+
 const CTA = ({ isDocsPage = false, reset }) => (
   <>
-    {isDocsPage && <InkeepTrigger className="mb-11 w-full sm:mb-6" isNotFoundPage />}
+    {isCommandPaletteEnabled() ? (
+      // Every 404 gets search once the palette is site-wide. Docs 404s keep
+      // searching docs first, as before, and neither offers Ask AI.
+      <CommandPaletteTrigger
+        className="mb-11 w-full sm:mb-6"
+        variant="notFound"
+        defaultCategories={isDocsPage ? DOCS_CATEGORIES : undefined}
+        hideAskAi
+      />
+    ) : (
+      isDocsPage && <InkeepTrigger className="mb-11 w-full sm:mb-6" isNotFoundPage />
+    )}
     <div className="flex items-center gap-6 lg:gap-4">
       <Button size="xs" theme="primary" onClick={reset}>
         Try again
