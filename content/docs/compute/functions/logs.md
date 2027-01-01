@@ -3,12 +3,13 @@ title: Neon Functions logs
 subtitle: View, search, and download logs for a deployed function.
 summary: >-
   View a deployed function's logs in the Neon Console: console.* output from
-  your handler and its dependencies, plus a platform-emitted invoke begin /
-  invoke end line around each request. Covers the console-method-to-level
-  mapping, common log entries that look like a problem but aren't, and
-  wiring up application instrumentation like Sentry or OpenTelemetry.
+  your Node.js handler, stdout, stderr, and Python logging output from your
+  Python handler, plus a platform-emitted invoke begin / invoke end line around
+  each request. Covers the console-method-to-level mapping, common log entries
+  that look like a problem but aren't, and wiring up application instrumentation
+  like Sentry or OpenTelemetry.
 enableTableOfContents: true
-updatedOn: '2026-12-29T21:26:10.953Z'
+updatedOn: '2027-01-01T15:59:51.758Z'
 ---
 
 Every deployed function streams its logs to the Neon Console: everything your handler and its dependencies write with `console.log`, `console.info`, `console.warn`, `console.error`, or `console.debug` in Node.js, or to stdout, stderr, and the `logging` module in Python, plus a platform-emitted `invoke begin` / `invoke end` line around each request:

@@ -7,7 +7,7 @@ summary: >-
   Also covers deploying a function from a Neon Function Registry template,
   checking status, listing functions, and deleting them.
 enableTableOfContents: true
-updatedOn: '2026-12-23T16:32:58.108Z'
+updatedOn: '2027-01-01T15:59:51.758Z'
 ---
 
 ## Deploy with `neon.ts`
@@ -120,7 +120,7 @@ const zip = await buildFunctionBundle({
 
 <a id="build-a-python-archive"></a>
 
-For a Python function, call `buildFunctionBundle` with `runtime: "python314"` and the app's `entrypoint`. It packages the uv project the same way `neon deploy` does: it installs the locked dependencies for Linux arm64 and records the entrypoint in the archive. Send the result with `runtime=python314`:
+For a Python function, call `buildFunctionBundle` with `runtime: "python314"` and the app's `entrypoint`. It packages the uv project the same way `neon deploy` does: it installs the locked dependencies for Linux arm64 and records the entrypoint in the archive. Python bundling needs `@neon/config-runtime` 1.16.0 or later. Send the result with `runtime=python314`:
 
 ```ts
 import { buildFunctionBundle } from "@neon/config-runtime/v1";
@@ -132,6 +132,7 @@ const zip = await buildFunctionBundle({
   env: {},
   runtime: "python314",
   entrypoint: "main:app",
+  bundler: "esbuild",
 });
 ```
 
