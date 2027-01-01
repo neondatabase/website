@@ -55,7 +55,7 @@ Coding agents use the same endpoints. Claude Code calls Anthropic Messages, the 
 
 ## Limits to know
 
-- **Prepaid credits**: AI Gateway draws from [prepaid credits](/docs/ai-gateway/prepaid-credits) ($5 minimum purchase). Every model in the catalog is available once you have prepaid credits.
+- **Prepaid credits**: AI Gateway draws from [prepaid credits](/docs/ai-gateway/prepaid-credits) ($5 minimum purchase). Every model in the catalog is available once you have prepaid credits, except models restricted in your organization's billing country.
 - **Regions**: your project must be in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), or Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions).
 - **Rate limits**: soft limits of 200,000 input and 200,000 output tokens per minute by default, counted separately, though this may vary by account ([rate limits](/docs/ai-gateway/models#rate-limits)).
 - **Response shape**: a few Claude and Gemini models return `message.content` as an array of content blocks instead of a string. Check the [list](/docs/ai-gateway/models#which-endpoint-to-use) before you swap one in, or call models through `@neon/ai-sdk-provider`, which returns plain text for every model.
