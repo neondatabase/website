@@ -33,6 +33,10 @@ seo:
 
 ![Spending limit device showing 80% of the organization's monthly spend ($400 of $500), with Limit, Alert and Suspend dials](https://cdn.neonapi.io/public/images/pages/blog/introducing-organization-spending-limits/neon-spend-limits-1-1024x538-e7164308.jpg)
 
+<Admonition type="important" title="Spending limits can now suspend services">
+This post describes spending limits at launch, when they sent email alerts only. As of December 2026, a spending limit can also suspend Postgres compute, Functions, and Object Storage when your organization reaches it. See [You can now set spending limits on Neon](/blog/neon-spending-limits) and the [spending limits documentation](/docs/introduction/spending-limits) for how it works today.
+</Admonition>
+
 Your team ships a new feature, traffic spikes, and autoscaling does its job. Great — until the bill arrives and it’s three times what anyone expected. By then it’s too late to do anything about it.
 
 Most cloud providers handle this the same way: you find out what you spent **_after_** you’ve already spent it. Monitoring tools can help, but they live outside your database console, require separate setup, and still only tell you what happened — they don’t give you a way to act on it.
@@ -85,4 +89,4 @@ This gives teams two levels of control: alerts for awareness, suspension for enf
 
 Spending limits are available today for all organizations on paid Neon plans. Head to your [Billing page](https://console.neon.tech/billing) to set one up.
 
-Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](https://neon.com/docs/introduction/monitor-usage) for more details.
+Have feedback or questions? Let us know in [Discord](https://neon.com/discord) or check the [spending limits documentation](/docs/introduction/spending-limits) for more details.

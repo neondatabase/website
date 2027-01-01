@@ -1,56 +1,6 @@
-import PropTypes from 'prop-types';
-
 import { SPONSORED_PROJECTS } from 'constants/sponsored-projects';
 
-import AlchemyLogo from './images/alchemy.inline.svg';
-import BetterTStackLogo from './images/better-t-stack.inline.svg';
-import FallowLogo from './images/fallow.inline.svg';
-import FumadocsLogo from './images/fumadocs.inline.svg';
-import MswLogo from './images/msw.inline.svg';
-import NodePostgresLogo from './images/node-postgres.inline.svg';
-import NodemailerLogo from './images/nodemailer.inline.svg';
-import PsycopgLogo from './images/psycopg.inline.svg';
-import TanStackLogo from './images/tanstack.inline.svg';
-import ValibotLogo from './images/valibot.inline.svg';
-import ZustandLogo from './images/zustand.inline.svg';
-
-// A wordmark already spells the name. Other logos are icons, so the name sits next to them, the way
-// the projects show it on their own sites. Projects without a logo show the name alone.
-const logos = {
-  alchemy: { Logo: AlchemyLogo },
-  'better-t-stack': { Logo: BetterTStackLogo },
-  fallow: { Logo: FallowLogo },
-  fumadocs: { Logo: FumadocsLogo },
-  msw: { Logo: MswLogo },
-  'node-postgres': { Logo: NodePostgresLogo },
-  nodemailer: { Logo: NodemailerLogo },
-  psycopg: { Logo: PsycopgLogo },
-  tanstack: { Logo: TanStackLogo, wordmarkClassName: 'h-5 w-auto' },
-  valibot: { Logo: ValibotLogo },
-  zustand: { Logo: ZustandLogo },
-};
-
-const ProjectLogo = ({ id, name }) => {
-  const { Logo, wordmarkClassName } = logos[id] ?? {};
-
-  if (wordmarkClassName) {
-    return <Logo className={wordmarkClassName} aria-hidden />;
-  }
-
-  return (
-    <span className="flex items-center gap-1.5">
-      {Logo && <Logo className="h-5 w-auto shrink-0" aria-hidden />}
-      <span className="text-base leading-none font-extrabold tracking-tight whitespace-nowrap">
-        {name}
-      </span>
-    </span>
-  );
-};
-
-ProjectLogo.propTypes = {
-  id: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
-};
+import ProjectLogo from './logos';
 
 const SponsoredProjects = () => (
   <div className="sponsored-projects not-prose my-8 max-w-3xl">

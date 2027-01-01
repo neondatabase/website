@@ -12,6 +12,7 @@ import {
 } from 'nuqs';
 import PropTypes from 'prop-types';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { FaAmazon } from 'react-icons/fa';
 import { SiMeta } from 'react-icons/si';
 
 import StickyTable from 'components/pages/doc/sticky-table';
@@ -162,6 +163,7 @@ SortArrow.propTypes = {
 // Keyed by lab id.
 const ORG_ICONS = {
   alibaba: AlibabaIcon,
+  amazon: FaAmazon,
   anthropic: AnthropicIcon,
   baai: BaaiIcon,
   deepseek: DeepSeekIcon,

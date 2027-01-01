@@ -59,6 +59,14 @@ Or use an API key: create one at https://console.neon.tech/app/settings/api-keys
 Or create a temporary project without an account: `neon claim create` (it expires in 72 hours unless claimed)
 ```
 
+When the saved sign-in has expired and can't be refreshed, the notice says so and leaves out the temporary project, since you already have an account:
+
+```text filename="Output"
+Not signed in: profile "DEFAULT" holds a session that has expired.
+Sign in with a browser on this machine: `neon login`
+Or use an API key: create one at https://console.neon.tech/app/settings/api-keys, then set NEON_API_KEY or save it: `echo "$KEY" | neon profile create DEFAULT --api-key -`
+```
+
 The wording changes when a coding agent runs `me`, in CI, and in an SSH session or a Linux session without a display.
 
 In a directory linked by [`neon claim create`](/docs/cli/claim), `me` shows the Claimable project the CLI authenticates as and when it expires:

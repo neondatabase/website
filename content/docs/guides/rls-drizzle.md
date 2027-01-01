@@ -103,7 +103,7 @@ export const todos = pgTable(
 <Admonition type="note">
 **About Drizzle's role:** Drizzle is used to **declare and migrate RLS policies** in TypeScript. When migrations are run, these policies are created in your Postgres database and enforced automatically regardless of how queries are executed. Run these migrations over a direct (non-pooled) connection string, not a pooled one. See [Schema migration with Drizzle ORM](/docs/guides/drizzle-migrations) and [Connection pooling](/docs/connect/connection-pooling).
 
-You can run queries that respect these policies using either the [Data API client](/docs/data-api/get-started#connect-and-query) (frontend) or the [Neon serverless driver](#using-drizzle-with-the-serverless-driver) using the Drizzle query builder (backend).
+You can run queries that respect these policies using either the [Data API client](/docs/data-api/get-started#connect-and-query) (frontend) or the [Neon serverless driver](/docs/guides/rls-query-execution) using the Drizzle query builder (backend).
 </Admonition>
 
 ### Grant table access

@@ -2,7 +2,7 @@
 title: "What is the best way to call models from multiple LLM providers with one API key?"
 subtitle: "Use Neon AI Gateway: one Neon credential and one OpenAI-compatible endpoint reach models from OpenAI, Anthropic, Google, and open-weight labs, and you switch models by changing the model string."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-21T15:04:57.098Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to add OAuth to an MCP server?'
@@ -49,11 +49,13 @@ Chat completions is the recommended starting point, but the same credential also
 - [`/gemini/v1beta/models/{model}:generateContent`](/docs/ai-gateway/gemini) for the `google-genai` SDK.
 - [`/v1/embeddings`](/docs/ai-gateway/embeddings) for embedding models and [`/typesafe/v1/systemone`](/docs/ai-gateway/decisions) for decision models.
 
+Coding agents use the same endpoints. Claude Code calls Anthropic Messages, the Codex CLI calls OpenAI Responses, and agents that accept several providers, such as OpenCode and Pi, can switch between Claude, GPT, Gemini, and open-weight models with one credential ([coding agents with AI Gateway](/docs/ai-gateway/coding-agents)).
+
 `GET /v1/models` lists the catalog in an OpenRouter-shaped response, and [`neon.com/models.json`](https://neon.com/models.json) is the machine-readable source of truth for model IDs and per-token rates.
 
 ## Limits to know
 
-- **Prepaid credits**: AI Gateway draws from [prepaid credits](/docs/ai-gateway/prepaid-credits) ($5 minimum purchase). Every model in the catalog is available once you have prepaid credits.
+- **Prepaid credits**: AI Gateway draws from [prepaid credits](/docs/ai-gateway/prepaid-credits) ($5 minimum purchase). Every model in the catalog is available once you have prepaid credits, except models restricted in your organization's billing country.
 - **Regions**: your project must be in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), or Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions).
 - **Rate limits**: soft limits of 200,000 input and 200,000 output tokens per minute by default, counted separately, though this may vary by account ([rate limits](/docs/ai-gateway/models#rate-limits)).
 - **Response shape**: a few Claude and Gemini models return `message.content` as an array of content blocks instead of a string. Check the [list](/docs/ai-gateway/models#which-endpoint-to-use) before you swap one in, or call models through `@neon/ai-sdk-provider`, which returns plain text for every model.

@@ -1,0 +1,32 @@
+{
+  "duration": 8200,
+  "spinner": 100,
+  "clips": {
+    "clear": { "start": 7660, "duration": 417, "ease": [0, 0, 1, 1] },
+    "address": { "start": 8077, "duration": 120, "ease": [0, 0, 1, 1] },
+    "app": { "start": 4490, "duration": 120, "ease": [0, 0, 1, 1] },
+    "request": { "start": 440, "duration": 240, "ease": [0.55, 0, 0.81, 0.6] },
+    "request-settle": { "start": 1810, "duration": 400, "ease": [0, 0, 1, 1] },
+    "time-out": { "start": 7660, "duration": 128, "ease": [0, 0, 1, 1] },
+    "time-in": { "start": 680, "duration": 128, "ease": [0, 0, 1, 1] },
+    "work": { "start": 680, "duration": 1000, "ease": [0, 0, 1, 1] },
+    "arrow": { "start": 1810, "duration": 240, "ease": [0.25, 0.06, 0.37, 1] },
+    "arrow-settle": { "start": 2310, "duration": 400, "ease": [0, 0, 1, 1] },
+    "project": { "start": 2050, "duration": 120, "ease": [0, 0, 1, 1] },
+    "postgres": { "start": 2310, "duration": 120, "ease": [0, 0, 1, 1] },
+    "postgres-icon": { "start": 2310, "duration": 150, "ease": [0, 0, 1, 1] },
+    "postgres-settle": { "start": 2790, "duration": 400, "ease": [0, 0, 1, 1] },
+    "auth": { "start": 2790, "duration": 120, "ease": [0, 0, 1, 1] },
+    "auth-icon": { "start": 2790, "duration": 150, "ease": [0, 0, 1, 1] },
+    "auth-settle": { "start": 3070, "duration": 400, "ease": [0, 0, 1, 1] },
+    "files": { "start": 3070, "duration": 120, "ease": [0, 0, 1, 1] },
+    "files-icon": { "start": 3060, "duration": 100, "ease": [0, 0, 1, 1] },
+    "files-settle": { "start": 3120, "duration": 400, "ease": [0, 0, 1, 1] },
+    "functions": { "start": 3240, "duration": 120, "ease": [0, 0, 1, 1] },
+    "functions-icon": { "start": 3260, "duration": 150, "ease": [0, 0, 1, 1] },
+    "functions-settle": { "start": 3060, "duration": 400, "ease": [0, 0, 1, 1] },
+    "models": { "start": 3410, "duration": 120, "ease": [0, 0, 1, 1] },
+    "models-icon": { "start": 3413, "duration": 150, "ease": [0, 0, 1, 1] },
+    "models-settle": { "start": 3700, "duration": 400, "ease": [0, 0, 1, 1] }
+  }
+}

@@ -13,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-12-14T09:28:10.239Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 <div className="mb-6">
@@ -110,7 +110,7 @@ const query = db.select().from(messages)
 [Seal the live queries](/docs/realtime/guides/queries#sealing-queries) to safely [expose them to your frontend](/docs/realtime/guides/queries#exposing-queries):
 
 ```ts filename="your-api-server.ts"
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await realtime.query(query).seal()
 ```
 
 ---
@@ -161,7 +161,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 
 const loadMessages = createServerFn({ method: "GET" }).handler(async () => {
-  const [initialData, sealedQuery] = await Promise.all([query, realtime.seal({ query })])
+  const [initialData, sealedQuery] = await Promise.all([query, realtime.query(query).seal()])
 
   return { initialData, sealedQuery }
 })
@@ -299,7 +299,7 @@ See [Using a query builder or ORM](/docs/realtime/guides/queries#using-a-query-b
 
 Realtime supports any read-only, deterministic SQL query that [Postgres supports](/postgresql/tutorial/select), including joins, aggregates, window functions and [sub-queries](/postgresql/tutorial/subquery).
 
-Queries can't have side effects, and any functions they use must be deterministic, so you can't use `now()` or `gen_random_uuid()`. Complex queries add write-processing latency, especially on larger datasets.
+Queries can't have side effects. Functions generally need deterministic results under Realtime's fixed execution environment, so you can't use `now()` or `gen_random_uuid()`. Specific [extension contracts](/docs/realtime/reference/extensions) allow PostGIS transforms with fixed spatial reference data and BM25 search whose scores and rankings may stay stale. Complex queries add write-processing latency, especially on larger datasets.
 
 See [Defining live queries](/docs/realtime/guides/queries#defining-live-queries) for the details.
 

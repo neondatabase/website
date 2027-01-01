@@ -11,7 +11,7 @@ summary: >-
   (Console) or a backup name passed to the CLI or API, which moves the children
   to the backup branch.
 enableTableOfContents: true
-updatedOn: '2026-11-14T19:49:05.289Z'
+updatedOn: '2026-12-30T14:27:37.403Z'
 ---
 
 Neon's **Reset from parent** feature lets you instantly reset all databases on a branch to the latest schema and data from its parent branch, helping you recover from issues, start on new feature development, or keep the different branches in your environment in sync.
@@ -93,13 +93,13 @@ Without `--preserve-under-name`, the reset doesn't keep a backup of the branch's
 neon branches reset development --parent --preserve-under-name development-backup --project-id noisy-pond-12345678
 ```
 
-Alternatively, you can set the `project-id` as a background context for your CLI session, letting you perform other actions against that project without having to include the `project-id` in every command. The setting is saved in a `context-file` and remains in place until you set a new context, or you remove the `context-file`.
+Alternatively, link the folder to the project with `neon link`, so commands you run in that folder use it without `--project-id`:
 
 ```bash
-neon set-context --project-id <project id>
+neon link --org-id <org id> --project-id <project id> --branch main
 ```
 
-Read more about performing branching actions from the CLI in [CLI - branches](/docs/cli/branches), and more about setting contexts in [CLI - set-context](/docs/cli/set-context).
+Read more about performing branching actions from the CLI in [CLI - branches](/docs/cli/branches), and more about linking a folder in [CLI - link](/docs/cli/link).
 
 </TabItem>
 

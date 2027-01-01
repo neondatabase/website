@@ -8,7 +8,7 @@ summary: >-
   page to switch auth providers, tighten security, or manage the API lifecycle
   programmatically via the Neon REST API.
 enableTableOfContents: true
-updatedOn: '2026-12-10T21:25:23.000Z'
+updatedOn: '2026-12-30T16:06:20.275Z'
 ---
 
 <InfoBlock>
@@ -20,7 +20,7 @@ updatedOn: '2026-12-10T21:25:23.000Z'
   </DocsList>
 </InfoBlock>
 
-This page covers managing the Data API after it is enabled. To enable via the Console, see [Getting started with Data API](/docs/data-api/get-started). To enable programmatically, see [Enable via the Neon API](#enable) or [Enable via the CLI](#enable-via-the-cli). To disable from the Console, scroll to **Disable** at the bottom of the **Settings** tab.
+This page covers managing the Data API after it is enabled. To enable via the Console, see [Getting started with Data API](/docs/data-api/get-started). To enable programmatically, see [Enable via the Neon API](#enable) or [Enable via the CLI](#enable-via-the-cli). To disable from the Console, click **Configure Data API** on the **Data API** page, then **Disable** below the **Data API** section.
 
 <Admonition type="important" title="Secure your data before exposing it">
 The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
@@ -34,13 +34,13 @@ You can configure which authentication provider validates JWT tokens for your Da
 
 <TabItem>
 
-Navigate to **Postgres database** > **Data API** and select the **Settings** tab. The **Authentication** section shows the current provider.
+Navigate to **Postgres database** > **Data API** and click **Configure Data API**. This opens **Settings** > **Postgres**, where the **Data API** section shows the current provider under **Authentication / JWKS URL**.
 
-![Data API settings](/docs/data-api/data_api_advanced_settings.png)
+![The Data API section in project Settings > Postgres, with the JWKS URL, Add provider, and the advanced settings shown](/docs/data-api/data_api_advanced_settings.png)
 
 - **Add a provider:** If no provider is currently configured, click **Add provider** and enter the JWKS URL supplied by your auth service (for example, Auth0, Clerk, or Firebase). For help finding your provider's JWKS URL, see [Custom authentication providers](/docs/data-api/custom-authentication-providers#supported-providers). Some providers also require a [JWT Audience](/docs/data-api/custom-authentication-providers#what-is-jwt-audience) value.
 - **Replace a provider:** To switch to a different provider, remove the current one first, then add the new one using **Add provider**.
-- **Remove a provider:** Use the provider dropdown menu to remove the current provider.
+- **Remove a provider:** On the provider's card, click **Remove provider**.
 
 </TabItem>
 
@@ -91,7 +91,7 @@ If you're using Managed Better Auth, there's an interactive API reference for au
 
 ## Advanced settings
 
-The **Advanced settings** section on the Settings tab controls the security, performance, and behavior of your Data API endpoint. After making changes, click **Save** to apply them.
+Turn on **Show advanced** in the **Data API** section (**Settings** > **Postgres**) to see the settings that control the security, performance, and behavior of your Data API endpoint. After making changes, click **Save** to apply them.
 
 ### Exposed schemas
 
@@ -117,7 +117,7 @@ Specifies the database role used for requests whose JWT has no `role` claim. Req
 
 Neon Auth [anonymous tokens](/docs/data-api/access-control#2-the-anonymous-role) include `"role": "anonymous"`, so requests that use them run as the `anonymous` role. This setting doesn't apply to them.
 
-### Maximum rows per request
+### Maximum rows
 
 **Default:** `Empty`
 
@@ -130,6 +130,8 @@ Enforces a hard limit on the number of rows returned in a single API response. T
 Specifies the path within the JWT token that contains the database role name. The Data API uses this role to execute queries on behalf of the authenticated user. For example, `$.role` extracts the value of the top-level `role` claim from the token. Corresponds to the `jwt_role_claim_key` field in the API settings object. This field is required when updating settings via the API.
 
 The path uses the same JSON Path subset as PostgREST's `jwt-role-claim-key`: it starts with `$`, followed by one or more `.name`, `["key"]`, or `[n]` segments, for example `$.app_metadata.role`, `$.realm_access.roles[0]`, or `$["https://example.com/role"]`. Values that don't start with `$` are rejected, except the legacy `.role`, which is stored as `$.role`. The first match must be a string; if the path doesn't resolve to a string, the request runs as the [anonymous role](#anonymous-role).
+
+You can also edit this setting in the Data API advanced settings in the Neon Console. Dotted paths other than `.role`, such as `.user.role`, are refused with a `400` error, so write them as `$` paths, such as `$.user.role`.
 
 ### JWT cache max lifetime
 
@@ -209,7 +211,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 - **Managed Better Auth:** `-d '{"auth_provider": "neon_auth", "add_default_grants": true}'`
 
-  If Managed Better Auth is not already enabled on the branch, this automatically provisions it. The optional `add_default_grants` option grants authenticated users permissions on tables in the `public` schema, matching the default Console behavior. See [Managed Better Auth](/docs/auth/overview) to learn more.
+  If Managed Better Auth is not already enabled on the branch, this automatically provisions it. The optional `add_default_grants` option grants authenticated users permissions on the `public` schema, the same grants the Console's **Grant public schema access** checkbox applies. See [Managed Better Auth](/docs/auth/overview) to learn more.
 
 - **External provider:** `-d '{"auth_provider": "external", "jwks_url": "https://your-provider/.well-known/jwks.json"}'`
 
@@ -217,7 +219,7 @@ The empty body enables the Data API without an authentication provider. To confi
 
 Optional fields in the enable request body:
 
-- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, including tables the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
+- **`add_default_grants`** (boolean, default `false`): When `true`, grants the `authenticated` role `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in the `public` schema, `USAGE` on the schema and its sequences, and `EXECUTE` on its functions. The grants also cover tables, sequences, and functions the database owner creates later. The `anonymous` role gets no grants. Without it, the Data API can't read any table until you grant access yourself.
 - **`settings`**: Include a [settings object](#update-configuration) to configure the Data API in a single request instead of making a separate PATCH call.
 
 ### Get Data API details
@@ -257,6 +259,8 @@ Response (200 OK):
 The `settings` object reflects the current configuration (see [Advanced settings](#advanced-settings) for field descriptions). The `available_schemas` array lists the schemas in your database that can be exposed via the API.
 
 The `auth_provider` field shows how the Data API verifies tokens: `neon_auth` for Managed Better Auth, or `external` for a [custom provider](/docs/data-api/custom-authentication-providers). For `external`, the response also includes the `jwks_url`, `provider_name`, and `jwt_audience` you set at creation. The field is omitted when no provider was recorded, for example for a Data API created before Neon started recording it, or when the compute is suspended. In that case, check `GET /projects/{project_id}/branches/{branch_id}/auth` for Managed Better Auth, or `GET /projects/{project_id}/jwks` for an external provider.
+
+If the Data API isn't enabled for the database, the request returns `404` with the message `data api not found`. A wrong branch ID or database name also returns `404`, with the message `branch not found` or `database not found`. Check the message before you decide the Data API isn't enabled. To enable it, see [Enable](#enable).
 
 ### Update configuration
 

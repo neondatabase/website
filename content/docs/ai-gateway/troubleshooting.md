@@ -5,7 +5,7 @@ summary: >-
   Solutions for common errors when using Neon AI Gateway, including
   authentication failures, model errors, quota limits, and upstream issues.
 enableTableOfContents: true
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2027-01-01T15:39:23.565Z'
 ---
 
 ## Authentication errors
@@ -72,21 +72,43 @@ Your organization hasn't added a payment card and bought AI Gateway credits, so 
 
 **Fix:** Despite the message and the reason name, an organization billed directly by Neon doesn't need to change its plan, including on Free. An organization admin adds a payment card and buys credits on the **Billing** page. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). Models unlock once Neon confirms access, usually within a few seconds. If your organization can't buy credits in the Console, for example because it's billed through a marketplace, the padlock on your project's **AI Gateway** page shows what to do instead. See [Locked models in the Console](#some-models-are-restricted-in-the-console).
 
+### `403`: model restricted by billing country (#403-model-restricted-by-billing-country)
+
+You called a Claude, GPT, or Gemini model that isn't available for your organization's billing country. The model is also missing from `GET /v1/models`. See [Models restricted by billing country](/docs/ai-gateway/models#models-restricted-by-billing-country) for which countries and models this applies to. The response's `unavailable_reason` tells you which case you hit:
+
+| `unavailable_reason`       | Message                                                                                       | Cause                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `billing_country_required` | `model requires a billing address on file. Add one in Neon Billing, or contact Neon support.` | Your organization has no billing country on file.                 |
+| `region_restricted`        | `model not available in your region`                                                          | Your organization's billing country is restricted for this model. |
+
+**Fix:** For `billing_country_required`, an organization admin adds a billing address:
+
+- **Free plan:** on the **Billing** page, in **AI gateway credits**, select **Add a card**. Checkout asks for your billing address. See [Buy or top up credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits).
+- **Paid plan:** on the **Billing** page, in **Payment info**, edit **Billing Info** and set your address.
+
+Access returns after Neon syncs the new address to the gateway.
+
+For `region_restricted`, the model isn't offered in your organization's billing country. Use a model that isn't restricted, such as Llama or Qwen. If the country on file is wrong, an organization admin corrects the billing address with the steps above. See [Regional availability](/docs/ai-gateway/models#regional-availability). To fall back to another model automatically, see the [model fallback recipe](/docs/ai-gateway/recipes/model-fallback#classify-errors).
+
 ### Locked models in the Console (#some-models-are-restricted-in-the-console)
 
 On your project's **AI Gateway** page, a locked model shows a padlock. Hover over the padlock to see why the model is locked, along with a link to fix it:
 
-| Tooltip                                                        | What to do                                                                                                                                                                                                                                                 |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Add a card to buy AI gateway credits for this model.**       | Your organization is on the Free plan with no payment card on file. Select **Add a card**, add your card, then buy credits. You don't need to upgrade your plan. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits). |
-| **AI Gateway credits are required to use this model.**         | Select **Buy credits**. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits).                                                                                                                                                                |
-| **A paid plan is required to use this model.**                 | Your organization can't buy credits on its current plan, for example because it's billed through the Vercel Marketplace. Select **Upgrade plan**.                                                                                                          |
-| **Account verification is required to use this model.**        | Neon checks your account after your first credit purchase. Wait a few minutes and reload the page. If the tooltip links to **Complete verification** or **Contact support for verification**, follow that link.                                            |
-| **Your account has reached its daily AI Gateway spend limit.** | You can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Usage limits](/docs/ai-gateway/prepaid-credits#usage-limits).                                |
-| **Your account is restricted from using this model.**          | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                             |
-| **This model is not available to your account.**               | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                             |
+| Tooltip                                                                                     | What to do                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Add a card to buy AI gateway credits for this model.**                                    | Your organization is on the Free plan with no payment card on file. Select **Add a card**, add your card, then buy credits. You don't need to upgrade your plan. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits).                                                                                   |
+| **AI Gateway credits are required to use this model.**                                      | Select **Buy credits**. See [AI Gateway prepaid credits](/docs/ai-gateway/prepaid-credits).                                                                                                                                                                                                                                                  |
+| **A paid plan is required to use this model.**                                              | Your organization can't buy credits on its current plan, for example because it's billed through the Vercel Marketplace. Select **Upgrade plan**.                                                                                                                                                                                            |
+| **Account verification is required to use this model.**                                     | Neon checks your account after your first credit purchase. Wait a few minutes and reload the page. If the tooltip links to **Complete verification** or **Contact support for verification**, follow that link. When [LinkedIn verification](/docs/ai-gateway/models#verify-with-linkedin) is available, **Complete verification** opens it. |
+| **Your account has reached its daily AI Gateway spend limit. Contact support to raise it.** | [Raise your limits](/docs/ai-gateway/models#raise-your-limits), or see [Usage limits](/docs/ai-gateway/prepaid-credits#usage-limits).                                                                                                                                                                                                        |
+| **Add a billing address to use this model.**                                                | Your organization has no billing country on file. An organization admin adds a billing address. See [Model restricted by billing country](#403-model-restricted-by-billing-country).                                                                                                                                                         |
+| **This model isn't available for your organization's billing country.**                     | The model is restricted in your billing country. See [Models restricted by billing country](/docs/ai-gateway/models#models-restricted-by-billing-country).                                                                                                                                                                                   |
+| **Your account is restricted from using this model.**                                       | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                                                                                                               |
+| **This model is not available to your account. Contact support for help with access.**      | [Contact Support](/docs/introduction/support).                                                                                                                                                                                                                                                                                               |
 
 Only organization admins can add a card or buy credits. After you buy credits, models unlock once Neon confirms access, usually within a few seconds. Reload the page if a model still shows as locked.
+
+Some models may be unavailable in your country or region. See [Regional availability](/docs/ai-gateway/models#regional-availability).
 
 ---
 
@@ -116,7 +138,22 @@ The `{modelAction}` segment in the Gemini URL path is malformed. It must follow 
 
 ### `429`: upstream provider rate limit
 
-The request hit the upstream Databricks/provider rate limit.
+The request hit the upstream Databricks/provider rate limit. Upstream `429` responses use the same `REQUEST_LIMIT_EXCEEDED` error code as your Neon account limits, so check the message to tell them apart. For an upstream token limit, or an upstream `429` the gateway can't classify:
+
+```json
+{
+  "error_code": "REQUEST_LIMIT_EXCEEDED",
+  "message": "The model is busy or rate limited. We're continually adding capacity, so try again shortly. If this continues, contact Neon support: <support URL>"
+}
+```
+
+For an upstream request-rate limit, the message is:
+
+```text
+The model is temporarily rate limited. Try again shortly, or contact Neon support if this continues: <support URL>
+```
+
+These limits are separate from your Neon account limits, so raising your [Neon limits](/docs/ai-gateway/models#raise-your-limits) doesn't prevent them.
 
 **Fix:** Implement exponential backoff. The response includes a `Retry-After` header and provider-specific rate limit headers (`X-Ratelimit-*`). See [Rate limiting](/docs/ai-gateway/chat-completions#rate-limiting) and [Model fallback on 429 and 503](/docs/ai-gateway/recipes/model-fallback) for automatic backoff and cross-provider fallback patterns.
 
@@ -163,7 +200,7 @@ A credit balance below the minimum. The response includes a link to add credits:
 
 This block has no `Retry-After` header and doesn't clear on its own. [Buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits), or turn on [automatic top-up](/docs/ai-gateway/prepaid-credits#automatic-top-up) so it doesn't happen again.
 
-**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, you can request a limit increase. Scale plan users can [request a limit increase](/docs/introduction/support#request-a-limit-increase) from the console. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current values.
+**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, [raise your limits](/docs/ai-gateway/models#raise-your-limits). See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
 
 ---
 

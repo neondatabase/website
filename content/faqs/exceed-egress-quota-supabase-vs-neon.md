@@ -29,7 +29,7 @@ A few details matter if you're in this situation:
 
 **On the Free plan,** each project has its own 5 GB a month, shared by Postgres, Object Storage, and Functions in that project. When a project uses it up, that project's compute is suspended until the next billing period or until you upgrade. Your other projects keep running, and no data is deleted ([network transfer](/docs/introduction/network-transfer), [pricing](https://neon.com/pricing)).
 
-**On Launch and Scale,** nothing stops. Each project includes 500 GB a month, then egress bills at $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). If you want a ceiling, [spending notifications](/docs/introduction/spending-notifications) email you at 80% and 100% of a monthly amount you set, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose.
+**On Launch and Scale,** nothing stops. Each project includes 500 GB a month, then egress bills at $0.09/GB ([plans](/docs/introduction/plans#public-network-transfer)). If you want a ceiling, a [spending limit](/docs/introduction/spending-limits) emails you at 80% and 100% of a monthly amount you set and can suspend services when you reach it, and [consumption limits](/docs/guides/consumption-limits) can suspend a project's compute when it reaches a data transfer quota you choose.
 
 **If you run into the limit with a real app,** [reach out to Neon](/contact-sales) about credits before you change plans. The limits are there to prevent abuse, not to push you onto a bigger plan, and Neon is generous with credits when egress is the problem, on Free and on paid plans ([pricing](https://neon.com/pricing)).
 

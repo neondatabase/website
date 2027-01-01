@@ -16,7 +16,12 @@ describe('AI Gateway model rows', () => {
   });
 
   it('counts models that return images themselves as image models', () => {
-    for (const id of ['gemini-3-pro-image', 'gemini-3-1-flash-image', 'gemini-nano-banana-2-1']) {
+    for (const id of [
+      'gemini-3-pro-image',
+      'gemini-3-1-flash-image',
+      'gemini-nano-banana-2-1',
+      'gemini-nano-banana-3',
+    ]) {
       expect(rows.find((row) => row.id === id).isImageCapable).toBe(true);
     }
     expect(rows.find(({ id }) => id === 'gemini-3-flash').isImageCapable).toBe(false);
@@ -157,6 +162,11 @@ describe('AI Gateway model rows', () => {
     const row = rows.find(({ id }) => id === 'typesafeai-jev-1-14-0');
 
     expect(row.costInputLabel).toBe('$0.042');
-    expect(row.contextLabel).toBe('66K');
+    expect(row.contextLabel).toBe('65,536');
+  });
+
+  it('formats context windows without rounding', () => {
+    expect(rows.find(({ id }) => id === 'gpt-6-3-astra').contextLabel).toBe('1,050,000');
+    expect(rows.find(({ id }) => id === 'claude-opus-4-6').contextLabel).toBe('1,000,000');
   });
 });

@@ -2,38 +2,110 @@
 
 ### Symbols (#backend-symbols)
 
-| Symbol                                                                | Kind       | Summary                                                                                                                                                                                                                                                                                                                                             |
-| --------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`createRealtime`](#backend-createrealtime)                           | Function   | Create a server-only Realtime SDK. `seal()` performs local encryption and no network requests. Supplying a WebSocket `url` additionally enables trusted direct subscriptions that mint and refresh their own capabilities. Keep the project secret out of browser bundles.                                                                          |
-| [`encodeTextParameter`](#backend-encodetextparameter)                 | Function   | Encode an already unambiguous scalar as a PostgreSQL text-format parameter. This low-level helper is intended for adapter authors. Application code using raw SQL should prefer [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) for ambiguous PostgreSQL types.                                                                 |
-| [`isTypedRawSqlParameter`](#backend-istypedrawsqlparameter)           | Function   | Test whether a value was created by one of the [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) helpers. This low-level helper is intended for query-adapter authors. Applications should normally pass the wrapper directly to the adapter or [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql).                |
-| [`rawSql`](#backend-rawsql)                                           | Function   | Define a typed raw SQL query. Values are sent separately from the SQL. Bare values use type OID `0`, asking PostgreSQL to infer their types from the SQL. Use [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) when a value needs an explicit PostgreSQL encoder and built-in type OID. JavaScript `null` represents SQL `NULL`. |
-| [`PostgresParameterHelpers`](#backend-postgresparameterhelpers)       | Interface  | PostgreSQL text encoders for values that bare raw SQL cannot disambiguate.                                                                                                                                                                                                                                                                          |
-| [`PreparedLiveQuery`](#backend-preparedlivequery)                     | Interface  | Adapter-independent query encrypted into a live-query capability.                                                                                                                                                                                                                                                                                   |
-| [`PreparedLiveQueryParameter`](#backend-preparedlivequeryparameter)   | Interface  | One PostgreSQL text-format Bind parameter in a prepared live query.                                                                                                                                                                                                                                                                                 |
-| [`RawSqlQuery`](#backend-rawsqlquery)                                 | Interface  | Parameterized raw PostgreSQL SQL carrying its declared result-row type.                                                                                                                                                                                                                                                                             |
-| [`RealtimeAdapter`](#backend-realtimeadapter)                         | Interface  | Converts an ORM-native query into the prepared live-query representation.                                                                                                                                                                                                                                                                           |
-| [`RealtimeDirectServer`](#backend-realtimedirectserver)               | Interface  | Server-only SDK with trusted direct-query subscriptions. Each subscription prepares and encrypts its query locally, then uses a shared low-level client and refreshes its capability automatically. It retains its rows while connecting through retryable outages and transparently replaces an expired subscription after connectivity returns.   |
-| [`RealtimeDirectServerOptions`](#backend-realtimedirectserveroptions) | Interface  | Configuration that enables trusted direct-query subscriptions.                                                                                                                                                                                                                                                                                      |
-| [`RealtimeServer`](#backend-realtimeserver)                           | Interface  | Server-only Realtime capability issuer.                                                                                                                                                                                                                                                                                                             |
-| [`RealtimeServerOptions`](#backend-realtimeserveroptions)             | Interface  | Configuration for a server-only Realtime capability issuer.                                                                                                                                                                                                                                                                                         |
-| [`SealedLiveQuery`](#backend-sealedlivequery)                         | Interface  | JSON-compatible sealed representation of one exact live query. The query is a short-lived bearer credential. Transport it over HTTPS and do not put it in URLs, logs, or persistent browser storage.                                                                                                                                                |
-| [`TypedRawSqlParameter`](#backend-typedrawsqlparameter)               | Interface  | A raw SQL parameter with an explicit PostgreSQL text encoder and type hint.                                                                                                                                                                                                                                                                         |
-| [`RawSqlParameter`](#backend-rawsqlparameter)                         | Type alias | A JavaScript value accepted as a PostgreSQL text-format parameter.                                                                                                                                                                                                                                                                                  |
-| [`RealtimeAdapterSource`](#backend-realtimeadaptersource)             | Type alias | Bounded query-builder family recorded in encrypted capabilities.                                                                                                                                                                                                                                                                                    |
-| [`RealtimeWrapper`](#backend-realtimewrapper)                         | Type alias | Client integrations recognized by Realtime usage telemetry.                                                                                                                                                                                                                                                                                         |
-| [`pgParam`](#backend-pgparam)                                         | Variable   | Helpers for values whose PostgreSQL text encoding or type is ambiguous.                                                                                                                                                                                                                                                                             |
+| Symbol                                                                  | Kind       | Summary                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`createPaginationSubsetSealer`](#backend-createpaginationsubsetsealer) | Function   | Compile declared ordering into a forward subset of the authorized parent.                                                                                                                                                                                                                                                                           |
+| [`createQueryHandler`](#backend-createqueryhandler)                     | Function   | Bind the standard request envelope to an application-authorized parent. Authenticate and construct the parent before calling this factory. The application or integration validates demand in its subset callback. This helper returns data, leaving HTTP responses and errors to the framework.                                                    |
+| [`createRealtime`](#backend-createrealtime)                             | Function   | Create a server-only Realtime SDK. `seal()` performs local encryption and no network requests. Supplying `url` additionally enables trusted direct subscriptions that mint and refresh their own capabilities. Keep the project secret out of browser bundles.                                                                                      |
+| [`encodeTextParameter`](#backend-encodetextparameter)                   | Function   | Encode an already unambiguous scalar as a PostgreSQL text-format parameter. This low-level helper is intended for adapter authors. Application code using raw SQL should prefer [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) for ambiguous PostgreSQL types.                                                                 |
+| [`isTypedRawSqlParameter`](#backend-istypedrawsqlparameter)             | Function   | Test whether a value was created by one of the [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) helpers. This low-level helper is intended for query-adapter authors. Applications should normally pass the wrapper directly to the adapter or [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql).                |
+| [`rawSql`](#backend-rawsql)                                             | Function   | Define a typed raw SQL query. Values are sent separately from the SQL. Bare values use type OID `0`, asking PostgreSQL to infer their types from the SQL. Use [`pgParam`](/docs/realtime/sdks/typescript/backend#backend-pgparam) when a value needs an explicit PostgreSQL encoder and built-in type OID. JavaScript `null` represents SQL `NULL`. |
+| [`QueryRequestError`](#backend-queryrequesterror)                       | Class      | A malformed envelope or unsupported shared-endpoint operation.                                                                                                                                                                                                                                                                                      |
+| [`PaginationColumn`](#backend-paginationcolumn)                         | Interface  | Ordering interpreted identically by the client and pagination subset sealer.                                                                                                                                                                                                                                                                        |
+| [`PaginationDemand`](#backend-paginationdemand)                         | Interface  | JSON-safe loading demand generated by createPaginationOrdering.                                                                                                                                                                                                                                                                                     |
+| [`PostgresParameterHelpers`](#backend-postgresparameterhelpers)         | Interface  | PostgreSQL text encoders for values that bare raw SQL cannot disambiguate.                                                                                                                                                                                                                                                                          |
+| [`PreparedLiveQuery`](#backend-preparedlivequery)                       | Interface  | Adapter-independent query encrypted into a live-query capability.                                                                                                                                                                                                                                                                                   |
+| [`PreparedLiveQueryParameter`](#backend-preparedlivequeryparameter)     | Interface  | One PostgreSQL text-format Bind parameter in a prepared live query.                                                                                                                                                                                                                                                                                 |
+| [`QueryHandler`](#backend-queryhandler)                                 | Interface  | Framework-independent request dispatcher with retained RPC input typing.                                                                                                                                                                                                                                                                            |
+| [`RawSqlQuery`](#backend-rawsqlquery)                                   | Interface  | Parameterized raw PostgreSQL SQL carrying its declared result-row type.                                                                                                                                                                                                                                                                             |
+| [`RealtimeAdapter`](#backend-realtimeadapter)                           | Interface  | Converts an ORM-native query into the prepared live-query representation.                                                                                                                                                                                                                                                                           |
+| [`RealtimeDirectServer`](#backend-realtimedirectserver)                 | Interface  | Server-only SDK with trusted direct-query subscriptions. Each subscription prepares and encrypts its query locally, then uses a shared low-level client and refreshes its capability automatically. It retains its rows while connecting through retryable outages and transparently replaces an expired subscription after connectivity returns.   |
+| [`RealtimeDirectServerOptions`](#backend-realtimedirectserveroptions)   | Interface  | Configuration that enables trusted direct-query subscriptions.                                                                                                                                                                                                                                                                                      |
+| [`RealtimeServer`](#backend-realtimeserver)                             | Interface  | Server-only Realtime capability issuer.                                                                                                                                                                                                                                                                                                             |
+| [`RealtimeServerOptions`](#backend-realtimeserveroptions)               | Interface  | Configuration for a server-only Realtime capability issuer.                                                                                                                                                                                                                                                                                         |
+| [`RealtimeSubsetContext`](#backend-realtimesubsetcontext)               | Interface  | Native ORM construction context for a subset SELECT over the parent output.                                                                                                                                                                                                                                                                         |
+| [`RealtimeSubsetFactory`](#backend-realtimesubsetfactory)               | Interface  | Optional native subset construction, independent of query preparation.                                                                                                                                                                                                                                                                              |
+| [`RealtimeSubsetTypes`](#backend-realtimesubsettypes)                   | Interface  | Adapter type family that derives a subset context from a concrete parent. Adapter authors specialize `context` using `this["parent"]` so selected columns and their native ORM value types survive through a query handle.                                                                                                                          |
+| [`SealedLiveQuery`](#backend-sealedlivequery)                           | Interface  | JSON-compatible sealed representation of one exact live query. The query is a short-lived bearer credential. Transport it over HTTPS and do not put it in URLs, logs, or persistent browser storage.                                                                                                                                                |
+| [`SealedSubset`](#backend-sealedsubset)                                 | Interface  | JSON-compatible authorization to read a subset of one exact parent query. Each execution obtains fresh rows. The grant can be reused until expiry, including after renewal of the same parent query.                                                                                                                                                |
+| [`TypedRawSqlParameter`](#backend-typedrawsqlparameter)                 | Interface  | A raw SQL parameter with an explicit PostgreSQL text encoder and type hint.                                                                                                                                                                                                                                                                         |
+| [`NonEmptyArray`](#backend-nonemptyarray)                               | Type alias | One or more values, without a mutable array requirement.                                                                                                                                                                                                                                                                                            |
+| [`PaginationSubsetSealer`](#backend-paginationsubsetsealer)             | Type alias | Typed transport metadata follows the shared query-handler sealer convention.                                                                                                                                                                                                                                                                        |
+| [`PaginationValue`](#backend-paginationvalue)                           | Type alias | Values supported by the initial declarative comparison contract.                                                                                                                                                                                                                                                                                    |
+| [`QuerySealingRequest`](#backend-querysealingrequest)                   | Type alias | The shared endpoint envelope. Its demand format belongs to the application.                                                                                                                                                                                                                                                                         |
+| [`QuerySealingResponse`](#backend-querysealingresponse)                 | Type alias | JSON-compatible data returned by a shared sealing endpoint.                                                                                                                                                                                                                                                                                         |
+| [`QuerySubsetSealer`](#backend-querysubsetsealer)                       | Type alias | A demand validator/compiler can retain its serialized input type while accepting untrusted data. Framework adapters use the phantom, never a second demand validator. Applications can also pass a normally typed callback.                                                                                                                         |
+| [`RawSqlParameter`](#backend-rawsqlparameter)                           | Type alias | A JavaScript value accepted as a PostgreSQL text-format parameter.                                                                                                                                                                                                                                                                                  |
+| [`RealtimeAdapterSource`](#backend-realtimeadaptersource)               | Type alias | Bounded query-builder family recorded in encrypted capabilities.                                                                                                                                                                                                                                                                                    |
+| [`RealtimeQuery`](#backend-realtimequery)                               | Type alias | A captured server-side parent with optional native ORM subset construction.                                                                                                                                                                                                                                                                         |
+| [`RealtimeSubsetContextFor`](#backend-realtimesubsetcontextfor)         | Type alias | Apply an adapter's subset type family to one concrete parent query.                                                                                                                                                                                                                                                                                 |
+| [`RealtimeWrapper`](#backend-realtimewrapper)                           | Type alias | Client integrations recognized by Realtime usage telemetry.                                                                                                                                                                                                                                                                                         |
+| [`pgParam`](#backend-pgparam)                                           | Variable   | Helpers for values whose PostgreSQL text encoding or type is ambiguous.                                                                                                                                                                                                                                                                             |
+
+### createPaginationSubsetSealer (#backend-createpaginationsubsetsealer)
+
+```ts
+function createPaginationSubsetSealer<Row>(query: { sealSubset: (query: RawSqlQuery<unknown>) => Promise<SealedSubset<Row>> }, options?: { readonly validate?: (demand: PaginationDemand) => void | Promise<void> }): PaginationSubsetSealer<Row>
+```
+
+Compile declared ordering into a forward subset of the authorized parent.
+
+#### Type parameters (#backend-createpaginationsubsetsealer-type-parameters)
+
+| Name  | Default | Description |
+| ----- | ------- | ----------- |
+| `Row` |         |             |
+
+#### Parameters (#backend-createpaginationsubsetsealer-parameters)
+
+| Name       | Type                                                                          | Description |
+| ---------- | ----------------------------------------------------------------------------- | ----------- |
+| `query`    | `{ sealSubset: (query: RawSqlQuery<unknown>) => Promise<SealedSubset<Row>> }` |             |
+| `options?` | `{ readonly validate?: (demand: PaginationDemand) => void \| Promise<void> }` |             |
+
+#### Returns (#backend-createpaginationsubsetsealer-returns)
+
+`PaginationSubsetSealer<Row>`
+
+### createQueryHandler (#backend-createqueryhandler)
+
+```ts
+function createQueryHandler<Row, Demand = never>(query: { seal: () => Promise<SealedLiveQuery<Row>> }, options?: { readonly sealSubset?: QuerySubsetSealer<NoInferCompat<Row>, Demand> }): QueryHandler<Row, Demand>
+```
+
+Bind the standard request envelope to an application-authorized parent.
+Authenticate and construct the parent before calling this factory. The
+application or integration validates demand in its subset callback.
+This helper returns data, leaving HTTP responses and errors to the framework.
+
+#### Type parameters (#backend-createqueryhandler-type-parameters)
+
+| Name     | Default | Description |
+| -------- | ------- | ----------- |
+| `Row`    |         |             |
+| `Demand` | `never` |             |
+
+#### Parameters (#backend-createqueryhandler-parameters)
+
+| Name       | Type                                                                      | Description |
+| ---------- | ------------------------------------------------------------------------- | ----------- |
+| `query`    | `{ seal: () => Promise<SealedLiveQuery<Row>> }`                           |             |
+| `options?` | `{ readonly sealSubset?: QuerySubsetSealer<NoInferCompat<Row>, Demand> }` |             |
+
+#### Returns (#backend-createqueryhandler-returns)
+
+`QueryHandler<Row, Demand>`
 
 ### createRealtime (#backend-createrealtime)
 
 ```ts
-function createRealtime<Query = RawSqlQuery<unknown>>(options: RealtimeDirectServerOptions<Query>): RealtimeDirectServer<Query>
+function createRealtime<Query = RawSqlQuery<unknown>, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes>(options: RealtimeDirectServerOptions<Query, Types>): RealtimeDirectServer<Query, Types>
 ```
 
 Create a server-only Realtime SDK.
 
-`seal()` performs local encryption and no network requests. Supplying a
-WebSocket `url` additionally enables trusted direct subscriptions that mint
+`seal()` performs local encryption and no network requests. Supplying
+`url` additionally enables trusted direct subscriptions that mint
 and refresh their own capabilities. Keep the project secret out of browser
 bundles.
 
@@ -47,25 +119,26 @@ when `url` is present.
 | Name    | Default                | Description                                      |
 | ------- | ---------------------- | ------------------------------------------------ |
 | `Query` | `RawSqlQuery<unknown>` | Query object accepted by the configured adapter. |
+| `Types` | `RealtimeSubsetTypes`  |                                                  |
 
 #### Parameters (#backend-createrealtime-1-parameters)
 
-| Name      | Type                                 | Description                                                    |
-| --------- | ------------------------------------ | -------------------------------------------------------------- |
-| `options` | `RealtimeDirectServerOptions<Query>` | Server-only secret, database name, and optional query adapter. |
+| Name      | Type                                        | Description                                                    |
+| --------- | ------------------------------------------- | -------------------------------------------------------------- |
+| `options` | `RealtimeDirectServerOptions<Query, Types>` | Server-only secret, database name, and optional query adapter. |
 
 #### Returns (#backend-createrealtime-1-returns)
 
-`RealtimeDirectServer<Query>`
+`RealtimeDirectServer<Query, Types>`
 
 ```ts
-function createRealtime<Query = RawSqlQuery<unknown>>(options: RealtimeServerOptions<Query>): RealtimeServer<Query>
+function createRealtime<Query = RawSqlQuery<unknown>, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes>(options: RealtimeServerOptions<Query, Types>): RealtimeServer<Query, Types>
 ```
 
 Create a server-only Realtime SDK.
 
-`seal()` performs local encryption and no network requests. Supplying a
-WebSocket `url` additionally enables trusted direct subscriptions that mint
+`seal()` performs local encryption and no network requests. Supplying
+`url` additionally enables trusted direct subscriptions that mint
 and refresh their own capabilities. Keep the project secret out of browser
 bundles.
 
@@ -79,16 +152,17 @@ when `url` is present.
 | Name    | Default                | Description                                      |
 | ------- | ---------------------- | ------------------------------------------------ |
 | `Query` | `RawSqlQuery<unknown>` | Query object accepted by the configured adapter. |
+| `Types` | `RealtimeSubsetTypes`  |                                                  |
 
 #### Parameters (#backend-createrealtime-2-parameters)
 
-| Name      | Type                           | Description                                                    |
-| --------- | ------------------------------ | -------------------------------------------------------------- |
-| `options` | `RealtimeServerOptions<Query>` | Server-only secret, database name, and optional query adapter. |
+| Name      | Type                                  | Description                                                    |
+| --------- | ------------------------------------- | -------------------------------------------------------------- |
+| `options` | `RealtimeServerOptions<Query, Types>` | Server-only secret, database name, and optional query adapter. |
 
 #### Returns (#backend-createrealtime-2-returns)
 
-`RealtimeServer<Query>`
+`RealtimeServer<Query, Types>`
 
 ### encodeTextParameter (#backend-encodetextparameter)
 
@@ -165,6 +239,58 @@ and built-in type OID. JavaScript `null` represents SQL `NULL`.
 
 `RawSqlQuery<Row>`
 
+### QueryRequestError (#backend-queryrequesterror)
+
+```ts
+class QueryRequestError extends Error
+```
+
+A malformed envelope or unsupported shared-endpoint operation.
+
+#### Members (#backend-queryrequesterror-members)
+
+| Name          | Type                                                                                                   | Description             |
+| ------------- | ------------------------------------------------------------------------------------------------------ | ----------------------- |
+| `constructor` | `new (code: "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED", message: string) => QueryRequestError` |                         |
+| `cause?`      | `unknown`                                                                                              | Inherited from `Error`. |
+| `code`        | `readonly "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED"`                                          |                         |
+| `message`     | `string`                                                                                               | Inherited from `Error`. |
+| `name`        | `readonly "QueryRequestError"`                                                                         |                         |
+| `stack?`      | `string`                                                                                               | Inherited from `Error`. |
+
+### PaginationColumn (#backend-paginationcolumn)
+
+```ts
+interface PaginationColumn<Column extends string = string>
+```
+
+Ordering interpreted identically by the client and pagination subset sealer.
+
+#### Members (#backend-paginationcolumn-members)
+
+| Name         | Type                         | Description |
+| ------------ | ---------------------------- | ----------- |
+| `column`     | `readonly Column`            |             |
+| `direction?` | `readonly "asc" \| "desc"`   |             |
+| `nulls?`     | `readonly "first" \| "last"` |             |
+
+### PaginationDemand (#backend-paginationdemand)
+
+```ts
+interface PaginationDemand
+```
+
+JSON-safe loading demand generated by createPaginationOrdering.
+
+#### Members (#backend-paginationdemand-members)
+
+| Name       | Type                                                                        | Description |
+| ---------- | --------------------------------------------------------------------------- | ----------- |
+| `after`    | `readonly PaginationValue[] \| null`                                        |             |
+| `limit`    | `readonly number`                                                           |             |
+| `ordering` | `readonly (PaginationColumn<string> & { readonly type: PaginationType })[]` |             |
+| `version`  | `readonly 1`                                                                |             |
+
 ### PostgresParameterHelpers (#backend-postgresparameterhelpers)
 
 ```ts
@@ -216,6 +342,22 @@ One PostgreSQL text-format Bind parameter in a prepared live query.
 | `typeOid` | `readonly number`         | PostgreSQL type OID hint, or `0` to request SQL-context inference. |
 | `value`   | `readonly string \| null` | PostgreSQL text-format value, or `null` for SQL `NULL`.            |
 
+### QueryHandler (#backend-queryhandler)
+
+```ts
+function QueryHandler(request: unknown): Promise<QuerySealingResponse<Row>>
+```
+
+#### Parameters (#backend-queryhandler-parameters)
+
+| Name      | Type      | Description |
+| --------- | --------- | ----------- |
+| `request` | `unknown` |             |
+
+#### Returns (#backend-queryhandler-returns)
+
+`Promise<QuerySealingResponse<Row>>`
+
 ### RawSqlQuery (#backend-rawsqlquery)
 
 ```ts
@@ -234,22 +376,23 @@ Parameterized raw PostgreSQL SQL carrying its declared result-row type.
 ### RealtimeAdapter (#backend-realtimeadapter)
 
 ```ts
-interface RealtimeAdapter<Query>
+interface RealtimeAdapter<Query, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes>
 ```
 
 Converts an ORM-native query into the prepared live-query representation.
 
 #### Members (#backend-realtimeadapter-members)
 
-| Name           | Type                                  | Description                                                                                                                                                                                      |
-| -------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `querySource?` | `readonly RealtimeAdapterSource`      | Query-builder family used for aggregate Realtime usage metrics. Official adapters set this automatically; custom adapters may omit it.                                                           |
-| `prepare`      | `(query: Query) => PreparedLiveQuery` | Convert an adapter-native query into parameterized SQL and text-format parameter values. Adapters may supply PostgreSQL type OID hints; `0` requests inference. The proxy supplies result types. |
+| Name           | Type                                           | Description                                                                                                                                                                                      |
+| -------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `querySource?` | `readonly RealtimeAdapterSource`               | Query-builder family used for aggregate Realtime usage metrics. Official adapters set this automatically; custom adapters may omit it.                                                           |
+| `subsets?`     | `readonly RealtimeSubsetFactory<Query, Types>` | Native parent sources and subset callback builders, when supported.                                                                                                                              |
+| `prepare`      | `(query: Query) => PreparedLiveQuery`          | Convert an adapter-native query into parameterized SQL and text-format parameter values. Adapters may supply PostgreSQL type OID hints; `0` requests inference. The proxy supplies result types. |
 
 ### RealtimeDirectServer (#backend-realtimedirectserver)
 
 ```ts
-interface RealtimeDirectServer<Query> extends RealtimeServer<Query>
+interface RealtimeDirectServer<Query, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes> extends RealtimeServer<Query, Types>
 ```
 
 Server-only SDK with trusted direct-query subscriptions.
@@ -261,11 +404,12 @@ transparently replaces an expired subscription after connectivity returns.
 
 #### Members (#backend-realtimedirectserver-members)
 
-| Name                                                  | Type                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                        | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
-| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                             | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
-| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
+| Name                                                  | Type                                                                                                                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `close`                                               | `() => void`                                                                                                                                                                                                                                                                                                                                                                 | Permanently close every direct subscription and the shared WebSocket.                                                                                                                                                                                                                                            |
+| `query`                                               | `<ConcreteQuery>(query: ConcreteQuery) => RealtimeQuery<QueryRow<ConcreteQuery>, Query, QuerySubsetContext<Types, ConcreteQuery>>`                                                                                                                                                                                                                                           | Capture an authorized parent definition for repeatable parent and subset sealing. Keep row authorization in this parent: on-demand subscriptions receive its complete change stream, including unloaded rows.                                                                                                    |
+| [`seal`](#backend-realtimedirectserverseal)           | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                                                                                                                                                                                                                                                                      | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
+| [`subscribe`](#backend-realtimedirectserversubscribe) | `<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>> & <ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">) => Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>` | Subscribe to a query and retain its current materialized rows.                                                                                                                                                                                                                                                   |
 
 #### RealtimeDirectServer.seal (#backend-realtimedirectserverseal)
 
@@ -293,7 +437,7 @@ and expiry.
 #### RealtimeDirectServer.subscribe (#backend-realtimedirectserversubscribe)
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options?: MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options?: Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<MaterializedLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to a query and retain its current materialized rows.
@@ -305,13 +449,13 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name       | Type                                                    | Description                                          |
-| ---------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `query`    | `ConcreteQuery`                                         | Concrete raw SQL or adapter-native query.            |
-| `options?` | `MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>` | Materialization and optional preloaded-row settings. |
+| Name       | Type                                                                    | Description                                          |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| `query`    | `ConcreteQuery`                                                         | Concrete raw SQL or adapter-native query.            |
+| `options?` | `Omit<MaterializedLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Materialization and optional preloaded-row settings. |
 
 ```ts
-subscribe<ConcreteQuery>(query: ConcreteQuery, options: RawLiveQueryOptions): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
+subscribe<ConcreteQuery>(query: ConcreteQuery, options: Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">): Promise<RawLiveQuerySubscription<QueryRow<ConcreteQuery>>>
 ```
 
 Subscribe to complete rows and atomic change batches without retaining rows.
@@ -323,15 +467,15 @@ capability has been minted locally.
 
 **Parameters**
 
-| Name      | Type                  | Description                                         |
-| --------- | --------------------- | --------------------------------------------------- |
-| `query`   | `ConcreteQuery`       | Concrete raw SQL or adapter-native query.           |
-| `options` | `RawLiveQueryOptions` | Set `materialize` to `false` to consume raw events. |
+| Name      | Type                                                           | Description                                         |
+| --------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `query`   | `ConcreteQuery`                                                | Concrete raw SQL or adapter-native query.           |
+| `options` | `Omit<RawLiveQueryOptions<QueryRow<ConcreteQuery>>, "sealer">` | Set `materialize` to `false` to consume raw events. |
 
 ### RealtimeDirectServerOptions (#backend-realtimedirectserveroptions)
 
 ```ts
-interface RealtimeDirectServerOptions<Query> extends RealtimeServerOptions<Query>
+interface RealtimeDirectServerOptions<Query, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes> extends RealtimeServerOptions<Query, Types>
 ```
 
 Configuration that enables trusted direct-query subscriptions.
@@ -340,14 +484,14 @@ Configuration that enables trusted direct-query subscriptions.
 
 | Name                                                          | Type                                                                                                                  | Description                                                                                                                                                                                               |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `adapter?`                                                    | `readonly RealtimeAdapter<Query>`                                                                                     | Adapter for ORM-native queries; omit when sealing only raw SQL.                                                                                                                                           |
+| `adapter?`                                                    | `readonly RealtimeAdapter<Query, Types>`                                                                              | Adapter for ORM-native queries; omit when sealing only raw SQL.                                                                                                                                           |
 | `db`                                                          | `readonly string`                                                                                                     | PostgreSQL database for this SDK instance. It is embedded in every query capability. The first capability accepted on a WebSocket binds that connection to this database.                                 |
 | [`debugMode?`](#backend-realtimedirectserveroptionsdebugmode) | `readonly boolean`                                                                                                    | Include full database error details in subscription errors. Enable this only in development. Detailed errors can expose schema names, table names, column names, and other database structure to clients. |
 | `logger?`                                                     | `readonly RealtimeLogger`                                                                                             | Structured diagnostic sink for the internal direct-subscription client.                                                                                                                                   |
 | `logLevel?`                                                   | `readonly RealtimeLogLevel`                                                                                           | Minimum diagnostic level for the internal direct-subscription client.                                                                                                                                     |
 | `parsers?`                                                    | `readonly Readonly<Record<number, PostgreSQLBytesParser<unknown> \| PostgreSQLTextParser<unknown>> & BuiltInParsers>` | PostgreSQL result-parser overrides for trusted direct subscriptions.                                                                                                                                      |
 | `secret`                                                      | `readonly string`                                                                                                     | Opaque server-only credential issued by Realtime.                                                                                                                                                         |
-| `url`                                                         | `readonly string`                                                                                                     | Realtime WebSocket endpoint URL. Supplying it adds `subscribe()` and `close()` to the returned SDK.                                                                                                       |
+| `url`                                                         | `readonly string`                                                                                                     | Realtime endpoint URL, the same value `createRealtimeClient()` takes. Supplying it adds `subscribe()` and `close()` to the returned SDK.                                                                  |
 | `wrapper?`                                                    | `readonly RealtimeWrapper`                                                                                            | Optional integration identity for direct-subscription usage telemetry.                                                                                                                                    |
 
 #### RealtimeDirectServerOptions.debugMode (#backend-realtimedirectserveroptionsdebugmode)
@@ -370,16 +514,17 @@ false
 ### RealtimeServer (#backend-realtimeserver)
 
 ```ts
-interface RealtimeServer<Query>
+interface RealtimeServer<Query, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes>
 ```
 
 Server-only Realtime capability issuer.
 
 #### Members (#backend-realtimeserver-members)
 
-| Name                                  | Type                                                                                                    | Description                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`seal`](#backend-realtimeserverseal) | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>` | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
+| Name                                  | Type                                                                                                                               | Description                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `query`                               | `<ConcreteQuery>(query: ConcreteQuery) => RealtimeQuery<QueryRow<ConcreteQuery>, Query, QuerySubsetContext<Types, ConcreteQuery>>` | Capture an authorized parent definition for repeatable parent and subset sealing. Keep row authorization in this parent: on-demand subscriptions receive its complete change stream, including unloaded rows.                                                                                                    |
+| [`seal`](#backend-realtimeserverseal) | `<ConcreteQuery>(input: SealInput<ConcreteQuery>) => Promise<SealedLiveQuery<QueryRow<ConcreteQuery>>>`                            | Encrypt a concrete query as a short-lived sealed query. Raw queries produced by [`rawSql`](/docs/realtime/sdks/typescript/backend#backend-rawsql) are always accepted. Other query objects are prepared by the configured adapter. SQL validation is deferred to the Realtime proxy when the capability is used. |
 
 #### RealtimeServer.seal (#backend-realtimeserverseal)
 
@@ -407,19 +552,19 @@ and expiry.
 ### RealtimeServerOptions (#backend-realtimeserveroptions)
 
 ```ts
-interface RealtimeServerOptions<Query>
+interface RealtimeServerOptions<Query, Types extends RealtimeSubsetTypes = RealtimeSubsetTypes>
 ```
 
 Configuration for a server-only Realtime capability issuer.
 
 #### Members (#backend-realtimeserveroptions-members)
 
-| Name                                                    | Type                              | Description                                                                                                                                                                                               |
-| ------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `adapter?`                                              | `readonly RealtimeAdapter<Query>` | Adapter for ORM-native queries; omit when sealing only raw SQL.                                                                                                                                           |
-| `db`                                                    | `readonly string`                 | PostgreSQL database for this SDK instance. It is embedded in every query capability. The first capability accepted on a WebSocket binds that connection to this database.                                 |
-| [`debugMode?`](#backend-realtimeserveroptionsdebugmode) | `readonly boolean`                | Include full database error details in subscription errors. Enable this only in development. Detailed errors can expose schema names, table names, column names, and other database structure to clients. |
-| `secret`                                                | `readonly string`                 | Opaque server-only credential issued by Realtime.                                                                                                                                                         |
+| Name                                                    | Type                                     | Description                                                                                                                                                                                               |
+| ------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `adapter?`                                              | `readonly RealtimeAdapter<Query, Types>` | Adapter for ORM-native queries; omit when sealing only raw SQL.                                                                                                                                           |
+| `db`                                                    | `readonly string`                        | PostgreSQL database for this SDK instance. It is embedded in every query capability. The first capability accepted on a WebSocket binds that connection to this database.                                 |
+| [`debugMode?`](#backend-realtimeserveroptionsdebugmode) | `readonly boolean`                       | Include full database error details in subscription errors. Enable this only in development. Detailed errors can expose schema names, table names, column names, and other database structure to clients. |
+| `secret`                                                | `readonly string`                        | Opaque server-only credential issued by Realtime.                                                                                                                                                         |
 
 #### RealtimeServerOptions.debugMode (#backend-realtimeserveroptionsdebugmode)
 
@@ -438,6 +583,53 @@ table names, column names, and other database structure to clients.
 false
 ```
 
+### RealtimeSubsetContext (#backend-realtimesubsetcontext)
+
+```ts
+interface RealtimeSubsetContext<Source = unknown, Query = unknown, Fields = unknown>
+```
+
+Native ORM construction context for a subset SELECT over the parent output.
+
+#### Members (#backend-realtimesubsetcontext-members)
+
+| Name          | Type              | Description                                             |
+| ------------- | ----------------- | ------------------------------------------------------- |
+| `fields`      | `readonly Fields` |                                                         |
+| `source`      | `readonly Source` |                                                         |
+| `createQuery` | `() => Query`     | Return a fresh SELECT builder for each subset callback. |
+
+### RealtimeSubsetFactory (#backend-realtimesubsetfactory)
+
+```ts
+interface RealtimeSubsetFactory<Query, Types extends RealtimeSubsetTypes>
+```
+
+Optional native subset construction, independent of query preparation.
+
+#### Members (#backend-realtimesubsetfactory-members)
+
+| Name     | Type                                                                  | Description |
+| -------- | --------------------------------------------------------------------- | ----------- |
+| `create` | `<Parent>(parent: Parent) => RealtimeSubsetContextFor<Types, Parent>` |             |
+
+### RealtimeSubsetTypes (#backend-realtimesubsettypes)
+
+```ts
+interface RealtimeSubsetTypes
+```
+
+Adapter type family that derives a subset context from a concrete parent.
+Adapter authors specialize `context` using `this["parent"]` so selected
+columns and their native ORM value types survive through a query handle.
+
+#### Members (#backend-realtimesubsettypes-members)
+
+| Name      | Type                             | Description |
+| --------- | -------------------------------- | ----------- |
+| `context` | `readonly RealtimeSubsetContext` |             |
+| `parent`  | `readonly unknown`               |             |
+
 ### SealedLiveQuery (#backend-sealedlivequery)
 
 ```ts
@@ -451,11 +643,30 @@ HTTPS and do not put it in URLs, logs, or persistent browser storage.
 
 #### Members (#backend-sealedlivequery-members)
 
-| Name               | Type              | Description                                                              |
-| ------------------ | ----------------- | ------------------------------------------------------------------------ |
-| `capability`       | `readonly string` | Opaque encrypted bearer capability.                                      |
-| `expiresAt`        | `readonly number` | Capability expiry as Unix milliseconds.                                  |
-| `queryFingerprint` | `readonly string` | Stable identity used to prevent accidentally renewing a different query. |
+| Name               | Type              | Description                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `capability`       | `readonly string` | Opaque encrypted bearer capability.                                                                                                                                                                                                                                                                                                                         |
+| `expiresAt`        | `readonly number` | Capability expiry as Unix milliseconds.                                                                                                                                                                                                                                                                                                                     |
+| `issuedAt?`        | `readonly number` | Capability issue time as Unix milliseconds. For a capability received soon after it was issued, the client uses the lifetime, `expiresAt - issuedAt`, to avoid acting late when its own clock is behind the issuer's. It cannot help a capability that was already old when received. Optional; capabilities sealed by earlier SDK versions do not have it. |
+| `queryFingerprint` | `readonly string` | Stable identity used to prevent accidentally renewing a different query.                                                                                                                                                                                                                                                                                    |
+
+### SealedSubset (#backend-sealedsubset)
+
+```ts
+interface SealedSubset<Row>
+```
+
+JSON-compatible authorization to read a subset of one exact parent query.
+Each execution obtains fresh rows. The grant can be reused until expiry,
+including after renewal of the same parent query.
+
+#### Members (#backend-sealedsubset-members)
+
+| Name                     | Type              | Description                                                            |
+| ------------------------ | ----------------- | ---------------------------------------------------------------------- |
+| `capability`             | `readonly string` | Opaque encrypted bearer capability, transported over HTTPS.            |
+| `expiresAt`              | `readonly number` | Capability expiry as Unix milliseconds.                                |
+| `parentQueryFingerprint` | `readonly string` | Parent identity hint; the service independently validates the binding. |
 
 ### TypedRawSqlParameter (#backend-typedrawsqlparameter)
 
@@ -472,6 +683,56 @@ A raw SQL parameter with an explicit PostgreSQL text encoder and type hint.
 | `typeOid` | `readonly number`         | PostgreSQL type OID hint, or `0` to request SQL-context inference. |
 | `value`   | `readonly string \| null` | PostgreSQL text-format value, or `null` for SQL `NULL`.            |
 
+### NonEmptyArray (#backend-nonemptyarray)
+
+```ts
+type NonEmptyArray<T> = readonly [T, ...T[]]
+```
+
+One or more values, without a mutable array requirement.
+
+### PaginationSubsetSealer (#backend-paginationsubsetsealer)
+
+```ts
+type PaginationSubsetSealer<Row> = ((demand: unknown) => Promise<NonEmptyArray<SealedSubset<Row>>>) & { readonly __demand?: PaginationDemand }
+```
+
+Typed transport metadata follows the shared query-handler sealer convention.
+
+### PaginationValue (#backend-paginationvalue)
+
+```ts
+type PaginationValue = null | boolean | number | string
+```
+
+Values supported by the initial declarative comparison contract.
+
+### QuerySealingRequest (#backend-querysealingrequest)
+
+```ts
+type QuerySealingRequest<Demand = unknown> = { readonly type: "query" } | ([Demand] extends [never] ? never : { readonly demand: Demand; readonly type: "subset" })
+```
+
+The shared endpoint envelope. Its demand format belongs to the application.
+
+### QuerySealingResponse (#backend-querysealingresponse)
+
+```ts
+type QuerySealingResponse<Row> = SealedLiveQuery<Row> | NonEmptyArray<SealedSubset<Row>>
+```
+
+JSON-compatible data returned by a shared sealing endpoint.
+
+### QuerySubsetSealer (#backend-querysubsetsealer)
+
+```ts
+type QuerySubsetSealer<Row, Demand = unknown> = ((demand: Demand) => Promise<NonEmptyArray<SealedSubset<Row>>>) & {}
+```
+
+A demand validator/compiler can retain its serialized input type while
+accepting untrusted data. Framework adapters use the phantom, never a second
+demand validator. Applications can also pass a normally typed callback.
+
 ### RawSqlParameter (#backend-rawsqlparameter)
 
 ```ts
@@ -487,6 +748,22 @@ type RealtimeAdapterSource = "drizzle" | "kysely" | "custom"
 ```
 
 Bounded query-builder family recorded in encrypted capabilities.
+
+### RealtimeQuery (#backend-realtimequery)
+
+```ts
+type RealtimeQuery<Row, Query = RawSqlQuery<unknown>, Context = never> = { seal: () => Promise<SealedLiveQuery<Row>>; sealSubset: (query: SealableQuery<Query> | SubsetCallback<Context, Query>) => Promise<SealedSubset<Row>> } & SubsetSource<Context>
+```
+
+A captured server-side parent with optional native ORM subset construction.
+
+### RealtimeSubsetContextFor (#backend-realtimesubsetcontextfor)
+
+```ts
+type RealtimeSubsetContextFor<Types extends RealtimeSubsetTypes, Parent> = (Types & { readonly parent: Parent })["context"]
+```
+
+Apply an adapter's subset type family to one concrete parent query.
 
 ### RealtimeWrapper (#backend-realtimewrapper)
 

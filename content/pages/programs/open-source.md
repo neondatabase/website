@@ -18,7 +18,7 @@ updatedOn: '2026-12-16T06:30:00.000Z'
 image: '/images/social-previews/programs/open-source.jpg'
 ---
 
-Neon sponsors the open source developers build on: SDKs, Postgres clients, web frameworks, programming languages, and the apps that run on Neon.
+Neon is committed to giving back by sponsoring open source projects that we, our customers, and the wider web and agent developer community rely on: SDKs, Postgres clients, web frameworks, programming languages, and open source apps that run on Neon.
 
 <SponsoredProjects />
 
@@ -53,7 +53,7 @@ No. Any open source project developers rely on can apply, whatever database it u
 </FaqItem>
 
 <FaqItem question="What do you ask in return?">
-Show the [Neon logo](/brand) with a link to neon.com in one place we agree on: your README, docs, or site. Label it "Sponsored by Neon", or "Powered by Neon" if the project runs on Neon. Keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
+Show a [Neon badge](#badges) in your README or docs: "Sponsored by Neon", or "Powered by Neon" if the project runs on Neon. Keep it up for the term, and tell us if it moves or the project changes hands. No exclusivity, endorsements, or say in your roadmap or license.
 </FaqItem>
 
 <FaqItem question="How do you choose projects and amounts?">

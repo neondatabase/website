@@ -2,7 +2,7 @@
 
 Neon exposes branch-scoped logs. Logs are available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. A branch that can't serve logs at all answers `404` with `reason: telemetry_not_enabled` (the message says whether it's the wrong region or a branch not collecting telemetry yet), versus a `200` empty result when the branch is enabled but has no records in the window; an unknown branch answers `reason: branch_not_found`.
 
-Use Neon CLI 3.1 or newer first. **Decide which branch you are querying.** Without `--branch`, the CLI uses the branch pinned in `.neon`, or the project's default branch when the workspace isn't linked. A deployed function or bucket usually lives on a different branch than the one checked out for development, so an empty result is more often the wrong branch than a missing log.
+Use the CLI first. **Decide which branch you are querying.** Without `--branch`, the CLI uses the branch pinned in `.neon`, or the project's default branch when the workspace isn't linked. A deployed function or bucket usually lives on a different branch than the one checked out for development, so an empty result is more often the wrong branch than a missing log.
 
 ```bash
 neon logs query --since 1h
@@ -12,7 +12,7 @@ neon logs fields
 neon logs field-values service_name --since 1h
 ```
 
-`--source pg_endpoint` returns Postgres and PgBouncer records. An empty `pg_endpoint` result does not mean there were no errors, and with Postgres telemetry off it is always empty; the `neon-postgres` skill covers turning it on. The window defaults to 1h on `query` and 6h on `field-values`, and cannot exceed 7d on either. If Neon reports `--minimum-severity` as unsupported on a branch, use `--severity-text` instead (an exact, case-sensitive match, e.g. `ERROR`); severities vary by source, so confirm what a branch carries with `neon logs field-values severity_text`. Run `neon logs --help` for the full filter and pagination interface.
+The window defaults to 1h on `query` and 6h on `field-values`, and cannot exceed 7d on either. If Neon reports `--minimum-severity` as unsupported on a branch, use `--severity-text` instead (an exact, case-sensitive match, e.g. `ERROR`); severities vary by source, so confirm what a branch carries with `neon logs field-values severity_text`. Run `neon logs --help` for the full filter and pagination interface.
 
 `--logql` replaces the structured filters with a raw log query, which also accepts string metadata filters; `log_source` selects `postgres` or `pgbouncer`. Its stream label is `entity_type`, not `source`:
 
@@ -21,7 +21,7 @@ neon logs query --since 1h --logql '{entity_type="function"} |= "timeout"'
 neon logs query --since 1h --logql '{entity_type="pg_endpoint"} | log_source="postgres"'
 ```
 
-`neon logs loki` (Neon CLI 9.1 or newer) reads the same records through the Loki-compatible API below and prints Loki's JSON response: lines grouped by stream labels, with nanosecond timestamp strings where `logs query` rounds to the second. Use it when ordering within a second matters or a tool expects Loki output:
+`neon logs loki` reads the same records through the Loki-compatible API below and prints Loki's JSON response: lines grouped by stream labels, with nanosecond timestamp strings where `logs query` rounds to the second. Use it when ordering within a second matters or a tool expects Loki output:
 
 ```bash
 neon logs loki '{entity_type="function"} |= "timeout"' --since 30m --limit 100
@@ -31,7 +31,18 @@ neon logs loki '{entity_type="function"}' --endpoint label/scope_name/values --s
 
 It has no cursor. A result with `--limit` lines, or 10,000 lines (the server's cap, which adds no `warnings` entry), may be incomplete, so narrow `--since` or the selector instead of trusting it as complete.
 
-If the CLI is unavailable, fall back to the Neon MCP server's read-only `query_logs`, `query_loki_logs`, `list_log_fields`, and `list_log_field_values` tools.
+## Postgres and PgBouncer logs
+
+`--source pg_endpoint` returns both. With `neon logs loki`, select one with `{entity_type="pg_endpoint"} | log_source="postgres"` or `log_source="pgbouncer"`.
+
+- **Telemetry has to be on.** Turn it on under the project's Settings > Postgres, or set `settings.postgres_telemetry_enabled` in a project update. Either change restarts all of the project's computes, so ask first. While it's off, results are always empty.
+- **Only [selected messages](https://neon.com/docs/introduction/postgres-logs.md) are included**, so an empty result doesn't mean there were no errors. For connection and duration logs, use a [server log export](https://neon.com/docs/reference/metrics-logs.md#postgres-logs) on Scale.
+- **Slow-query logging is off by default.** Ask before you set `log_min_duration_statement`, because logged SQL can include real values.
+- **To count records by severity,** use the metric query in [Loki-compatible read API](#loki-compatible-read-api).
+
+## Without the CLI
+
+Use the Neon MCP server's read-only `query_logs`, `query_loki_logs`, `list_log_fields`, and `list_log_field_values` tools.
 
 ## Loki-compatible read API
 
@@ -79,7 +90,7 @@ const { data: serviceNames } = await neon.logs.fieldValues({
 
 `query`'s iterator always throws on error, but `fields` and `fieldValues` follow the client's `throwOnError`, which defaults to `false` and hands back `{ data, error }`. `fieldValues` resolves to the whole response, not a bare array: read `serviceNames.values`, and treat them as an arbitrary subset whenever `serviceNames.is_truncated` is true.
 
-`neon.logs.loki` (`@neon/sdk` 7.11 or newer) calls the Loki-compatible API with the client's key and returns Loki's response body unchanged:
+`neon.logs.loki` calls the Loki-compatible API with the client's key and returns Loki's response body unchanged:
 
 ```typescript
 const { data, error } = await neon.logs.loki.queryRange({

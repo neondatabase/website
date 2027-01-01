@@ -9,8 +9,8 @@ summary: >-
   databases in that branch. Use it to recover from accidental data loss or
   schema changes on production, main, or child branches. Before restoring, Time Travel Assist lets you run read-only queries
   against any historical point to confirm the exact restore target. After
-  restoring, a backup branch is automatically created so you can roll back if
-  needed.
+  restoring from the Console, or when you name a backup, a backup branch is
+  created so you can roll back if needed.
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/branching-pitr
@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-07T18:32:39.968Z'
+updatedOn: '2026-12-30T21:58:49.517Z'
 ---
 
 <InfoBlock>
@@ -51,29 +51,33 @@ The default **history window** for a Neon project differs by plan. You can rever
 
 A few key points to keep in mind about the restore operation:
 
-- [Restore backups are created automatically in case you make a mistake](#automatic-backups)
+- [Restores from the Console create a backup automatically, in case you make a mistake](#automatic-backups)
 - [Current data is overwritten](#overwrite-not-a-merge)
 - [All databases on a branch are restored](#changes-apply-to-all-databases)
 - [Connections to the selected branch are temporarily interrupted](#connections-temporarily-interrupted)
 
 #### Automatic backups
 
-In case you need to rollback a restore, Neon preserves the branch's final state before the restore operation in an automatically created backup branch, which takes the following format:
+When you restore from the Console, Neon saves the branch's state before the restore in an automatically created backup branch, so you can roll back. The branch name takes this format:
 
 ```
-{branch_name}_old_{head_timestamp}
+{branch_name}_old_{restore_point}
 ```
+
+The timestamp is the point in time you restored to, in UTC, such as `main_old_2026-12-30T21:43:00Z`. If a branch with that name already exists, Neon adds a suffix such as ` (2)`.
 
 You can use this backup to rollback the restore operation if necessary. The backup branches are listed on the **Branches** page in the Neon Console among your other branches.
+
+With the CLI or API, a backup is kept only if you name it (`--preserve-under-name` or `preserve_under_name`). A name is required when you restore a branch to its own history.
 
 Backup branches follow the standard branch deletion rules. See [Deleting backup branches](#deleting-backup-branches) for details.
 
 #### How a restore affects root branches
 
-A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [snapshots and backup schedules](/docs/guides/backup-restore) are only available on root branches.
+A restore can change whether your branch is a [root branch](/docs/manage/branches#root-branch), which matters because [backup schedules](/docs/guides/backup-restore) are only available on root branches, and manual snapshots depend on your account supporting snapshots on child branches.
 
 - **Restore a root branch from its own history:** The branch stays a root branch. The backup branch is also a root branch.
-- **Restore a root branch from another branch:** The branch becomes a child of the source branch, so you can no longer create snapshots or backup schedules for it. The backup branch holds the original data and becomes a root branch.
+- **Restore a root branch from another branch:** The branch becomes a child of the source branch. Scheduled backups on it may stop running, and you may not be able to set or edit its backup schedule. You can create manual snapshots on it only if your account supports snapshots on child branches. The backup branch holds the original data and becomes a root branch.
 - **Restore a child branch:** The branch stays a child branch.
 
 <Admonition type="warning">
@@ -109,7 +113,7 @@ Similar to the manual restore operation using the Neon Console and API described
 
 1. On initiating a restore action, Neon builds a new point-in-time branch by matching your selected timestamp to the corresponding LSN of the relevant entries in the shared WAL record.
 1. Your branch keeps its branch ID, name, and compute, so your connection string doesn't change. Its data is replaced with the data at the restore point.
-1. The pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_head_timestamp_, so you can roll back if needed.
+1. When you restore from the Console, the pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_restore_point_, so you can roll back if needed. From the CLI or API, a backup is kept only when you name one with `--preserve-under-name` or `preserve_under_name`.
 1. The restored branch's parent is updated to reflect where its data now comes from. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 
 </details>
@@ -150,7 +154,7 @@ First, select the **Branch to restore**. This is the target branch for the resto
 
 1.  Switch to the **From another branch** tab.
 1.  Select the branch that you want to restore data from. If the branch you're restoring is a root branch, it becomes a child of this source branch. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
-1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from latest data (head)**.
+1.  By default, the operation pulls the latest data from the source branch. If you want to pull from an earlier point in time, disable **Restore from the latest data (head)**.
 
     The timestamp selector will appear.
 
@@ -167,10 +171,10 @@ All databases on the selected branch are instantly updated with the data and sch
 Using the CLI, you can restore a branch to an earlier point in its own history or another branch's history using the following command:
 
 ```bash shouldWrap
-neon branches restore <target id|name> <source id|name @ timestamp|lsn>
+neon branches restore <target id|name> <source id|name>[@timestamp|lsn]
 ```
 
-In the `target id|name` field, specify the ID or name of the branch you want to restore. In the `source id|name timestamp|lsn` field, specify the source branch you want to restore from (mandatory), along with the point-in-time identifier (optional), which can be either an RFC 3339-formatted timestamp or the LSN. If you omit the point-in-time identifier, the operation defaults to the latest data (HEAD) for the source branch. Concatenate the source identifier and time identifier with `@`: for example, `development@2023-12-12T12:00:00Z`.
+In the `target id|name` field, specify the ID or name of the branch you want to restore. In the `source id|name` field, specify the source branch you want to restore from (mandatory), along with the point-in-time identifier (optional), which can be either an RFC 3339-formatted timestamp or the LSN. If you omit the point-in-time identifier, the operation defaults to the latest data (HEAD) for the source branch. Concatenate the source identifier and time identifier with `@`: for example, `development@2023-12-12T12:00:00Z`. Add `--project-id <project id>` unless the folder is linked with [`neon link`](/docs/cli/link) or `NEON_PROJECT_ID` is set.
 
 #### Restore a branch to its own history
 
@@ -180,7 +184,15 @@ If you want to restore a branch to an earlier point in time, use the syntax `^se
 neon branches restore development ^self@2024-01-01T00:00:00Z --preserve-under-name development_old
 ```
 
-This command resets the target branch `development` to its state at the start of 2024. The command also preserves the original state of the branch in a backup file called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self).
+This command resets the target branch `development` to its state at the start of 2024. The command also preserves the original state of the branch in a backup branch called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self).
+
+To pick a restore time, read it from the database once the last change you want to keep has committed:
+
+```sql
+SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
+```
+
+Don't use `now()` from inside that change's transaction: it returns the transaction's start, so restoring to it drops the change.
 
 #### Restore from parent
 
@@ -214,12 +226,12 @@ POST /projects/{project_id}/branches/{branch_id_to_restore}/restore
 
 This endpoint lets you restore a branch using the following request parameters:
 
-| Parameter               | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ----------------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **source_branch_id**    | `string` | Yes      | The ID of the branch you want to restore from.<br /><br />To restore to the latest data (head), omit `source_timestamp` and `source_lsn`.<br /><br />To restore a branch to its own history (`source_branch_id` equals branch's own Id), you must include:<br />- A time period: `source_timestamp` or `source_lsn`<br />- A backup branch: `preserve_under_name`                                                                                                                                                                                                                                         |
-| **source_lsn**          | `string` | No       | A Log Sequence Number (LSN) on the source branch. The branch will be restored with data up to this LSN.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **source_timestamp**    | `string` | No       | A timestamp indicating the point in time on the source branch to restore from. Use RFC 3339 format for the date-time string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **preserve_under_name** | `string` | No       | If specified, a backup is created: the latest version of the branch's state is preserved under a new branch using the specified name.<br /><br />**Note:** This field is required if:<br />- The branch has children. All child branches will be moved to the newly created branch.<br />- You are restoring a branch to its own history (`source_branch_id` equals the branch's own ID).<br />- The branch is protected, has a parent, and you're restoring it from a branch other than itself or its parent. A protected branch can't be restored from its own parent, even with `preserve_under_name`. |
+| Parameter               | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **source_branch_id**    | `string` | Yes      | The ID of the branch you want to restore from.<br /><br />To restore to the latest data (head), omit `source_timestamp` and `source_lsn`.<br /><br />To restore a branch to its own history (`source_branch_id` equals branch's own Id), you must include:<br />- A time period: `source_timestamp` or `source_lsn`<br />- A backup branch: `preserve_under_name`                                                                                                                                                                                                                                                                                                   |
+| **source_lsn**          | `string` | No       | A Log Sequence Number (LSN) on the source branch. The branch will be restored with data up to this LSN.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| **source_timestamp**    | `string` | No       | A timestamp indicating the point in time on the source branch to restore from. Use RFC 3339 format for the date-time string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **preserve_under_name** | `string` | No       | If specified, a backup is created: the latest version of the branch's state is preserved under a new branch using the specified name.<br /><br />**Note:** This field is required if:<br />- The branch has children. On a child branch, its children move to the newly created branch; on a root branch, they stay with the restored branch.<br />- You are restoring a branch to its own history (`source_branch_id` equals the branch's own ID).<br />- The branch is protected, has a parent, and you're restoring it from a branch other than itself or its parent. A protected branch can't be restored from its own parent, even with `preserve_under_name`. |
 
 #### Restoring a branch to its own history
 
@@ -277,7 +289,7 @@ curl --request POST \ // [!code word:br-damp-smoke-91135977]
 </TabItem>
 </Tabs>
 
-To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it.
+To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it (if you restored from the Console or named a backup).
 
 If you need to revert your changes, use [Instant restore](/docs/postgres/backup-restore/branch-restore) again and select the backup branch as the source, since the backup is not a parent branch.
 
@@ -286,7 +298,7 @@ If you need to revert your changes, use [Instant restore](/docs/postgres/backup-
 Backup branches are deletable except in two cases:
 
 - A backup branch that is the project's last remaining root branch cannot be deleted. This can happen when you restore a root branch from a child branch: the backup branch holds the original data and may be the only root branch left.
-- A backup branch cannot be deleted if it has child branches.
+- A backup branch cannot be deleted if it has child branches. After you restore a child branch to its own history, its existing child branches become children of the backup, and so does the restored branch itself. After you restore a root branch to its own history, its child branches stay with it, and the backup is a root branch with no children.
 
 To delete a backup branch:
 
@@ -294,10 +306,12 @@ To delete a backup branch:
 2. Find the backup branch you want to delete. It will have a name with the following format:
 
    ```
-   {branch_name}_old_{head_timestamp}
+   {branch_name}_old_{restore_point}
    ```
 
 3. Select **Delete** from the menu.
+
+With the CLI, run `neon branches delete <backup branch name>`.
 
 If you cannot delete a backup branch, you can still free up its storage space. If you're certain you no longer need the data in a backup branch, connect to the branch and drop its databases or tables. **Be sure to connect to the correct branch when doing this**. You can connect to a backup branch just like any other branch via the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or an SQL client like [psql](/docs/connect/query-with-psql-editor).
 
@@ -312,6 +326,6 @@ There are minimal impacts to billing from the instant restore and Time Travel As
 
 ## Limitations
 
-- **Restoring a root branch from another branch makes it a child branch.** The restored branch can no longer use snapshots or backup schedules. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
+- **Restoring a root branch from another branch makes it a child branch.** Scheduled backups on the restored branch may stop running, and you may not be able to set or edit its backup schedule. Manual snapshots depend on your account's support for snapshots on child branches. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 - Deleting backup branches is only supported in certain cases. See [Deleting backup branches](#deleting-backup-branches) for details.
 - Instant restore (PITR) is currently not supported on branches created from a snapshot restore. If you restore a snapshot to create a new branch, you cannot perform point-in-time restore on that branch at this time. Attempting to do so will return an error: `restore from snapshot on target branch is still ongoing`.
