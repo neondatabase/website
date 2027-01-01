@@ -15,7 +15,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/oauth
-updatedOn: '2026-12-30T08:08:26.276Z'
+updatedOn: '2027-01-01T14:35:00.030Z'
 ---
 
 OAuth lets users sign in with their Google, GitHub, Vercel, Microsoft, Apple, or Discord account. Managed Better Auth handles the OAuth flow and creates a session after authorization.
@@ -198,7 +198,7 @@ Managed Better Auth checks the request before it starts the link:
 
 - The request must come from a [trusted domain](/docs/auth/guides/configure-domains). A relative `callbackURL` resolves against that `Origin`.
 - The user must be signed in.
-- The user's email must be verified. This applies even when your project doesn't require email verification for sign-in. An unverified user gets `403` `EMAIL_NOT_VERIFIED`. See [Email verification](/docs/auth/guides/email-verification).
+- For a redirect link, the user's email must be verified. This applies even when your project doesn't require email verification for sign-in. An unverified user gets `403` `EMAIL_NOT_VERIFIED`. An ID-token link (`linkSocial()` with `idToken`) doesn't get this check. See [Email verification](/docs/auth/guides/email-verification).
 - With [shared keys](#about-shared-keys), you can't pass `scopes` or `additionalParams`, because one Neon OAuth app serves every project. The request fails with `400` `SHARED_PROVIDER_PARAMS_NOT_ALLOWED`. To request extra scopes, [use your own OAuth app](#replace-shared-google-keys).
 
 `linkSocial()` returns a start URL and the SDK sends the browser there. The start URL works once. Opening it again returns `409` `LINK_INIT_ALREADY_USED`, so call `linkSocial()` again to retry.
@@ -225,19 +225,21 @@ In rare cases, the link is refused while the verifier is redeemed, because somet
 
 ### Link error codes
 
-| Status | Code                                 | Cause                                                                               |
-| ------ | ------------------------------------ | ----------------------------------------------------------------------------------- |
-| `403`  | `INVALID_ORIGIN`                     | The request's `Origin` isn't a trusted domain                                       |
-| `401`  | `UNAUTHORIZED`                       | No signed-in session                                                                |
-| `403`  | `EMAIL_NOT_VERIFIED`                 | The user's email isn't verified                                                     |
-| `404`  | `PROVIDER_NOT_FOUND`                 | The provider isn't enabled on this branch                                           |
-| `400`  | `SHARED_PROVIDER_PARAMS_NOT_ALLOWED` | `scopes` or `additionalParams` sent with shared keys                                |
-| `409`  | `LINK_INIT_ALREADY_USED`             | The start URL was already opened                                                    |
-| `401`  | `LINK_SESSION_NOT_FOUND`             | The verifier was redeemed without a signed-in session                               |
-| `403`  | `LINK_SESSION_MISMATCH`              | The verifier was redeemed by a different session than the one that started the link |
-| `400`  | `LINK_CALLBACK_NOT_FOUND`            | The provider step didn't finish before the verifier was redeemed                    |
-| `400`  | `VERIFICATION_NOT_FOUND`             | The verifier is unknown, expired, or already used                                   |
-| `400`  | `SESSION_CHALLENGE_COOKIE_NOT_FOUND` | The verifier was redeemed from a different browser                                  |
+| Status | Code                                  | Cause                                                                               |
+| ------ | ------------------------------------- | ----------------------------------------------------------------------------------- |
+| `403`  | `INVALID_ORIGIN`                      | The request's `Origin` isn't a trusted domain                                       |
+| `401`  | `UNAUTHORIZED`                        | No signed-in session                                                                |
+| `403`  | `EMAIL_NOT_VERIFIED`                  | Redirect links only: the user's email isn't verified                                |
+| `404`  | `PROVIDER_NOT_FOUND`                  | The provider isn't enabled on this branch                                           |
+| `400`  | `SHARED_PROVIDER_PARAMS_NOT_ALLOWED`  | `scopes` or `additionalParams` sent with shared keys                                |
+| `409`  | `LINK_INIT_ALREADY_USED`              | The start URL was already opened                                                    |
+| `401`  | `LINK_SESSION_NOT_FOUND`              | The verifier was redeemed without a signed-in session                               |
+| `403`  | `LINK_SESSION_MISMATCH`               | The verifier was redeemed by a different session than the one that started the link |
+| `400`  | `LINK_CALLBACK_NOT_FOUND`             | The provider step didn't finish before the verifier was redeemed                    |
+| `400`  | `VERIFICATION_NOT_FOUND`              | The verifier is unknown, expired, or already used                                   |
+| `400`  | `SESSION_CHALLENGE_COOKIE_NOT_FOUND`  | The verifier was redeemed from a different browser                                  |
+| `400`  | `SESSION_CHALLENGE_COOKIE_TAMPERED`   | The browser's session challenge cookie was altered                                  |
+| `400`  | `SESSION_CHALLENGE_VALIDATION_FAILED` | The session challenge cookie doesn't match the verifier                             |
 
 ## Production setup
 
