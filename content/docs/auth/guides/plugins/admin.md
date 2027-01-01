@@ -10,7 +10,7 @@ summary: >-
   Admin operations require an authenticated session with HTTP-only cookies, and
   impersonation sessions are capped at 1 hour.
 enableTableOfContents: true
-updatedOn: '2026-10-09T15:55:57.334Z'
+updatedOn: '2026-12-30T15:59:32.382Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides support for Admin plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Admin plugin.
@@ -28,9 +28,9 @@ The Admin plugin provides APIs to manage your users and their authentication sta
 - A Neon project with **Auth enabled**
 - An existing user with an **admin** role to call Admin APIs.
 
-  You can assign the **admin** role to a user through the Neon Console. Navigate to **Auth** → **Users**, open the three‑dot menu next to the user, and select **Make admin**.
+  You can assign the **admin** role to a user through the Neon Console. Open **Better Auth**, open the three-dot menu next to the user under **Recent sign ups**, and select **Make admin**.
 
-  ![Assign admin role in Neon Console](/docs/auth/make-admin.png)
+  ![The Better Auth page with a user's three-dot menu open, showing Make admin](/docs/auth/make-admin.png)
 
 ## Use Admin with SDK methods
 

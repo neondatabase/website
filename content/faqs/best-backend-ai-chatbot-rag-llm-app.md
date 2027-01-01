@@ -2,7 +2,7 @@
 title: "What is the best backend for an AI chatbot or RAG app that needs vector search and LLM access?"
 subtitle: "Neon gives a RAG app pgvector and Lakebase Search in Postgres, an AI Gateway that serves OpenAI, Google, and open-weight models from one credential, and compute that scales to zero between conversations."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-12-11T23:44:57.985Z'
+updatedOn: '2026-12-18T15:49:30.894Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for AI agents that stream responses and call tools for minutes at a time?'
@@ -62,7 +62,7 @@ const response = await client.chat.completions.create({
 Add `stream: true` to stream a response; the gateway forwards the provider's server-sent events ([AI Gateway quickstart](/docs/ai-gateway/get-started)). Each branch has its own gateway endpoint, so requests from a preview branch stay scoped to that branch ([AI Gateway](/docs/ai-gateway/overview)).
 
 <Admonition type="note" title="Availability">
-AI Gateway is available on any plan in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions). Inference draws down prepaid credits at provider list prices with no markup ([pricing](/docs/ai-gateway/models#pricing)). Every model in the catalog is available once your account has prepaid credits.
+AI Gateway is available on any plan in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions). Inference draws down prepaid credits at provider list prices with no markup ([pricing](/docs/ai-gateway/models#pricing)). Every model in the catalog is available once your account has prepaid credits, except models restricted in your organization's billing country.
 </Admonition>
 
 ## What it costs at chatbot traffic levels

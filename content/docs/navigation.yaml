@@ -926,6 +926,8 @@
                   slug: realtime/sdks/typescript/backend
                 - title: 'Client'
                   slug: realtime/sdks/typescript/client
+                - title: 'Client types'
+                  slug: realtime/sdks/typescript/client-types
                 - title: 'React'
                   slug: realtime/sdks/typescript/react
                 - title: 'TanStack DB'
@@ -952,6 +954,9 @@
           slug: compute/functions/python
         - title: Use templates
           slug: compute/functions/templates
+        - title: Vite plugin
+          slug: compute/functions/vite
+          tag: new
         - title: Deploy and manage
           slug: compute/functions/deploy
         - title: Custom domains
@@ -1804,6 +1809,10 @@
               slug: reference/typescript-sdk
             - title: Effect bindings
               slug: reference/effect-sdk
+            - title: '@neon/verify'
+              slug: reference/verify
+              tag: new
+              tagTheme: green
             - title: Migrate to @neon/sdk
               slug: reference/migrate-api-client-to-sdk
             - title: Python SDK (Neon API)

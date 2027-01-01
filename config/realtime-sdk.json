@@ -8,7 +8,15 @@
     {
       "name": "Client",
       "entryPoint": "packages/realtime/src/client.ts",
-      "importSpecifier": "@neon/realtime/client"
+      "importSpecifier": "@neon/realtime/client",
+      "pages": [
+        {
+          "slug": "client",
+          "kinds": ["Function", "Class", "Variable"],
+          "names": ["RealtimeClient", "RealtimeClientOptions"]
+        },
+        { "slug": "client-types", "kinds": ["Interface", "Type alias", "Re-export"] }
+      ]
     },
     {
       "name": "React",

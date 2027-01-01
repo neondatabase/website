@@ -9,8 +9,8 @@ summary: >-
   databases in that branch. Use it to recover from accidental data loss or
   schema changes on production, main, or child branches. Before restoring, Time Travel Assist lets you run read-only queries
   against any historical point to confirm the exact restore target. After
-  restoring, a backup branch is automatically created so you can roll back if
-  needed.
+  restoring from the Console, or when you name a backup, a backup branch is
+  created so you can roll back if needed.
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/branching-pitr
@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-30T14:01:39.613Z'
+updatedOn: '2026-12-30T21:58:49.517Z'
 ---
 
 <InfoBlock>
@@ -51,18 +51,20 @@ The default **history window** for a Neon project differs by plan. You can rever
 
 A few key points to keep in mind about the restore operation:
 
-- [Restore backups are created automatically in case you make a mistake](#automatic-backups)
+- [Restores from the Console create a backup automatically, in case you make a mistake](#automatic-backups)
 - [Current data is overwritten](#overwrite-not-a-merge)
 - [All databases on a branch are restored](#changes-apply-to-all-databases)
 - [Connections to the selected branch are temporarily interrupted](#connections-temporarily-interrupted)
 
 #### Automatic backups
 
-In case you need to rollback a restore, Neon preserves the branch's final state before the restore operation in an automatically created backup branch, which takes the following format:
+When you restore from the Console, Neon saves the branch's state before the restore in an automatically created backup branch, so you can roll back. The branch name takes this format:
 
 ```
-{branch_name}_old_{head_timestamp}
+{branch_name}_old_{restore_point}
 ```
+
+The timestamp is the point in time you restored to, in UTC, such as `main_old_2026-12-30T21:43:00Z`. If a branch with that name already exists, Neon adds a suffix such as ` (2)`.
 
 You can use this backup to rollback the restore operation if necessary. The backup branches are listed on the **Branches** page in the Neon Console among your other branches.
 
@@ -111,7 +113,7 @@ Similar to the manual restore operation using the Neon Console and API described
 
 1. On initiating a restore action, Neon builds a new point-in-time branch by matching your selected timestamp to the corresponding LSN of the relevant entries in the shared WAL record.
 1. Your branch keeps its branch ID, name, and compute, so your connection string doesn't change. Its data is replaced with the data at the restore point.
-1. The pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_head_timestamp_, so you can roll back if needed.
+1. When you restore from the Console, the pre-restore state of your branch is preserved in a new backup branch named _branch_name_old_restore_point_, so you can roll back if needed. From the CLI or API, a backup is kept only when you name one with `--preserve-under-name` or `preserve_under_name`.
 1. The restored branch's parent is updated to reflect where its data now comes from. See [How a restore affects root branches](#how-a-restore-affects-root-branches).
 
 </details>
@@ -287,7 +289,7 @@ curl --request POST \ // [!code word:br-damp-smoke-91135977]
 </TabItem>
 </Tabs>
 
-To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it.
+To make sure you choose the right restore point, we encourage you to use [Time Travel Assist](/docs/postgres/backup-restore/time-travel-assist) before running a restore job, but the backup branch is there if you need it (if you restored from the Console or named a backup).
 
 If you need to revert your changes, use [Instant restore](/docs/postgres/backup-restore/branch-restore) again and select the backup branch as the source, since the backup is not a parent branch.
 
@@ -304,7 +306,7 @@ To delete a backup branch:
 2. Find the backup branch you want to delete. It will have a name with the following format:
 
    ```
-   {branch_name}_old_{head_timestamp}
+   {branch_name}_old_{restore_point}
    ```
 
 3. Select **Delete** from the menu.

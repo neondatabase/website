@@ -1,6 +1,6 @@
 ---
 title: Branching with the Neon CLI
-subtitle: Learn how to create and delete branches with the Neon CLI
+subtitle: Create, list, delete, and reset branches with the Neon CLI, and try a schema change on a branch
 summary: >-
   Neon CLI branch management guide with runnable examples for neon branches
   create, list, delete, reset, restore, set-expiration, and schema-diff,
@@ -11,7 +11,7 @@ summary: >-
   Console and API equivalents for these operations are covered on separate
   pages.
 enableTableOfContents: true
-updatedOn: '2026-12-08T18:59:49.948Z'
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 The examples in this guide demonstrate creating, viewing, and deleting branches using the Neon CLI. For other branch-related CLI commands, refer to the [Neon CLI branch commands](/docs/cli/branches). This guide also describes how to use the `--api-key` option to authenticate CLI branching commands from the command line.
@@ -22,11 +22,11 @@ The examples show the default `table` output format. The Neon CLI also supports 
 
 - The Neon CLI. See [Install the Neon CLI](/docs/cli/install) for instructions.
 - To run CLI commands, you must either authenticate through your browser or supply an API key using the `--api-key` option. See [Connect with the Neon CLI](/docs/cli/install#connect).
-- A Neon project. To create one, run `neon projects create --name my-project --no-secrets`, and use the project ID it prints in place of `crimson-voice-12345678` in the examples.
+- A Neon project. To create one, run `neon projects create --name my-project --region-id aws-us-east-2 --no-secrets`, and use the project ID it prints in place of `crimson-voice-12345678` in the examples. If your account belongs to more than one organization, add `--org-id <org-id>` (find IDs with `neon orgs list`).
 
 ## Create a branch with the CLI
 
-The following Neon CLI command creates a branch. This command requires specifying which project to use. You can use the `--project-id` option or set a default project using `neon set-context`. To view the CLI documentation for this command, refer to the [Neon CLI reference](/docs/cli/branches#create).
+The following Neon CLI command creates a branch. This command requires specifying which project to use. You can use the `--project-id` option or link the folder to a project with [`neon link`](/docs/cli/link). To view the CLI documentation for this command, refer to the [Neon CLI reference](/docs/cli/branches#create).
 The command response includes the branch ID, the compute endpoint ID, and the connection URI for connecting to the branch.
 
 <Admonition type="tip">
@@ -39,7 +39,7 @@ neon branches create
 Branch
 Name           br-lucky-mud-123456
 ID             br-lucky-mud-123456
-Current State  ready
+Current State  init
 Created At     2026-07-24T20:22:42Z
 
 Compute
@@ -68,7 +68,7 @@ neon branches create --name hotfix/critical-fix --parent development --project-i
 Branch
 Name           hotfix/critical-fix
 ID             br-misty-mud-123456
-Current State  ready
+Current State  init
 Created At     2026-04-23T17:04:10Z
 
 Compute
@@ -90,10 +90,11 @@ neon branches create --name dev --parent main --no-secrets --project-id crimson-
 neon psql dev --project-id crimson-voice-12345678 -- -c "ALTER TABLE items ADD COLUMN created_at timestamptz DEFAULT now()"
 neon psql dev --project-id crimson-voice-12345678 -- -c "SELECT * FROM items"
 neon psql main --project-id crimson-voice-12345678 -- -c "\d items"
+neon psql main --project-id crimson-voice-12345678 -- -c "SELECT * FROM items"
 neon branches schema-diff main dev --project-id crimson-voice-12345678
 ```
 
-On `dev`, both rows are still there, now with a `created_at` value. `\d items` on `main` still shows only `id` and `value`. [`schema-diff`](/docs/cli/branches#schema-diff) shows what the branch changed (excerpt):
+On `dev`, both rows are still there, now with a `created_at` value. On `main`, `\d items` still shows only `id` and `value`, and both rows are unchanged. [`schema-diff`](/docs/cli/branches#schema-diff) shows what the branch changed (excerpt):
 
 ```diff
  CREATE TABLE public.items (
@@ -104,11 +105,11 @@ On `dev`, both rows are still there, now with a `created_at` value. `\d items` o
  );
 ```
 
-When the change is right, apply it to `main`, for example with your migration tool. To discard it, [reset the branch from its parent](#resetting-a-branch-from-its-parent) or [delete it](#delete-a-branch-with-the-cli).
+When the change is right, apply it to `main`, for example with your migration tool. To discard it, [reset the branch from its parent](#resetting-a-branch-from-its-parent) or [delete it](#delete-a-branch-with-the-cli). If you created a project just to try this, delete it when you're done with `neon projects delete crimson-voice-12345678`, which removes all of its branches and data.
 
 ## List branches with the CLI
 
-The following Neon CLI command lists all branches in your Neon project, as well as any branches shared with you. This command requires specifying which project to use. You can use the `--project-id` option or set a default project using `neon set-context`. To view the CLI documentation for this method, refer to the [Neon CLI reference](/docs/cli/branches#list).
+The following Neon CLI command lists all branches in your Neon project, as well as any branches shared with you. This command requires specifying which project to use. You can use the `--project-id` option or link the folder to a project with `neon link`. To view the CLI documentation for this method, refer to the [Neon CLI reference](/docs/cli/branches#list).
 
 First, list your projects to get your project ID:
 
@@ -134,12 +135,12 @@ development               br-calm-sky-123456   ready          never       2026-0
 ```
 
 <Admonition type="tip">
-To avoid specifying `--project-id` with each command, use `neon set-context` to set your default project and organization. See [set-context](/docs/cli/set-context) for details.
+To avoid specifying `--project-id` with each command, run `neon link` in your project folder to link it to a project. See [link](/docs/cli/link) for details.
 </Admonition>
 
 ## Delete a branch with the CLI
 
-The following Neon CLI command deletes the specified branch. This command requires a `--project-id` option unless you've set a default project with `neon set-context`. To view the CLI documentation for this command, refer to the [Neon CLI reference](/docs/cli/branches#delete). You can delete a branch by its ID or name.
+The following Neon CLI command deletes the specified branch. This command requires a `--project-id` option unless you've linked the folder with `neon link`. To view the CLI documentation for this command, refer to the [Neon CLI reference](/docs/cli/branches#delete). You can delete a branch by its ID or name.
 
 ```bash
 neon branches delete br-lucky-mud-123456 --project-id crimson-voice-12345678

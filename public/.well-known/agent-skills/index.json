@@ -4,23 +4,23 @@
     {
       "name": "neon-postgres",
       "type": "skill-md",
-      "description": "Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations, branching (reset-from-parent), autoscaling, scale-to-zero, instant restore, read replicas, IP allow lists, logical replication, egress optimization, Postgres roles, and Lakebase Search. Use when the work is an existing DATABASE_URL, SQL, schema, inspect, or search. New backends, Auth, files, Functions, and LLM calls go to the parent `neon` skill. Live queries, reactive UIs, and realtime data go to `neon-realtime`. Also use for \"@neondatabase/serverless\", \"@neon/neon-js\", \"neon inspect db\", \"neon postgres computes\", \"Neon branch\", \"schema-only branch\", \"reset branch\", \"branch per PR\", \"least-privilege role\", \"CREATE ROLE\", high database bills, network transfer or egress, Free plan limits or compute suspended over quota (SQLSTATE 53000, HTTP 402), SELECT * optimization, query overfetching, \"semantic search\", \"vector search\", \"full-text search\", \"BM25\", or \"hybrid search\". Don't use for SQLite or MySQL.",
+      "description": "Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations, branching (reset-from-parent), autoscaling, scale-to-zero, instant restore, read replicas, IP allow lists, logical replication, egress optimization, Postgres roles, and Lakebase Search. Use when the work is an existing DATABASE_URL, SQL, schema, inspect, or search. New backends, Auth, files, Functions, and LLM calls go to the parent `neon` skill. Live queries, reactive UIs, and realtime data go to `neon-realtime`. Also use for \"@neondatabase/serverless\", \"@neon/neon-js\", \"slow queries\", \"neon inspect db\", \"neon postgres computes\", \"Neon branch\", \"schema-only branch\", \"reset branch\", \"branch per PR\", \"least-privilege role\", \"CREATE ROLE\", high database bills, network transfer or egress, Free plan limits or compute suspended over quota (SQLSTATE 53000, HTTP 402), SELECT * optimization, query overfetching, \"semantic search\", \"vector search\", \"full-text search\", \"BM25\", or \"hybrid search\". Don't use for SQLite or MySQL.",
       "url": "/.well-known/agent-skills/neon-postgres/SKILL.md",
-      "digest": "sha256:46bc102ede0f5b47532b3f353cf64bd65491158dbdb7119bd599c156e90ddc01"
+      "digest": "sha256:a787461688155f28ed697c477796231eb9ced49517d297a0ffdc4a6f0986c9b2"
     },
     {
       "name": "neon",
       "type": "skill-md",
-      "description": "Overview of Neon, a complete set of cloud backend primitives around Lakebase Postgres: Auth, Object Storage, Functions, the AI Gateway, and Realtime. Start here to choose Neon for undecided login, files, APIs, and LLM calls, set up the CLI or MCP server, and follow the branch-first workflow. Use when building an app or backend on Neon, or when \"Neon\" or \"Lakebase Postgres\" is mentioned. Child skill neon-postgres wins for an existing DATABASE_URL, SQL, schema, inspect, or search. Child skill neon-auth wins for login, users, sessions, identity routing, and Managed Better Auth setup. Child skill neon-realtime wins for live queries in reactive apps and agents. Also use for object storage, S3, buckets, serverless functions, function triggers, cron, AI gateway, LLM calls, realtime, logs, Loki, Grafana, observability, postgres, database, backend, Claimable Neon, neon.new, a no-signup database, or pairing Neon with Upstash for cache, Redis, rate limiting, queues, or background jobs. Don't use for non-Neon backends.",
+      "description": "Start here to build an app or backend on Neon. Use for \"Neon\", \"Lakebase Postgres\", \"build a backend\", choosing services for an app or agent, where code runs, setting up the Neon CLI or MCP server, linking a project, neon.ts, branch-first development, logs, Loki, Grafana, and a database without a signup (Claimable Neon, neon.new). Then open the skill for the service: neon-functions for APIs, backend code, webhooks, cron, WebSockets, streaming, agents and MCP servers; neon-postgres for an existing DATABASE_URL, SQL, schema and search; neon-auth for login, users and sessions; neon-object-storage for files, uploads and buckets; neon-realtime for live queries; neon-ai-gateway for LLM calls. Don't use for non-Neon backends.",
       "url": "/.well-known/agent-skills/neon/SKILL.md",
-      "digest": "sha256:f4a1bb0443bb450cd90e68ffea89636f04caef9392a61d2e170236db3dbccb2d"
+      "digest": "sha256:8c33878d8b311c9278cb6d19478471872324f1a49257a0a1c4cffa8918fc58d2"
     },
     {
       "name": "neon-auth",
       "type": "skill-md",
-      "description": "Add authentication to a new app. Use for \"add auth\", \"add login\", Neon Auth (Managed Better Auth), identity routing, sign-up, sign-in, password reset, email OTP, magic links, organizations, phone OTP, OAuth, OAuth server for MCP or third-party OAuth clients, passkeys, MFA, trusted domains, invalid domain, and @neon/auth. No existing identity: default to Managed Better Auth. Keep working Better Auth, Clerk, Supabase Auth, or another IdP. User asked to migrate from Supabase Auth: Managed Better Auth. A required plugin outside Managed support: self-managed Better Auth on a Neon Function or the existing app host. Also use for auth APIs in @neon/neon-js. Don't use for setting up or debugging non-Neon auth providers.",
+      "description": "Add authentication to a new app. Use for \"add auth\", \"add login\", Neon Auth (Managed Better Auth), sign-up, sign-in, password reset, email OTP, magic links, organizations, phone OTP, OAuth, an OAuth server for MCP or third-party clients, passkeys, MFA, trusted domains, \"invalid domain\", and @neon/auth. No existing identity: default to Managed Better Auth. Keep a working Better Auth, Clerk, Supabase Auth, or other provider. User asked to migrate from Supabase Auth: Managed Better Auth. A required plugin outside Managed support: self-managed Better Auth. Also use for auth APIs in @neon/neon-js. Don't use for setting up or debugging non-Neon auth providers.",
       "url": "/.well-known/agent-skills/neon-auth/SKILL.md",
-      "digest": "sha256:d9cd159124e78ae6193c8b8c3cbcaeccd412da27ea1f9a5cb0459ebfb8e6d22b"
+      "digest": "sha256:5e8b641da53cae22c688e9af332aff73c11f521865203ab1317a21b537cfff12"
     },
     {
       "name": "neon-postgres-agent-platforms",
@@ -32,30 +32,30 @@
     {
       "name": "neon-object-storage",
       "type": "skill-md",
-      "description": "S3-compatible object storage that branches with your database, so each branch gets its own copy of the files and the rows that point at them. Use when a user wants object storage, a bucket, blob/file storage, or somewhere to put uploads, images, documents, avatars, or user-generated files for their app or agent — especially when they already use (or are setting up) Lakebase Postgres and don't want to add a separate storage provider like AWS S3, Cloudflare R2, or Supabase Storage. Triggers include \"object storage\", \"bucket\", \"blob storage\", \"file storage\", \"store uploads/images/files\", \"S3-compatible storage\", \"presigned URL\", \"where do I put files\", \"storage logs\", \"bucket logs\", \"CDN in front of object storage\", \"Neon Object Storage\", \"Neon Storage\", and \"storage that branches with my database\". Don't use for storage providers outside Neon.",
+      "description": "Store and serve files on Neon with S3-compatible buckets that branch with the database. Use when an app or agent needs somewhere to put uploads, images, documents, avatars, or generated files. Triggers include \"object storage\", \"bucket\", \"blob storage\", \"file storage\", \"store uploads/images/files\", \"where do I put files\", \"S3-compatible storage\", \"presigned URL\", \"private downloads\", \"serve files\", \"static assets\", \"CDN in front of object storage\", \"storage logs\", \"bucket logs\", \"Neon Object Storage\", and \"Neon Storage\". For \"process uploaded files\" or \"object storage trigger\", also use neon-functions. Don't use for storage providers outside Neon.",
       "url": "/.well-known/agent-skills/neon-object-storage/SKILL.md",
-      "digest": "sha256:b72a733cbb9974359b470b2cdf31250db27dd875dad44e7187acf8f799bf245d"
+      "digest": "sha256:59075c839f6616a52b41456868c3633df72eb9d5811cbcf58e6e6baf94658b40"
     },
     {
       "name": "neon-ai-gateway",
       "type": "skill-md",
-      "description": "One API and one credential for frontier and open-source LLMs and embedding models, built into your Neon branch and powered by Databricks. Use when a user wants to call an LLM, generate embeddings, add AI/chat/an agent to their app, route between model providers (OpenAI, Anthropic, Google/Gemini, Meta, Alibaba, and more), or avoid juggling separate provider API keys and accounts — especially when they already use Neon and want AI requests to branch with their project. Works with the OpenAI SDK, Anthropic SDK, google-genai, the Vercel AI SDK, and Mastra by changing only the base URL. Triggers include \"call an LLM\", \"add AI to my app\", \"chat completion\", \"model routing\", \"LLM proxy/gateway\", \"one API for all models\", \"use Claude/GPT/Gemini\", \"AI SDK\", \"Mastra agent\", \"Neon AI Gateway\", \"generate embeddings\", \"generate images\", and \"log/rate-limit AI calls\". Don't use for training or hosting models.",
+      "description": "Call LLMs and embedding models from an app on Neon with one API and one Neon credential. Use for \"call an LLM\", \"add AI to my app\", \"add a chatbot\", \"build an agent\", \"chat completion\", \"generate embeddings\", \"generate images\", \"use Claude/GPT/Gemini\", \"model routing\", \"LLM proxy/gateway\", \"one API for all models\", \"log/rate-limit AI calls\", \"AI SDK\", \"Mastra agent\", and \"Neon AI Gateway\". Works with the Vercel AI SDK, Mastra, and the OpenAI, Anthropic, and google-genai SDKs. Don't use for training or hosting models.",
       "url": "/.well-known/agent-skills/neon-ai-gateway/SKILL.md",
-      "digest": "sha256:5170134f9f6cb19db053287f2c315c5157d37ef19e6a5eaa796f6bf045b5b957"
+      "digest": "sha256:00f476301fb8eba79e7f43fde76d33e05cefd3f3a48978e0e979e1254dbc4686"
     },
     {
       "name": "neon-functions",
       "type": "skill-md",
-      "description": "Use Neon Functions to build or deploy a JavaScript or TypeScript backend on a Neon branch. Reuse an existing backend unless a separate service is needed. Use for a frontend's first API, CRUD endpoints, webhook handlers, and server-side calls that need a private API key. Also use for long-running Node.js requests, streaming agents, WebSocket and server-sent events (SSE) servers, Discord bots, and MCP servers. Function Triggers run a handler on a cron schedule or an Object Storage upload. Triggers include \"serverless function\", \"deploy an API\", \"scheduled function\", \"on upload\", \"function timeout\", \"function logs\", \"Neon Compute\", \"DDoS protection\", \"rate limiting\", and \"production hardening\". Don't use for live UIs over database rows; use neon-realtime.",
+      "description": "Build and deploy a JavaScript or TypeScript backend on Neon. Use for \"build a backend\", \"deploy an API\", REST API, CRUD endpoints, server-side logic, webhooks (\"add Stripe\"), cron and scheduled jobs, \"on upload\" processing, streaming AI agents, MCP servers, WebSockets, server-sent events (SSE), Discord bots, server-side rendering (SSR), \"backend for my frontend\", \"hide an API key\", and \"contact form\", even for a single short request. Also use for \"Neon Functions\", \"Neon Compute\", \"serverless function\", \"host my app\", Function Triggers, \"function timeout\", \"function logs\", \"rate limiting\", \"DDoS protection\", and \"production hardening\". Functions run next to Postgres and branch with the database. Don't use for non-Neon backends, or for live UIs over database rows (use neon-realtime).",
       "url": "/.well-known/agent-skills/neon-functions/SKILL.md",
-      "digest": "sha256:29fffd3c32a916bddb9b9259c15e72995ebcd3e5b8ca42c740de43531b629201"
+      "digest": "sha256:fc3a7269b91a8ecf3639f945b5c08b9e94f841273388ed1aa5f04cfa02ffb451"
     },
     {
       "name": "neon-realtime",
       "type": "skill-md",
       "description": "Neon Realtime makes any SQL query live. Build realtime, reactive apps and agents on Lakebase Postgres with live SQL queries and reactivity primitives. Use when app UI or agent state must update live from database rows (dashboards, feeds, collaboration, multi-user or multi-device sync), for optimistic mutations, or to replace polling or other realtime sync systems. Triggers include \"live query\", \"subscribe\", \"sync engine\", \"useLiveQuery\", \"TanStack DB\", \"optimistic updates\", \"@neon/realtime\". Don't use for push that doesn't come from database rows (presence, typing, LLM streams); use neon-functions.",
       "url": "/.well-known/agent-skills/neon-realtime/SKILL.md",
-      "digest": "sha256:d63e9c7462a1f6c2446f9caed00f7cea982edb02bf598e826f0c258481d75e91"
+      "digest": "sha256:630881dd2dc7401574b643f3181eeca66917352cd748b9bc2076d0a6b054847d"
     },
     {
       "name": "postgres-best-practices",

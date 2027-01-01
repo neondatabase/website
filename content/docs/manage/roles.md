@@ -14,7 +14,7 @@ redirectFrom:
   - /docs/manage/users
   - /docs/introduction/roles
   - /docs/postgresql/postgres-roles
-updatedOn: '2026-12-30T01:33:32.409Z'
+updatedOn: '2026-12-30T23:48:07.326Z'
 ---
 
 In Neon, roles are Postgres roles. Each Neon project is created with a Postgres role that is named for your database. For example, if your database is named `neondb`, the project is created with a role named `neondb_owner`. This role owns the database that is created in your Neon project's default branch.
@@ -423,7 +423,9 @@ For attribute definitions, find the [Reset role password](/docs/reference/api/br
 
 </details>
 
-If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
+If the request times out before it returns, you don't get the new password or the operation IDs. To check whether the reset went through, [list the branch's roles](#list-roles) and look at the role's `updated_at`. A reset sets it to the time of the reset, and the other roles keep theirs. With the CLI, run `neon roles list --branch <branch> --output json`.
+
+You can also [view your project's operations](/docs/manage/operations#view-operations) and look for an `apply_config` operation created at the time of your request. Operations don't name the role, and other changes, such as creating a role, also start `apply_config` operations, so match on the time. In the Console, it's on the **System operations** tab of the **Monitoring** page, as **Apply config**. If the reset went through, get the new password with [Get a role's password](#get-a-roles-password).
 
 </TabItem>
 
@@ -514,7 +516,16 @@ Replace `--access read_write` with `--access read_only` for read-only table acce
 2. Resets the role's password through the Neon API to a generated SCRAM verifier.
 3. Waits for the compute to apply the configuration (`apply_config`), then enables `LOGIN` and prints the new password.
 
-If your application needs narrower access (for example, specific tables or columns), adjust the role's grants afterward with `REVOKE` and `GRANT` statements, or create the role directly with [SQL](#manage-roles-with-sql).
+`--access read_only` and `--access read_write` apply to the tables the database owner owns in the schema, including ones it creates later. For narrower access, such as a login that can read one table, create the role with [SQL](#manage-roles-with-sql) and grant that table directly:
+
+```sql
+CREATE ROLE reporting_user NOLOGIN PASSWORD '<temporary_password>';
+GRANT CONNECT ON DATABASE <database> TO reporting_user;
+GRANT USAGE ON SCHEMA <schema> TO reporting_user;
+GRANT SELECT ON <schema>.<table> TO reporting_user;
+```
+
+Run it in psql as step 1 of [Create a restricted role without exposing its password](#create-a-restricted-role-without-exposing-its-password), then follow that section's steps 2 and 3 to set a password and turn on `LOGIN`.
 
 ## Manage roles with SQL
 
@@ -592,6 +603,8 @@ When you set a password in SQL, the full statement, password included, is saved 
    GRANT USAGE ON SCHEMA <schema> TO app_user;
    GRANT SELECT ON ALL TABLES IN SCHEMA <schema> TO app_user;
    ```
+
+   To grant a single table instead, replace the last statement with `GRANT SELECT ON <schema>.<table> TO app_user;`.
 
 2. [Reset the role's password](#reset-a-password) from the Console, CLI, or API. Neon generates a new password, and the plaintext never appears in SQL. The role keeps `NOLOGIN` and its grants.
 

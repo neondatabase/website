@@ -6,7 +6,7 @@ summary: >-
   models, which endpoint to use, shorter and longer request paths, the
   /v1/models API, rate limits, pricing, and provider terms.
 enableTableOfContents: true
-updatedOn: '2026-12-29T19:55:03.981Z'
+updatedOn: '2027-01-01T15:39:23.565Z'
 ---
 
 This page covers how to call models through Neon AI Gateway and the rules that apply. For the full list of models you can call, see the [model catalog](https://neon.com/ai-gateway#models).
@@ -33,7 +33,21 @@ const models = Object.values(catalog.neon.models).filter((model) => model.releas
 
 ## Model access
 
-Neon AI Gateway gives you one credential for both open-weight and foundation models. Any account with prepaid credits can use every model in the catalog, on any plan. The [model catalog](/docs/ai-gateway/overview#available-models) is always the source of truth for what you can call today.
+Neon AI Gateway gives you one credential for both open-weight and foundation models. Any account with prepaid credits can use every model in the catalog, on any plan, except models restricted in your organization's billing country. The [model catalog](/docs/ai-gateway/overview#available-models) is always the source of truth for what you can call today.
+
+### Models restricted by billing country
+
+AI Gateway checks your organization's billing country before it serves a Claude, GPT, or Gemini model. Every other model, including Llama, Qwen, Kimi, Grok, GLM, Gemma, and the open-weight `gpt-oss` models, isn't restricted.
+
+| Billing country                           | Models you can't use                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| China (CN), Macao (MO)                    | All Claude, GPT, and Gemini models                                                |
+| Hong Kong (HK)                            | All Claude and GPT models, plus Gemini 4 Carbon, Gemini 4 Neon, and Gemini Helium |
+| India (IN), Malaysia (MY), Singapore (SG) | Gemini 4 Carbon, Gemini 4 Neon, and Gemini Helium                                 |
+
+If your organization has no billing country on file, all Claude, GPT, and Gemini models stay locked until you add a billing address.
+
+A restricted model is left out of `GET /v1/models` and the other model listings, so SDKs and coding agents don't see it. A request for it returns `403`. In the Console, the model shows as locked. See [Troubleshooting](/docs/ai-gateway/troubleshooting#403-model-restricted-by-billing-country) for the error and how to add a billing address.
 
 To ask for a model that isn't in the catalog, [send feedback](/docs/introduction/feedback) with the model's name, or ask on the [Neon Discord Server](https://neon.com/discord). New models show up in the catalog and in `neon.com/models.json` when they're available.
 
@@ -52,7 +66,11 @@ For example, an unverified account can use up to 200,000 input TPM on one model.
 
 If you hit a limit, you'll receive a `429 Too Many Requests` response. The message names the model for a per-model limit, or says "across all models" for the account limit. Requests resume when the rate limit window resets.
 
+A request is accepted as long as you're under the limit when it arrives, so one large request can take you past the limit. The next request in that minute gets the `429`.
+
 Each TPM limit applies to input tokens and output tokens separately. Each direction has its own limit, so using up your output allowance doesn't use up your input allowance. Upstream output token limits (20,000 OTPM for most models) apply independently, so you can hit a `429` on output tokens without reaching the gateway's TPM limit. See [Databricks Foundation Model API limits](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits) for details.
+
+Cached input tokens count in full toward input TPM limits. [Prompt caching](/docs/ai-gateway/prompt-caching) lowers what a request costs, but not how much of your limit it uses. Coding agents resend their whole context on every turn, so a long session can reach the limit even when most of each request is read from cache.
 
 These are soft limits, and they can vary by account. To raise them, see [Raise your limits](#raise-your-limits). `x-ratelimit-*` headers, when present, come from the upstream provider, not from these limits.
 
@@ -62,7 +80,7 @@ A separate account-level daily spend limit also applies and can block AI Gateway
 
 AI Gateway accounts start as **unverified**, with lower limits. **Verified** accounts get higher limits. Your organization becomes verified when Neon's account check verifies it, or when an organization admin [verifies with LinkedIn](#verify-with-linkedin).
 
-To see your current limits, open your project's **AI Gateway** page in the Console. The **AI Gateway credits** bar at the top of the page shows your account-wide TPM limit (across all models) and your daily spend limit next to your balance, with an **Unverified** or **Verified** badge. The AI Gateway credits section on the **Billing** page doesn't show limits. If verifying would raise your limits, the AI Gateway page also shows the limits you'd get.
+To see your current limits, open your project's **AI Gateway** page in the Console. The **AI Gateway credits** bar at the top of the page shows your account-wide TPM limit (across all models) and your daily spend limit next to your balance, with an **Unverified** or **Verified** badge. The bar doesn't show your per-model limit. The AI Gateway credits section on the **Billing** page doesn't show limits. If verifying would raise your limits, the AI Gateway page also shows the limits you'd get.
 
 ### Raise your limits
 
@@ -72,6 +90,15 @@ You can raise your limits in either of these ways:
 - **Request a limit increase from support.** This option is available on paid plans except Launch. The Free and Launch plans have no support path for limit increases.
   - If your account is unverified, open the menu next to **Verify with LinkedIn** on the project's **AI Gateway** page and select **Request limit increase from support**. The support form opens with your current limits filled in.
   - If your account is verified, select **Increase your platform limits** in the Console's support center.
+
+Neon reviews every increase request. To help support review yours, include:
+
+- The models you call
+- Your peak input and output TPM for each model, and requests per minute
+- How many sessions or agents run in parallel
+- Whether the traffic is development or production
+- The error message from recent `429` responses, which names the limit you hit
+- For `429` responses that say the model is busy or rate limited, the `x-request-id` response header and the time of the request, so support can trace which [upstream limit](/docs/ai-gateway/troubleshooting#429-upstream-provider-rate-limit) applied
 
 #### Verify with LinkedIn
 
@@ -115,7 +142,7 @@ The verification dialog describes what happens with your information:
 
 AI Gateway usage draws down a prepaid credit balance. Here's how pricing works:
 
-- **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog. See [Model access](#model-access) for details.
+- **Any plan.** AI Gateway is available on every Neon plan, including Free, with no difference in pricing or model access between plans. On the Free plan, you add a payment card to buy credits and your organization stays on Free. Any account with prepaid credits can use every model in the catalog, except models restricted in its billing country. See [Model access](#model-access) for details.
 - **Free models.** A model shown as **Free** in the model catalog (`cost.input` and `cost.output` are `0` in [`/models.json`](https://neon.com/models.json)) doesn't use up credits right now. Your organization still needs AI Gateway credits to call it, as with any other model, so [buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits) first and keep your balance at or above the $2 minimum. A free model can get a price later, and usage from then on draws down credits.
 - **No markup.** Neon charges the same per-token rate as the model provider. Published provider prices are passed on to users with no additional markup.
 - **Prepaid credits.** Inference draws down a prepaid credit balance. 1 credit equals $1 USD, with a $5 minimum purchase, and credits are valid for 12 months from purchase. You buy credits from the **Billing** page in the [Neon Console](https://console.neon.tech/app/billing).
@@ -286,7 +313,7 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
 
 The response returns one object per model. Key fields:
 
-- `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog. See [Model access](#model-access) for details.
+- `enabled` is whether the model is currently callable. Any account with prepaid credits can call every model in the catalog, except models restricted in its billing country, which aren't listed at all. See [Model access](#model-access) for details.
 - `id`, `name`, and `owned_by` identify the model. Use `id` (or its `databricks-` prefixed form) in the `model` field of a request. The `model` field of a response can differ, for example `system.ai.gpt-5-4-nano`, so don't expect an exact match.
 - `supported_parameters` lists the request parameters the model accepts. Models that support tool calling include `tools` and `tool_choice`.
 - `canonical_slug`, `architecture`, and `top_provider` are OpenRouter-compatible descriptive fields.

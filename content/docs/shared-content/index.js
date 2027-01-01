@@ -26,6 +26,7 @@ const sharedMdxComponents = {
   // Realtime SDK reference components
   RealtimeSdkBackend: 'shared-content/realtime-sdk-backend',
   RealtimeSdkClient: 'shared-content/realtime-sdk-client',
+  RealtimeSdkClientTypes: 'shared-content/realtime-sdk-client-types',
   RealtimeSdkReact: 'shared-content/realtime-sdk-react',
   RealtimeSdkTanstackDb: 'shared-content/realtime-sdk-tanstack-db',
   RealtimeSdkDrizzle: 'shared-content/realtime-sdk-drizzle',

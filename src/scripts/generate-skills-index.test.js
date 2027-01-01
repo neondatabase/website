@@ -80,6 +80,19 @@ describe('buildLegacySkillsIndex', () => {
     expect(index.skills[1].files).toEqual(['SKILL.md', 'references/sse.md']);
   });
 
+  it('lists every skill file, including the Postgres roles reference', () => {
+    const index = buildLegacySkillsIndex([
+      { ...SKILLS[0], files: ['SKILL.md', 'references/roles.md'] },
+    ]);
+    expect(index.skills[0].files).toEqual(['SKILL.md', 'references/roles.md']);
+  });
+
+  it.each(['public', 'public/docs'])('ships the Postgres roles reference in %s', (root) => {
+    const index = require(`../../${root}/.well-known/skills/index.json`);
+    const postgres = index.skills.find((skill) => skill.name === 'neon-postgres');
+    expect(postgres.files).toContain('references/roles.md');
+  });
+
   it('omits url and digest (not part of v0.1.0 format)', () => {
     const index = buildLegacySkillsIndex(SKILLS);
     for (const skill of index.skills) {

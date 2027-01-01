@@ -7,8 +7,6 @@ Enabling `auth: true` is not implementing login. Follow the matching live quicks
 - React (API methods, including React Router): https://neon.com/docs/auth/quick-start/react.md
 - TanStack Router (UI components): https://neon.com/docs/auth/quick-start/tanstack-router.md
 
-Keep Clerk, existing Better Auth, Supabase Auth, or another working provider. Do not migrate it unless the user asks. The `SKILL.md` Supabase case is that explicit login-migration request.
-
 Framework-specific companion skills also live in [neondatabase/neon-js](https://github.com/neondatabase/neon-js) (`neon-auth-nextjs`, `neon-auth-react`, `neon-js-react`). Prefer the live Neon guides above; do not copy those SDK-local files into this repo.
 
 ## Auth emails
@@ -27,9 +25,9 @@ SMS is separate: the Phone Number plugin needs an application `send.otp` webhook
 | Already using the combined SDK | `@neon/neon-js/auth` re-export |
 | Pre-built UI | Better Auth UI: `@better-auth-ui/react` plus shadcn/ui components (`npx shadcn add @better-auth-ui/auth`) |
 
-Keep an existing `SupabaseAuthAdapter()` caller on that API (`signInWithPassword`, `signInWithOAuth`). Do not mix those methods into default Better Auth examples. Password hashes do not migrate from Supabase; `updateUser()` cannot change email or password; email verification needs app UI. Guide: https://neon.com/docs/auth/migrate/from-supabase.md
+Keep an existing `SupabaseAuthAdapter()` caller on that API (`signInWithPassword`, `signInWithOAuth`). Do not mix those methods into default Better Auth examples. Migrating from Supabase Auth: [supabase-auth.md](supabase-auth.md).
 
-The Managed client is Better Auth methods through Neon's wrapper. It is not interchangeable with bare `better-auth/client` while Auth is managed: the wrapper rejects extra plugins and implements Neon OAuth verifier / iframe popup / JWT extraction.
+The Managed client is Better Auth methods through Neon's wrapper. It is not interchangeable with bare `better-auth/client` while Auth is managed: the wrapper rejects extra plugins and implements Neon OAuth verifier / iframe popup / JWT extraction. After OAuth, the app URL carries `neon_auth_session_verifier`. Leave it for the SDK, and keep the callback route and middleware.
 
 ## Environment
 
@@ -207,7 +205,9 @@ Leave an existing app on `@neondatabase/auth-ui` alone rather than migrating it 
 
 ## Data API identity
 
-Only when the app already uses PostgREST or a Supabase database client:
+The default client's `getAnonymousToken()` returns a Neon anonymous token for the Data API. It isn't Better Auth's anonymous sign-in (`signIn.anonymous`), and `SupabaseAuthAdapter()` doesn't have it. `anonymousTokenClient()` is an SDK internal: don't call it.
+
+Only when the app keeps existing PostgREST or `supabase-js` queries, or can't use a Function:
 
 ```typescript
 import { defineConfig } from "@neon/config/v1";
@@ -215,17 +215,6 @@ import { defineConfig } from "@neon/config/v1";
 export default defineConfig({ auth: true, dataApi: true });
 ```
 
-Existing external IdP:
-
-```typescript
-import { defineConfig } from "@neon/config/v1";
-
-export default defineConfig({
-  dataApi: {
-    authProvider: "external",
-    jwksUrl: "https://your-idp/.well-known/jwks.json",
-  },
-});
-```
+For an existing external IdP, read `references/data-api.md` in the `neon` skill.
 
 Do not enable Auth merely to satisfy a `dataApi` type error in an app that never needed the Data API. External JWKS on a Claimable project is accepted only after claim. Combined SDK `createClient({ dataApi: { url, getToken } })` is a query client without `.auth`; confirm the installed `@neon/neon-js` docs before introducing it.

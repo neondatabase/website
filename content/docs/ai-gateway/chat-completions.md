@@ -6,7 +6,7 @@ summary: >-
   Gateway. It is OpenAI Chat Completions-compatible, works with most models in
   the catalog, and lets you switch providers without changing your SDK code.
 enableTableOfContents: true
-updatedOn: '2026-12-22T23:42:20.296Z'
+updatedOn: '2026-12-31T15:48:43.199Z'
 ---
 
 The chat completions endpoint is the recommended way to use Neon AI Gateway. It's fully compatible with the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat) and works with most models in the [AI Gateway catalog](/docs/ai-gateway/models). A few OpenAI models, such as `gpt-5-3-codex` and `gpt-5-5-pro`, require the [OpenAI Responses](/docs/ai-gateway/openai-responses) endpoint. Switch models by changing a single field.
@@ -150,6 +150,8 @@ Tool calling uses the standard OpenAI `tools` format, so code written for OpenAI
 
 Most chat models support tools. To check a model, look for `tools` in its `supported_parameters` from [`GET /v1/models`](/docs/ai-gateway/models#list-available-models).
 
+On this endpoint, OpenAI's `gpt-5-6-*` and `gpt-6-*` models return `400` for function `tools` unless the request sets `reasoning_effort: "none"`. Some of them, such as `gpt-6-astra` and `gpt-6-1-sol`, always reason and reject `"none"` (the error lists the values they accept). Call those through the [OpenAI Responses endpoint](/docs/ai-gateway/openai-responses), which accepts tools with reasoning on. That includes `gpt-6-2-astra`, `gpt-6-2-sol`, and `gpt-6-3-astra`, which don't list `tools` in `supported_parameters` but return tool calls on the Responses endpoint.
+
 ## Switching models
 
 Change the `model` field to use a different provider. Everything else stays the same.
@@ -182,7 +184,7 @@ With `reasoning_effort` set, reasoning tokens count against `max_tokens`, so a s
 There are two separate rate limit tiers:
 
 - **Neon account quota:** enforced by Neon. Returns `429` with error code `REQUEST_LIMIT_EXCEEDED`. See [Rate limits](/docs/ai-gateway/models#rate-limits) for current limits.
-- **Upstream provider limit:** enforced by the Databricks workspace serving the model. Returns `429` with forwarded rate limit headers.
+- **Upstream provider limit:** enforced by the Databricks workspace serving the model. Returns `429` with the same `REQUEST_LIMIT_EXCEEDED` error code and forwarded rate limit headers. The message says the model is busy or rate limited. See [Troubleshooting](/docs/ai-gateway/troubleshooting#429-upstream-provider-rate-limit).
 
 When the upstream provider rate-limits a request, AI Gateway forwards the relevant headers so your client can back off correctly:
 
