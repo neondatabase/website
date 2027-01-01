@@ -6,26 +6,31 @@ summary: >-
   by JWT authentication and Row-Level Security. Applications can query tables
   without a connection pool or SQL driver. Use this page to enable the API,
   create an RLS-protected table, and run your first queries via the
-  @neondatabase/neon-js client or direct HTTP requests. The API is enabled per
+  @neon/neon-js client or direct HTTP requests. The API is enabled per
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-08-31T17:42:21.786Z'
+updatedOn: '2026-12-31T15:48:43.199Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
 
+<Admonition type="important" title="Secure your data before exposing it">
+The Data API has no permission layer of its own. Every request is authorized entirely by your PostgreSQL `GRANT` statements and [Row-Level Security (RLS)](/docs/guides/row-level-security) policies, so a missing or misconfigured policy can expose a table to anyone with the endpoint URL. Before exposing data, follow [Access control & security](/docs/data-api/access-control) and [Secure your app with RLS](/docs/guides/rls-tutorial), and run the [Data API advisors](/docs/data-api/database-advisor) to catch misconfigurations.
+</Admonition>
+
 ## Before you begin
 
 - The Neon Data API is enabled at the **branch** level for a single database. Each branch has its own Data API configuration, so you must select the correct branch before enabling the API.
-- Neon Data API does not currently support projects with [IP Allow](/docs/manage/projects#configure-ip-allow) or [Private Networking](/docs/guides/neon-private-networking) enabled.
+- The Data API doesn't support Postgres 19 yet. Use a project on Postgres 18 or earlier.
+- The Data API doesn't support projects with [IP Allow](/docs/introduction/ip-allow#ip-allow-and-other-neon-services) or [Private Networking](/docs/guides/neon-private-networking#private-networking-and-other-neon-services) enabled, and these controls don't restrict Data API requests.
 
 <Steps>
 
 ## Enable the Data API
 
 <Admonition type="tip" title="Enable programmatically">
-You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool).
+You can also enable the Data API from the terminal with [`neon data-api create`](/docs/cli/data-api#create), declaratively in `neon.ts` with [`neon config add data-api`](/docs/cli/config#add), using the [Neon API](/docs/data-api/manage#manage-via-the-neon-api), or with the [Neon MCP Server](/docs/ai/neon-mcp-server#available-tools) (`provision_neon_data_api` tool). `neon data-api create --auth-provider neon_auth --add-default-grants` also enables Managed Better Auth on the branch if it isn't enabled yet, and applies the grants from step 3.
 </Admonition>
 
 ### 1. Navigate to the Data API page
@@ -36,31 +41,34 @@ In the Neon Console, select your project and select **Postgres database** > **Da
 
 ### 2. Configure authentication
 
-The Data API uses JWTs for access control. Configure a provider now or later from the **Settings** tab. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
+The Data API uses JWTs for access control. Configure a provider now or later: click **Configure Data API** on the **Data API** page. For public data that doesn't require login, use the [`anonymous` role](/docs/data-api/access-control#2-the-anonymous-role) instead.
 
-- **Managed Better Auth**: Check the **Use Managed Better Auth** checkbox to enable [Managed Better Auth](/docs/auth/overview) as your provider. Managed Better Auth manages sign-up, login, and account access, issuing the JWTs required for API requests.
+- **Managed Better Auth**: Check the **Use Neon Auth** checkbox to enable [Managed Better Auth](/docs/auth/overview) as your provider. Managed Better Auth manages sign-up, login, and account access, issuing the JWTs required for API requests.
 - **Other providers**: Leave the checkbox unchecked and configure your provider (such as Auth0, Clerk, or Firebase Auth) later. See [Custom authentication providers](/docs/data-api/custom-authentication-providers) for setup instructions.
 
 ### 3. Configure schema access (optional)
 
-The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema.
+The **Grant public schema access** checkbox automatically applies database permissions so the `authenticated` role can read and write to tables in the `public` schema and call its functions.
 
 <details>
 <summary>View the GRANT statements applied</summary>
 
 ```sql
--- Schema usage
-GRANT USAGE ON SCHEMA public TO authenticated;
-
--- For existing tables
+-- Existing tables, sequences, and functions
 GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
 
--- For future tables
+-- Future tables, sequences, and functions
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT, UPDATE, INSERT, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE ON SEQUENCES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT EXECUTE ON FUNCTIONS TO authenticated;
 
--- For sequences (for identity columns)
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+-- Schema usage
+GRANT USAGE ON SCHEMA public TO authenticated;
 ```
 
 </details>
@@ -83,7 +91,7 @@ On the **API** tab, you'll see:
 If you have tables without RLS enabled, you'll see a warning that authenticated users can view all rows in those tables. We'll show you how to add RLS in the next step.
 </Admonition>
 
-For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, see the **Settings** tab or refer to [Managing the Data API](/docs/data-api/manage).
+For advanced configuration options like custom authentication providers, exposed schemas, and CORS settings, click **Configure Data API** on the **Data API** page, or see [Managing the Data API](/docs/data-api/manage).
 
 Next, you'll create a table with **Row-Level Security (RLS)** policies to define which rows users can access.
 
@@ -93,7 +101,7 @@ The Data API interacts directly with your Postgres schema. Because the API is ac
 
 In this example, we'll create a `posts` table where users can read published posts and manage their own posts securely. **Choose the approach that matches how you manage your database schema:**
 
-- **SQL**: Write SQL directly in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or manage migrations manually. See our [PostgreSQL RLS tutorial](/postgresql/postgresql-administration/postgresql-row-level-security) for more on RLS fundamentals.
+- **SQL**: Write SQL directly in the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or manage migrations manually. See our [PostgreSQL RLS tutorial](/postgresql/administration/row-level-security) for more on RLS fundamentals.
 - **Drizzle (crudPolicy)**: A high-level helper that generates RLS policies in one declaration. Best for simple cases where read and modify permissions follow the same pattern.
 - **Drizzle (pgPolicy)**: Define policies per operation or use a single `FOR ALL` policy. Use this when you need different logic for different operations (for example, time-limited updates, different rules for INSERT vs UPDATE).
 
@@ -102,9 +110,8 @@ For more on Drizzle RLS, see our [Drizzle RLS guide](/docs/guides/rls-drizzle).
 <CodeTabs labels={["SQL", "Drizzle (crudPolicy)", "Drizzle (pgPolicy)"]}>
 
 ```sql
--- This script creates a posts table, enables RLS, and defines two policies:
--- one allows authenticated users to read published posts, and the other
--- gives users full access (read, insert, update, delete) to their own posts.
+-- Creates a posts table with RLS. Signed-in users read published posts and their own,
+-- and change only their own. One policy per operation keeps the Data API advisors clean.
 
 -- 1. Create the table
 CREATE TABLE posts (
@@ -118,21 +125,29 @@ CREATE TABLE posts (
 -- 2. Enable RLS
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
--- 3. Read published posts
-CREATE POLICY read_published_posts ON posts
+-- 3. Read published posts and your own posts
+CREATE POLICY read_posts ON posts
 FOR SELECT TO authenticated
-USING (is_published = true);
+USING (is_published = true OR (select auth.user_id()) = user_id);
 
--- 4. Full access to own posts
-CREATE POLICY manage_own_posts ON posts
-FOR ALL TO authenticated
-USING (auth.user_id() = user_id)
-WITH CHECK (auth.user_id() = user_id);
+-- 4. Insert, update, and delete your own posts
+CREATE POLICY insert_own_posts ON posts
+FOR INSERT TO authenticated
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY update_own_posts ON posts
+FOR UPDATE TO authenticated
+USING ((select auth.user_id()) = user_id)
+WITH CHECK ((select auth.user_id()) = user_id);
+
+CREATE POLICY delete_own_posts ON posts
+FOR DELETE TO authenticated
+USING ((select auth.user_id()) = user_id);
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM. The crudPolicy
-// helper generates equivalent RLS: `read` allows published posts or own posts,
+// This schema defines the same rules using Drizzle ORM. The crudPolicy helper generates
+// one policy per operation: `read` allows published posts or own posts,
 // and `modify` restricts insert, update, and delete to own posts.
 
 import { sql } from 'drizzle-orm';
@@ -153,7 +168,7 @@ export const posts = pgTable(
   (table) => [
     crudPolicy({
       role: authenticatedRole,
-      read: sql`is_published OR (auth.user_id() = ${table.userId})`,
+      read: sql`is_published OR ${authUid(table.userId)}`,
       modify: authUid(table.userId),
     }),
   ]
@@ -161,8 +176,8 @@ export const posts = pgTable(
 ```
 
 ```typescript
-// This schema defines the same two-policy behavior using Drizzle ORM with pgPolicy.
-// One policy allows reading published posts; the other gives full access to own posts.
+// This schema defines the same policies using Drizzle ORM with pgPolicy,
+// one per operation, as in the SQL tab.
 
 import { sql } from 'drizzle-orm';
 import { authenticatedRole, authUid } from 'drizzle-orm/neon';
@@ -180,16 +195,26 @@ export const posts = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    pgPolicy('read_published_posts', {
+    pgPolicy('read_posts', {
       to: authenticatedRole,
       for: 'select',
-      using: sql`is_published = true`,
+      using: sql`is_published OR ${authUid(table.userId)}`,
     }),
-    pgPolicy('manage_own_posts', {
+    pgPolicy('insert_own_posts', {
       to: authenticatedRole,
-      for: 'all',
+      for: 'insert',
+      withCheck: authUid(table.userId),
+    }),
+    pgPolicy('update_own_posts', {
+      to: authenticatedRole,
+      for: 'update',
       using: authUid(table.userId),
       withCheck: authUid(table.userId),
+    }),
+    pgPolicy('delete_own_posts', {
+      to: authenticatedRole,
+      for: 'delete',
+      using: authUid(table.userId),
     }),
   ]
 );
@@ -234,18 +259,18 @@ Install a client library and run your first query. Choose the option that matche
 
 <TabItem>
 
-Use [`@neondatabase/neon-js`](https://www.npmjs.com/package/@neondatabase/neon-js) if you're using [Managed Better Auth](/docs/auth/overview). This library handles token management automatically.
+Use [`@neon/neon-js`](https://www.npmjs.com/package/@neon/neon-js) if you're using [Managed Better Auth](/docs/auth/overview). This library handles token management automatically.
 
 **1. Install**
 
 ```bash
-npm install @neondatabase/neon-js
+npm install @neon/neon-js
 ```
 
 **2. Usage**
 
 ```typescript shouldWrap
-import { createClient } from '@neondatabase/neon-js';
+import { createClient } from '@neon/neon-js';
 
 // Initialize with Managed Better Auth
 // Use your Neon database URL without credentials or query parameters.
@@ -262,24 +287,20 @@ const { data, error } = await client
 console.log(data);
 ```
 
-<Admonition type="note" title="Version compatibility">
-The single-URL form, `createClient(url)`, requires `@neondatabase/neon-js` 0.7.0-beta or later. With 0.6.2-beta or earlier, use the [object form](/docs/reference/javascript-sdk#initializing).
-</Admonition>
-
 <Admonition type="note">
-This client runs in the browser. Environment variable syntax depends on your framework: `import.meta.env.VITE_*` for Vite-based projects (Vite, SvelteKit, Astro), `process.env.NEXT_PUBLIC_*` for Next.js. The `VITE_NEON_DATABASE_URL` value is not your Postgres connection string; use the HTTPS Neon database URL shown in the example above. You can find the matching Data API URL on the **Data API** page in the Neon Console or with `neon data-api get`; to get the single database URL, remove the `.apirest` hostname label and trailing `/rest/v1` path. If you start from a Neon Auth URL instead, remove the `.neonauth` hostname label and trailing `/auth` path. The cell label (if present), region, and database path stay the same.
+This client runs in the browser. Environment variable syntax depends on your framework: `import.meta.env.VITE_*` for Vite-based projects (Vite, SvelteKit, Astro), `process.env.NEXT_PUBLIC_*` for Next.js. The `VITE_NEON_DATABASE_URL` value is not your Postgres connection string; use the HTTPS Neon database URL shown in the example above. You can find the matching Data API URL on the **Data API** page in the Neon Console or with `neon data-api get`; to get the single database URL, remove the `.apirest` hostname label and trailing `/rest/v1` path. If you start from a Managed Better Auth URL instead, remove the `.neonauth` hostname label and trailing `/auth` path. The cell label (if present), region, and database path stay the same.
 </Admonition>
 
 </TabItem>
 
 <TabItem>
 
-Use [`@neondatabase/postgrest-js`](https://www.npmjs.com/package/@neondatabase/postgrest-js) with any authentication provider that issues JWTs, such as [Auth0](https://auth0.com/), [Clerk](https://clerk.com/), or [Firebase Auth](https://firebase.google.com/products/auth).
+Use [`@neon/postgrest-js`](https://www.npmjs.com/package/@neon/postgrest-js) with any authentication provider that issues JWTs, such as [Auth0](https://auth0.com/), [Clerk](https://clerk.com/), or [Firebase Auth](https://firebase.google.com/products/auth).
 
 **1. Install**
 
 ```bash
-npm install @neondatabase/postgrest-js
+npm install @neon/postgrest-js
 ```
 
 **2. Usage**
@@ -287,7 +308,7 @@ npm install @neondatabase/postgrest-js
 Provide a function that retrieves the JWT token from your authentication system. This token is included in each request to enforce RLS policies.
 
 ```typescript shouldWrap
-import { fetchWithToken, NeonPostgrestClient } from '@neondatabase/postgrest-js';
+import { fetchWithToken, NeonPostgrestClient } from '@neon/postgrest-js';
 
 const getTokenFromAuthSystem = async (): Promise<string> => {
   // Retrieve the JWT token from your auth system (e.g., Auth0, Clerk, Firebase)
@@ -327,7 +348,7 @@ Query the Data API directly using any HTTP client. Include the `Authorization` h
 **Where to get the JWT token:**
 
 - **Your auth provider's SDK**: Retrieve the token using your provider's API (for example, `getAccessToken()` in Auth0, `getToken()` in Clerk).
-- **Managed Better Auth**: Retrieve the token using `client.auth.getSession()` from the `@neondatabase/neon-js` library (see [Get current session](/docs/reference/javascript-sdk#auth-getsession)), or use the Auth API reference UI for manual testing (see [Testing with Managed Better Auth](#testing-with-neon-auth) below).
+- **Managed Better Auth**: Retrieve the token using `client.auth.getSession()` from the `@neon/neon-js` library (see [Get current session](/docs/reference/javascript-sdk#auth-getsession)), or use the Auth API reference UI for manual testing (see [Testing with Managed Better Auth](#testing-with-managed-better-auth) below).
 
 **About the `sub` claim:**
 
@@ -354,7 +375,9 @@ curl -X POST 'https://your-data-api-endpoint/rest/v1/posts' \
   -d '{"content": "Hello world"}'
 ```
 
-> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://postgrest.org/en/stable/references/api.html).
+A PATCH or DELETE on a row that RLS hides from you, such as another user's row, doesn't fail. It changes nothing and returns `204`, the same as a successful write. To see which rows changed, add `-H 'Prefer: return=representation'`: the response is `200` with the changed rows, or `[]` if no row matched. A PATCH that violates a policy's `WITH CHECK`, such as setting `user_id` to another user, returns `403`.
+
+> For UPDATE, DELETE, filtering, and other operations, see the [PostgREST documentation](https://docs.postgrest.org/en/stable/references/api.html).
 
 </Steps>
 
@@ -368,7 +391,7 @@ If you're using [Managed Better Auth](/docs/auth/overview) and want to test the 
 
 The Auth API reference UI is an interactive browser-based tool for exploring and testing all Managed Better Auth endpoints. It is powered by [Better Auth's OpenAPI plugin](https://www.better-auth.com/docs/plugins/open-api#usage).
 
-1. **Open the Auth API reference:** Navigate to your Auth URL with `/reference` appended, for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`. You can find your **Auth URL** on the **Auth** page, **Configuration** tab in the Neon Console.
+1. **Open the Auth API reference:** Navigate to your Auth URL with `/reference` appended, for example, `https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/reference`. You can find your **Auth URL** under **Settings** > **Better Auth** > **Project Info** in the Neon Console.
 
 2. **Create a test user:** Use the UI to call `POST /sign-up/email` with a JSON body:
 
@@ -403,14 +426,14 @@ The Auth API reference UI is an interactive browser-based tool for exploring and
 
 <TabItem>
 
-The following steps walk through signing up, obtaining a JWT, and querying the Data API from the terminal. You can find your **Auth URL** on the **Auth** page and your **Data API URL** on the **Data API** page in the Neon Console.
+The following steps walk through signing up, obtaining a JWT, and querying the Data API from the terminal. You can find your **Auth URL** under **Settings** > **Better Auth** > **Project Info** and your **Data API URL** on the **Data API** page in the Neon Console.
 
 **1. Sign up (or sign in)**
 
 Create a test user. The `-c` flag saves the session cookie returned by Managed Better Auth:
 
 ```bash shouldWrap
-curl -X POST 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
+curl -X POST 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/sign-up/email' \
   -c cookies.txt \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
@@ -424,7 +447,7 @@ To sign in with an existing user instead, replace `/sign-up/email` with `/sign-i
 Call `get-session` using the saved cookie (`-b`). The `-D -` flag prints response headers to your terminal. Look for the `set-auth-jwt` header and copy its value:
 
 ```bash shouldWrap
-curl 'https://ep-example-auth.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
+curl 'https://ep-example.neonauth.us-east-1.aws.neon.tech/neondb/auth/get-session' \
   -b cookies.txt \
   -H 'Origin: http://localhost:3000' \
   -D - -o /dev/null

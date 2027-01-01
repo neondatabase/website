@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-3-levels-of-debugging-with-ai/cover.jpg
-  alt: null
+  alt: 'Two metal wrenches on an orange and black background'
 isFeatured: false
 seo:
   title: The 3 Levels of Debugging With AI - Neon
@@ -153,7 +153,7 @@ Microsoft’s [debug-gym](https://www.microsoft.com/en-us/research/blog/debug-gy
 - Create and execute test functions on the fly
 - Generate patches based on gathered information
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-3-levels-of-debugging-with-ai/ad4nxcnnsisthckugviygoh3t5o02byb2vwubzam4zch6atp5wa9411b-arntmlacua5lnehk9rmqioxhipilxzjnutxsisqruvxuuzh-lpr8s0wywdvtfr790ptsb3q-4vltrjrvovq-2a702ba9.png)
+![Diagram: debugging agent loop that calls toolbox tools like an interactive debugger, file system, patcher and eval](https://cdn.neonapi.io/public/images/pages/blog/the-3-levels-of-debugging-with-ai/ad4nxcnnsisthckugviygoh3t5o02byb2vwubzam4zch6atp5wa9411b-arntmlacua5lnehk9rmqioxhipilxzjnutxsisqruvxuuzh-lpr8s0wywdvtfr790ptsb3q-4vltrjrvovq-2a702ba9.png)
 
 This significantly expands the agent’s “action and observation space,” enabling it to debug more like a human developer. By allowing AI to gather relevant runtime information through interactive debugging, debug-gym will enable agents to make more informed decisions about code fixes. The debug-gym environment is designed with several key capabilities:
 
@@ -164,7 +164,7 @@ This significantly expands the agent’s “action and observation space,” ena
 
 debug-gym has impressive results. When equipped with debugging tools, LLM agents showed significant performance improvements compared to traditional “error-message-only” agents. The most dramatic improvement came with OpenAI’s o1-preview model, which jumped from solving 10.7% to 30.2% of SWE-bench Lite issues—a 182% relative increase—when given access to debugging tools.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-3-levels-of-debugging-with-ai/ad4nxfbi7yqu2bmwgruirbnvxf8s5s8menh6nvly6yxgox6jiwyt59qbvopu4tui6su7yzklkvrfiao7raibq4-g7rgp8hvhzuo4788lnrgxlic5cfso9i-6pmgtjcbvkr58xz2-24ed5aa2.png)
+![Bar chart: debugging tools raise SWE-bench Lite success for Claude 3.7, OpenAI o1 (10.7% to 30.2%) and o3-mini](https://cdn.neonapi.io/public/images/pages/blog/the-3-levels-of-debugging-with-ai/ad4nxfbi7yqu2bmwgruirbnvxf8s5s8menh6nvly6yxgox6jiwyt59qbvopu4tui6su7yzklkvrfiao7raibq4-g7rgp8hvhzuo4788lnrgxlic5cfso9i-6pmgtjcbvkr58xz2-24ed5aa2.png)
 
 Even the strongest models benefited from debugging capabilities, with Claude 3.7 Sonnet improving from 37.2% to 48.4% success rate (a 30% relative increase). This validates equipping AI agents with real debugging tools rather than having them guess solely from error messages.
 

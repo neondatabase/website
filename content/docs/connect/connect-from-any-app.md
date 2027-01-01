@@ -8,7 +8,11 @@ summary: >-
   your driver requires a native connection. A serverless driver enables
   WebSocket and HTTP for edge runtimes where TCP is unavailable.
 enableTableOfContents: true
-updatedOn: '2026-09-16T20:12:32.981Z'
+redirectFrom:
+  - /docs/connect/connection-string
+  - /docs/introduction/connection-string
+  - /docs/connect/connection-details
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 <InfoBlock>
@@ -41,7 +45,7 @@ You can find the connection details for your database by clicking the **Connect*
 
 ![Connection details modal](/docs/connect/connect_to_branch_modal.png)
 
-Neon supports both pooled and direct connections to your database. Neon's connection pooler supports a higher number of concurrent connections, so we provide pooled connection details in the **Connect to your branch** modal by default, which adds a `-pooler` option to your connection string. If needed, you can get direct database connection details from the modal disabling the **Connection pooling** toggle. For more information about pooled connections, see [Connection pooling](/docs/connect/connection-pooling#connection-pooling).
+Neon supports both pooled and direct connections to your database. Neon's connection pooler supports a higher number of concurrent connections, so we provide pooled connection details in the **Connect to your branch** modal by default, which adds a `-pooler` option to your connection string. If needed, you can get direct database connection details from the modal disabling the **Connection pooling** toggle. For more information about pooled connections, see [Connection pooling](/docs/connect/connection-pooling).
 
 A Neon connection string includes the role, password, hostname, and database name.
 
@@ -80,7 +84,7 @@ DATABASE_URL="postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-ea
 **Command-line**
 
 ```bash shouldWrap
-psql postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require
+psql "postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/dbname?sslmode=require&channel_binding=require"
 ```
 
 <Admonition type="note">
@@ -96,6 +100,13 @@ neon connection-string
 ```
 
 Pass a branch name as a positional argument, and use `--database-name`, `--role-name`, or `--pooled` to control the output. This is handy when you want to assign the result to an environment variable such as `DATABASE_URL` in a script.
+
+No project yet? Create one, then write its `DATABASE_URL` to `.env.local` (or to `.env` if you already have one). `--no-secrets` keeps the connection string out of the terminal output. Use the project ID that the first command prints:
+
+```bash
+neon projects create --name my-project --no-secrets
+neon env pull -e DATABASE_URL --project-id <project-id>
+```
 
 ## Connect with the Neon VS Code extension
 

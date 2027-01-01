@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-testing-a-vitest-library-for-your-integration-tests/cover.jpg
-  alt: null
+  alt: 'New integration test card listing isolated test environments, automatic cleanup and TypeScript-first, over Vitest setup code'
 isFeatured: false
 seo:
   title: 'Neon Testing: a Vitest Library for Your Integration Tests - Neon'
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/neon-testing-a-vitest-library-for-your-integration-tests/social.jpg
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/neon-testing-a-vitest-library-for-your-integration-tests/neon-testing-1-1024x576-4a984b29.jpg)
+![Neon Testing card with isolated test environments, automatic cleanup and a Run test button over neon-testing install code](https://cdn.neonapi.io/public/images/pages/blog/neon-testing-a-vitest-library-for-your-integration-tests/neon-testing-1-1024x576-4a984b29.jpg)
 
 <Admonition type="info" title="Community built">
 Neon Testing is an independent project built and maintained by Mikael Lirbank. [Check out the repo](https://github.com/starmode-base/neon-testing) and [Mikael’s website](https://www.lirbank.com/).

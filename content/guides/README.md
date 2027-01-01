@@ -1,10 +1,10 @@
 ---
-updatedOn: '2026-05-13T19:04:49.209Z'
+updatedOn: '2026-11-14T05:35:20.663Z'
 ---
 
 # Guides
 
-This folder contains the source code of the [Neon guides](/guides/).
+This folder contains the source code of the [Neon guides](/guides).
 
 ## Basic information
 
@@ -20,12 +20,12 @@ Right now Markdown files accept the following fields:
 
 1. `title`: title of the page (required)
 2. `subtitle`: subtitle of the page.
-3. `author`: your author ID.
+3. `author`: your author ID. For a guide with more than one author, use `authors` with a list of IDs instead, e.g. `authors: [michiel-voortman, rishi-raj-jain]`. Authors appear in the order you list them.
 4. `redirectFrom`: array of strings with paths to redirect from to the page, should start and end with a slash, e.g. `/guides/old-path/`
 5. `isDraft`: flag that says the page is not ready yet. It won't appear in production but will appear in the development mode.
 6. `enableTableOfContents`: flag that turns on the display of the outline for the page. The outline gets built out of second and third-level headings ([`h2`, `h3`]), thus appears as two-level nested max.
 7. `ogImage` - the social preview image of the page.
-8. `excludeFromBlog`: flag that hides the guide from the blog's guides listing and the "All posts" feed. The guide page itself is still published at its `/guides/...` URL. Use this for guides that should remain accessible but not be surfaced alongside blog content.
+8. `excludeFromBlog`: flag that hides the guide from the blog's guides listing and the "All posts" feed. The guide page itself is still published at its `/guides...` URL. Use this for guides that should remain accessible but not be surfaced alongside blog content.
 9. `canonical`: an absolute `http://` or `https://` URL. When set, `<link rel="canonical">` points there instead of the Neon guide URL, and the guide is omitted from the sitemap. Use it when a partner published the same guide and should receive the search ranking. Invalid values fail the build.
 
 > ⚠️ Please note that the project won't build if at least one of the Markdown files is missing a required field.
@@ -483,6 +483,19 @@ author: rishi-raj-jain
 ```
 
 With this approach, all your data will be displayed in guide's author section.
+
+For a guide with more than one author, list every author's ID under `authors`. Each author needs an entry in `data.json` and a photo:
+
+```md
+---
+title: ...
+authors:
+  - michiel-voortman
+  - rishi-raj-jain
+---
+```
+
+The guide card shows every author's photo and name, the guide's sidebar shows a block for each author, and the guide appears on each author's page.
 
 ## Contributing
 

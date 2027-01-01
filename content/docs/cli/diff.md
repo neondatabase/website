@@ -10,6 +10,7 @@ summary: >-
   output to one database with `--database`, and target a project with
   `--project-id`.
 enableTableOfContents: true
+updatedOn: '2026-12-29T21:26:10.953Z'
 ---
 
 The `diff` command shows a git-style schema diff between two branches, in the same unified diff format `git diff` produces. The branch under review is the `+++` side; the branch you compare against is the `---` side. Omit the `compare-branch` argument to diff against the reviewed branch's parent, which answers "what did I change since branching?". See [Schema diff](/docs/guides/schema-diff) for more on comparing schemas in Neon.
@@ -34,6 +35,12 @@ Diff the branch pinned in your `.neon` context against its parent. This works on
 neon diff
 ```
 
+Diff a specific branch against its parent, whichever branch is pinned in `.neon`:
+
+```bash
+neon diff --branch feature/checkout
+```
+
 Diff the reviewed branch's schema against the `main` branch:
 
 ```bash
@@ -49,7 +56,7 @@ neon diff main --branch feature/checkout
 ```
 
 ```diff filename="Output" shouldWrap
-INFO: → Comparing schema main → feature/checkout
+→ Comparing schema main → feature/checkout
 diff --neon database neondb
 --- main (br-solitary-block-atxzqx8a)
 +++ feature/checkout (br-wandering-bar-atq2lw6c)

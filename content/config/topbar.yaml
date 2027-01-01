@@ -1,4 +1,4 @@
-text: 'Just shipped: Function Triggers - invoke a Neon Function when a file is uploaded to Object Storage'
+text: 'Skip the dashboards: let your agent debug your entire Neon backend'
 link:
-  url: 'https://neon.com/blog/when-a-file-is-uploaded-run-the-job-on-neon'
+  url: 'https://neon.com/blog/debug-your-neon-backend-with-your-agent'
   target: '_blank'

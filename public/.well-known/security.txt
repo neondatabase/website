@@ -1,0 +1,7 @@
+Contact: mailto:security@databricks.com
+Contact: https://hackerone.com/neon_bbp
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Policy: https://neon.com/docs/security/security-reporting
+Canonical: https://neon.com/.well-known/security.txt
+Canonical: https://neon.com/security.txt

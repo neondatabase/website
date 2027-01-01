@@ -21,10 +21,8 @@ cover:
   alt: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen'
 isFeatured: false
 seo:
-  title: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen - Neon'
-  description: >-
-    AI writes the code, but you call the shots—choose Neon for built-in database
-    security.
+  title: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen'
+  description: 'Seven Neon safety features for vibe-coded apps, from point-in-time restore and snapshots to SQL injection protection, protected branches, and IP allow.'
   keywords: []
   noindex: false
   ogTitle: 'Oops-Proof Your Vibe Code With Neon: Because Mistakes Happen - Neon'
@@ -42,13 +40,13 @@ seo:
 
 If you’re vibe coding an app, don’t leave the database choice up to the AI code generator. Take control and tell it you want to use **Neon**. Why? Because Neon’s built-in safety features ensure your app stays secure and runs smoothly, even if you’re not a database expert!
 
-It’s free to [sign up](https://console.neon.tech/signup), and our [free tier](https://neon.tech/pricing) lets you create up to 10 databases and 10 [branches](https://neon.com/docs/introduction/branching) per project! Plus, Neon has integrations with [v0](https://v0.dev/), [Windsurf](https://codeium.com/windsurf), and [create.xyz](https://www.create.xyz/), making it easier than ever to add a database to your app.
+It’s free to [sign up](https://console.neon.tech/signup), and our [free tier](https://neon.com/pricing) lets you create up to 10 databases and 10 [branches](https://neon.com/docs/introduction/branching) per project! Plus, Neon has integrations with [v0](https://v0.dev/), [Windsurf](https://codeium.com/windsurf), and [create.xyz](https://www.create.xyz/), making it easier than ever to add a database to your app.
 
 Neon also helps protect your app from malicious attacks and gives you powerful recovery options if something goes wrong!
 
 ## 1. PITR
 
-There may be instances where your AI code generator creates code that modifies your database schema. If these changes cause your application to break, you can use [Point-in-Time Restore](https://neon.com/docs/manage/backups#instant-point-in-time-restore-pitr) (PITR) to roll back your database to a previous working state.
+There may be instances where your AI code generator creates code that modifies your database schema. If these changes cause your application to break, you can use [Point-in-Time Restore](https://neon.com/docs/postgres/backup-restore/backups#instant-point-in-time-restore-pitr) (PITR) to roll back your database to a previous working state.
 
 To restore your database in Neon, go to the **Restore** section in the Neon console, select the **main**, or **production** branch, choose the desired date, and start the restore process.
 
@@ -184,4 +182,4 @@ You can now update any existing connection strings and replace the old password 
 
 Neon ensures your database stays secure and resilient, even when coding quickly using AI. By choosing Neon, you automatically benefit from built-in safety features that minimize risks and prevent costly mistakes. Whether rolling back unintended changes or avoiding common vulnerabilities, Neon makes it easy to secure your database and recover from disaster, so you can vibe code without stressing about potential threats.
 
-<br />Visit [neon.tech](https://neon.tech/) to learn more, and happy vibe coding!
+<br />Visit [neon.com](https://neon.com/) to learn more, and happy vibe coding!

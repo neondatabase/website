@@ -62,7 +62,10 @@ npm run cli-docs -- refresh
 That downloads the latest release tarball, regenerates `schema.json`,
 prints added/removed commands and options, and runs the test suite. Review
 the diff and commit `schema.json` — pages and the mirror pick it up at the
-next build with no page edits. New top-level commands additionally need a
+next build with no page edits. Finding the latest release calls the GitHub
+API; set `GITHUB_TOKEN` (for example, `GITHUB_TOKEN=$(gh auth token)`) to
+avoid the 60-requests-per-hour anonymous limit. New top-level commands
+additionally need a
 doc page (`content/docs/cli/<name>.md`), a `navigation.yaml` entry, and a
 group mapping in
 `src/components/pages/doc/cli-reference/cli-command-index/groups.js` — all
@@ -114,7 +117,7 @@ override deletes a stale key.
 | `overrides.json`                  | Hand-maintained patches for parser-unresolvable values.       |
 | `dynamic-commands.json`           | Declares loop-registered subcommands to enumerate from source (e.g. `inspect db`). |
 | `verify-dynamic.js`               | `verify-dynamic`: cross-checks dynamic subcommands vs a matching-version local `neon --help`. |
-| `generate-docs.js`                | Markdown renderers shared by components + llms mirror; `--fragments` preview. |
+| `generate-docs.js`                | Markdown renderers shared by components + llms mirror; run directly, it writes `fragments/`. |
 | `cli.js`                          | The `npm run cli-docs` dispatcher; routes to the scripts below. |
 | `fragments/`                      | Local-only preview dump from `npm run cli-docs -- preview` (gitignored). |
 | `refresh.js`                      | `npm run cli-docs -- refresh` implementation.                 |
@@ -122,10 +125,12 @@ override deletes a stale key.
 | `check-staleness.js`              | predev/prebuild version nudge.                                |
 | `schema.js`                       | Loads schema; resolves argv to command node + valid options.  |
 | `extract-examples.js`             | Scans Markdown for fenced bash blocks and inline backticks.   |
-| `validate.js`                     | Extractor + schema → Markdown report. CLI entry point.        |
+| `validate.js`                     | Extractor + schema → Markdown report (default `~/docs-reviews/neonctl-doc-validation.md`, change with `--out`). CLI entry point. |
 | `__tests__/neonctl-docs.test.js`  | Integration test: runs `validate()`, asserts 0 errors.        |
 | `__tests__/generate-docs.test.js` | Renderer output contract tests.                               |
 | `__tests__/units.test.js`         | Unit tests for parsing helpers.                               |
+| `__tests__/coverage.test.js`      | Every schema command has a nav group, and the sidebar grouping matches the overview index. |
+| `__tests__/get-started-prompt.test.js` | The get-started prompt uses real `neon` commands and options. |
 
 ## Why parse source instead of `neonctl --help`?
 
@@ -148,7 +153,20 @@ The TypeScript source is canonical. CI only reads `schema.json`.
   border-char filter in `extract-examples.js`. (Converted pages avoid this
   by keeping output out of bash fences entirely.)
 - **Enum-reference defaults render as source text** unless patched via
-  `overrides.json`.
+  `overrides.json`. Arrays of enum members (`[Enum.A, Enum.B]`) do resolve
+  in `choices` and `.join()` describes (also through `.slice(a, b)` and
+  `.at(n)` with integer literals), but only for enums the parser can
+  see: command files and `utils/api_enums.ts`. `Object.keys({ a: true, … })`
+  with literal keys also resolves (logs.ts `LOG_SOURCES`), as does
+  `Object.keys(CONST_OBJECT)` and an array that spreads resolvable arrays
+  (logs.ts `LOG_SOURCE_CHOICES`). A spread that can't be resolved drops the
+  whole list, so the option loses choice checking rather than getting a
+  partial list. Other array methods
+  (`.filter()`, `.map()`, `.concat()`) don't resolve. An enum anywhere else leaves
+  the describe unresolved, and the parser drops it without failing. The
+  "every command and visible option has a describe" coverage test catches
+  that. Nothing checks `choices` the same way: a list that stops resolving
+  drops silently and turns off choice validation for that option.
 - **Factory-built option specs aren't resolved.** An option whose spec is a
   factory call rather than an object literal (e.g. `services: servicesOption({…})`
   in `config init` and `env pull`, where `servicesOption()` lives in the
@@ -160,3 +178,19 @@ The TypeScript source is canonical. CI only reads `schema.json`.
 - **Server-side defaults** (generated branch names, default CU) exist only
   in the control plane; they are documented as verified `defaultText`
   overrides, never inferred.
+- **Re-mounted command modules resolve one convention only.** `postgres.ts`
+  mounts other command files as subcommands (`.command(nested(computes))`), and
+  those files export a curried `builderFor(usage)` with
+  `builder = builderFor('roles')`. The parser resolves a namespace-imported
+  module passed to `.command()`, bare, wrapped in a one-argument helper, or
+  spread into its exports (`.command(loki.command, loki.describe, loki.builder,
+  handler)` in `logs.ts`). It also follows a builder imported by name from a
+  sibling file and passed by identifier (`import { builder as subscribeBuilder }
+  from './subscribe.js'` in `realtime.ts`), walking it in that file's scope;
+  only relative `./` imports are followed. It
+  binds the curried builder's parameter to the argument (or to
+  `<parent> <child>` when mounted under a group, matching what `nested()`
+  passes). It doesn't evaluate the helper itself, so a mount that changes the
+  command name, aliases, or describe, or a curried builder with more than one
+  parameter, isn't reflected. Changes to how `nested()` builds the usage
+  string need a matching change in `parseImportedCommand`.

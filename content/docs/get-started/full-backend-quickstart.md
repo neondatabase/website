@@ -11,6 +11,10 @@ summary: >-
   providers.
 enableTableOfContents: true
 layout: wide
+updatedOn: '2026-12-29T19:23:24.597Z'
+redirectFrom:
+  - /docs/get-started/quickstart
+  - /docs/getting-started
 ---
 
 ## Before you start
@@ -22,7 +26,7 @@ npm i -g neon
 ```
 
 <Admonition type="important" title="Create your project in a supported region">
-Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to follow this guide. Support is expanding toward [all regions](/docs/introduction/regions). Postgres works in any region. Object Storage and Functions work on any plan, subject to usage limits; the AI Gateway requires a paid plan.
+Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to follow this guide. Support is expanding toward [all regions](/docs/introduction/regions). Postgres works in any region. Object Storage and Functions work on any plan, subject to usage limits; the AI Gateway works on any plan with prepaid credits.
 </Admonition>
 
 <TwoColumnLayout>
@@ -111,6 +115,13 @@ Postgres is already available on the branch, so `DATABASE_URL` is in `.env.local
 neon link --no-config  # select the my-backend project; skip link's neon.ts prompt
 neon checkout main     # pin the branch, pull env vars into .env.local
 neon config init       # scaffold neon.ts, install @neon/config and @neon/env
+```
+
+To skip the prompts, for example from a coding agent or CI, pass the IDs. `neon link --yes` also pins the default branch and pulls its env vars, so you don't need `neon checkout`:
+
+```bash filename="Terminal"
+neon link --yes --org-id <org-id> --project-id <project-id>
+neon config init
 ```
 
 </TwoColumnLayout.Block>
@@ -205,7 +216,7 @@ INSERT INTO posts (author, content, is_published) VALUES
 <TwoColumnLayout.Step title="List posts in a Server Component">
 <TwoColumnLayout.Block>
 
-Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server at request time. `dynamic = 'force-dynamic'` keeps the data fresh on every request.
+Create the Drizzle client and a `/posts` page. The page is a Server Component, so the Drizzle query runs on the server. `connection()` waits for a request, so the list renders at request time inside `<Suspense>` and stays fresh. This works whether or not your app enables Cache Components.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
@@ -223,10 +234,11 @@ export const db = drizzle(sql, { schema });
 import { db } from '@/lib/db/client';
 import { posts } from '@/lib/db/schema';
 import { desc, eq } from 'drizzle-orm';
+import { connection } from 'next/server';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export default async function PostsPage() {
+async function PostList() {
+  await connection();
   const allPosts = await db
     .select()
     .from(posts)
@@ -235,16 +247,24 @@ export default async function PostsPage() {
     .limit(10);
 
   return (
+    <ul className="space-y-2">
+      {allPosts.map((post) => (
+        <li key={post.id} className="rounded border p-3">
+          <p>{post.content}</p>
+          <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function PostsPage() {
+  return (
     <main className="p-8">
       <h1 className="mb-4 text-2xl font-bold">Published posts</h1>
-      <ul className="space-y-2">
-        {allPosts.map((post) => (
-          <li key={post.id} className="rounded border p-3">
-            <p>{post.content}</p>
-            <p className="mt-1 text-xs text-gray-500">by {post.author}</p>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p>Loading…</p>}>
+        <PostList />
+      </Suspense>
     </main>
   );
 }
@@ -261,6 +281,8 @@ Add an `images` bucket to your `neon.ts` and run `neon deploy`. Neon provisions 
 Then add a client upload page that submits the file to a Server Action. The [Files SDK](https://files-sdk.dev) `neon` adapter reads the injected `AWS_*` variables and configures the endpoint for you, so there's no client setup.
 
 The action returns the object's public URL. In a real app you'd store that URL on a row, for example an `image_url` column on `posts`, so a record can reference its file. This step keeps the upload standalone to focus on the storage flow.
+
+`public_read` keeps this tutorial short, but anyone with a file's URL can read it. For files that belong to a user, keep the bucket private (the default) and hand out short-lived links with `files.url()`, as the [backend tour](/docs/get-started/backend-overview#object-storage-the-attachments) shows. For per-user files with sign-in, see [Authorize user access to files](/docs/storage/user-files).
 
 <Admonition type="note">
 `neon deploy` merges credentials into `.env.local` without discarding your own entries.
@@ -282,7 +304,7 @@ export default defineConfig({
 
 ```bash filename="Terminal"
 neon deploy
-npm install files-sdk @aws-sdk/client-s3 @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post
+npm install files-sdk @aws-sdk/client-s3 @aws-sdk/lib-storage @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post
 ```
 
 ```typescript filename="app/upload/actions.ts"
@@ -451,7 +473,7 @@ export default app;
 
 Declare the function and the AI Gateway in `neon.ts`, then `neon deploy`. Neon builds the function, gives it a public URL, and injects the AI Gateway credentials (`NEON_AI_GATEWAY_TOKEN`, `NEON_AI_GATEWAY_BASE_URL`) so the `@neon/ai-sdk-provider` inside the function needs no configuration.
 
-Copy the `invocation_url` from the `neon functions get posts` output into `.env.local` as `NEXT_PUBLIC_POSTS_FN_URL` (the `NEXT_PUBLIC_` prefix exposes it to the browser, which calls the assistant directly). `NEXT_PUBLIC_` variables are read at build time, so restart the dev server if it's already running.
+Copy the `URL` from the `neon functions get posts` output into `.env.local` as `NEXT_PUBLIC_POSTS_FN_URL` (the `NEXT_PUBLIC_` prefix exposes it to the browser, which calls the assistant directly). `NEXT_PUBLIC_` variables are read at build time, so restart the dev server if it's already running.
 
 A Neon Function has its own URL, so the browser calls it directly. That keeps a long stream off your host's serverless timeout.
 
@@ -479,13 +501,14 @@ export default defineConfig({
 
 ```bash filename="Terminal"
 neon deploy
-neon functions get posts   # prints the invocation_url
+neon functions get posts   # prints the function URL
 ```
 
 ```
-slug           posts
-name           posts assistant
-invocation_url https://<branch_id>-posts.compute.<cell>.us-east-2.aws.neon.tech/
+Function
+Slug        posts
+Name        posts assistant
+URL         https://<branch_id>-posts.compute.<cell>.us-east-2.aws.neon.tech/
 ```
 
 ```bash filename=".env.local"
@@ -644,43 +667,99 @@ npm run dev
 </TwoColumnLayout.Block>
 </TwoColumnLayout.Step>
 
-<TwoColumnLayout.Step title="Deploy to Vercel">
+<TwoColumnLayout.Step title="Add Function Triggers">
 <TwoColumnLayout.Block>
 
-With the app running locally, ship the front end to [Vercel](https://vercel.com), the recommended host for a Next.js App Router project like this one. Neon stays the backend: your Vercel deployment queries Postgres, reads and writes Object Storage, and calls the Neon Function directly for AI.
+Your app calls the function on request. A [Function Trigger](/docs/compute/functions/triggers/overview) lets Neon call it for you, so work runs on a schedule or on an event, even when the compute is scaled to zero. Add two, both pointing at the same `posts` function:
 
-Install the Vercel CLI and deploy, then add the same credentials the app used locally as Vercel environment variables:
+- A **schedule** trigger writes a post every day, like a cron job.
+- A **`storage_object_created`** trigger runs when an image is uploaded to your `images` bucket.
 
-- `DATABASE_URL`
-- the four `AWS_*` Object Storage variables
-- `NEXT_PUBLIC_POSTS_FN_URL`
-
-The browser calls the Neon Function directly for the streaming assistant, so the long-running AI request never runs on Vercel and can't hit Vercel's serverless function timeout. Vercel serves the app and its Server Actions; the Function serves the stream.
-
-<Admonition type="tip" title="Give each preview its own database">
-Connect the [Neon Vercel integration](/docs/guides/vercel-overview) so every Vercel preview deployment gets its own Neon branch, and previews run against isolated data instead of production.
-</Admonition>
+The function has no root route, so each trigger targets its own path (`/daily`, `/on-upload`) that matches a new route. Neon sends a `POST` with a JSON envelope; each handler reads what it needs from `data` and checks the `X-Neon-Trigger-Invocation-Id` header to confirm the call came from Neon. See the [overview](/docs/compute/functions/triggers/overview) for the payload and branching behavior, and [Schedule a function](/docs/compute/functions/triggers/schedule) for cron syntax.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block>
 
+Add two routes to `functions/posts.ts`, before `export default app`:
+
+```typescript filename="functions/posts.ts"
+// Schedule trigger: generate and publish a post. Reuses the pool and model above.
+app.post('/daily', async (c) => {
+  if (!c.req.header('x-neon-trigger-invocation-id')) return c.json({ error: 'not a trigger call' }, 403);
+
+  const { text } = await generateText({
+    model: neon('kimi-k3'),
+    prompt: 'Write a 2 sentence post sharing a Postgres tip. Send only the post content.',
+  });
+  await pool.query(
+    'insert into posts (author, content, is_published) values ($1, $2, true)',
+    ['scheduler', text],
+  );
+  return c.json({ ok: true });
+});
+
+// Object-storage trigger: runs when an image is uploaded.
+app.post('/on-upload', async (c) => {
+  if (!c.req.header('x-neon-trigger-invocation-id')) return c.json({ error: 'not a trigger call' }, 403);
+
+  const { data } = await c.req.json();
+  console.log(`image uploaded: ${data.bucket_name}/${data.object_key}`);
+  return c.json({ ok: true });
+});
+```
+
+Declare both triggers in `neon.ts`:
+
+```typescript filename="neon.ts"
+// add to your existing defineConfig({ ... })
+triggers: {
+  'daily-post': { type: 'schedule', function: 'posts', cron: '0 9 * * *', functionPath: '/daily' },
+  'on-upload': { type: 'storage_object_created', function: 'posts', bucket: 'images', functionPath: '/on-upload' },
+},
+```
+
+Deploy, then read the function logs:
+
+```bash filename="Terminal"
+neon deploy
+neon logs query --source function
+```
+
+The upload trigger fires right away, so upload an image through `/upload` and watch the log line. The scheduled post runs at the next 09:00 UTC; set the cron to `* * * * *` to see it sooner. To stop the daily post, set `enabled: false` in `neon.ts` and redeploy, or manage it from the Console, CLI, or API.
+
+</TwoColumnLayout.Block>
+</TwoColumnLayout.Step>
+
+<TwoColumnLayout.Step title="Deploy to Vercel">
+<TwoColumnLayout.Block>
+
+Ship the front end to [Vercel](https://vercel.com), which hosts Next.js apps. Neon stays the backend: your Vercel deployment queries Postgres, reads and writes Object Storage, and calls the Neon Function directly for AI.
+
+The browser calls the Neon Function directly for the streaming assistant, so the long-running AI request never runs on Vercel and can't hit Vercel's serverless function timeout. Vercel serves the app and its Server Actions; the Function serves the stream.
+
+</TwoColumnLayout.Block>
+<TwoColumnLayout.Block>
+
+Install the Vercel CLI and link the project. `vercel link` connects the folder to a Vercel project without deploying it yet:
+
 ```bash filename="Terminal"
 npm i -g vercel
-vercel        # deploy and link the project
+vercel link
 ```
 
-Add each variable to the Production environment:
+Connect the [Neon-Managed Vercel integration](/docs/guides/neon-managed-vercel-integration) to the project before you add any variables. The integration sets `DATABASE_URL` for Production and gives each preview deployment its own Neon branch, so don't add `DATABASE_URL` by hand. If you already added it, remove it in Vercel first, or the integration setup fails with "Failed to set environment variables." See the [troubleshooting section](/docs/guides/neon-managed-vercel-integration#troubleshooting).
+
+Add the remaining variables the app reads. The `--environment production,preview` flag sets each one for Production and Preview deployments:
 
 ```bash filename="Terminal"
-vercel env add DATABASE_URL production
-vercel env add AWS_ACCESS_KEY_ID production
-vercel env add AWS_SECRET_ACCESS_KEY production
-vercel env add AWS_ENDPOINT_URL_S3 production
-vercel env add AWS_REGION production
-vercel env add NEXT_PUBLIC_POSTS_FN_URL production
+vercel env add AWS_ACCESS_KEY_ID --environment production,preview
+vercel env add AWS_SECRET_ACCESS_KEY --environment production,preview
+vercel env add AWS_ENDPOINT_URL_S3 --environment production,preview
+vercel env add AWS_REGION --environment production,preview
+vercel env add NEXT_PUBLIC_POSTS_FN_URL --environment production,preview
 ```
 
-Redeploy so the variables take effect:
+Then deploy to production. The variables are already set, so the first build has them:
 
 ```bash filename="Terminal"
 vercel --prod
@@ -700,6 +779,7 @@ You now have a Next.js app where:
 - A Neon Function generates posts and runs a streaming, tool-calling AI assistant on compute next to your database
 - The whole backend is declared in one `neon.ts` and provisioned with `neon deploy`, which injects every credential into `.env.local`
 - The Next.js app deploys to [Vercel](https://vercel.com) (any App Router host that supports Server Actions also works, such as Netlify or self-hosted Node), while the long-running AI lives on the Neon Function, so the stream never hits the host's serverless timeout
+- Scheduled and event-driven work run as the same function code through Function Triggers, with no scheduler or queue to operate
 
 ## Next steps
 
@@ -707,5 +787,6 @@ You now have a Next.js app where:
 - **Go deeper on Functions:** hold open [WebSockets and SSE](/docs/compute/functions/websockets) or build a fuller [AI agent](/docs/compute/functions/agents) on the same function.
 - **Branch your whole backend:** [`neon checkout`](/docs/cli/checkout) forks the database, buckets, and function together for preview environments. See [Branching](/docs/introduction/branching).
 - **Generated migrations:** for tracked schema changes, switch from a direct push to generated migrations. If you're using Drizzle, that means moving from `drizzle-kit push` to [`drizzle-kit generate`](https://orm.drizzle.team/docs/migrations); other ORMs and migration tools offer an equivalent.
+- **Run work on a schedule or an event:** the [Function Triggers overview](/docs/compute/functions/triggers/overview) covers cron syntax, object-key prefixes, and how triggers branch with your project.
 
 <NeedHelp/>

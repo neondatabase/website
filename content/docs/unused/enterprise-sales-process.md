@@ -2,7 +2,7 @@
 title: Neon Enterprise Sales Process
 enableTableOfContents: true
 subtitle: A guide to Neon's Enterprise sales process
-updatedOn: '2026-02-05T02:12:38.000Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 Our goal at Neon is to make the sales process as easy and efficient as possible. Below, we've outlined our typical process so you'll know what to expect when you contact us. Depending on your needs, additional discussions and consultations may be required. We'll be happy to arrange those as needed.
@@ -22,10 +22,10 @@ After contacting us, we'll email you to gather more information about your requi
 - Security and compliance requirements.
 - Your desired outcome and timeline.
 
-We may also ask you to run our [pg-prechecks script](https://github.com/neondatabase-labs/pg-prechecks) to gather details about your Postgres server and send the results back to us. These details help us understand your needs and prepare pricing and migration proposals.
+We may also ask you to run our [pg-prechecks script](https://github.com/neondatabase/pg-prechecks) to gather details about your Postgres server and send the results back to us. These details help us understand your needs and prepare pricing and migration proposals.
 
 <Admonition type="note" title="about pg-prechecks">
-The `pg-prechecks` script provides a summary of a Postgres database server’s status and configuration. It's a modified version of `pt-pg-summary`, which is part of the Percona Toolkit. To learn more about this tool, refer to the [pg-prechecks README](https://github.com/neondatabase-labs/pg-prechecks?tab=readme-ov-file#pg-prechecks).
+The `pg-prechecks` script provides a summary of a Postgres database server’s status and configuration. It's a modified version of `pt-pg-summary`, which is part of the Percona Toolkit. To learn more about this tool, refer to the [pg-prechecks README](https://github.com/neondatabase/pg-prechecks?tab=readme-ov-file#pg-prechecks).
 </Admonition>
 
 ## Call with the Neon Solutions team

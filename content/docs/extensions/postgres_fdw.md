@@ -9,13 +9,14 @@ summary: >-
   migrating it, such as for data residency compliance or cross-database
   reporting, and prefer it over `dblink` for DML support and better query
   planning. The extension supports SELECT, INSERT, UPDATE, and DELETE on foreign
-  tables, but does not support `ON CONFLICT DO UPDATE`; unpooled connection
-  strings are required when the foreign server is also a Neon database.
+  tables, but does not support `ON CONFLICT DO UPDATE`. When the foreign server
+  is also a Neon database, use an unpooled connection string. INSERT statements
+  through a pooled host fail in testing.
 enableTableOfContents: true
-updatedOn: '2026-09-16T19:45:35.340Z'
+updatedOn: '2026-11-29T23:20:40.533Z'
 ---
 
-The `postgres_fdw` (Foreign Data Wrapper) extension provides a powerful and standards-compliant way to access data stored in external Postgres databases from your Neon project. For compliance or regulatory reasons, you might need to keep sensitive data on-premises or within a specific jurisdiction; `postgres_fdw` lets you query this data directly from your Neon database without migrating it, maintaining data residency. This lets you use Neon's features while adhering to data storage policies, simplifying data integration and enabling cross-database querying across different Postgres deployments.
+The `postgres_fdw` (Foreign Data Wrapper) extension lets you access data stored in external Postgres databases from your Neon project. For compliance or regulatory reasons, you might need to keep sensitive data on-premises or within a specific jurisdiction; `postgres_fdw` lets you query this data directly from your Neon database without migrating it, maintaining data residency. This lets you use Neon's features while adhering to data storage policies, simplifying data integration and enabling cross-database querying across different Postgres deployments.
 
 This guide will walk you through the essentials of using the `postgres_fdw` extension in Neon. You'll learn how to enable the extension, establish connections to remote Postgres servers, define foreign tables that map to tables on those servers, and execute queries that span across your Neon database and remote instances. We will also cover important considerations for performance and security when working with `postgres_fdw`.
 
@@ -54,11 +55,11 @@ The `CREATE SERVER` command is used to define the connection parameters for the 
 ```sql
 CREATE SERVER my_remote_server
 FOREIGN DATA WRAPPER postgres_fdw
-OPTIONS (host '<remote_host>', port '<remote_port>', dbname '<remote_database>');
+OPTIONS (host '<remote_host>', port '<remote_port>', dbname '<remote_database>', sslmode 'require');
 ```
 
 <Admonition type="important">
-When setting up `postgres_fdw` with a Neon database as the foreign server, make sure to use the hostname from an [unpooled connection string](/docs/reference/glossary#unpooled-connection-string). Pooled connection strings will result in connection errors. You can find the unpooled connection string by clicking **Connect** in the Console nav and ensuring the **Connection pooling** toggle is disabled.
+When setting up `postgres_fdw` with a Neon database as the foreign server, make sure to use the hostname from an [unpooled connection string](/docs/reference/glossary#unpooled-connection-string). In testing, `INSERT` statements through a pooled hostname failed with `ERROR: prepared statement "pgsql_fdw_prep_N" does not exist`, while `SELECT` queries worked. For `INSERT`, `postgres_fdw` uses SQL-level `PREPARE` and `DEALLOCATE` statements, which [aren't supported in transaction mode](/docs/connect/connection-pooling#connection-pooling-in-transaction-mode). You can find the unpooled connection string by clicking **Connect** in the Console nav and ensuring the **Connection pooling** toggle is disabled.
 </Admonition>
 
 Replace the placeholders with the actual details of your remote Postgres server:
@@ -66,6 +67,7 @@ Replace the placeholders with the actual details of your remote Postgres server:
 - `<remote_host>`: The hostname or IP address of the remote server.
 - `<remote_port>`: The port number the remote Postgres server is listening on (usually 5432).
 - `<remote_database>`: The name of the database on the remote server you want to access.
+- `sslmode 'require'`: Requires an SSL connection to the remote server. Neon requires SSL, so set this option explicitly.
 
 For example:
 
@@ -186,7 +188,7 @@ INTO imported_data;
 
 Once foreign tables are defined, you can query them using standard SQL `SELECT` statements, just like regular local tables. The `postgres_fdw` extension handles the communication with the remote server and retrieves the data transparently.
 
-To select all the users from the `remote_users` table:
+To select the users created in the last week from the `remote_users` table:
 
 ```sql
 SELECT * FROM remote_users WHERE created_at > NOW() - INTERVAL '1 week';
@@ -204,6 +206,8 @@ WHERE o.order_date > '2025-01-01';
 ## Modifying data in foreign tables
 
 `postgres_fdw` also supports data modification operations on foreign tables, including `INSERT`, `UPDATE`, and `DELETE`. However, it's important to understand the limitations and potential performance implications.
+
+The remote user in the user mapping needs `INSERT`, `UPDATE`, and `DELETE` privileges on the remote table. With the read-only user from the earlier example, these statements fail with `ERROR: permission denied for table users`.
 
 **Inserting Data:**
 
@@ -265,13 +269,13 @@ The `postgres_fdw` extension provides several utility functions to manage connec
   SELECT * FROM postgres_fdw_get_connections() ORDER BY server_name;
   ```
 
-  The output will resemble:
+  The output has six columns: `server_name`, `user_name`, `valid`, `used_in_xact`, `closed`, and `remote_backend_pid`. The output will resemble:
 
   ```text
-   server_name | valid
-  -------------+-------
-   production_db   | t
-   staging_db      | f
+    server_name  |  user_name   | valid | used_in_xact | closed | remote_backend_pid
+  ---------------+--------------+-------+--------------+--------+--------------------
+   production_db | neondb_owner | t     | f            |        |          365492335
+   staging_db    | neondb_owner | f     | f            |        |         1234567890
   (2 rows)
   ```
 
@@ -280,7 +284,7 @@ The `postgres_fdw` extension provides several utility functions to manage connec
 - **`postgres_fdw_disconnect(server_name text)`:** This function allows you to explicitly close open connections established by `postgres_fdw` to a specific foreign server. It takes the name of the foreign server as an argument. Note that if there are multiple connections to the same server using different user mappings, this function will attempt to disconnect all of them. If any of the connections to the specified server are currently in use within the ongoing transaction, they will not be disconnected, and warning messages will be issued. The function returns `true` if at least one connection was successfully disconnected and `false` otherwise. An error is raised if no foreign server with the given name is found.
 
   ```sql
-  SELECT postgres_fdw_disconnect('staging_db');
+  SELECT postgres_fdw_disconnect('production_db');
   ```
 
   The output will be:
@@ -298,7 +302,7 @@ These functions offer greater control over `postgres_fdw` connections, allowing 
 
 ## Security considerations
 
-When working with `postgres_fdw`, security is paramount. Keep the following points in mind:
+When working with `postgres_fdw`, keep the following points in mind:
 
 - **Network security:** Ensure that network access is properly configured to allow connections between your Neon project and the remote Postgres server. Firewalls and security groups might need adjustments.
 - **Principle of Least Privilege:** Grant only the necessary permissions to the user mapped to the remote database. Avoid using superuser accounts for `postgres_fdw` connections.
@@ -308,10 +312,8 @@ When working with `postgres_fdw`, security is paramount. Keep the following poin
 
 While both `postgres_fdw` and `dblink` allow you to connect to remote Postgres databases, `postgres_fdw` is generally the preferred choice for the following reasons:
 
-- **SQL standards compliance:** `postgres_fdw` adheres more closely to SQL standards for accessing external data.
-- **Performance:** `postgres_fdw` often provides better performance due to its more efficient implementation.
-- **Feature set:** `postgres_fdw` offers a richer feature set, including support for data modification operations and more sophisticated query planning.
-- **Maintainability:** Using a standardized approach like `postgres_fdw` can lead to more maintainable and portable code.
+- **Foreign tables:** `postgres_fdw` lets you query remote tables by name, and it can push `WHERE` clauses to the remote server.
+- **Data modification:** `postgres_fdw` supports `INSERT`, `UPDATE`, and `DELETE` on foreign tables. With `dblink`, you run remote statements as text with `dblink_exec`.
 
 `dblink` might be suitable for simple, one-off tasks, but for robust and scalable integration with remote Postgres databases, `postgres_fdw` is the recommended solution.
 
@@ -321,5 +323,5 @@ The `postgres_fdw` extension is a valuable tool for Neon users who need to acces
 
 ## Reference
 
-- [PostgreSQL Foreign Data Wrappers](https://www.postgresql.org/docs/current/postgres-fdw.html)
-- [PostgreSQL `dblink` Documentation](https://www.postgresql.org/docs/current/dblink.html)
+- [Postgres foreign data wrappers](https://www.postgresql.org/docs/current/postgres-fdw.html)
+- [Postgres `dblink` documentation](https://www.postgresql.org/docs/current/dblink.html)

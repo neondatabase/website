@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/cover.jpg
-  alt: null
+  alt: 'Three stacked glass layers with the Leap, Encore and Neon logos on a green and blue background'
 isFeatured: false
 seo:
   title: 'Where Agents Meet Infrastructure: Encore, Leap, and Neon - Neon'
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/neon-leap-encore-2-2-1024x576-2c5a44b0.jpg)
+![Stacked layers showing Leap on top of Encore on top of Neon, illustrating how the three fit together](https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/neon-leap-encore-2-2-1024x576-2c5a44b0.jpg)
 
 <Admonition type="info" title="Neon and Encore are long-time partners">
 Neon was [one of the first Postgres options offered in Encore Cloud](https://encore.dev/blog/neon-serverless-postgres), and we’re proud to continue supporting Encore as they expand into the agent era with [Leap](https://leap.new/).
@@ -44,7 +44,7 @@ From the start, the team at [Encore](https://encore.cloud) has been focused on s
 
 <figure>
 <a href="https://encore.cloud">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/image-3-1024x593-4333ca86.png" alt="Image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/image-3-1024x593-4333ca86.png" alt="Encore Cloud homepage: The speed of a platform, the control of your own cloud, with an infrastructure dashboard" />
 </a>
 <figcaption><a href="https://encore.cloud">encore.cloud</a></figcaption>
 </figure>
@@ -116,7 +116,7 @@ For workflows that require isolation, testing, or experimentation, branching tur
 
 ### How Encore uses Neon branches for preview environments
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/image-5-1024x796-9eecf35d.png)
+![Encore Cloud Preview Environments settings with Database Branching set to Branch from environment, using Neon](https://cdn.neonapi.io/public/images/pages/blog/where-agents-meet-infrastructure-encore-leap-and-neon/image-5-1024x796-9eecf35d.png)
 
 Encore’s preview environments are designed to provide full-stack validation for every change. When a preview is created,
 

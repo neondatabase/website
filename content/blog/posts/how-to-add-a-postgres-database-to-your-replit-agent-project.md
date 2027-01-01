@@ -17,10 +17,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/cover.jpg
-  alt: null
+  alt: 'Metal folder labeled Replit Agent Project No 81 holding a leaderboard table with player names and scores'
 isFeatured: true
 seo:
-  title: How to Add a Postgres Database to Your Replit Agent Project - Neon
+  title: How to Add a Postgres Database to Your Replit Agent Project
   description: >-
     You can tell Replit Agent to add configured Postgres databases and schemas
     to your app for data persistence. Learn how.
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/neon-postgres-to-replit-1-1024x576-ff7bfaa3.jpg)
+![Replit Agent project folder containing a leaderboard table with id, player_name, score and created_at columns](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/neon-postgres-to-replit-1-1024x576-ff7bfaa3.jpg)
 
 If you’ve used [Replit Agent](https://docs.replit.com/replitai/agent), you already know it can configure your development environment, build apps, and deploy them to the cloud—all without needing to install anything yourself.
 
@@ -79,7 +79,7 @@ It’s simpler than you might think—**just ask**.
 
 Once your app reaches its MVP stage or Agent finishes the initial iteration, it’s often best to start a new chat. This clears the context and ensures Agent focuses on the specific feature you want to add:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44548percente2percent80percentafpm-1024x764-4cf1116b.png)
+![Screenshot of Replit with a finished Snake game and an arrow pointing to the Start a New Chat button](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44548percente2percent80percentafpm-1024x764-4cf1116b.png)
 
 In a new chat, here’s an example prompt you could use:
 
@@ -91,9 +91,9 @@ By being very descriptive about the user experience you’re envisioning—play 
 
 After submitting the prompt, Replit Agent will think for a bit, and then propose a plan:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44751percente2percent80percentafpm-1-1024x764-f65a96a3.png)
+![Screenshot of Replit Agent thinking after a prompt asking it to add a leaderboard with 3-character player names](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44751percente2percent80percentafpm-1-1024x764-f65a96a3.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44907percente2percent80percentafpm-1024x764-ecdacb83.png)
+![Screenshot of Replit Agent's plan for a Snake leaderboard: PostgreSQL table, Flask endpoints, frontend and schema changes](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-44907percente2percent80percentafpm-1024x764-ecdacb83.png)
 
 The plan includes:
 
@@ -103,11 +103,11 @@ The plan includes:
 
 Once you approve, Agent will start working:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-45346percente2percent80percentafpm-1-1024x764-3e5cea6a.png)
+![Screenshot of Replit Agent's leaderboard plan with optional extra features and the Approve plan and start button](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-45346percente2percent80percentafpm-1-1024x764-3e5cea6a.png)
 
 Once Agent starts, its first step will be configuring the database. First, it’ll generate a `models.p` y file:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-45809percente2percent80percentafpm-967x1024-2c374baf.png)
+![Replit Agent creating models.py: Python SQLAlchemy model for a LeaderboardEntry table with name, score and timestamp](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-45809percente2percent80percentafpm-967x1024-2c374baf.png)
 
 In this file, Agent is defining the database schema using SQLAlchemy for the leaderboard feature:
 
@@ -120,7 +120,7 @@ In this file, Agent is defining the database schema using SQLAlchemy for the lea
 
 Next, Agent works in the `app.py` file, which serves as the bridge between the database and the backend logic of the app:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-54335percente2percent80percentafpm-959x1024-33ae2920.png)
+![Replit Agent editing app.py: Flask code that configures SQLAlchemy with DATABASE_URL and initializes the database](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-54335percente2percent80percentafpm-959x1024-33ae2920.png)
 
 This file,
 
@@ -130,7 +130,7 @@ This file,
 
 Lastly, it’s time to work the frontend updates:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-54157percente2percent80percentafpm-966x1024-a6b25afd.png)
+![Replit Agent editing static/js/game.js to add player name, name input and leaderboard fetching to the game](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-54157percente2percent80percentafpm-966x1024-a6b25afd.png)
 
 The Agent is adding the following features to the the `game.js` file:
 
@@ -147,19 +147,19 @@ Once the backend and frontend updates are complete, your Snake game will include
 
 If we open the app in a new browser tab and refresh, all the high scores will now remain intact.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/ad4nxfdtgfskwosd7k7dijay-n7jh7jg9zl1eoyakz3mjsinxmax46o8edddkhopisgakbls-ncn1o7a7mipowq-tydnhfbj1ezciwevnbzfjfnu3osdl0doozrgzxnwcljo5oc8cu9w-b436e980.png)
+![Screenshot of Replit showing the dev URL popover for opening the RetroSnakeRevival app in a new browser tab](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/ad4nxfdtgfskwosd7k7dijay-n7jh7jg9zl1eoyakz3mjsinxmax46o8edddkhopisgakbls-ncn1o7a7mipowq-tydnhfbj1ezciwevnbzfjfnu3osdl0doozrgzxnwcljo5oc8cu9w-b436e980.png)
 
 ## Inspecting the database and schema
 
 We can verify the stored data by navigating to the Postgres tool:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-50803percente2percent80percentafpm-1024x844-a0a122a3.png)
+![Screenshot of Replit's tool search for data with the PostgreSQL tool being selected](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-50803percente2percent80percentafpm-1024x844-a0a122a3.png)
 
 We’ll see two tables, with the table named `leaderboard_entry` including fields for player names, scores, and timestamps:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-51002percente2percent80percentafpm-1024x844-169e9bb5.png)
+![Screenshot of Replit's PostgreSQL tool: database connected, with leaderboard_entry table and its id sequence](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-51002percente2percent80percentafpm-1024x844-169e9bb5.png)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-51130percente2percent80percentafpm-1024x554-0c5a6501.png)
+![Screenshot of the leaderboard_entry table in Replit's PostgreSQL tool with six saved scores for player MAT](https://cdn.neonapi.io/public/images/pages/blog/how-to-add-a-postgres-database-to-your-replit-agent-project/screenshot-2024-12-19-at-51130percente2percent80percentafpm-1024x554-0c5a6501.png)
 
 And just like that, we have a Postgres database backing our application.
 
@@ -181,6 +181,6 @@ Just describe what you want to achieve, and Agent will take care of the rest.
 
 ---
 
-_Under the hood, Replit Agent creates Postgres databases via_ [Neon](https://neon.tech/home)_._
+_Under the hood, Replit Agent creates Postgres databases via_ [Neon](https://neon.com/)_._
 
-_Explore why Neon is a great database backed for AI Agents_ [here](https://neon.tech/use-cases/ai-agents)_, and_ [reach out to the team](https://neon.tech/contact-sales) _if you’d like to learn more._
+_Explore why Neon is a great database backed for AI Agents_ [here](https://neon.com/use-cases/ai-agents)_, and_ [reach out to the team](https://neon.com/contact-sales) _if you’d like to learn more._

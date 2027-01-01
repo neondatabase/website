@@ -16,7 +16,7 @@ authors:
   - carlota-soto
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/cover.jpg'
-  alt: null
+  alt: 'Metallic database cylinder with glowing teal rings under a restore clock icon on a teal and blue background'
 isFeatured: false
 seo:
   title: A Deep Dive Into Neon’s Instant PITR - Neon
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/social.jpg'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/neon-pitr-1-1024x576-2265889e.jpg)
+![Metallic database cylinder with a restore clock icon above it, representing instant point-in-time restore](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/neon-pitr-1-1024x576-2265889e.jpg)
 
 Our [instant restore feature](https://neon.com/blog/recover-large-postgres-databases) is a favorite with customers managing multi-terabyte databases—it gives them peace of mind knowing they can recover everything instantly to any point in time if something goes wrong. Most Postgres services offer PITR, but Neon’s implementation is unique—designed around its architecture and novel approach to storage.
 
@@ -62,7 +62,7 @@ These three components work together behind the scenes in Neon, even though for 
 
 But instead of persisting data locally, Neon’s compute nodes stream WAL records to safekeepers, which ensure durability through quorum writes before forwarding WAL to pageservers. Pageservers then reconstruct and serve database pages on demand, using a combination of WAL-based delta layers and periodic image snapshots, all of which are efficiently stored in cloud object storage for long-term retention.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-62152percente2percent80percentafpm-1024x718-61c2e772.png)
+![Diagram: Neon storage architecture, where compute nodes stream WAL to safekeepers, then pageservers, then cloud object storage](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-62152percente2percent80percentafpm-1024x718-61c2e772.png)
 
 Let’s describe this flow in more detail. In particular, the concept of the **Log Sequence Number (LSN)**, introduced below, will be key to understanding how Neon’s restore mechanism works.
 
@@ -102,7 +102,7 @@ Instead of triggering a traditional restore process, when you trigger PITR, Neon
 
 No data is truly “copied”; the branch simply references existing storage layers up to that point, retrieved by pageservers either from cache (for recent changes) or object storage (for older history).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-65227percente2percent80percentafpm-1024x826-fcbca286.png)
+![Diagram: Neon PITR timeline, mapping a timestamp before a corruption event to an LSN and creating a restored branch in milliseconds](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-65227percente2percent80percentafpm-1024x826-fcbca286.png)
 
 The result is a “restored branch”. This is logically equivalent to a restored instance in other Postgres services, except no data needs to be “copied” to a new Postgres instance.
 
@@ -118,7 +118,7 @@ If you’ve made it this far into this blog post, you already have an intuitive 
 
 **This process completes in less than a second, regardless of how much data is stored—a massive advantage at scale.** Restoring in RDS requires creating an entirely new database instance, loading the latest snapshot into that instance, and replaying WAL logs up to the recovery point. This is a slow and resource-intensive process, and it can take hours for multi-TB databases. In Neon, it’s typically less than a second.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-65135percente2percent80percentafpm-1024x585-65bdb89c.png)
+![Diagram: Neon branch-based restore takes seconds, while AWS RDS takes hours to provision an instance, copy a snapshot and replay WAL](https://cdn.neonapi.io/public/images/pages/blog/pitr-deep-dive/screenshot-2025-03-25-at-65135percente2percent80percentafpm-1024x585-65bdb89c.png)
 
 1.
 

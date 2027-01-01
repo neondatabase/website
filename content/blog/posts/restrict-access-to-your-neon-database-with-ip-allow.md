@@ -7,7 +7,7 @@ excerpt: >-
   using a connection string and a secure password. We understand that having
   multiple layers of security in place is essential t...
 date: '2023-12-19T18:22:07'
-updatedOn: '2024-03-01T14:01:33'
+updatedOn: '2026-11-06T12:00:00.000Z'
 category: community
 categories:
   - community
@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-your-neon-database-with-ip-allow/cover.png
-  alt: null
+  alt: 'Bunch of silver keys on a ring over teal and blue shapes on a dark background, representing IP Allow access control'
 isFeatured: false
 seo:
   title: Restrict Access to Your Neon Database with IP Allow - Neon
-  description: An extra level of security to safeguard your databases
+  description: 'Neon IP Allow limits database access to trusted IP addresses. Add an allowlist in project settings, then test with psql that other IPs are blocked.'
   keywords: []
   noindex: false
   ogTitle: Restrict Access to Your Neon Database with IP Allow - Neon
@@ -35,13 +35,17 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-your-neon-database-with-ip-allow/cover.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-your-neon-database-with-ip-allow/neon-ip-allowlist-1024x576-66d4e52a.png)
+![Silver keys on a key ring over teal shapes, illustrating restricting Neon database access with IP Allow](https://cdn.neonapi.io/public/images/pages/blog/restrict-access-to-your-neon-database-with-ip-allow/neon-ip-allowlist-1024x576-66d4e52a.png)
+
+<Admonition type="important" title="Plans have changed since this post">
+This post refers to the Pro plan, which Neon no longer offers. Neon's plans are now Free, Launch, and Scale. IP Allow is available on the Scale plan. See [IP Allow](/docs/introduction/ip-allow) and the [plans documentation](/docs/introduction/plans).
+</Admonition>
 
 Neon provides you with fully hosted and managed PostgreSQL instances. These instances have advanced [branching](https://neon.com/docs/introduction/branching) and [autoscaling](https://neon.com/docs/introduction/autoscaling) features and are accessible using a [connection string](https://neon.com/docs/connect/connect-from-any-app) and a secure password.
 
 We understand that having multiple layers of security in place is essential to safeguard your data. Implementing IP address restrictions is often part of a comprehensive security strategy, especially for businesses handling sensitive data or operating under strict regulatory environments.
 
-Therefore, we’d like to introduce our newest security enhancement: [IP Allow](https://neon.com/docs/manage/projects#configure-ip-allow). This feature is available for customers signed up for the [Neon Pro Plan](https://neon.com/docs/introduction/pro-plan).
+Therefore, we’d like to introduce our newest security enhancement: [IP Allow](https://neon.com/docs/manage/projects#configure-ip-allow). This feature is available for customers signed up for the [Neon Pro Plan](https://neon.com/docs/introduction/plans).
 
 ## Restricting Access to Your Branch by IP
 

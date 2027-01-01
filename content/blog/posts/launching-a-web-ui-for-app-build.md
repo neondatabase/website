@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/launching-a-web-ui-for-app-build/cover.png
-  alt: null
+  alt: 'app.build web UI with a Describe the app you want to build prompt, React + tRPC stack, and build progress log'
 isFeatured: false
 seo:
   title: Launching a Web UI for app.build - Neon
@@ -76,7 +76,7 @@ Also, **we will be deprecating our CLI.** We simply cannot maintain both the UI 
 
 ## App Generation Tech Stacks
 
-Our biggest focus is the “React + tRPC” stack which uses [Neon](https://neon.com/) for persistent storage and [Neon Auth](https://neon.com/docs/neon-auth/overview) for authentication. Having said that, our agent is quite generic and we can, and will, add more tech stacks in the future. We do not want to be locked in to “Neon” in our tech stacks, as we are an open-source which aims to cater to more people.
+Our biggest focus is the “React + tRPC” stack which uses [Neon](https://neon.com/) for persistent storage and [Neon Auth](https://neon.com/docs/auth/overview) for authentication. Having said that, our agent is quite generic and we can, and will, add more tech stacks in the future. We do not want to be locked in to “Neon” in our tech stacks, as we are an open-source which aims to cater to more people.
 
 The agent will not only develop an app with the tech stack of your choice, but it will also deploy it to a real-life **\*.myneon.app URL**. In the near future, we’ll also start supporting multiple deployment platforms for each tech stack. As an example, we’d like to be able to deploy Laravel apps to Laravel Cloud as well.
 

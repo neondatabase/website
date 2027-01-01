@@ -9,11 +9,12 @@ summary: >-
   point-in-time operation. Writes on PlanetScale must be paused during
   migration to prevent data loss. Use this guide when switching from PlanetScale
   to Neon and needing a full schema-plus-data transfer. Neon's Free plan
-  supports up to 0.5 GB; larger databases require a paid plan. The Neon
+  supports up to 1 GB; larger databases require a paid plan. The Neon
   connection string needs the endpoint ID embedded in the password field as a
   pgloader workaround.
 enableTableOfContents: true
 isDraft: false
+updatedOn: '2026-12-17T15:00:11.995Z'
 ---
 
 This guide provides step-by-step instructions for migrating a PlanetScale MySQL database to Lakebase Postgres using the `pgloader` utility. `pgloader` is an open-source tool that facilitates data migration from various sources to Postgres, including MySQL databases like PlanetScale. It handles schema creation, data type mapping, and data transfer efficiently, making it a popular choice for MySQL to Postgres migrations.
@@ -25,7 +26,7 @@ Before you begin, make sure that you have the following:
 - A PlanetScale account and a database you want to migrate. PlanetScale databases use MySQL-compatible Vitess.
 - A Neon account and a project. See [Sign up](/docs/get-started/signing-up).
 - A properly named database. For example, if you are migrating a database named `my_app`, you might want to create a database of the same name in Neon. See [Create a database](/docs/manage/databases#create-a-database) for instructions.
-- Neon's Free plan supports 0.5 GB of data. If your data size is more than 0.5 GB, you'll need to upgrade to one of Neon's paid plans. See [Neon plans](/docs/introduction/plans) for more information.
+- Neon's Free plan supports 1 GB of data. If your data size is more than 1 GB, you'll need to upgrade to one of Neon's paid plans. See [Neon plans](/docs/introduction/plans) for more information.
 - **Schedule migration downtime:** `pgloader` performs a point-in-time migration, which means that any changes made to the PlanetScale database after the migration process has started will not be reflected in the Neon database. You will need to pause writes to your PlanetScale database (schedule downtime) during the migration to avoid data loss.
 - **Configure IP allowlisting:** Ensure that the machine running `pgloader` has its IP address permitted on both the PlanetScale and Neon sides. See [PlanetScale IP restrictions](https://planetscale.com/docs/postgres/connecting/ip-restrictions) and Neon [IP allow rules](/docs/manage/projects#configure-ip-allow).
 
@@ -172,5 +173,7 @@ This example casts MySQL's `DATETIME` type to Postgres `TIMESTAMP` while droppin
 - [Pgloader Tutorial: Migrating from MySQL to PostgreSQL](https://pgloader.readthedocs.io/en/latest/tutorial/tutorial.html#migrating-from-mysql-to-postgresql)
 - [Pgloader MySQL to Postgres Guide](https://pgloader.readthedocs.io/en/latest/ref/mysql.html)
 - [Pgloader MySQL Database Casting Rules](https://pgloader.readthedocs.io/en/latest/ref/mysql.html#mysql-database-casting-rules)
+
+<MigrationHelp/>
 
 <NeedHelp/>

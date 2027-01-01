@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/cover.jpg
-  alt: null
+  alt: 'Metal bucket with the Postgres elephant logo holding .png and .jpeg files on an orange and yellow background'
 isFeatured: false
 seo:
   title: Recreating S3 in Postgres using PostgREST - Neon
@@ -39,13 +39,13 @@ Storing files directly in a database is generally discouraged in favour of dedic
 
 PostgREST turns Postgres into a webserver, exposing API endpoints for CRUD operations based on constraints and permissions in the database. The PostgREST philosophy focuses on making the database the single source of truth which can help avoid common pitfalls in API development like duplicating or ignoring database structures, leaky ORM abstractions, and managing permissions in API controllers instead of directly within the database.
 
-We’ll be accessing PostgREST using the new [Neon Data API](https://neon.com/docs/data-api/get-started), available for members of the Early Access Program. If you’re interested in trying features right as they come out, [join here](https://neon.com/docs/introduction/early-access)!
+We’ll be accessing PostgREST using the new [Neon Data API](https://neon.com/docs/data-api/get-started), available for members of the Early Access Program. If you’re interested in trying features right as they come out, [join here](https://neon.com/docs/introduction/roadmap)!
 
 ## Setting up the Database
 
 First, start by provisioning a new Postgres instance by creating a fresh project in the Neon console. The Neon Data API is an opt-in feature at the branch level, so head over to the branches tab to activate it. When you do, you’ll be given a URL through which you can access the PostgREST generated API endpoints.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxfzrzcm9aum3bv2g7zdvlakrsugvauowoxcctgsfipzhwdwhdlhbto2mp8mmfpdp2gpquu1oqowvojiad00-h-rwnjkhr0nnzpbv79no3v-ysb50y8lvsdpygfwqqlx7mosjxma-b77777bc.gif)
+![Animated GIF: navigating the Neon Console from the Project Dashboard to enable the Data API on a branch](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxfzrzcm9aum3bv2g7zdvlakrsugvauowoxcctgsfipzhwdwhdlhbto2mp8mmfpdp2gpquu1oqowvojiad00-h-rwnjkhr0nnzpbv79no3v-ysb50y8lvsdpygfwqqlx7mosjxma-b77777bc.gif)
 
 Next, head to the SQL editor tab and add the [pgcrypto](https://neon.com/docs/extensions/pgcrypto) extension for hashing files, and the blobs table we’ll be using to store all our binary data and its metadata.
 
@@ -175,7 +175,7 @@ Since `get_file()` doesn’t modify the database, it can run under the GET metho
 `<project_url>/rpc/get_file?p_bucket_path=photos/test&p_file_name=neon_light.jpg`
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxduqpspyeivynktvoiz4jwctzge3polp2pernwtol5i3j0ybocegltnooir33cu6pqb2tkknsjbqedt3dzxnpygibe1g9g44tw9da7pdjvnl9ox7bp4qcr5gzd4icfu1twsnowea-5847efb7.png)
+![Browser showing the Neon logo served from a Data API get_file endpoint with bucket_path photos/test and neon_light.jpg](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxduqpspyeivynktvoiz4jwctzge3polp2pernwtol5i3j0ybocegltnooir33cu6pqb2tkknsjbqedt3dzxnpygibe1g9g44tw9da7pdjvnl9ox7bp4qcr5gzd4icfu1twsnowea-5847efb7.png)
 
 PDFs also work as you’d expect right out of the box:
 
@@ -183,7 +183,7 @@ PDFs also work as you’d expect right out of the box:
 `<project_url>/rpc/get_file?p_bucket_path=documents&p_file_name=neon.pdf`
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxcgioyx0hmlgkfo9hm2swjw5xtry2p0vgxqrrtkl7urvofjcm6eg7ka5naafmckw7wt77kodrzdoftxofug0up4ajd1ehkfebsqy6uwzil4ihw2qbxkkvgwvsmq0f2ftmu-lqxw-403a5888.png)
+![Browser PDF viewer showing neon.pdf from the get_file endpoint, reading HELLO FROM NEON AND POSTGREST with both logos](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxcgioyx0hmlgkfo9hm2swjw5xtry2p0vgxqrrtkl7urvofjcm6eg7ka5naafmckw7wt77kodrzdoftxofug0up4ajd1ehkfebsqy6uwzil4ihw2qbxkkvgwvsmq0f2ftmu-lqxw-403a5888.png)
 
 Another important part of an object store is metadata retrieval, so let’s implement the `get_metadata()` function which fetches metadata such as file size, type, hash, creation date, and any custom metadata.
 
@@ -312,7 +312,7 @@ Since the new column defaulted all is_public values to true, nothing has changed
 
 To view files marked as non-public, we need to provide a valid JWT containing the key-value pairs “role”: `"authenticated"` and `"sub": "<user-id>"`, where the user id matches that attached to the blob. Under normal circumstances, this JWT would be managed in your frontend by Neon / Stack Auth, or another identity provider. In this case, however, I extracted the JWT manually from the browser cookies of a fake user I created in the Neon console auth tab for demonstration purposes. Making a request to the API as a properly authenticated user, we can now see the previously inaccessible file and metadata.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxedhv7bwlilb3nw98pll9nkxlq67oze4enbucatw8mcrqep0q-ihobffndth5wc75mn7welfyxp4tqppkibppksan1ia7ipeneem51wtikumtsbkilbkuucz18zwm2vondxxh2a-ec1e0fd0.png)
+![Terminal curl requests with a JWT bearer token downloading a Databricks and Neon image and returning its file metadata as JSON](https://cdn.neonapi.io/public/images/pages/blog/recreating-s3-in-postgres-using-postgrest/ad4nxedhv7bwlilb3nw98pll9nkxlq67oze4enbucatw8mcrqep0q-ihobffndth5wc75mn7welfyxp4tqppkibppksan1ia7ipeneem51wtikumtsbkilbkuucz18zwm2vondxxh2a-ec1e0fd0.png)
 
 By default, all the tables you create will have SELECT permissions granted for anonymous users, so properly setting up RLS policies is **very** important when using the Neon Data API. If you want to see which policies you’ve set up, you can query your database for them, and filter by table name.
 
@@ -327,4 +327,4 @@ Using Neon and PostgREST, you can quickly set up a simple object store to serve 
 
 ---
 
-[Neon](https://neon.tech/home) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._
+[Neon](https://neon.com/) _is a serverless Postgres platform with instant provisioning, branching, and autoscaling._ [Get started on our free plan](https://console.neon.tech/signup) _and spin up a fully configured Postgres instance in seconds._

@@ -14,9 +14,10 @@ Exits non-zero on any validation error.
 
 ## Checks
 
-| Check                   | Validates                                    |
-| ----------------------- | -------------------------------------------- |
-| [`neonctl`](./neonctl/) | Every `neonctl`/`neon` CLI example is valid. |
+| Check                                         | Validates                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| [`neonctl`](./neonctl/)                       | Every `neonctl`/`neon` CLI example is valid.                                |
+| [`access-path-titles`](./access-path-titles/) | A title naming Lakebase Postgres keeps "on Neon" when its subtitle says it. |
 
 ## Add a new check
 
@@ -25,12 +26,12 @@ Exits non-zero on any validation error.
    ```text
    <name>/
      README.md
-     validate.js             # exports validate() -> { invocations, errors }
+     validate.js             # exports validate() -> { errors, ... }
      __tests__/
        <name>-docs.test.js   # asserts errors.length === 0
    ```
 
-2. Each error must be `{ kind, file, line, raw, message }`.
+2. `validate()` returns at least `errors`, and may add check-specific fields (neonctl adds `invocations` and `schema`, access-path-titles adds `pages`). Each error must be `{ kind, file, line, raw, message }`.
 3. Add to `package.json`:
 
    ```json

@@ -29,7 +29,7 @@ Find out how you can integrate with Neon.
 
 <DetailIconCards>
 
-<a href="/docs/guides/platform-integration-get-started" description="Learn the essentials for integrating with Neon" icon="import">Get started</a>
+<a href="/docs/guides/platform-integration-overview" description="Learn the essentials for integrating with Neon" icon="import">Get started</a>
 
 <a href="/docs/reference/api" description="Integrate using the Neon API" icon="transactions">Neon API</a>
 

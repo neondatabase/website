@@ -26,7 +26,7 @@ Read the frontmatter. If `title` is missing, flag it:
 
 ### No h1 heading in the body
 
-Check for any line starting with `# ` (a single `#`) below the frontmatter block. If found, flag it:
+Check for any line starting with a single `#` followed by a space below the frontmatter block. If found, flag it:
 
 > **Error:** `[file]` line [N] — h1 heading found (`# ...`). Remove it. The page title is auto-generated from the `title` frontmatter field.
 
@@ -46,13 +46,13 @@ Find all `![...]( /docs/...)` image references in the file. For each, check that
 
 ### redirectFrom paths are well-formed
 
-If the frontmatter includes `redirectFrom`, check that each entry starts and ends with `/`. Flag any that don't:
+If the frontmatter includes `redirectFrom`, check that each entry starts with `/` and does not end with `/`. The site uses the Next.js default `trailingSlash: false`, so a source with a trailing slash never matches. Flag any that break this:
 
-> **Error:** `[file]` — `redirectFrom` entry `[value]` must start and end with `/`.
+> **Error:** `[file]` — `redirectFrom` entry `[value]` must start with `/` and must not end with `/`.
 
 ### No em dashes in content
 
-Scan the file body for em dash characters (—). If found, flag the line numbers:
+Scan the file body for em dash characters (—). If found, flag the line numbers (the rule lives in the canonical style guide, `content/docs/community/style-guide.md`):
 
 > **Warning:** `[file]` lines [N, N] — em dash found. Rewrite using a comma, parentheses, or a new sentence.
 

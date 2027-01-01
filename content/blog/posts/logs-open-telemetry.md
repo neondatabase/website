@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/cover.jpg
-  alt: null
+  alt: 'Postgres log window with a Logs exported! notification: Ready for analysis in Datadog'
 isFeatured: false
 seo:
   title: How We Export Postgres Logs to Third-Party Services - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/neon-logs-1024x576-af346757.jpg)
+![Illustration of Postgres log lines with a Logs exported! notification reading Ready for analysis in Datadog](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/neon-logs-1024x576-af346757.jpg)
 
 <Admonition type="important" title="Logs export is live">
 You can now export Postgres logs from Neon to any OTLP-compatible observability platform. [Read the docs](https://neon.com/docs/guides/opentelemetry) and get started.
@@ -57,7 +57,7 @@ These factors combined led us to rethink our approach. In the end, we chose a pr
 
 Here’s what our current architecture looks like when exporting Postgres logs to third-party observability platforms:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/710-1024x552-43c383d4.png)
+![Diagram: Postgres sends logs to rsyslogd in a Neon VM, then to an OTel collector in the EU region, which forwards them to Datadog](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/710-1024x552-43c383d4.png)
 
 When a customer enables log export, we configure Postgres to send logs to `rsyslogd` in addition to writing them to `stderr`. The `stderr` output is still used internally, while `rsyslogd` is responsible for forwarding logs to the appropriate OpenTelemetry Collector. From there, logs are enriched and sent to the user’s observability platform of choice.
 
@@ -169,4 +169,4 @@ Previously, if you needed access to Postgres logs, you had to contact our suppor
 
 With logs readily available in your observability stack, you can troubleshoot faster, monitor behavior more effectively, and eliminate the need to go through support to access critical log data.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/ad4nxcbuiujmt5jqh-ev4mgpciaacxwotv5hfkw0q6puldkwppp8wqqovaqccv-lhwxlcjmtlqfcuav5dsy4ahsfjjhzty3dq4zvhuikp5vpp-ms9dnf-ejngbw9koh4z99ana1rvq-abccbe3a.png)
+![Datadog Log Explorer showing Postgres logs from a Neon collector host, with 130 logs found](https://cdn.neonapi.io/public/images/pages/blog/logs-open-telemetry/ad4nxcbuiujmt5jqh-ev4mgpciaacxwotv5hfkw0q6puldkwppp8wqqovaqccv-lhwxlcjmtlqfcuav5dsy4ahsfjjhzty3dq4zvhuikp5vpp-ms9dnf-ejngbw9koh4z99ana1rvq-abccbe3a.png)

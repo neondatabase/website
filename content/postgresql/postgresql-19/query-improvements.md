@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Query Writing Improvements'
 page_title: 'PostgreSQL 19 Query Improvements - IGNORE NULLS and Memoize Estimates'
 page_description: 'Learn about PostgreSQL 19 query writing improvements including IGNORE NULLS for window functions and Memoize plan estimates in EXPLAIN.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 JSON COPY TO'
@@ -12,10 +12,6 @@ nextLink:
   title: 'PostgreSQL 19 Schema Management'
   slug: 'postgresql-19/schema-management'
 ---
-
-<Admonition type="note" title="PostgreSQL 19 Beta 1 is here">
-[PostgreSQL 19 Beta 1 was released on June 4, 2026](https://www.postgresql.org/about/news/postgresql-19-beta-1-released-3313/), so you can try the new query features for yourself ahead of the final release expected later in 2026. Beta 1 includes `IGNORE NULLS`/`RESPECT NULLS` for window functions and Memoize cache estimates in `EXPLAIN` output.
-</Admonition>
 
 **Summary**: PostgreSQL 19 adds `IGNORE NULLS` and `RESPECT NULLS` options for window functions, and Memoize cost estimates in EXPLAIN output. These features improve time-series queries and make query plan analysis easier.
 
@@ -192,6 +188,12 @@ FROM orders o JOIN users u ON o.user_id = u.id;
 ```
 
 The ANALYZE output shows actual hits, misses, evictions, and memory usage, which you can compare against the estimates to validate the planner's assumptions.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={289} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 4:49, the developer experience chapter covers IGNORE NULLS for lead, lag, first_value, last_value, and nth_value, alongside ON CONFLICT DO SELECT and JSON output for COPY TO.
 
 ## Summary
 

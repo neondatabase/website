@@ -6,7 +6,9 @@ summary: >-
   a client, creating a bucket, and uploading and downloading your first file.
   Use the Files SDK or any AWS S3-compatible SDK. Just point it at your branch endpoint.
 enableTableOfContents: true
-updatedOn: '2026-09-17T21:40:25.774Z'
+redirectFrom:
+  - /docs/storage/quickstart
+updatedOn: '2026-12-30T19:40:08.881Z'
 ---
 
 To set up Neon Object Storage with an AI coding assistant, install the Neon Platform (`neon`) and Neon Object Storage skills with the [Neon CLI](/docs/cli):
@@ -25,7 +27,7 @@ To follow this guide, you need:
 
 ## Recommended: enable storage with neon.ts
 
-The recommended way to enable storage and get credentials is via `neon.ts`, Neon's infrastructure-as-code config file. Install the config package, link your local app to the Neon project and branch you want to target, declare buckets under the top-level `buckets` key, then run `neon deploy` to provision them on the linked branch and pull credentials into `.env.local` automatically:
+The recommended way to enable storage and get credentials is via `neon.ts`, Neon's infrastructure-as-code config file. Install the config package, link your local app to the Neon project and branch you want to target, declare buckets under the top-level `buckets` key, then run `neon deploy` to provision them on the linked branch and pull credentials into your env file automatically (an existing `.env`, otherwise `.env.local`):
 
 ```bash
 npm install @neon/config
@@ -44,11 +46,21 @@ export default defineConfig({
 });
 ```
 
+Each key under `buckets` is the bucket's S3 name, with no branch or project prefix.
+
+To declare a bucket without editing `neon.ts` by hand, run `neon config add bucket my-bucket` (add `--access public_read` for anonymous reads). See [`neon config add`](/docs/cli/config#add).
+
 ```bash
-neon deploy          # provisions buckets and writes AWS_* vars to .env.local
+neon deploy          # provisions buckets and writes AWS_* vars to .env (or .env.local)
 ```
 
-After deploy, your `.env.local` contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
+After deploy, your env file (`.env` if you have one, otherwise `.env.local`) contains `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Skip to [Configure your client](#configure-your-client) below.
+
+<Admonition type="note" title="Using AWS services in the same app?">
+If your env file already has AWS keys, for example for AWS itself or another storage provider, `neon deploy` replaces them with the Neon values. To leave the file unchanged, run `neon deploy --no-env-pull`.
+
+These are the standard AWS variable names, so every AWS SDK client in the app reads them, not only your storage client. If the app also calls AWS itself (for example, Amazon SES or your own S3 buckets), those calls would sign with your Neon credential. In that case, store the Neon values under your own names and pass them to the storage client explicitly: the Files SDK `neon()` adapter accepts `endpoint`, `region`, `accessKeyId`, and `secretAccessKey`.
+</Admonition>
 
 Already deployed? Pull the vars again with:
 
@@ -58,7 +70,17 @@ neon env pull
 
 ---
 
-If you prefer to manage credentials manually (for example, for CI or production deployments), follow the steps below. Replace `{project_id}` and `{branch_id}` in the API examples with your own IDs. You can find them in the Neon Console URL, or with `neon projects list` and `neon branches list`.
+If you prefer to manage storage yourself, with no `neon.ts`, the Neon CLI alone is enough: create the bucket, then pull the branch's storage variables. A new project comes with a default storage credential, and `neon env pull` writes it with the endpoint and region:
+
+```bash
+neon link --no-config   # choose the project and branch for this folder
+neon buckets create my-bucket
+neon env pull --service object-storage
+```
+
+In a script or agent, pass `--project-id <id>` and `-y` (or `--branch <name>`) to `neon link`. See [Non-interactive mode](/docs/cli/link#non-interactive-mode).
+
+The pull fails until the branch has a bucket. To manage credentials yourself instead (for example, for CI or production deployments), follow the steps below. Replace `{project_id}` and `{branch_id}` in the API examples with your own IDs. You can find them in the Neon Console URL, or with `neon projects list` and `neon branches list`.
 
 If you need a new branch, [create it first](/docs/manage/branches#create-a-branch), then wait until the branch is ready before calling object storage APIs. Branch creation is asynchronous, so a freshly-created branch can still be initializing even after the create request returns.
 
@@ -66,7 +88,7 @@ If you need a new branch, [create it first](/docs/manage/branches#create-a-branc
 
 ## Find your branch endpoint
 
-Fetch your branch's storage state from the Neon API. Do this before creating credentials so you know the branch is ready for Storage calls. The response includes the full S3 endpoint URL, the region, and whether path-style addressing is required:
+Fetch your branch's storage state from the Neon API, or with `neon api /projects/{project_id}/branches/{branch_id}/storage` if you're signed in to the Neon CLI. Do this before creating credentials so you know the branch is ready for Storage calls. The response includes the full S3 endpoint URL, the region, and whether path-style addressing is required:
 
 ```bash shouldWrap
 curl "https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/storage" \
@@ -93,7 +115,7 @@ A `404` response means object storage is not available for that branch. There is
 
 ## Create a credential
 
-Create a credential with storage access. With the [Neon CLI](/docs/cli/credentials):
+A new project already has a default storage credential, which `neon env pull` uses. To create a separate one with storage access, with the [Neon CLI](/docs/cli/credentials):
 
 ```bash
 neon credentials create --scope storage:read --scope storage:write
@@ -131,7 +153,7 @@ export AWS_SECRET_ACCESS_KEY=nsk_live_...   # s3_secret_access_key
 
 ```bash shouldWrap
 # files-sdk uses @aws-sdk/* packages as peer dependencies; install them alongside it
-npm install files-sdk @aws-sdk/client-s3 @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post dotenv
+npm install files-sdk @aws-sdk/client-s3 @aws-sdk/lib-storage @aws-sdk/s3-request-presigner @aws-sdk/s3-presigned-post dotenv
 ```
 
 ```bash
@@ -159,7 +181,9 @@ export const files = new Files({ adapter: neon({ bucket: 'my-bucket' }) });
 
 ```typescript shouldWrap
 import { S3Client } from '@aws-sdk/client-s3';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: ['.env', '.env.local'] });
 
 export const client = new S3Client({
   region: process.env.AWS_REGION,
@@ -184,6 +208,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv('.env.local')
 
 client = boto3.client(
     's3',
@@ -205,7 +230,7 @@ client = boto3.client(
 </CodeTabs>
 
 <Admonition type="note">
-If you're using [Neon Functions](/docs/compute/functions/overview), the `AWS_*` credentials are injected automatically when a bucket is declared in `neon.ts`. No `.env` setup is needed inside a function.
+If you're using [Neon Functions](/docs/compute/functions/overview), a deployed function gets the `AWS_*` credentials automatically, whether or not you declare a bucket in `neon.ts`. No `.env` setup is needed inside a function. See [Environment variables](/docs/compute/functions/environment-variables).
 </Admonition>
 
 ## Create a bucket
@@ -303,11 +328,16 @@ aws s3 cp s3://my-bucket/hello.txt ./downloaded.txt \
 
 </Steps>
 
+## Deploy to Vercel
+
+`neon deploy` and `neon env pull` write storage variables to your local env file only, and the [Vercel integrations](/docs/guides/vercel-overview) don't set them. To add them to your Vercel project from a terminal, see [Add Object Storage variables](/docs/guides/vercel-manual#add-object-storage-variables).
+
 ## Next steps
 
 - [Buckets](/docs/storage/buckets): access levels, bucket branching, and the Console UI
 - [Objects](/docs/storage/objects): list, delete, multipart uploads, and presigned URLs
 - [Authentication](/docs/storage/authentication): credential scopes, branch binding, and rotation
+- [Authorize user access to files](/docs/storage/user-files): private files for signed-in users
 - [with-files-sdk](https://github.com/neondatabase/examples/tree/main/with-files-sdk): working example showing how to upload files to a branch-scoped bucket using the Files SDK and its `neon` adapter
 
 <NeedHelp/>

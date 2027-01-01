@@ -9,7 +9,6 @@ import {
 } from '@rive-app/react-canvas';
 import { cubicBezier, domAnimation, LazyMotion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useInView } from 'react-intersection-observer';
 
 import useRiveAnimation from 'hooks/use-rive-animation';
 import { cn } from 'utils/cn';
@@ -27,14 +26,13 @@ const MOBILE_VISUAL_GAP = 32;
 const MOBILE_VIEWPORT_QUERY = '(max-width: 47.9375rem)';
 const PRE_SEND_PAUSE_DURATION = 100;
 const MESSAGE_REVEAL_DURATION = 250;
-const PAUSE_DURATION = 1000;
-const RESULT_PAUSE_DURATION = 600;
+const RESULT_PAUSE_DURATION = 500;
 const TYPING_EASE = cubicBezier(0.2, 0.07, 0.3, 1);
 
 const PROMPT_STEPS = [
-  { prompt: CHAT_PROMPTS[0], typeDuration: 0, riveState: 1, riveDuration: 5000 },
-  { prompt: CHAT_PROMPTS[1], typeDuration: 900, riveState: 2, riveDuration: 2500 },
-  { prompt: CHAT_PROMPTS[2], typeDuration: 1000, riveState: 3, riveDuration: 3000 },
+  { prompt: CHAT_PROMPTS[0], typeDuration: 0, riveState: 1, riveDelay: 100, riveDuration: 4150 },
+  { prompt: CHAT_PROMPTS[1], typeDuration: 900, riveState: 2, riveDelay: 200, riveDuration: 2500 },
+  { prompt: CHAT_PROMPTS[2], typeDuration: 1000, riveState: 3, riveDelay: 200, riveDuration: 1750 },
 ];
 
 const buildAnimationSequence = () => {
@@ -46,7 +44,7 @@ const buildAnimationSequence = () => {
   let elapsed = 0;
   let currentRiveState = 0;
 
-  PROMPT_STEPS.forEach(({ prompt, typeDuration, riveState, riveDuration }, index) => {
+  PROMPT_STEPS.forEach(({ prompt, typeDuration, riveState, riveDelay, riveDuration }, index) => {
     if (typeDuration > 0) {
       const typingStartsAt = elapsed;
       const typingEndsAt = typingStartsAt + typeDuration;
@@ -58,7 +56,7 @@ const buildAnimationSequence = () => {
       timeline.push({ at: elapsed, riveState: currentRiveState, visibleMessages: index * 2 + 1 });
     }
 
-    elapsed += MESSAGE_REVEAL_DURATION + PAUSE_DURATION;
+    elapsed += riveDelay;
     currentRiveState = riveState;
     timeline.push({ at: elapsed, riveState, visibleMessages: index * 2 + 1 });
 
@@ -93,7 +91,7 @@ const getComposerText = (elapsed) => {
   return prompt.slice(0, Math.floor(TYPING_EASE(progress) * prompt.length));
 };
 
-const FINAL_MESSAGE_COUNT = 6;
+const REDUCED_MOTION_DURATION = 3000;
 const RIVE_FONT_URL = '/fonts/pages/home/operate-with-agents/geist-mono.ttf';
 
 const Animation = () => {
@@ -106,32 +104,24 @@ const Animation = () => {
   const [isMobileLayout, setIsMobileLayout] = useState(false);
   const [timelineIndex, setTimelineIndex] = useState(0);
   const [composerText, setComposerText] = useState('');
-  const [chatVisibilityRef, isChatVisible] = useInView({ threshold: 0.3, triggerOnce: true });
   const shouldReduceMotion = useReducedMotion() ?? false;
   const fontLoader = useMemo(() => createRiveFontLoader({ 'Geist Mono': RIVE_FONT_URL }), []);
 
-  const {
-    isReady,
-    isLoaded,
-    wrapperRef,
-    animationRef,
-    isIntersecting,
-    isVisible,
-    rive,
-    RiveComponent,
-  } = useRiveAnimation({
-    src: '/animations/pages/home/branching-new.riv?20260821',
-    artboard: 'main',
-    stateMachines: 'SM',
-    autoBind: true,
-    fit: Fit.Contain,
-    alignment: Alignment.Center,
-    threshold: 0.1,
-    rootMargin: '800px 0px',
-    visibilityRootMargin: '250px 0px',
-    assetLoader: fontLoader,
-    managePlayback: false,
-  });
+  const { isReady, wrapperRef, animationRef, isIntersecting, isVisible, rive, RiveComponent } =
+    useRiveAnimation({
+      src: '/animations/pages/home/branching-new.riv?20260921-2',
+      artboard: 'main',
+      stateMachines: 'SM',
+      autoBind: true,
+      fit: Fit.Contain,
+      alignment: Alignment.Center,
+      threshold: 0.3,
+      rootMargin: '800px 0px',
+      assetLoader: fontLoader,
+      managePlayback: false,
+      // The shared timeline owns play/pause for both visuals, including offscreen rendering.
+      shouldUseIntersectionObserver: false,
+    });
 
   const viewModel = useViewModel(rive, { name: 'Main' });
   const viewModelInstance = useViewModelInstance(viewModel, { name: 'Instance', rive });
@@ -191,7 +181,7 @@ const Animation = () => {
   }, []);
 
   useEffect(() => {
-    if (!isLoaded || !viewModelInstance) {
+    if (!isReady || !viewModelInstance) {
       return undefined;
     }
 
@@ -200,49 +190,19 @@ const Animation = () => {
       return undefined;
     }
 
-    if (!isVisible) {
-      if (elapsedRef.current === 0) {
-        if (appliedRiveStateRef.current !== 0) {
-          appliedRiveStateRef.current = 0;
-          setRiveState(0);
-        }
-
-        rive?.play();
-        return () => rive?.pause();
-      }
-
-      rive?.pause();
-      return undefined;
-    }
-
-    if (shouldReduceMotion) {
-      hasCompletedRef.current = true;
-      appliedTimelineIndexRef.current = TIMELINE.length - 1;
-      appliedRiveStateRef.current = 3;
-      setTimelineIndex(TIMELINE.length - 1);
-      setComposerText('');
-      setRiveState(3);
-      rive?.play();
-
-      const pauseTimer = window.setTimeout(() => rive?.pause(), 3000);
-      return () => {
-        window.clearTimeout(pauseTimer);
-        rive?.pause();
-      };
-    }
-
-    let previousFrameAt = performance.now();
+    const duration = shouldReduceMotion ? REDUCED_MOTION_DURATION : ANIMATION_DURATION;
+    let previousFrameAt = null;
     let animationFrame = null;
 
     const applyTimeline = (elapsed) => {
-      const nextComposerText = getComposerText(elapsed);
+      const nextComposerText = shouldReduceMotion ? '' : getComposerText(elapsed);
       setComposerText((currentText) =>
         currentText === nextComposerText ? currentText : nextComposerText
       );
 
-      let nextTimelineIndex = 0;
+      let nextTimelineIndex = shouldReduceMotion ? TIMELINE.length - 1 : 0;
 
-      for (let index = 1; index < TIMELINE.length; index += 1) {
+      for (let index = nextTimelineIndex + 1; index < TIMELINE.length; index += 1) {
         if (elapsed < TIMELINE[index].at) break;
         nextTimelineIndex = index;
       }
@@ -259,18 +219,12 @@ const Animation = () => {
       }
     };
 
-    applyTimeline(elapsedRef.current);
-    rive?.play();
-
     const updateTimeline = (now) => {
-      elapsedRef.current = Math.min(
-        elapsedRef.current + (now - previousFrameAt),
-        ANIMATION_DURATION
-      );
+      elapsedRef.current = Math.min(elapsedRef.current + (now - previousFrameAt), duration);
       previousFrameAt = now;
       applyTimeline(elapsedRef.current);
 
-      if (elapsedRef.current >= ANIMATION_DURATION) {
+      if (elapsedRef.current >= duration) {
         hasCompletedRef.current = true;
         rive?.pause();
         return;
@@ -279,18 +233,36 @@ const Animation = () => {
       animationFrame = window.requestAnimationFrame(updateTimeline);
     };
 
-    animationFrame = window.requestAnimationFrame(updateTimeline);
-
-    return () => {
+    const pause = () => {
       if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
       rive?.pause();
     };
-  }, [isLoaded, isVisible, rive, setRiveState, shouldReduceMotion, viewModelInstance]);
 
-  const timelineVisibleMessages = shouldReduceMotion
-    ? FINAL_MESSAGE_COUNT
-    : TIMELINE[timelineIndex].visibleMessages;
-  const visibleMessages = isChatVisible ? timelineVisibleMessages : 0;
+    const updatePlayback = () => {
+      if (!isVisible || document.hidden || hasCompletedRef.current) {
+        pause();
+        return;
+      }
+
+      if (animationFrame !== null) return;
+      // Start a fresh frame interval on resume so time spent hidden is never counted.
+      previousFrameAt = performance.now();
+      applyTimeline(elapsedRef.current);
+      rive?.play();
+      animationFrame = window.requestAnimationFrame(updateTimeline);
+    };
+
+    updatePlayback();
+    document.addEventListener('visibilitychange', updatePlayback);
+
+    return () => {
+      document.removeEventListener('visibilitychange', updatePlayback);
+      pause();
+    };
+  }, [isReady, isVisible, rive, setRiveState, shouldReduceMotion, viewModelInstance]);
+
+  const visibleMessages = TIMELINE[timelineIndex].visibleMessages;
   const isThinking = visibleMessages > 0 && visibleMessages % 2 === 1;
   const measuredWidth = visualWidth ?? VISUAL_WIDTH;
   const desktopScale = Math.min(measuredWidth / VISUAL_WIDTH, 1);
@@ -336,7 +308,6 @@ const Animation = () => {
       <LazyMotion features={domAnimation}>
         <Chat
           className="absolute top-0 left-0 origin-top-left"
-          chatRef={chatVisibilityRef}
           composerText={composerText}
           isCompact={isMobileLayout}
           isThinking={isThinking}

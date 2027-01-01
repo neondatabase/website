@@ -11,7 +11,7 @@ summary: >-
   with `btree_gin` carry higher write overhead than B-tree indexes, making the
   extension best suited for read-heavy, multi-column filter workloads.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:33:40.822Z'
 ---
 
 The `btree_gin` extension for Postgres provides a specialized set of **GIN operator classes** that allow common, "B-tree-like" data types to be included in **GIN indexes**. Use it when you need **multicolumn GIN indexes** that combine complex data types (like arrays or JSONB) with simpler types such as integers, timestamps, or text. Ultimately, `btree_gin` extends GIN to a broader range of indexing needs, optimizing queries across diverse data structures.
@@ -152,7 +152,7 @@ WHERE attributes @> '{"material": "cotton"}' AND price < 50.00;
 
 The `idx_products_attributes_price` index handles both the JSONB containment check and the numeric inequality efficiently.
 
-## Important considerations and Best practices
+## Important considerations and best practices
 
 - **Write performance impact:** GIN indexes, due to their structure, generally incur a higher cost for `INSERT`, `UPDATE`, and `DELETE` operations compared to B-tree indexes. This should be a consideration for write-intensive workloads.
 - **Index storage size:** GIN indexes can be larger on disk than their B-tree counterparts for equivalent data.
@@ -165,8 +165,8 @@ The `btree_gin` extension provides a valuable mechanism for optimizing complex q
 
 ## Resources
 
-- [PostgreSQL `btree_gin` documentation](https://www.Postgres.org/docs/current/btree-gin.html)
-- [PostgreSQL Indexes](/postgresql/postgresql-indexes)
-- [PostgreSQL Index Types](/postgresql/postgresql-indexes/postgresql-index-types)
+- [PostgreSQL `btree_gin` documentation](https://www.postgresql.org/docs/current/btree-gin.html)
+- [PostgreSQL Indexes](/postgresql/indexes)
+- [PostgreSQL Index Types](/postgresql/indexes/index-types)
 
 <NeedHelp/>

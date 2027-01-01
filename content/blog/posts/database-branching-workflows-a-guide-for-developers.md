@@ -19,24 +19,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png
-  alt: null
+  alt: 'White hardcover book with the Neon logo and the GitHub Octocat on its cover'
 isFeatured: false
 seo:
   title: 'Database branching workflows: A guide for developers - Neon'
-  description: >-
-    We've put together step-by-step guides for two database branching workflows:
-    one preview per PR and one local dev branch per engineer.
+  description: 'Step-by-step guides to two database branching workflows in Neon: a preview environment per PR with Fly.io and Drizzle, and a dev branch per engineer.'
   keywords: []
   noindex: false
   ogTitle: 'Database branching workflows: A guide for developers - Neon'
-  ogDescription: >-
-    We've put together step-by-step guides for two database branching workflows:
-    one preview per PR and one local dev branch per engineer.
+  ogDescription: 'Step-by-step guides to two database branching workflows in Neon: a preview environment per PR with Fly.io and Drizzle, and a dev branch per engineer.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png)
+![White book with the Neon logo and the GitHub Octocat, representing a guide to branching workflows](https://cdn.neonapi.io/public/images/pages/blog/database-branching-workflows-a-guide-for-developers/cover.png)
 
 Modern development demands speed and flexibility, but this is nowhere to be found in database development. Even when using managed databases, database workflows are still slow and prone to errors: setting up new instances takes time, undoing changes is risky, keeping data consistent across environments becomes a pain over time—the list goes on. For many teams, the database is still the place where it’s way too easy to make a fatal mistake and slow everything down.
 
@@ -44,7 +40,7 @@ This is a problem that we’re very familiar with in Neon. In fact, it is one of
 
 ## Database development done right: ship faster with these database branching guides
 
-To get there, we’re working on a bunch of exciting things in Neon that will be coming soon—but a big leap forward can already be made today. To demonstrate this, we’ve put together a **[database branching workflows guide](https://neon.tech/flow)** in which we walk you through two particular workflows step by step:
+To get there, we’re working on a bunch of exciting things in Neon that will be coming soon—but a big leap forward can already be made today. To demonstrate this, we’ve put together a **[database branching workflows guide](https://neon.com/branching)** in which we walk you through two particular workflows step by step:
 
 - **Preview environments (one per PR)** **— [repo](https://github.com/neondatabase/preview-branches-with-fly?tab=readme-ov-file)**
   - This workflow covers how to automatically create a [preview environment for every pull request](https://github.com/neondatabase/preview-branches-with-fly?tab=readme-ov-file) with its associated database branch. We’ll use Fly.io, Neon, and Drizzle.

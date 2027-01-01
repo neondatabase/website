@@ -146,7 +146,7 @@ const Hero = () => (
           </span>
         </div>
         <h1 className="text-[3.5rem] leading-[1.125] font-normal tracking-tighter text-white lt:text-[54px] lg:text-[40px] md:text-[32px]">
-          Real-world stories from teams shipping world-class products on Neon.
+          How developers build on Neon
         </h1>
       </div>
 

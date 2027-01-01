@@ -15,10 +15,10 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/guides/neon-github-app
-updatedOn: '2026-08-04T05:05:30.414Z'
+updatedOn: '2026-12-22T14:52:58.809Z'
 ---
 
-The Neon GitHub integration connects your Neon project to a GitHub repository, streamlining database development within your overall application development workflow. For instance, you can configure GitHub Actions to create a database branch for each pull request and automatically apply schema changes to that database branch. To help you get started, we provide a [sample GitHub Actions workflow](#add-the-github-actions-workflow-to-your-repository).
+The Neon GitHub integration connects your Neon project to a GitHub repository, so you can manage database changes alongside your application code. For instance, you can configure GitHub Actions to create a database branch for each pull request and automatically apply schema changes to that database branch. To help you get started, we provide a [sample GitHub Actions workflow](#add-the-github-actions-workflow-to-your-repository).
 
 ## How it works
 
@@ -33,6 +33,8 @@ This guide walks you through the following steps:
 - Installing the GitHub App
 - Connecting a Neon project to a GitHub repository
 - Adding the sample GitHub Actions workflow to your repository
+
+If you're setting this up from a terminal or with an AI coding agent, you can skip the GitHub App. See [Set up without the GitHub App](#set-up-without-the-github-app).
 
 ## Prerequisites
 
@@ -49,20 +51,71 @@ To get started:
 3. On the **GitHub** drawer, click **Install GitHub App**.
 4. If you have more than one GitHub account, select the account where you want to install the GitHub app.
 5. Select whether to install and authorize the GitHub app for **All repositories** in your GitHub account or **Only select repositories**.
-   - Selecting **All repositories** authorizes the app on all repositories in your GitHub account, meaning that you can to connect your Neon project to any of them.
+   - Selecting **All repositories** authorizes the app on all repositories in your GitHub account, meaning that you can connect your Neon project to any of them.
    - Selecting **Only select repositories** authorizes the app on one or more repositories, meaning that you can only connect your Neon project to the selected repositories (you can authorize additional repositories later if you need to).
 6. If you authorized the app on **All repositories** or multiple repositories, select a GitHub repository to connect to the current Neon project, and click **Connect**. If you authorized the GitHub app on a single GitHub repository, you have already completed this step.
 
-   You are directed to the **Actions** tab on the final page of the setup, where a sample GitHub Actions workflow is provided. You can copy this workflow to your GitHub repository to establish a basic database branching process. For instructions, see [Add the GitHub Actions workflow to your repository](#add-the-github-actions-workflow-to-your-repository).
+   The final step of the setup opens a new workflow file in your repository, prefilled with a sample GitHub Actions workflow in GitHub's file editor. You can commit this file to establish a basic database branching process. For instructions, see [Add the GitHub Actions workflow to your repository](#add-the-github-actions-workflow-to-your-repository).
+
+## Set up without the GitHub App
+
+You install the GitHub App from the Neon Console, and it has no API, so a script or an AI coding agent can't install it for you. The sample workflow doesn't need the app, though. It only reads a `NEON_API_KEY` secret and a `NEON_PROJECT_ID` variable, and you can set both yourself with the [Neon CLI](/docs/cli) and the [GitHub CLI](https://cli.github.com/).
+
+This path also lets you use a [project-scoped API key](/docs/manage/api-keys#create-project-scoped-organization-api-keys), which can only access the connected project. The key the GitHub App creates belongs to your account or organization.
+
+Before you start:
+
+- Sign in to the Neon CLI with `neon auth`.
+- Sign in to the GitHub CLI with `gh auth login`. You need write access to the repository to set its secrets and variables.
+- Run the commands from a local clone of the repository, so `gh` knows which repository to update.
+
+<Steps>
+
+## Create a project-scoped API key
+
+Replace `<project-id>` with your Neon project ID, which you can find in your project's settings in the Neon Console or with `neon projects list`.
+
+```bash shouldWrap
+NEON_PROJECT_ID=<project-id>
+NEON_API_KEY=$(neon api-keys create --name "github-actions" --project-id "$NEON_PROJECT_ID" -o json | jq -r .key)
+```
+
+Only organization admins can create project-scoped keys. If you aren't an admin, create a personal API key instead with `NEON_API_KEY=$(neon api-keys create --name "github-actions" -o json | jq -r .key)`. A personal key has the same access you do.
+
+## Store the key and project ID in the repository
+
+```bash
+printf '%s' "$NEON_API_KEY" | gh secret set NEON_API_KEY
+gh variable set NEON_PROJECT_ID --body "$NEON_PROJECT_ID"
+```
+
+Piping the key to `gh secret set` keeps it out of your shell history. To check the result, run `gh secret list` and `gh variable list`.
+
+## Add the workflow
+
+Add the [sample workflow](#add-the-github-actions-workflow-to-your-repository) to `.github/workflows/neon-workflow.yml`, commit it, and push. The workflow runs the next time you open a pull request.
+
+</Steps>
+
+To undo this setup, delete the secret and variable and revoke the key. For a project-scoped key, pass the ID of the organization that owns the project:
+
+```bash shouldWrap
+gh secret delete NEON_API_KEY
+gh variable delete NEON_PROJECT_ID
+neon api-keys list --org-id <org-id>
+neon api-keys revoke <key-id> --org-id <org-id>
+```
+
+The Console steps in [Disconnect a Neon project from a GitHub repository](#disconnect-a-neon-project-from-a-github-repository) only apply to connections made with the GitHub App.
 
 ## Add the GitHub Actions workflow to your repository
 
 The sample GitHub Actions workflow includes:
 
-- A [Create branch action](/docs/guides/branching-github-actions#create-branch-action) that creates a new Neon branch in your Neon project when you open or reopen a pull request in the connected GitHub repository.
+- A [Create branch action](/docs/guides/branching-github-actions#available-actions) that creates a new Neon branch in your Neon project when you open, reopen, or push new commits to a pull request in the connected GitHub repository.
 - Code that you can uncomment to add a database migration command to your workflow.
-- Code that you can uncomment to add a [Schema diff action](/docs/guides/branching-github-actions#schema-diff-action) that diffs database schemas and posts the diff as a comment in your pull request.
-- A [Delete branch action](/docs/guides/branching-github-actions#delete-branch-action) that deletes the Neon branch from your Neon project when you close the pull request.
+- Code that you can uncomment to add a [Schema diff action](/docs/guides/branching-github-actions#available-actions) that diffs database schemas and posts the diff as a comment in your pull request.
+- A [Delete branch action](/docs/guides/branching-github-actions#available-actions) that deletes the Neon branch from your Neon project when you close the pull request.
 
 ```yaml
 name: Create/Delete Branch for Pull Request
@@ -87,13 +140,13 @@ jobs:
     steps:
       - name: Get branch name
         id: branch_name
-        uses: tj-actions/branch-names@v8
+        uses: tj-actions/branch-names@v9
 
   create_neon_branch:
     name: Create Neon Branch
     outputs:
-      db_url: ${{ steps.create_neon_branch_encode.outputs.db_url }}
-      db_url_with_pooler: ${{ steps.create_neon_branch_encode.outputs.db_url_with_pooler }}
+      db_url: ${{ steps.create_neon_branch.outputs.db_url }}
+      db_url_pooled: ${{ steps.create_neon_branch.outputs.db_url_pooled }}
     needs: setup
     if: |
       github.event_name == 'pull_request' && (
@@ -104,7 +157,7 @@ jobs:
     steps:
       - name: Create Neon Branch
         id: create_neon_branch
-        uses: neondatabase/create-branch-action@v5
+        uses: neondatabase/create-branch-action@v6
         with:
           project_id: ${{ vars.NEON_PROJECT_ID }}
           branch_name: preview/pr-${{ github.event.number }}-${{ needs.setup.outputs.branch }}
@@ -114,7 +167,7 @@ jobs:
   # You may want to do something with the new branch, such as run migrations, run tests
   # on it, or send the connection details to a hosting platform environment.
   # The branch DATABASE_URL is available to you via:
-  # "${{ steps.create_neon_branch.outputs.db_url_with_pooler }}".
+  # "${{ steps.create_neon_branch.outputs.db_url_pooled }}".
   # It's important you don't log the DATABASE_URL as output as it contains a username and
   # password for your database.
   #
@@ -122,7 +175,7 @@ jobs:
   #      - name: Run Migrations
   #        run: npm run db:migrate
   #        env:
-  #          DATABASE_URL: "${{ steps.create_neon_branch.outputs.db_url_with_pooler }}"
+  #          DATABASE_URL: "${{ steps.create_neon_branch.outputs.db_url_pooled }}"
   #
   # You can also add a Schema Diff action to compare the database schema on the new
   # branch with the base branch. This action automatically writes the schema differences
@@ -144,9 +197,9 @@ jobs:
   #      - name: Post Schema Diff Comment to PR
   #        uses: neondatabase/schema-diff-action@v1
   #        with:
-  #          project_id: \${{ vars.NEON_PROJECT_ID }}
-  #          compare_branch: preview/pr-\${{ github.event.number }}-\${{ needs.setup.outputs.branch }}
-  #          api_key: \${{ secrets.NEON_API_KEY }}
+  #          project_id: ${{ vars.NEON_PROJECT_ID }}
+  #          compare_branch: preview/pr-${{ github.event.number }}-${{ needs.setup.outputs.branch }}
+  #          api_key: ${{ secrets.NEON_API_KEY }}
 
   delete_neon_branch:
     name: Delete Neon Branch
@@ -186,6 +239,10 @@ To add the workflow to your repository:
 To use the sample workflow, create a pull request in your GitHub application repository. This will trigger the `Create Neon Branch` action. You can verify that a branch was created on the **Branches** page in the Neon Console. You should see a new branch with a `preview/pr-` name prefix.
 
 Closing the pull request removes the Neon branch from the Neon project, which you can also verify on the **Branches** page in the Neon Console.
+
+<Admonition type="note" title="Preview branches count toward your active compute limit">
+Each pull request branch gets its own compute, and active computes on non-default branches count toward your project's [concurrently active compute limit](/docs/manage/computes#concurrently-active-compute-limit). If many pull requests run the workflow at the same time, computes beyond the limit stay suspended and connections to them fail with `You have exceeded the limit of concurrently active endpoints`. Keep the delete step in your workflow so closed pull requests release their branches, and let idle computes [scale to zero](/docs/introduction/scale-to-zero).
+</Admonition>
 
 To view workflow results in GitHub, follow the instructions in [Viewing your workflow results](https://docs.github.com/en/actions/quickstart#viewing-your-workflow-results), in the _GitHub documentation_.
 
@@ -232,7 +289,7 @@ If you're new to GitHub Actions and workflows, GitHub's [Quickstart for GitHub A
 The following example applications use GitHub Actions workflows to create and delete branches in Neon. These examples can serve as references when building your own workflows.
 
 <Admonition type="note">
-The Neon GitHub integration configures a `NEON_API_KEY` secret and a `PROJECT_ID` variable in your GitHub repository. Depending on the specific example application, additional or different variables and secrets may have been used. As you develop your workflows, you might also need to incorporate various other variables and secrets.
+The Neon GitHub integration configures a `NEON_API_KEY` secret and a `NEON_PROJECT_ID` variable in your GitHub repository. Depending on the specific example application, additional or different variables and secrets may have been used. As you develop your workflows, you might also need to incorporate various other variables and secrets.
 </Admonition>
 
 <DetailIconCards>
@@ -266,7 +323,7 @@ Connecting to the same GitHub repository from different Neon projects is not sup
 
 When connecting a Neon project to a GitHub repository, the GitHub integration performs the following actions:
 
-- Generates a Neon API key for your Neon account
+- Generates a Neon API key. The key belongs to your Neon account, or to your organization if the project is in one.
 - Creates a `NEON_API_KEY` secret in your GitHub repository
 - Adds a `NEON_PROJECT_ID` variable to your GitHub repository
 
@@ -276,9 +333,9 @@ The `NEON_PROJECT_ID` variable defines the Neon project that is connected to the
 
 The sample GitHub Actions workflow provided by the Neon GitHub integration depends on these variables and secrets to perform actions in Neon.
 
-    <Admonition type="note">
-    The variables and secrets are removed if you disconnect a Neon project from the associated GitHub repository. The items are removed for all Neon projects and associated repositories if you remove the Neon GitHub integration from your Neon account. See [Remove the GitHub integration](#remove-the-github-integration).
-    </Admonition>
+<Admonition type="note">
+The variables and secrets are removed if you disconnect a Neon project from the associated GitHub repository. The items are removed for all Neon projects and associated repositories if you remove the Neon GitHub integration from your Neon account. See [Remove the GitHub integration](#remove-the-github-integration).
+</Admonition>
 
 ### Neon API key
 
@@ -288,7 +345,7 @@ To view the Neon API key created by the integration:
 2. Select **Settings** (under **Account**).
 3. Select **API keys**.
 
-The API key created by the integration should be listed with a name similar to the following: **API key for GitHub (cool-darkness-12345678)**. You cannot view the key itself, only the name it was given, the time it was created, and when the key was last used.
+The API key created by the integration is named after the GitHub repository and the Neon project. The name follows this pattern: **GitHub repo example-owner/example-repo (project ID cool-darkness-12345678)**. You cannot view the key itself, only the name it was given, the time it was created, and when the key was last used.
 
 ### Neon project ID variable and Neon API key secret
 

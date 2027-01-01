@@ -37,7 +37,7 @@ seo:
 
 _npm is bursting with useful libraries. But many of them assume they’re running in Node.js, and throw errors elsewhere. Based on his experience developing Neon’s serverless driver, George shows how you can run NPM packages in other places — such as Vercel Edge Functions, or even web browsers — using a couple of simple techniques._
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-npm-packages-outside-node/neon-npm-1-1-1024x576-3c29ceab.jpg)
+![Cardboard box with the npm logo next to a Node.js badge and a forward arrow icon, on a green and blue background](https://cdn.neonapi.io/public/images/pages/blog/using-npm-packages-outside-node/neon-npm-1-1-1024x576-3c29ceab.jpg)
 
 npm has lots of useful JS packages. Many of them can be used both within Node.js and on other platforms, like Vercel Edge Functions, Cloudflare Workers, or (with the help of a bundler like esbuild or webpack) web browsers.
 

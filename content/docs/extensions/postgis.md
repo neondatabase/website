@@ -10,14 +10,14 @@ summary: >-
   extensions such as pgRouting, PostGIS SFCGAL, and PostGIS Tiger Geocoder, see
   the PostGIS-related extensions page.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-22T21:03:39.320Z'
 ---
 
-The `postgis` extension provides support for spatial data - coordinates, maps and polygons, encompassing geographical and location-based information. It introduces new data types, functions, and operators to manage and analyze spatial data effectively.
+The `postgis` extension adds support for spatial data such as coordinates, maps, and polygons. It introduces new data types, functions, and operators to manage and analyze spatial data effectively.
 
 <CTA />
 
-This guide introduces you to the `postgis` extension - how to enable it, store and query spatial data, and perform geospatial analysis with real-world examples. Geospatial data is crucial in fields like urban planning, environmental science, and logistics.
+This guide introduces the `postgis` extension: how to enable it, store and query spatial data, and perform geospatial analysis with real-world examples. Geospatial data is crucial in fields like urban planning, environmental science, and logistics.
 
 <Admonition type="note">
     PostGIS is an open-source extension for Postgres that can be installed on any Neon Project using the instructions below. Detailed installation instructions and compatibility information can be found at [PostGIS Documentation](https://postgis.net/documentation/). 
@@ -100,7 +100,7 @@ The actual shapes are stored as a set of coordinates. For example, a point is st
 
 ## Longer example
 
-PostGIS provides a number of other functions for spatial analysis - area, distance, intersection, and more. To illustrate, we'll create dataset representing a small set of landmarks and roads in a fictional city and run spatial queries on it.
+PostGIS provides a number of other functions for spatial analysis, such as area, distance, and intersection. To illustrate, we'll create a dataset representing a small set of landmarks and roads in a fictional city and run spatial queries on it.
 
 **Creating the test dataset**
 
@@ -134,7 +134,7 @@ VALUES
 Finding the nearest places to a given point is a common spatial query. We can use the `ST_Distance` function to find the distance between two points and order the results by distance.
 
 ```sql
-SELECT name, ST_Distance(location, ST_GeomFromText('POINT(150 250)')) AS distance
+SELECT name, ST_Distance(location, ST_GeomFromText('POINT(140 240)')) AS distance
 FROM landmarks
 ORDER BY distance
 LIMIT 1;
@@ -143,9 +143,9 @@ LIMIT 1;
 This query returns the following:
 
 ```text
-| name   | distance |
-|--------|----------|
-| Park   | 70.7107  |
+| name | distance           |
+|------|--------------------|
+| Park | 56.568542494923804 |
 ```
 
 **Intersection of Roads**
@@ -153,15 +153,15 @@ This query returns the following:
 We can use the `ST_Intersects` function to find if two roads intersect. To ensure we don't get duplicate pairs of roads, we filter out pairs where the first road has a higher `id` than the second road.
 
 ```sql
-SELECT a.name, b.name
-FROM roads a AS name_A, roads b AS name_B
+SELECT a.name AS name_a, b.name AS name_b
+FROM roads a, roads b
 WHERE a.id < b.id AND ST_Intersects(a.path, b.path);
 ```
 
 This query returns the following:
 
 ```text
-| name_A         | name_B         |
+| name_a         | name_b         |
 |----------------|----------------|
 | Main Street    | Second Street  |
 ```
@@ -226,12 +226,8 @@ CREATE INDEX spatial_index_name ON landmarks USING GIST(location);
 
 ### Query optimization
 
-- **Unnecessary Casting**: `GEOMETRY` and `GEOGRAPHY` are the two primary data types in `postgis`, and a lot of functions are overloaded to work with both. However, casting between the two types can be expensive, so it's best to store data in the more frequently used type.
-- **Use Appropriate Precision**: Reducing the precision of coordinates can often improve performance without significantly impacting the results.
-
-## Conclusion
-
-These examples provide a quick introduction to handling and analyzing spatial data in PostgresQL. We saw how to create tables with spatial data, insert data, and perform spatial queries using the `postgis` extension. It offers a powerful set of tools, with functions for calculating distances, identifying spatial relationships, and aggregating spatial data.
+- **Unnecessary casting**: `GEOMETRY` and `GEOGRAPHY` are the two primary data types in `postgis`, and a lot of functions are overloaded to work with both. However, casting between the two types can be expensive, so it's best to store data in the more frequently used type.
+- **Use appropriate precision**: Reducing the precision of coordinates can often improve performance without significantly impacting the results.
 
 ## Resources
 

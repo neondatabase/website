@@ -6,7 +6,7 @@ summary: >-
   Auth JWT against the injected JWKS, check an API key, and add CORS when the
   browser calls the function directly.
 enableTableOfContents: true
-updatedOn: '2026-09-16T15:38:57.808Z'
+updatedOn: '2027-01-01T13:09:51.184Z'
 ---
 
 A Neon Function has a public HTTPS URL, so anyone who knows it can reach it. There's no platform gate in front of your handler. Authenticate the caller yourself, at the top of the handler, and reject anything that doesn't check out.
@@ -23,7 +23,7 @@ How you authenticate depends on who calls the function:
 
 ## Verify a JWT
 
-When [Managed Better Auth](/docs/auth/overview) is enabled on the branch, the function gets `NEON_AUTH_JWKS_URL` and `NEON_AUTH_BASE_URL` injected at runtime. Verify incoming tokens against the JWKS with [`jose`](https://github.com/panva/jose), and check that the token's issuer matches your Managed Better Auth URL. Build the remote key set once at module scope, then verify on each request:
+When [Managed Better Auth](/docs/auth/overview) is enabled on the branch, the function gets `NEON_AUTH_JWKS_URL` and `NEON_AUTH_BASE_URL` injected at runtime. Verify incoming tokens against the JWKS with [`jose`](https://github.com/panva/jose), and check that the token's issuer and audience both match the origin of your Managed Better Auth URL. Build the remote key set once at module scope, then verify on each request:
 
 ```bash
 npm install jose
@@ -34,15 +34,19 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL!));
 const issuer = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
+// Managed Better Auth sets the audience to the same origin as the issuer.
 
-export default {
+const handler = {
   async fetch(request: Request) {
     const auth = request.headers.get('authorization');
     if (!auth?.toLowerCase().startsWith('bearer ')) {
       return new Response('Unauthorized', { status: 401 });
     }
     try {
-      const { payload } = await jwtVerify(auth.slice(7), jwks, { issuer });
+      const { payload } = await jwtVerify(auth.slice(7), jwks, {
+        issuer,
+        audience: issuer,
+      });
       const userId = payload.sub; // scope the work to this user
       // ... do the work, return a response
       return Response.json({ ok: true, userId });
@@ -51,9 +55,11 @@ export default {
     }
   },
 };
+
+export default handler;
 ```
 
-Managed Better Auth issues these tokens for your signed-in users; they're EdDSA-signed and short-lived (15 minutes), so see the [JWT plugin](/docs/auth/guides/plugins/jwt) for retrieving and refreshing them. The function only verifies. If you sign your own tokens instead (with a signer like NextAuth or [Better Auth](https://better-auth.com)'s `jwt` plugin), verify against your app's JWKS and issuer rather than the Managed Better Auth ones.
+Managed Better Auth issues these tokens for your signed-in users; they're EdDSA-signed and short-lived (15 minutes), so see the [JWT plugin](/docs/auth/guides/plugins/jwt) for retrieving and refreshing them. The function only verifies. If you sign your own tokens instead (with a signer like NextAuth or [Better Auth](https://better-auth.com)'s `jwt` plugin), verify against your app's JWKS, issuer, and audience rather than the Managed Better Auth ones.
 
 ## Call a function directly from the client
 
@@ -61,7 +67,7 @@ A long stream (an agent, an SSE feed) stays long only if nothing in front of it 
 
 Two things make the direct call work:
 
-- **A short-lived token.** With Managed Better Auth, the signed-in client gets one from the Managed Better Auth SDK (`authClient.token()`). With a custom signer, mint it on your app backend (a fast call, well within host limits). Either way, the client sends it as `Authorization: Bearer <token>`.
+- **A short-lived token.** With Managed Better Auth, the signed-in client calls `authClient.getSession()`, and the SDK puts the session's JWT in `data.session.token`. From a Next.js server, call [`auth.token()`](/docs/auth/reference/nextjs-server#auth-token) instead: the server's `getSession()` returns an opaque session token, not a JWT. With a custom signer, mint it on your app backend (a fast call, well within host limits). Either way, the client sends it as `Authorization: Bearer <token>`.
 - **CORS.** The browser calls the function cross-origin, so handle the preflight and set the headers:
 
 ```ts filename="functions/cors.ts"
@@ -73,7 +79,7 @@ function cors(request: Request) {
   };
 }
 
-export default {
+const handler = {
   async fetch(request: Request) {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors(request) });
@@ -82,6 +88,8 @@ export default {
     return Response.json({ ok: true }, { headers: cors(request) });
   },
 };
+
+export default handler;
 ```
 
 This example echoes any request origin. In production, check `request.headers.get('origin')` against an allowlist of your app's domains and reject the rest, so the function only answers calls from sites you control.
@@ -103,7 +111,7 @@ new DefaultChatTransport({
 When the callers are your own scripts, cron jobs, or internal tools, you don't need full user auth. Check a shared secret instead. Set it on the deployment with `--env` (see [Environment variables](/docs/compute/functions/environment-variables)), then compare it on every request:
 
 ```ts
-export default {
+const handler = {
   async fetch(request: Request) {
     if (request.headers.get('authorization') !== `Bearer ${process.env.API_KEY}`) {
       return new Response('Unauthorized', { status: 401 });
@@ -112,6 +120,8 @@ export default {
     return Response.json({ ok: true });
   },
 };
+
+export default handler;
 ```
 
 ```bash
@@ -130,6 +140,6 @@ Managed Better Auth handles user sign-in and issues JWTs you verify as above. A 
 
 ## Example
 
-[with-realtime-chat](https://github.com/neondatabase/examples/tree/main/with-realtime-chat) authenticates a WebSocket connection with a Managed Better Auth JWT end to end.
+[with-websockets-function](https://github.com/neondatabase/examples/tree/main/with-websockets-function) authenticates a WebSocket connection with a Managed Better Auth JWT end to end.
 
 <NeedHelp/>

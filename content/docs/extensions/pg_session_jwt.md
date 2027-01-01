@@ -10,7 +10,7 @@ summary: >-
   when building custom auth setups outside the Data API or writing RLS policies
   that filter rows by authenticated user identity.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T12:30:56.926Z'
 ---
 
 <InfoBlock>
@@ -30,6 +30,8 @@ updatedOn: '2026-06-05T17:20:32.620Z'
 <Admonition type="important">
 The `pg_session_jwt` extension is automatically installed when you enable the [Neon Data API](/docs/data-api/overview) for a branch. Do not install this extension manually.
 </Admonition>
+
+`pg_session_jwt` isn't available on Postgres 19 yet, so the Data API doesn't support Postgres 19 projects.
 
 The `pg_session_jwt` extension is a Postgres extension designed to handle authenticated sessions through JSON Web Tokens (JWTs). When configured with a JWK (JSON Web Key), it verifies JWT authenticity. When operating without a JWK, it falls back to using PostgREST-compatible JWT claims.
 
@@ -102,7 +104,7 @@ The `pg_session_jwt` extension is automatically configured when you enable the [
 When making requests to the Data API, include your JWT in the `Authorization` header:
 
 ```http
-GET https://your-project.data.neon.tech/v1/todos
+GET https://ep-example.apirest.us-east-1.aws.neon.tech/neondb/rest/v1/todos
 Authorization: Bearer <your-jwt-token>
 ```
 
@@ -120,6 +122,8 @@ Set the JWK at connection time using libpq options:
 export PGOPTIONS="-c pg_session_jwt.jwk=$MY_JWK"
 ```
 
+Use the direct (unpooled) connection string for this. The pooled connection string rejects the `pg_session_jwt.jwk` startup parameter. Write `MY_JWK` as compact JSON with no spaces, because `PGOPTIONS` splits on spaces. The key must be an Ed25519 JWK (`"kty":"OKP"` and `"crv":"Ed25519"`). Neon rejects RSA and EC keys.
+
 Then in your session:
 
 ```sql
@@ -132,6 +136,8 @@ SELECT auth.jwt_session_init('your.jwt.token');
 -- Now you can use auth functions
 SELECT auth.user_id();
 ```
+
+`auth.jwt_session_init()` checks the token signature and the `exp` claim. The token also needs an integer `jti` (JWT ID) claim. Within one session, each token must have a higher `jti` than the token before it. Otherwise the call fails with `Token ID must be strictly monotonically increasing.`
 
 ### Using PostgREST-compatible claims
 

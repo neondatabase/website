@@ -2,50 +2,21 @@
 
 import { yupResolver } from '@hookform/resolvers/yup';
 import Image from 'next/image';
-import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import * as yup from 'yup';
 
 import Button from 'components/shared/button';
 import Field from 'components/shared/field';
+import FormErrorMessage from 'components/shared/form-error-message';
 import Link from 'components/shared/link';
+import SelectField from 'components/shared/select-field';
 import { FORM_STATES } from 'constants/forms';
 import LINKS from 'constants/links';
-import CloseIcon from 'icons/close.inline.svg';
 import formPattern from 'images/pages/contact-sales/form-pattern.png';
 import { checkBlacklistEmails } from 'utils/check-blacklist-emails';
 import { doNowOrAfterSomeTime } from 'utils/forms';
 import sendGtagEvent from 'utils/send-gtag-event';
-
-const ErrorMessage = ({ onClose }) => (
-  <div className="absolute inset-0 flex items-center justify-center p-5" data-test="error-message">
-    <div className="relative z-10 flex max-w-sm flex-col items-center text-center">
-      <h3 className="font-title text-[32px] leading-none font-medium tracking-extra-tight sm:text-[28px]">
-        Oops, looks like there&apos;s a technical problem
-      </h3>
-      <p className="mt-3.5 max-w-[236px] leading-tight tracking-extra-tight text-gray-new-70">
-        Please reach out to us directly at{' '}
-        <Link
-          className="border-b border-green-45/40 hover:border-green-45"
-          theme="green"
-          to="mailto:atli@neon.tech"
-        >
-          atli@neon.tech
-        </Link>
-      </p>
-    </div>
-    <button className="absolute top-4 right-4 z-20" type="button" onClick={onClose}>
-      <CloseIcon className="size-4 text-white opacity-50 transition-opacity duration-300 hover:opacity-100" />
-      <span className="sr-only">Close error message</span>
-    </button>
-    <span className="absolute inset-0 bg-[#0E0E11]/40 backdrop-blur-md" />
-  </div>
-);
-
-ErrorMessage.propTypes = {
-  onClose: PropTypes.func.isRequired,
-};
 
 const schema = yup
   .object({
@@ -65,8 +36,22 @@ const schema = yup
 const labelClassName = 'text-[15px] leading-snug tracking-tight text-gray-new-90 md:text-sm';
 const inputClassName =
   '!mt-0 !h-11 !rounded-none border-gray-new-20 !bg-black-pure !px-4 !text-base !leading-snug !tracking-tight text-white placeholder:!text-gray-new-50 focus:!border-white';
-const selectClassName = `${inputClassName} !pr-10 !bg-[url(/images/chevron-down-gray.svg)]`;
 const textareaClassName = `${inputClassName} !min-h-[132px] !items-start !py-[11px] xl:!min-h-[120px] focus:outline-offset-2 focus:outline-2 focus:outline-primary-1`;
+
+const CONTACT_REASONS = [
+  { value: 'Demo/POC', label: 'Demo/POC' },
+  { value: 'Enterprise Pricing', label: 'Enterprise Pricing' },
+  { value: 'HIPAA', label: 'HIPAA' },
+];
+
+const COMPANY_SIZES = [
+  { value: '0_1', label: '0-1 Employees' },
+  { value: '2_4', label: '2-4 Employees' },
+  { value: '5_19', label: '5-19 Employees' },
+  { value: '20_99', label: '20-99 Employees' },
+  { value: '100_499', label: '100-499 Employees' },
+  { value: '500', label: '≥ 500 Employees' },
+];
 
 const AZURE_MIGRATION_MESSAGE = "I'd like to migrate my Azure managed account.";
 
@@ -76,6 +61,7 @@ const ContactForm = () => {
 
   const {
     register,
+    control,
     reset,
     setValue,
     handleSubmit,
@@ -209,45 +195,44 @@ const ContactForm = () => {
         isDisabled={isDisabled}
         {...register('companyWebsite')}
       />
-      <Field
-        className="gap-y-2"
-        errorTheme="tooltip"
+      <Controller
         name="reasonForContact"
-        label="Reason for Contact*"
-        tag="select"
-        theme="transparent"
-        labelClassName={labelClassName}
-        inputClassName={selectClassName}
-        isDisabled={isDisabled}
-        error={errors.reasonForContact?.message}
-        {...register('reasonForContact')}
-      >
-        <option value="hidden" disabled hidden />
-        <option value="Demo/POC">Demo/POC</option>
-        <option value="Enterprise Pricing">Enterprise Pricing</option>
-        <option value="HIPAA">HIPAA</option>
-      </Field>
-      <Field
-        className="gap-y-2"
-        errorTheme="tooltip"
+        control={control}
+        render={({ field }) => (
+          <SelectField
+            {...field}
+            className="gap-y-2"
+            errorTheme="tooltip"
+            label="Reason for Contact*"
+            placeholder="Select a reason"
+            options={CONTACT_REASONS}
+            theme="transparent"
+            labelClassName={labelClassName}
+            inputClassName={inputClassName}
+            isDisabled={isDisabled}
+            error={errors.reasonForContact?.message}
+          />
+        )}
+      />
+      <Controller
         name="companySize"
-        label="Company Size"
-        tag="select"
-        theme="transparent"
-        labelClassName={labelClassName}
-        inputClassName={selectClassName}
-        isDisabled={isDisabled}
-        error={errors.companySize?.message}
-        {...register('companySize')}
-      >
-        <option value="hidden" disabled hidden />
-        <option value="0_1">0-1 Employees</option>
-        <option value="2_4">2-4 Employees</option>
-        <option value="5_19">5-19 Employees</option>
-        <option value="20_99">20-99 Employees</option>
-        <option value="100_499">100-499 Employees</option>
-        <option value="500">&ge; 500 Employees</option>
-      </Field>
+        control={control}
+        render={({ field }) => (
+          <SelectField
+            {...field}
+            className="gap-y-2"
+            errorTheme="tooltip"
+            label="Company Size*"
+            placeholder="Select company size"
+            options={COMPANY_SIZES}
+            theme="transparent"
+            labelClassName={labelClassName}
+            inputClassName={inputClassName}
+            isDisabled={isDisabled}
+            error={errors.companySize?.message}
+          />
+        )}
+      />
       <Field
         className="relative z-10 col-span-full gap-y-2"
         errorTheme="tooltip"
@@ -297,7 +282,7 @@ const ContactForm = () => {
         height={228}
         priority
       />
-      {isBroken && <ErrorMessage onClose={() => setIsBroken(false)} />}
+      {isBroken && <FormErrorMessage onClose={() => setIsBroken(false)} />}
     </form>
   );
 };

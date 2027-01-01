@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import RiveAnimation from 'components/shared/rive-animation';
 import { functionsPageContent } from 'constants/backend-platform-page-content';
 import agentFriendlyIcon from 'icons/functions/branching/agent-friendly.svg';
@@ -18,7 +19,7 @@ const [branchingTitleFirstLine, branchingTitleSecondLine] = branchingContent.tit
 
 const Branching = () => (
   <section
-    className="bg-black-pure pt-20 safe-paddings pb-40 text-white lg:pt-16 lg:pb-32 md:pt-12 md:pb-24"
+    className="bg-black-pure py-20 safe-paddings text-white lg:py-16 md:py-12"
     data-figma-node-id="3122:2194"
     aria-labelledby="functions-branching-heading"
   >
@@ -105,6 +106,14 @@ const Branching = () => (
           </p>
         </li>
       </ul>
+      <Link
+        className="mt-10 gap-2 text-lg tracking-extra-tight md:mt-8 md:text-base"
+        theme="green"
+        to={branchingContent.guide.url}
+        withArrow
+      >
+        {branchingContent.guide.label}
+      </Link>
     </Container>
   </section>
 );

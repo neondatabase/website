@@ -4,12 +4,12 @@ subtitle: 'Run scheduled jobs and react to object uploads with Neon Function Tri
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-09-19T00:00:00.000Z'
-updatedOn: '2026-09-21T10:42:19.078Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 If you're building a backend, you eventually need work that runs outside the request-response cycle. Some of it runs on the clock: nightly reports, cleanup jobs, periodic syncs. Some of it runs on events: a file lands in storage, and something needs to process it before anyone notices it's there.
 
-In a typical microservices setup, you'd deploy a scheduler, a queue, and a worker to handle these jobs. The scheduler fires on the clock, the queue receives events, and the worker does the work. Each of those is a separate deployment, and each has its own operational overhead.
+In a typical microservices setup, you'd deploy a scheduler, a queue, and a worker to handle these jobs. The scheduler fires on the clock, the queue receives events, and the worker does the work. Each of those is a separate deployment to run and monitor.
 
 A common example of this pattern is a data pipeline that ingests CSV files into a database. You want to:
 
@@ -46,11 +46,11 @@ flowchart LR
 
 ## Prerequisites
 
-Before starting, ensure you have:
+Before starting, you'll need:
 
 1. **Node.js**: Version 22 or later (v24 recommended). Download from [nodejs.org](https://nodejs.org/).
-2. **Neon Account**: Sign up for an account at [console.neon.tech](https://console.neon.tech/signup).
-3. **Neon CLI**: Installed globally (`npm i -g neon@latest`) and authenticated (`neon login`). Check out the [Neon CLI Quickstart](/docs/cli/quickstart) for more details.
+2. **Neon account**: Sign up for an account at [console.neon.tech](https://console.neon.tech/signup).
+3. **Neon CLI**: Installed globally (`npm i -g neon@latest`) and authenticated (`neon login`). See the [Neon CLI quickstart](/docs/cli/quickstart) for details.
 
 <Steps>
 
@@ -85,18 +85,20 @@ $ neon link
 ✔ Which project would you like to link? › ＋ Create new project…
 ✔ Name for the new project: … csv-pipeline
 ✔ Which region should the new project run in? › AWS US East 2 (Ohio) (aws-us-east-2)
-Created project quiet-fog-09491284 ("csv-pipeline") in aws-us-east-2.
-Linked ~/csv-pipeline/.neon:
-  orgId:     org-example-12345678
-  projectId: quiet-fog-09491284
-  branch:    main
+Created project csv-pipeline in aws-us-east-2
+Linked .neon
+  Project         csv-pipeline (quiet-fog-09491284)
+  Branch          main
+  Org             org-example-12345678
 
+Pulled 5 Neon variables into .env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
 ✔ Manage this project's Neon setup as code? Adds a neon.ts you can edit and apply with `neon config apply`. … yes
 ✔ Which Neon services should neon.ts declare? (space to toggle, enter to confirm) › Functions, Object Storage
-
-INFO: Pulled 5 Neon variables into ~/csv-pipeline/.env.local: NEON_BRANCH, DATABASE_URL, DATABASE_URL_UNPOOLED
-INFO: Created neon.ts declaring functions, buckets.
-INFO: Created hello.ts - the source of the hello function.
+Created neon.ts declaring functions, buckets.
+Created hello.ts - the source of the hello function.
 ```
 
 The `neon link` command also creates a placeholder function, `hello.ts`, at your project root. You'll build the pipeline in your own `index.ts` file, so delete the placeholder:
@@ -116,11 +118,11 @@ npm install --save-dev @types/node @types/pg drizzle-kit dotenv typescript esbui
 
 Here's what each package does:
 
-- `hono`: A lightweight web framework. Neon Functions support Hono by default, so you can use its routing and middleware features to organize your function.
+- `hono`: A lightweight web framework and the recommended framework for Neon Functions. You'll use its routing and middleware to organize your function.
 - `@neon/functions`: Neon's package for Postgres pool management in functions.
 - `pg`: The Node.js Postgres client Drizzle uses to connect to the database.
 - `drizzle-orm`: Drizzle's type-safe ORM for defining the schema and running queries.
-- `drizzle-kit`: Drizzle kit for generating and running migrations.
+- `drizzle-kit`: Drizzle's CLI for generating and running migrations.
 - `dotenv`: Loads `.env.local` into the environment when running migrations.
 - `@aws-sdk/client-s3`: The AWS SDK client for reading objects from the bucket.
 - `csv-parse`: Parses the CSV files into records.
@@ -144,7 +146,7 @@ You'll also need a `tsconfig.json` file to tell TypeScript how to compile the fu
 
 ## Define the schema
 
-To manage your database schema and migrations, you'll use [Drizzle ORM](https://orm.drizzle.team). Drizzle lets you define the schema in TypeScript, then generates SQL migrations for you. It also provides a type-safe query builder.
+To manage your database schema and migrations, you'll use [Drizzle ORM](https://orm.drizzle.team). You define the schema in TypeScript, Drizzle generates the SQL migrations, and its type-safe query builder runs the queries.
 
 You'll need three tables:
 
@@ -377,12 +379,12 @@ app.post('/report', async (c) => {
 export default app;
 ```
 
-The above code does the following:
+The code does the following:
 
 - **Sets up the app and clients**: Creates a Hono app, attaches a Postgres pool with Drizzle for type-safe queries, and creates an S3 client for downloading objects from the bucket.
 - **Guards the trigger routes**: The `requireTriggerCall` middleware rejects any request without an `X-Neon-Trigger-Invocation-Id` header, so only Neon's trigger system can call `/ingest` and `/report`.
 - **Handles uploads in `/ingest`**: Reads the bucket name and object key from the trigger body, upserts an `uploads` row, downloads and parses the CSV, and bulk-inserts the rows into `events`. Then it marks the upload as `processed` or `failed`. On failure, it records the error message on the upload row and returns a `500`, which is what the nightly report counts later. On success, it returns a `200` with the number of rows imported.
-- **Builds the nightly report in `/report`**: Aggregates the previous day's uploads by status and upserts the counts into `daily_reports`. Reading `data.scheduled_at` from the body ties the log line to the run that produced it. This makes it easier to trace scheduled invocations in the logs.
+- **Builds the nightly report in `/report`**: Aggregates the previous day's uploads by status and upserts the counts into `daily_reports`. Reading `data.scheduled_at` from the body ties the log line to the run that produced it, so you can trace scheduled invocations in the logs.
 
 ### The trigger payload
 
@@ -461,7 +463,7 @@ You'll see output like this:
 
 ```bash
 $ neon deploy
-INFO: → Applying to branch main (br-delicate-surf-b4o4haqi)
+→ Applying to branch main (br-delicate-surf-b4o4haqi)
 Applied changes
   + bucket pipeline-data
   + function pipeline
@@ -472,8 +474,12 @@ Function URLs
   • pipeline: https://br-xxx.compute.c-6.us-east-2.aws.neon.tech
 
 Utilized services: Postgres, Object Storage, Functions
-INFO: Pulled 8 Neon variables into /home/ubuntu/codes/guides/csv-pipeline/.env.local: DATABASE_URL, DATABASE_URL_UNPOOLED, NEON_BRANCH, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_ENDPOINT_URL_S3, AWS_REGION, NEON_FUNCTION_PIPELINE_BASE_URL
-INFO: Wrote credential secrets, these now hold fresh values: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+Pulled 9 Neon variables into .env.local
+  Postgres        DATABASE_URL, DATABASE_URL_UNPOOLED
+  Branch          NEON_BRANCH, NEON_BRANCH_ID
+  Functions       NEON_FUNCTION_HOST_SUFFIX
+  Object Storage  AWS_ACCESS_KEY_ID*, AWS_SECRET_ACCESS_KEY*, AWS_ENDPOINT_URL_S3, AWS_REGION
+  * new credential value
 ```
 
 List the triggers to confirm both are in place:
@@ -483,7 +489,7 @@ neon triggers list
 ```
 
 ```text filename="Output"
-Trigger Id                                    Name            Type                    Function Slug  Function Path  Schedule   Storage                 Enabled  Inherited  Next Run At
+Trigger ID                                    Name            Type                    Function Slug  Function Path  Schedule   Storage                 Enabled  Inherited  Next Run At
 trigger-1a2b3c4d-5e6f-7890-abcd-ef1234567890  ingest-uploads  storage_object_created  pipeline       /ingest                   pipeline-data uploads/  true     false
 trigger-8f7e6d5c-4b3a-2190-fedc-ba9876543210  nightly-report  schedule                pipeline       /report        0 4 * * *                          true     false      2026-09-22T04:00:00.000000Z
 ```
@@ -568,7 +574,7 @@ neon psql main -- -c "SELECT object_key, status, error FROM uploads WHERE status
  uploads/broken.csv | failed | Invalid time value
 ```
 
-The failed row is exactly what the nightly report picks up, which is the point of building the report into the same pipeline.
+The nightly report counts this failed row.
 
 ## Verify the nightly report
 
@@ -657,11 +663,17 @@ If you branch `main` for testing, both triggers arrive disabled so you don't dou
 
 ## Extending the pipeline
 
-This guide keeps the pipeline deliberately narrow so you can see how the two triggers work. The same pattern scales to more complex workflows. A few ways to take it further:
+This guide keeps the pipeline narrow so you can see how the two triggers work. A few ways to extend it:
 
 - **Multiple schedules on one function**: a function can have several triggers, each evaluated independently. Add a weekly deep-clean trigger with its own `functionPath`, and use `trigger.name` from the request body to tell them apart in the handler.
 - **Larger files**: the handler loads the whole CSV into memory. For files that don't fit, stream the object body and insert in batches inside a transaction.
 - **Notifications**: on the failure path, call a webhook or enqueue an alert instead of only recording the error. The function can reach any external HTTP API. See [Monitor Neon Functions with Sentry](/guides/sentry-neon-functions) for error tracking and alerts.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" title="Event-Driven Architecture is Simpler Than You Think" />
+
+This 8-minute video builds a similar pipeline: an object upload trigger runs AI tagging on each new photo, and a schedule trigger runs a nightly cleanup, both on Neon Functions.
 
 ## Resources
 

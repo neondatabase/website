@@ -11,7 +11,7 @@ summary: >-
   expose a `<link rel="alternate" type="text/markdown">` tag and an `X-LLMs-Txt`
   header so agents can discover Markdown URLs automatically.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
 Neon provides its documentation in plain Markdown so that LLMs, API clients, and scripts can consume it easily. We follow the [llms.txt](https://llmstxt.org/) approach: same URLs as the website, with Markdown available when requested.
@@ -20,7 +20,7 @@ Neon provides its documentation in plain Markdown so that LLMs, API clients, and
 
 You can get Markdown by requesting it explicitly: use the same docs URL with an `Accept` header, or append `.md` to the path.
 
-1. **Same URL, request Markdown:** Use the same path you would use in a browser (for example, `/docs/connect/choose-connection`). Send an `Accept: text/markdown` or `Accept: text/plain` header, or make the request with a user agent string associated with ChatGPT, Claude, Cursor, etc. We respond with the Markdown version of that page. For example:
+1. **Same URL, request Markdown:** Use the same path you would use in a browser (for example, `/docs/connect/choose-connection`). Send an `Accept: text/markdown` or `Accept: text/plain` header, or make the request with a user agent string associated with ChatGPT, Claude, Cursor, etc., as long as the `Accept` header doesn't include `text/html`. We respond with the Markdown version of that page. For example:
 
    ```bash
    curl -H "Accept: text/markdown" https://neon.com/docs/connect/choose-connection
@@ -47,6 +47,8 @@ A full table of contents is available at:
 
 The index lists our doc pages with titles and links. Use it to discover URLs or to feed a list of pages into your tool.
 
+To load every included doc page in one file, use https://neon.com/docs/llms-full.txt.
+
 ## What you get on each page
 
 Each Markdown page is plain Markdown (no interactive components or JSX). We add a bit of structure so that consumers know where they are and what to read next:
@@ -65,7 +67,7 @@ We set a number of headers on our doc responses. These are the ones relevant to 
 
 - `<link rel="alternate" type="text/markdown" href="...">`: Each HTML doc page includes this tag in the head, so agents can discover the Markdown URL without knowing about `.md` or `Accept` header conventions.
 - `X-Robots-Tag: noindex`: Markdown responses include this header so search engines don't index them alongside the HTML versions.
-- `X-LLMs-Txt` and `Link: rel="llms-txt"`: HTML doc responses include these headers pointing to `/docs/llms.txt` (an index of all docs as Markdown URLs), so agents can find the index from any page without parsing HTML. We adopted this convention from [Mintlify](https://mintlify.com).
+- `X-LLMs-Txt` and `Link: rel="llms-txt"`: HTML doc responses include these headers pointing to `/docs/llms.txt` (an index of all docs as Markdown URLs), so agents can find the index from any page without parsing HTML. The `Link` header also includes `rel="llms-full-txt"`, pointing to `/docs/llms-full.txt`. We adopted this convention from [Mintlify](https://mintlify.com).
 
 ## Summary for agents
 

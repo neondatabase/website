@@ -3,7 +3,7 @@ title: Connecting Neon to your stack
 subtitle: Learn how to integrate Neon into your application
 summary: >-
   Connecting to Neon uses a standard PostgreSQL connection string retrieved from
-  the Neon Console. Code examples cover JavaScript (Neon serverless driver,
+  the Neon Console or the Neon CLI. Code examples cover JavaScript (Neon serverless driver,
   Next.js, Drizzle, Prisma), Python (psycopg2), Go, .NET, Ruby, Rust, and psql.
   Use a pooled connection string when your application opens many concurrent
   connections; use a direct connection for migrations or session-level features.
@@ -11,7 +11,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/get-started-with-neon/connect-neon
-updatedOn: '2026-09-16T20:12:32.981Z'
+updatedOn: '2027-01-01T13:34:29.081Z'
 ---
 
 Connecting to Neon works like any Postgres database. You use a standard connection string with your language or framework of choice. This guide shows you the essentials to get connected quickly.
@@ -21,6 +21,8 @@ Connecting to Neon works like any Postgres database. You use a standard connecti
 Click **Connect** in the Console nav to open the **Connect to your branch** modal. Select your branch, database, and role. Your connection string appears automatically.
 
 ![Connection details modal](/docs/connect/connect_to_branch_modal.png)
+
+From a terminal, run [`neon link`](/docs/cli/link) in your project folder to write `DATABASE_URL` to your env file (`.env.local` in a new project), or [`neon connection-string`](/docs/cli/connection-string) to print it.
 
 The connection string includes everything you need to connect:
 
@@ -55,16 +57,7 @@ const users = await sql`SELECT * FROM users`;
 // Next.js example
 import postgres from 'postgres';
 
-let { PGHOST, PGDATABASE, PGUSER, PGPASSWORD } = process.env;
-
-const conn = postgres({
-  host: PGHOST,
-  database: PGDATABASE,
-  username: PGUSER,
-  password: PGPASSWORD,
-  port: 5432,
-  ssl: 'require',
-});
+const conn = postgres(process.env.DATABASE_URL, { ssl: 'require' });
 
 const users = await conn`SELECT * FROM users`;
 ```
@@ -82,24 +75,24 @@ const result = await db.select().from(...);
 ```
 
 ```javascript
-// Prisma example with the Neon serverless driver
-import { neon } from '@neondatabase/serverless';
-import { PrismaNeonHTTP } from '@prisma/adapter-neon';
-import { PrismaClient } from '@prisma/client';
+// Prisma ORM 7 example with the Neon serverless driver adapter
+import { PrismaNeon } from '@prisma/adapter-neon';
+import { PrismaClient } from './generated/prisma'; // path set by `output` in your schema.prisma generator
 
-const sql = neon(process.env.DATABASE_URL);
-
-const adapter = new PrismaNeonHTTP(sql);
+const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
 
 const prisma = new PrismaClient({ adapter });
 ```
 
 ```python
-# Python example with psycopg2
+# Python example with psycopg2 (pip install psycopg2-binary python-dotenv)
 import os
 import psycopg2
+from dotenv import load_dotenv
 
-# Load the environment variable
+# Load DATABASE_URL from the env file `neon link` wrote
+load_dotenv('.env.local')  # in a new folder
+load_dotenv()              # or .env, if you already had one
 database_url = os.getenv('DATABASE_URL')
 
 # Connect to the PostgreSQL database
@@ -119,7 +112,6 @@ package main
 import (
     "database/sql"
     "fmt"
-    "log"
     "os"
 
     _ "github.com/lib/pq"
@@ -127,10 +119,9 @@ import (
 )
 
 func main() {
-    err := godotenv.Load()
-    if err != nil {
-        log.Fatalf("Error loading .env file: %v", err)
-    }
+    // Load DATABASE_URL from the env file `neon link` wrote
+    _ = godotenv.Load(".env.local") // in a new folder
+    _ = godotenv.Load()             // or .env, if you already had one
 
     connStr := os.Getenv("DATABASE_URL")
     if connStr == "" {
@@ -175,8 +166,9 @@ func main() {
 require 'pg'
 require 'dotenv'
 
-# Load environment variables from .env file
-Dotenv.load
+# Load DATABASE_URL from the env file `neon link` wrote:
+# .env.local in a new folder, or .env if you already had one
+Dotenv.load('.env.local', '.env')
 
 # Connect to the PostgreSQL database using the environment variable
 conn = PG.connect(ENV['DATABASE_URL'])
@@ -202,8 +194,9 @@ use std::env;
 use dotenv::dotenv;
 
 fn main() -> Result<(), Box<dyn error::Error>> {
-    // Load environment variables from .env file
-    dotenv().ok();
+    // Load DATABASE_URL from the env file `neon link` wrote
+    dotenv::from_filename(".env.local").ok(); // in a new folder
+    dotenv().ok();                            // or .env, if you already had one
 
     // Get the connection string from the environment variable
     let conn_str = env::var("DATABASE_URL")?;
@@ -222,7 +215,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
 
 ```bash
 # psql example connection string
-psql postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require
+psql "postgresql://username:password@hostname:5432/database?sslmode=require&channel_binding=require"
 ```
 
 </CodeTabs>

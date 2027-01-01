@@ -18,24 +18,20 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg
-  alt: null
+  alt: 'Four keyboard keys labeled API, JSON, TS and an orange GO key on an orange background'
 isFeatured: false
 seo:
   title: Honcathon - Get Your Goose On - Neon
-  description: >-
-    October has Hacktoberfest, and December has Advent of Code. But what about
-    November? Say hello to Honcathon.
+  description: 'Honcathon is a virtual November hackathon for the HONC stack (Hono, Drizzle, Neon, Cloudflare Workers) with four categories and €500 prizes per winner.'
   keywords: []
   noindex: false
   ogTitle: Honcathon - Get Your Goose On - Neon
-  ogDescription: >-
-    October has Hacktoberfest, and December has Advent of Code. But what about
-    November? Say hello to Honcathon.
+  ogDescription: 'Honcathon is a virtual November hackathon for the HONC stack (Hono, Drizzle, Neon, Cloudflare Workers) with four categories and €500 prizes per winner.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg)
+![Keypad with API, JSON, TS and GO keys, the GO key highlighted in orange](https://cdn.neonapi.io/public/images/pages/blog/honcathon-get-your-goose-on/cover.jpg)
 
 October has Hacktoberfest, and December has Advent of Code. But what about November? In some countries, it’s known for turkey on the table, but it’s also the month when, by its end, the last geese migrate from the north to the south.
 
@@ -43,7 +39,7 @@ This November, we’re celebrating the Goose in spirit with our first [virtual H
 
 ## What is HONC?
 
-[HONC](https://honc.dev/) is a stack that accelerates web development, featuring [Hono](https://hono.dev/) as a web framework, [Drizzle](https://orm.drizzle.team/) as an ORM, [Neon](https://neon.tech/) as a database, and [Cloudflare Workers](https://workers.cloudflare.com/). With these tools, getting started on web projects has never been faster. Additionally, [Fiberplane](https://fiberplane.com/) helps to debug and test your APIs, making development even smoother.
+[HONC](https://honc.dev/) is a stack that accelerates web development, featuring [Hono](https://hono.dev/) as a web framework, [Drizzle](https://orm.drizzle.team/) as an ORM, [Neon](https://neon.com/) as a database, and [Cloudflare Workers](https://workers.cloudflare.com/). With these tools, getting started on web projects has never been faster. Additionally, [Fiberplane](https://fiberplane.com/) helps to debug and test your APIs, making development even smoother.
 
 This month, Fiberplane is partnering with these tools to bring a touch of feathered fun to your IDE.
 

@@ -14,6 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/get-started/backend-beta
   - /docs/get-started/platform-private-preview
+updatedOn: '2027-01-01T13:09:51.184Z'
 ---
 
 On Neon, a single [`neon.ts`](/docs/reference/neon-ts) file declares your whole backend: a **Postgres database**, S3-compatible **Object Storage**, long-running **Functions**, an **AI Gateway** for calling LLMs through one credential, managed **Auth**, and the **Data API**. Each capability is a toggle, or on by default for Postgres, plus [`neon deploy`](/docs/cli/deploy), which provisions it and injects standard environment variables into your app. Branch your project and the whole backend follows it through service-specific lifecycle mechanics.
@@ -47,7 +48,7 @@ This page covers the backend. The app itself, the Next.js front end and Server A
 </Admonition>
 
 <Admonition type="info" title="Region and access requirements">
-Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to try them. Support is expanding toward [all regions](/docs/introduction/regions). Postgres and Managed Better Auth work in any region. Object Storage and Functions are available on any plan, subject to usage limits; the AI Gateway requires a paid plan.
+Object Storage, Functions, and the AI Gateway are currently available in AWS US East (Ohio) (`aws-us-east-2`), AWS US East (N. Virginia) (`aws-us-east-1`), AWS Europe (Frankfurt) (`aws-eu-central-1`), and AWS Asia Pacific (Singapore) (`aws-ap-southeast-1`), on new or existing projects in those regions, so use a project in one of them to try them. Support is expanding toward [all regions](/docs/introduction/regions). Postgres and Managed Better Auth work in any region. Object Storage and Functions are available on any plan, subject to usage limits; the AI Gateway works on any plan with prepaid credits.
 </Admonition>
 
 ## The shape of a Neon backend
@@ -67,7 +68,7 @@ Then create the project. Create it in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-
 neon link --project-name notes-app --region-id aws-us-east-2
 ```
 
-[`neon link`](/docs/cli/link) writes your project context to a `.neon` file and pulls the branch's `DATABASE_URL` into a local `.env`. Then scaffold a `neon.ts` to declare the rest of your backend:
+[`neon link`](/docs/cli/link) writes your project context to a `.neon` file and pulls the branch's `DATABASE_URL` into your env file (`.env` if you have one, otherwise `.env.local`). Then scaffold a `neon.ts` to declare the rest of your backend:
 
 ```bash
 neon config init
@@ -117,8 +118,8 @@ For capabilities declared in `neon.ts`, the setup follows the same three steps: 
 | **Object Storage**      | `buckets: { ... }`   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | `files-sdk` (or any S3 client)                    |
 | **Functions**           | `functions: { ... }` | `DATABASE_URL` and more, inside the function                                      | Hono (any web framework)                          |
 | **AI Gateway**          | `aiGateway: true`    | `NEON_AI_GATEWAY_BASE_URL`, `NEON_AI_GATEWAY_TOKEN`                               | `@neon/ai-sdk-provider`                           |
-| **Managed Better Auth** | `auth: true`         | `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                        | `@neondatabase/auth`                              |
-| **Data API**            | `dataApi: true`      | `NEON_DATA_API_URL`                                                               | `@neondatabase/neon-js`                           |
+| **Managed Better Auth** | `auth: true`         | `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`                                        | `@neon/auth`                                      |
+| **Data API**            | `dataApi: true`      | `NEON_DATA_API_URL`                                                               | `@neon/neon-js`                                   |
 
 <Admonition type="note" title="Reading the snippets">
 The `neon.ts` fragments below show only the key being added. `auth`, `dataApi`, and the backend features (`buckets`, `functions`, `aiGateway`) are all top-level keys of `defineConfig({ ... })` (see [neon.ts](/docs/reference/neon-ts#services)). The [complete file](#where-to-build-it) shows the five services this example uses assembled. Credentials are written to `.env` if you have one, otherwise `.env.local`; this page writes `.env` for whichever is yours.
@@ -152,7 +153,7 @@ Declare an `attachments` bucket (private by default) and deploy. `neon deploy` p
 buckets: { attachments: {} },
 ```
 
-Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev):
+Store the object **key** on the note row in Postgres and generate a short-lived URL on read, so the note and its file never drift. With the [Files SDK](https://files-sdk.dev) (install it with its `@aws-sdk/*` peer packages, as [Storage get-started](/docs/storage/get-started#install-dependencies) shows):
 
 ```typescript filename="lib/storage.ts"
 import { Files } from "files-sdk";
@@ -199,7 +200,23 @@ export default app;
 
 Run it locally with [`neon dev`](/docs/cli/dev), which serves the function with the same injected Neon variables it gets in production.
 
-**Reference:** [Functions get-started](/docs/compute/functions/get-started) (local dev, deploy, invoke, connection-pool guidance) · [Overview](/docs/compute/functions/overview)
+Beyond the `chat` endpoint the browser calls, Neon can invoke a function for you: [Function Triggers](/docs/compute/functions/triggers/overview) run it on a schedule or when an object is uploaded, so background work runs as the same function code and branches with your project. For example, run the function whenever a file is attached:
+
+```typescript filename="neon.ts"
+// top level
+triggers: {
+  "process-attachment": {
+    type: "storage_object_created",
+    function: "chat",
+    bucket: "attachments",
+    functionPath: "/on-upload",
+  },
+},
+```
+
+The function answers a `POST` at `/on-upload` with the bucket and object key, so it processes each new attachment. A `type: "schedule"` trigger with a `cron` field runs it on a timer instead.
+
+**Reference:** [Functions get-started](/docs/compute/functions/get-started) (local dev, deploy, invoke, connection-pool guidance) · [Overview](/docs/compute/functions/overview) · [Function Triggers](/docs/compute/functions/triggers/overview) (schedule or object-upload invocation)
 
 ## AI Gateway: the model call
 
@@ -226,7 +243,7 @@ const result = streamText({
 return result.toTextStreamResponse();
 ```
 
-Output isn't only text. The same credential reaches other modalities through model-specific options; for example, OpenAI models can generate images via the `image_generation` tool on the Responses API. See the [model catalog](/docs/ai-gateway/models) for which models support what.
+Output isn't only text. The same credential reaches other modalities through model-specific options; for example, OpenAI models can generate images via the `image_generation` tool on the Responses API. Set the tool's `model` option to `gpt-image-2`, because the default image model isn't available on AI Gateway. See the [model catalog](/docs/ai-gateway/models) for which models support what.
 
 <Admonition type="note" title="First call after a deploy">
 Right after `neon deploy` on a new branch, the first gateway call can return a `403` (`credential not authorized for this branch`) while the credential propagates. It clears within a few seconds, so retry.
@@ -244,7 +261,7 @@ Enable it and deploy; `neon deploy` injects the auth base URL and JWKS URL:
 auth: true,
 ```
 
-Managed Better Auth needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
+The `@neon/auth` server SDK needs a session cookie secret that you provide; it isn't injected. Generate one and add it as `NEON_AUTH_COOKIE_SECRET` in the same env file as your other credentials:
 
 ```bash
 openssl rand -base64 32   # paste the output as NEON_AUTH_COOKIE_SECRET
@@ -256,8 +273,10 @@ On the server, gate data with `auth.getSession()` and store `session.user.id` on
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL!));
+const origin = new URL(process.env.NEON_AUTH_BASE_URL!).origin;
 const token = c.req.header("authorization")?.replace(/^Bearer /i, "") ?? "";
-const { payload } = await jwtVerify(token, jwks); // throws if invalid
+// Managed Better Auth sets issuer and audience to the same origin
+const { payload } = await jwtVerify(token, jwks, { issuer: origin, audience: origin }); // throws if invalid
 const userId = String(payload.sub);
 // now: select ... from notes where user_id = $1
 ```
@@ -275,7 +294,7 @@ neon checkout my-feature --create   # create my-feature if new, then switch to i
 neon deploy                         # provisions that branch's services
 ```
 
-`neon deploy` writes the new branch's credentials into `.env`, so the same code now runs against branch-specific infrastructure: a different database, an isolated `attachments` bucket, and its own `chat` URL. A note you write on the branch never appears on `main`.
+`neon deploy` writes the new branch's credentials into your env file, so the same code now runs against branch-specific infrastructure: a different database, an isolated `attachments` bucket, and its own `chat` URL. A note you write on the branch never appears on `main`.
 
 The `branch` function in `neon.ts` sets per-branch policy, for example auto-expiring non-default branches:
 
@@ -331,8 +350,8 @@ A fast sanity check after deploy; each capability's get-started has the real tes
 
 | Capability     | Quick check                                                                                                                                          |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres       | `grep DATABASE_URL .env` returns a value and a `select` from `notes` returns rows                                                                    |
-| Object Storage | `AWS_ENDPOINT_URL_S3` is in `.env` and a short-lived URL opens an attachment                                                                         |
+| Postgres       | `grep -s DATABASE_URL .env .env.local` returns a value and a `select` from `notes` returns rows                                                      |
+| Object Storage | `AWS_ENDPOINT_URL_S3` is in your env file and a short-lived URL opens an attachment                                                                  |
 | Functions      | `neon dev`'s local URL and the deployed `chat` URL both respond                                                                                      |
 | AI Gateway     | a `chat` call returns a streamed answer; a `401` means a bad token, and a `403` right after deploy means the credential is still propagating (retry) |
 | Auth           | a new sign-up appears in `neon_auth."user"` on your branch                                                                                           |
@@ -341,5 +360,7 @@ A fast sanity check after deploy; each capability's get-started has the real tes
 ## Next steps
 
 **Reference for each capability:** [Storage](/docs/storage/get-started) · [Functions](/docs/compute/functions/get-started) · [AI Gateway](/docs/ai-gateway/get-started) · [Auth](/docs/auth/quick-start/nextjs-api-only) · [Postgres](/docs/serverless/serverless-driver)
+
+**Realtime:** [Realtime](/docs/realtime/overview). Live SQL and reactive DX on standard Postgres.
 
 <NeedHelp/>

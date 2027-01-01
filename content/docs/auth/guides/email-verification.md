@@ -5,11 +5,11 @@ summary: >-
   Managed Better Auth email verification confirms that users own the email address
   they register with, using either a numeric OTP code (works with shared or
   custom email providers) or a click-through verification link (requires a
-  custom email provider). Both methods expire after 15 minutes and can be
-  resent; verification can be configured as required or optional in the Neon
+  custom email provider). Codes expire after 5 minutes and links after 1 hour,
+  and both can be resent; verification can be configured as required or optional in the Neon
   Console, controlling whether unverified users can sign in.
 enableTableOfContents: true
-updatedOn: '2026-09-16T15:38:57.808Z'
+updatedOn: '2026-12-31T17:48:44.735Z'
 ---
 
 Email verification ensures users own the email addresses they register with. The application name shown in these emails is configurable per branch. See [Application name](/docs/auth/production-checklist#application-name).
@@ -29,7 +29,7 @@ Verification links require a [custom email provider](/docs/auth/production-check
 
 <TabItem>
 
-In your project's **Settings** → **Auth** page, enable **Sign-up with Email** and **Verify at Sign-up**. Choose your verification method.
+In your project's **Settings** → **Better Auth** page, enable **Sign-in with Email**, **Sign-up with Email**, and **Verify at Sign-up**. Choose your verification method.
 
 ![Email verification settings in Neon Console](/docs/auth/email-verification-settings.png)
 
@@ -51,7 +51,7 @@ Update the configuration with the [Update email and password configuration](/doc
 
 ```bash
 curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{branch_id}/auth/email_and_password' \
-  -H 'Authorization: Bearer $NEON_API_KEY' \
+  -H "Authorization: Bearer $NEON_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
   "enabled": true,
@@ -63,11 +63,13 @@ curl -X PATCH 'https://console.neon.tech/api/v2/projects/{project_id}/branches/{
 
 </Tabs>
 
+**Sign-in with Email** controls email and password sign-in. Email and password sign-up also requires it. Turning it off makes Email OTP endpoints, including verification codes, unavailable and disables automatic sign-in after email verification. Verification links can still verify an email address without signing the user in. [Magic Link sign-in](/docs/auth/guides/plugins/magic-link) has its own setting and works independently.
+
 ## Verification links
 
 Verification links require a custom email provider. See [Email provider configuration](/docs/auth/production-checklist#email-provider) to set this up.
 
-When a user clicks the verification link in their email, the Managed Better Auth server handles verification and redirects them back to your application. Your app checks for the new session and shows the appropriate UI.
+When a user clicks the verification link in their email, the Managed Better Auth server handles verification and redirects them back to your application. If automatic sign-in after verification and **Sign-in with Email** are enabled, your app checks for the new session and shows the appropriate UI. Otherwise, prompt the user to sign in.
 
 ### 1. Check session on mount (#check-session-on-mount)
 
@@ -407,7 +409,7 @@ export default function App() {
 
 ## Resending verification emails
 
-Both verification links and verification codes expire after **15 minutes**. Allow users to request a new one:
+Verification codes expire after **5 minutes**, and verification links expire after **1 hour**. Allow users to request a new one:
 
 ```jsx {3-6} filename="src/App.jsx"
 const handleResend = async () => {
@@ -429,4 +431,4 @@ The server sends whichever type (verification link or verification code) you con
 
 ## Required vs optional verification
 
-When email verification is **required** in your Console settings, users cannot sign in until they verify. When verification is **optional**, users can sign in immediately but their `emailVerified` field remains `false` until verified.
+When email verification is **required** in your Console settings, users cannot sign in until they verify. When verification is **optional**, which is the default, users can sign in immediately but their `emailVerified` field remains `false` until verified. If your app links a signed-in user to existing data by matching their email address, check that `emailVerified` is `true` first. Otherwise, anyone who signs up with that address gets that data.

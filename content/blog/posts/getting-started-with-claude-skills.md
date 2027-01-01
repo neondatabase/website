@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/cover.jpg
-  alt: null
+  alt: 'Box holding Neon skill cards: Neon-drizzle, Neon-serverless, Neon-toolkit and Add-neon-knowledge'
 isFeatured: true
 seo:
   title: Getting Started with Claude Skills - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/social.jpg
 ---
 
-<img src="https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/neon-claude-skills-1-1024x576-f9433ba7.jpg" alt="Post image" width="1024" height="576" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/neon-claude-skills-1-1024x576-f9433ba7.jpg" alt="Illustration of Neon's Claude Skills bundle: cards for Neon-drizzle, Neon-serverless, Neon-toolkit and Add-neon-knowledge in a box" width="1024" height="576" />
 
 [When Anthropic introduced Claude Skills](https://www.anthropic.com/news/skills), of course we tried it right away. This post walks through how we built, tested, and published our first set of Claude Skills for Neon, [bundled into a plugin](https://github.com/neondatabase-labs/ai-rules) that includes four ready-to-use Skills and an MCP server integration.
 
@@ -59,7 +59,7 @@ tools: [image_editor]
 
 The most interesting aspect of Skills is not their anatomy, but rather the way in which Claude manages them. Instead of fully loading every skill’s workflow, Claude maintains only the name and description of each skill within its global context. When a specific skill is required, Claude then dynamically loads the complete workflow, ensuring the system remains efficient and resources are utilized only as needed.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/scheme-2-1024x399-69c6ad62.png)
+![Diagram: SKILL.md name and description stay in context, while the workflow is lazy loaded into context when needed](https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/scheme-2-1024x399-69c6ad62.png)
 
 So if you ask it, “can you edit this image and make it a bit taller?”, it looks at the Skill descriptions, finds one that matches (“use this skill whenever you need to edit an image”), loads the file, and follows the steps inside.
 
@@ -81,7 +81,7 @@ When we first started experimenting with Skills, we realized they sit right betw
  Commands → Skills → Subagents
 ```
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/scheme-1-1024x486-948b9cab.png)
+![Diagram: slash commands, skills and subagents on a scale of autonomy from deterministic to agentic](https://cdn.neonapi.io/public/images/pages/blog/getting-started-with-claude-skills/scheme-1-1024x486-948b9cab.png)
 
 - A command is something like `/summarize` or `/refactor`, where every input and output is tightly controlled by the developer.
 - A skill is more like a workflow, a markdown file that tells Claude how to approach a task, but still leaves room for interpretation.

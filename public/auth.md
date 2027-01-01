@@ -27,7 +27,8 @@ If you cannot run the CLI, or `neon claim --help` does not list `create`, skip t
 
 ### neon.ts
 
-Write `neon.ts` and commit it with the app. Declare the services the app needs.
+Write `neon.ts` and commit it with the app. Declare the services the app needs; for a
+Postgres-only app, `defineConfig({})` is enough.
 `neon claim create` reads this file (walks up from the current directory). After claim, the
 same file is how you add Functions, Object Storage, and the AI Gateway.
 https://neon.com/docs/reference/neon-ts.md
@@ -46,8 +47,14 @@ neon claim create
 neon branches list
 ```
 
+The project is created in `aws-us-east-2`. Pass `--region-id` to pick another region, for
+example `neon claim create --region-id aws-eu-central-1`, and `--project-name` to name the
+project. The name stays after the claim.
+
 The CLI writes `DATABASE_URL` (and granted service URLs) to `.env` or `.env.local`. Then
 skip to Claim when the human is ready.
+Connect with any Postgres client: the `neon-postgres` skill and
+https://neon.com/docs/connect/choose-connection.md cover which driver to use.
 
 ### CLI only
 
@@ -65,6 +72,13 @@ Same env write as above. Then skip to Claim when the human is ready.
 `source` is your agent name, 1-100 characters. Replace `your-agent`. Request only services
 the app needs. Finish provision with what was granted. If the app still needs a denied
 service, wait until the human is ready, then Claim.
+
+`region_id` is optional and defaults to `aws-us-east-2`. Accepted values: `aws-us-east-1`,
+`aws-us-east-2`, `aws-us-west-2`, `aws-eu-central-1`, `aws-eu-west-2`, `aws-ap-southeast-1`,
+`aws-ap-southeast-2`, `aws-sa-east-1`. `project_name` is optional too, and the project keeps
+it after the claim. `realtime` requires `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`,
+or `aws-ap-southeast-1`; add `"realtime":{"allowed_origins":["http://localhost:3000"]}` to set
+its browser origins.
 
 ```http
 POST https://claimable.neon.tech/v1/agent/identity
@@ -107,7 +121,8 @@ Authorization: Bearer <access_token>
 ```
 
 Keep `database_url`. If granted: `services.data_api.url`, `services.auth.base_url`,
-`services.auth.jwks_url`. Use `database_url` with any Postgres client.
+`services.auth.jwks_url`, `services.realtime.url`, `services.realtime.secret`. Use
+`database_url` with any Postgres client.
 
 ## Claim
 
@@ -119,8 +134,11 @@ If the CLI created the project:
 neon claim accept --no-open
 ```
 
-Report the printed verification URL. Then run `neon claim status` until it reports
-reconciled.
+Report the printed verification URL. Then, while the human claims it, run `neon claim status`
+until it reports reconciled. The code expires in 900 seconds; run `neon claim accept --no-open`
+again for a new one.
+Tell the human that an unclaimed project is deleted 72 hours after it was created
+(`neon claim status` shows when).
 
 Otherwise HTTP. `project_id` is `project.id`. The access token is from the token call above.
 
@@ -139,7 +157,7 @@ code. Re-issue only while `project.expires_at` is still in the future.
 
 Opening `verification_uri_complete` does not freeze access.
 
-Start polling now, every `interval` seconds, with the current `access_token`:
+While the human is claiming, poll every `interval` seconds with the current `access_token`:
 
 ```http
 GET https://claimable.neon.tech/v1/projects/<project_id>/claim
@@ -153,10 +171,16 @@ Authorization: Bearer <access_token>
 Stop when `reconciled` is `true`.
 
 If GET returns 401, re-exchange with the same token POST as above and keep polling. When they
-continue to Neon, `DATABASE_URL` is rotated. Do not restore the old `database_url`. If the
-transfer window expires before they accept, POST claim again.
+continue to Neon, `DATABASE_URL` and the Realtime secret are rotated. Do not restore the old
+`database_url`. If the transfer window expires before they accept, POST claim again.
 
 At `reconciled: true`, discard the identity assertion, access tokens, and pre-claim
-`database_url`. They no longer authorize project access. Auth and the Data API stay enabled
-and transfer with the project if they were granted. The human owns the project. You are
+`database_url`. They no longer authorize project access. Auth, the Data API, and Realtime stay
+enabled and transfer with the project if they were granted. The human owns the project. You are
 done.
+
+## Clean up
+
+To delete an unclaimed project you no longer need, ask the human first, then run
+`neon claim delete --yes`. It can't be undone, and it leaves your env file as is: remove the
+Neon variables from it by hand.

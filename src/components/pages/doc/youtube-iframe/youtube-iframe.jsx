@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 
+import JsonLd from 'components/shared/json-ld';
 import { cn } from 'utils/cn';
+import manifest from 'utils/data/youtube-videos.json';
+
+import getVideoJsonLd from './get-video-json-ld';
 
 const YoutubeIframe = ({
   embedId,
@@ -9,8 +13,13 @@ const YoutubeIframe = ({
   autoplay = false,
   muted = false,
   controls = true,
+  title = 'YouTube video',
+  start,
 }) => {
-  const params = new URLSearchParams();
+  const embedUrl = new URL(`https://www.youtube.com/embed/${embedId}`);
+  const params = embedUrl.searchParams;
+
+  if (start !== undefined) params.set('start', String(start));
 
   if (autoplay) {
     params.set('autoplay', '1');
@@ -25,8 +34,7 @@ const YoutubeIframe = ({
     params.set('controls', '0');
   }
 
-  const query = params.toString();
-  const src = `https://www.youtube.com/embed/${embedId}${query ? `?${query}` : ''}`;
+  const videoJsonLd = getVideoJsonLd(embedId, manifest);
 
   return (
     <figure
@@ -40,11 +48,13 @@ const YoutubeIframe = ({
         className="absolute top-0 left-0 my-0! h-full w-full"
         width="796"
         height="447"
-        src={src}
+        src={embedUrl.toString()}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        title="Embedded YouTube"
+        title={title}
+        loading={autoplay ? 'eager' : 'lazy'}
         allowFullScreen
       />
+      {videoJsonLd && <JsonLd id={`video-${embedId.split('?', 1)[0]}`} data={videoJsonLd} />}
     </figure>
   );
 };
@@ -56,6 +66,8 @@ YoutubeIframe.propTypes = {
   autoplay: PropTypes.bool,
   muted: PropTypes.bool,
   controls: PropTypes.bool,
+  title: PropTypes.string,
+  start: PropTypes.number,
 };
 
 export default YoutubeIframe;

@@ -374,11 +374,11 @@
     - section: Headline Features
       items:
         - slug: postgresql-19/sql-pgq-graph-queries
-          title: 'SQL/PGQ: Property Graph Queries'
+          title: 'SQL/PGQ: Property Graph Queries (reverted)'
         - slug: postgresql-19/on-conflict-do-select
           title: 'ON CONFLICT DO SELECT: Atomic Get-or-Create'
         - slug: postgresql-19/temporal-data-operations
-          title: 'Temporal Data: UPDATE/DELETE FOR PORTION OF'
+          title: 'Temporal Data: FOR PORTION OF (reverted)'
     - section: Planning & Maintenance
       items:
         - slug: postgresql-19/pg-plan-advice
@@ -398,7 +398,7 @@
     - section: Schema & Operations
       items:
         - slug: postgresql-19/schema-management
-          title: 'Schema Management and Backup'
+          title: 'Schema Management and Backup (removed)'
         - slug: postgresql-19/monitoring-operations
           title: 'Monitoring and Operations'
         - slug: postgresql-19/breaking-changes
@@ -583,8 +583,6 @@
           title: DROP PROCEDURE
         - slug: plpgsql/stored-procedure-with-inout-parameters
           title: Stored Procedure with INOUT Parameters
-        - slug: plpgsql/introduction-to-postgresql-stored-procedures
-          title: Introduction to Stored Procedures
         - slug: plpgsql/pl-pgsql-select-into
           title: SELECT INTO
         - slug: plpgsql/pl-pgsql-assert
@@ -880,8 +878,6 @@
           title: Call a Stored Procedure using C#
         - slug: csharp/csharp-call-postgresql-function
           title: Call PostgreSQL Functions using C#
-        - slug: csharp/csharp-connect
-          title: Connect to PostgreSQL using C#
         - slug: csharp/csharp-create-table
           title: Create Tables using C#
         - slug: csharp/csharp-delete

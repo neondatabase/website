@@ -17,7 +17,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/cover.jpg
-  alt: null
+  alt: 'Code and Database tiles lifting off a purple grid with Neon and Dyad logos, representing versioned app state'
 isFeatured: false
 seo:
   title: Building Versioning for AI-Generated Apps - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/neon-building-versioning-1-2c498ecb.jpg)
+![Stacked Code and Database tiles above a purple tile grid with Neon and Dyad logos](https://cdn.neonapi.io/public/images/pages/blog/building-versioning-for-ai-generated-apps/neon-building-versioning-1-2c498ecb.jpg)
 
 <Admonition type="note" title="Neon x Agent Builders">
 This blog post is a collaboration with [Dyad](https://www.dyad.sh/) as part of our Agent Builders series, where agent platform teams share how they built, scaled, and refined their systems.
@@ -90,7 +90,7 @@ With snapshots, we can make database time travel symmetrical, going back and for
 
 As we mentioned earlier, Dyad’s Neon integration is currently tied closely to the Payload CMS framework. Payload gives us a robust structure but the setup process can be intimidating for first-time users, e.g. when it comes to configuring basics like an email provider.
 
-To simplify that experience, we’re exploring [Neon Auth](https://neon.com/docs/neon-auth/quick-start/nextjs). Using it will let us offer built-in authentication flows (like password resets) without requiring an external email service, which is a step toward making the full-stack Dyad + Neon setup accessible even to those without backend experience.
+To simplify that experience, we’re exploring [Neon Auth](https://neon.com/docs/auth/overview). Using it will let us offer built-in authentication flows (like password resets) without requiring an external email service, which is a step toward making the full-stack Dyad + Neon setup accessible even to those without backend experience.
 
 ## Wrapping Up
 

@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/cover.jpg
-  alt: null
+  alt: 'Cracked Sign Up form below a notification reading Auth tests passed, on a blue and black background'
 isFeatured: true
 seo:
   title: Stop Mocking Auth (It’s Breaking Your Tests) - Neon
@@ -33,7 +33,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/neon-stop-mocking-auth-1-1024x576-6999f6ec.jpg)
+![Illustration of an Auth tests passed notice above a cracked Sign Up form, showing mocked tests hiding real auth bugs](https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/neon-stop-mocking-auth-1-1024x576-6999f6ec.jpg)
 
 If your application has user accounts, authentication touches everything: who can access what, what data belongs to whom, and how your system behaves when sessions expire or credentials are invalid. Auth is also one of the most commonly mocked components in test suites.
 
@@ -134,7 +134,7 @@ Setting this up manually for each test run is painful. Most teams give up and re
 
 The solution comes from rethinking where auth data lives. With [Neon Auth](https://neon.com/docs/auth/overview), authentication state is stored directly in your database in a managed neon_auth schema. Users, sessions, accounts, and verification tokens all live in Postgres tables alongside your application data.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/screenshot-2025-12-29-at-95819-am-1024x419-a4fbcc4d.png)
+![Diagram: public schema tables such as user_profiles and todos link by foreign keys to neon_auth tables like users and sessions](https://cdn.neonapi.io/public/images/pages/blog/stop-mocking-auth-its-breaking-your-tests/screenshot-2025-12-29-at-95819-am-1024x419-a4fbcc4d.png)
 
 This collapses the traditional boundary between ‘auth data’ and ‘application data’. From the database’s perspective, users are just rows, which turns auth from an external dependency into a testable state.
 

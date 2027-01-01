@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-and-databricks/cover.png
-  alt: null
+  alt: 'Neon logo and wordmark on a dark gradient background'
 isFeatured: true
 seo:
   title: Neon and Databricks - Neon

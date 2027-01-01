@@ -18,20 +18,20 @@ cover:
 isFeatured: false
 seo:
   title: Neon is now available in Grok Bot - Neon
-  description: Create Neon projects, branch databases and run SQL from your Grok Bot
+  description: 'The Neon plugin for Grok Bot pairs Neon agent skills with the Neon MCP Server, so Grok Bot can create projects, branch databases, and run SQL for you.'
   keywords: []
   noindex: false
   ogTitle: Neon is now available in Grok Bot - Neon
-  ogDescription: Create Neon projects, branch databases and run SQL from your Grok Bot
+  ogDescription: 'The Neon plugin for Grok Bot pairs Neon agent skills with the Neon MCP Server, so Grok Bot can create projects, branch databases, and run SQL for you.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-in-grok-bot/cover.jpg
 ---
 
-[Neon is now available as a plugin in Grok Bot.](https://neon.com/docs/ai/ai-grok-bot-plugin) You just have to connect your Neon account once and you'll be able to ask a Grok bot to build on Neon:
+[Neon is now available as a plugin in Grok Bot.](https://neon.com/docs/ai/agent-setup/grok-bot) You just have to connect your Neon account once and you'll be able to ask a Grok bot to build on Neon:
 
 <video width="1920" height="1150" style={{ aspectRatio: '1920 / 1150' }} autoPlay loop muted playsInline src="https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-available-in-grok-bot/neon-bot-demo.mp4"></video>
 
-Under the hood, the plugin pairs Neon agent skills with the [Neon MCP Server](https://neon.com/docs/ai/ai-grok-bot-plugin). The skills give Grok Bot context for Neon workflows and MCP gives it authenticated tools to act on your account.
+Under the hood, the plugin pairs Neon agent skills with the [Neon MCP Server](https://neon.com/docs/ai/agent-setup/grok-bot). The skills give Grok Bot context for Neon workflows and MCP gives it authenticated tools to act on your account.
 
 ## What Grok Bot can do
 

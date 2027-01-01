@@ -1,4 +1,5 @@
 import Container from 'components/shared/container';
+import Link from 'components/shared/link';
 import { lakebasePageContent } from 'constants/backend-platform-page-content';
 
 import AgentsVisual from './agents-visual';
@@ -46,7 +47,7 @@ const DynamicDatabases = () => {
           </div>
 
           <div>
-            {capabilities.map(({ id, primary, secondary, benefits }, index) => {
+            {capabilities.map(({ id, primary, secondary, benefits, guide }, index) => {
               const Visual = VISUALS[id];
 
               return (
@@ -63,6 +64,14 @@ const DynamicDatabases = () => {
                 >
                   <Visual />
                   {benefits && <Benefits items={benefits} />}
+                  <Link
+                    className="mt-10 gap-2 text-lg tracking-extra-tight md:mt-8 md:text-base"
+                    to={guide.url}
+                    theme="green"
+                    withArrow
+                  >
+                    {guide.label}
+                  </Link>
                 </Capability>
               );
             })}

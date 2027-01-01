@@ -3,7 +3,7 @@ title: 'PostgreSQL 19 Parallel Autovacuum'
 page_title: 'PostgreSQL 19 Parallel Autovacuum - Faster Index Cleanup'
 page_description: 'Learn how to configure PostgreSQL 19 parallel autovacuum to speed up index vacuuming on large tables with multiple indexes.'
 ogImage: ''
-updatedOn: '2026-06-04T14:03:00.799Z'
+updatedOn: '2026-12-22T09:42:05.015Z'
 enableTableOfContents: true
 previousLink:
   title: 'PostgreSQL 19 Monitoring and Operations'
@@ -12,10 +12,6 @@ nextLink:
   title: 'PostgreSQL 19 Breaking Changes'
   slug: 'postgresql-19/breaking-changes'
 ---
-
-<Admonition type="note" title="PostgreSQL 19 Beta 1 is here">
-[PostgreSQL 19 Beta 1 was released on June 4, 2026](https://www.postgresql.org/about/news/postgresql-19-beta-1-released-3313/), so you can try parallel autovacuum for yourself ahead of the final release expected later in 2026. Beta 1 lets autovacuum use parallel workers for index vacuuming, configured with the new `autovacuum_max_parallel_workers` setting and per-table `autovacuum_parallel_workers`.
-</Admonition>
 
 **Summary**: PostgreSQL 19 lets autovacuum use parallel workers for index vacuuming and cleanup. On tables with multiple large indexes, this can cut vacuum time significantly by processing indexes in parallel instead of one at a time.
 
@@ -187,6 +183,12 @@ ALTER SYSTEM SET autovacuum_max_parallel_workers = 4;
 ```
 
 Both share workers from the `max_parallel_workers` pool.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={32} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 0:32, the database operations chapter covers REPACK and then autovacuum's parallel index cleanup and its new scoring for which tables to maintain first.
 
 ## Summary
 

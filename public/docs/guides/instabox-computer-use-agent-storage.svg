@@ -1,0 +1,83 @@
+<svg viewBox="0 20 880 232" width="880" height="232" xmlns="http://www.w3.org/2000/svg" data-name="instabox-computer-use-agent-storage" role="img" aria-label="For each step, the recorder writes the PNG to the agent-screenshots bucket under &lt;run id&gt;/&lt;step&gt;.png and inserts a row in the steps table with the same key, the model reply, and the action as JSONB. The replay page reads the rows, presigns each key for 15 minutes, and shows the screenshots next to the actions.">
+<defs><marker id="instabox-computer-use-agent-storage-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="instabox-computer-use-agent-storage-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="instabox-computer-use-agent-storage"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="instabox-computer-use-agent-storage"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="instabox-computer-use-agent-storage"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="instabox-computer-use-agent-storage"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="instabox-computer-use-agent-storage"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="instabox-computer-use-agent-storage"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="instabox-computer-use-agent-storage"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="instabox-computer-use-agent-storage"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="instabox-computer-use-agent-storage"] .code, svg[data-name="instabox-computer-use-agent-storage"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="instabox-computer-use-agent-storage"] .green { fill: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="instabox-computer-use-agent-storage"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="instabox-computer-use-agent-storage"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="instabox-computer-use-agent-storage"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="instabox-computer-use-agent-storage"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-computer-use-agent-storage"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="instabox-computer-use-agent-storage"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="instabox-computer-use-agent-storage"] .code.ok { fill: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="instabox-computer-use-agent-storage"] .pill.ok { stroke: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="instabox-computer-use-agent-storage"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="instabox-computer-use-agent-storage"] .mark.ok { stroke: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .mark.no { stroke: var(--no); }
+  svg[data-name="instabox-computer-use-agent-storage"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="instabox-computer-use-agent-storage"] .ln.green { stroke: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="instabox-computer-use-agent-storage"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="instabox-computer-use-agent-storage"] .tick { fill: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="instabox-computer-use-agent-storage"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="instabox-computer-use-agent-storage"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="instabox-computer-use-agent-storage"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="90" width="210" height="74" rx="10" class="box accent"/>
+  <g transform="translate(40,104.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="74" y="120.5" class="label" text-anchor="start">Recorder</text>
+  <text x="74" y="140.5" class="code" text-anchor="start">POST /runs/:id/steps</text>
+  <rect x="330" y="40" width="290" height="74" rx="10" class="box"/>
+  <g transform="translate(346,54.5) scale(1.3750)" fill="none"><path d="M0.5 4.5V2.5H2.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.5 13.5H0.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 4.5V2.5H4.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 9.5V6.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 13.5H6.5V11.5" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5 0.5H9.5V15.5H15.5V0.5Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="70.5" class="label" text-anchor="start">agent-screenshots</text>
+  <text x="380" y="90.5" class="code" text-anchor="start">&lt;run id&gt;/003.png</text>
+  <rect x="330" y="140" width="290" height="92" rx="10" class="box"/>
+  <g transform="translate(346,154.0) scale(1.3750)" fill="none"><path d="M2 2.66602V13.3327C2 14.466 4.66667 15.3327 8 15.3327C11.3333 15.3327 14 14.466 14 13.3327V2.66602" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 4.66602C11.3137 4.66602 14 3.77059 14 2.66602C14 1.56145 11.3137 0.666016 8 0.666016C4.68629 0.666016 2 1.56145 2 2.66602C2 3.77059 4.68629 4.66602 8 4.66602Z" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8C14 9.13333 11.3333 10 8 10C4.66667 10 2 9.13333 2 8" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="170.0" class="label" text-anchor="start">steps</text>
+  <text x="380" y="190.0" class="code" text-anchor="start">run_id, step, screenshot_key</text>
+  <text x="380" y="209.0" class="code" text-anchor="start">reply, action (jsonb)</text>
+  <rect x="690" y="90" width="166" height="74" rx="10" class="box"/>
+  <g transform="translate(706,104.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="740" y="120.5" class="label" text-anchor="start">Replay page</text>
+  <text x="740" y="140.5" class="code" text-anchor="start">GET /runs/:id</text>
+  <path d="M234,112 L326,78" class="ln green" marker-end="url(#instabox-computer-use-agent-storage-g)"/>
+  <text x="262" y="88" class="small green" text-anchor="middle">PUT png</text>
+  <path d="M234,142 L326,180" class="ln green" marker-end="url(#instabox-computer-use-agent-storage-g)"/>
+  <text x="262" y="176" class="small green" text-anchor="middle">INSERT</text>
+  <path d="M620,186 L686,140" class="ln green" marker-end="url(#instabox-computer-use-agent-storage-g)"/>
+  <path d="M686,112 L624,78" class="ln green" marker-end="url(#instabox-computer-use-agent-storage-g)"/>
+  <text x="720" y="194" class="small" text-anchor="start">presigned URL</text>
+  <text x="720" y="212" class="small" text-anchor="start">15 minutes</text>
+</svg>

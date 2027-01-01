@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/cover.jpg
-  alt: null
+  alt: 'An ENGINE START button frozen inside an ice cube on an orange and dark background'
 isFeatured: false
 seo:
   title: Cold starts just got hot - Neon
-  description: How we cut cold start time in half
+  description: 'How Neon cut Postgres compute cold starts from 3-6 seconds to about 500 ms with compute pools, on-demand config application, and networking changes.'
   keywords: []
   noindex: false
   ogTitle: Cold starts just got hot - Neon
@@ -34,7 +34,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/neon-cold-starts-1024x576-dfe1b468.jpg)
+![An ENGINE START button frozen inside an ice cube, illustrating compute cold starts](https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/neon-cold-starts-1024x576-dfe1b468.jpg)
 
 <blockquote>
 <p><em>tl;dr> Over the past few months, a bunch of efforts by the engineering</em><br></br><em>team have greatly reduced our “cold start time” for compute resources</em><br></br><em>for idle computes that become active. This post explores the problem</em><br></br><em>and how the Neon team worked on this problem.</em></p>
@@ -52,7 +52,7 @@ In the history of Neon, the approach to this “startup” problem has been “l
 
 The rest of this post is about these 3-6 seconds, and what we’ve done to be able to get a compute, up, running into about 500 milliseconds (an order of magnitude! neat,) in many cases: we think we can get it even faster and have some projects on our roadmap to keep shaving off time, though maybe not _quite_ another order of magnitude!
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/3-1024x562-4a60162d.jpg)
+![Line chart: cold start times drop sharply across five AWS regions around 07/08, with us-west-2 falling from about 9000 to 1500](https://cdn.neonapi.io/public/images/pages/blog/cold-starts-just-got-hot/3-1024x562-4a60162d.jpg)
 
 Let’s be clear, allocating and configuring resources takes actual time, and there’s no black magic going on here. We’ve applied my two favorite optimization strategies: “if you have a really hard problem that you can’t solve, decide that you have a different problem,” and “the fastest way to do something is to not (need to) do it at all.” Though the applications of these strategies are pretty cool:
 

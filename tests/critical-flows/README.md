@@ -83,9 +83,17 @@ npm run test:critical:ui
 npm run test:critical:report
 ```
 
-Playwright starts the local Next.js server automatically. Set `PLAYWRIGHT_BASE_URL` to test an
-already running local or preview deployment. Set `PLAYWRIGHT_SKIP_WEB_SERVER=1` when the target
-server is managed separately.
+Playwright starts the local Next.js server automatically: `npm run dev` locally, and
+`npm run start` in CI. Set `PLAYWRIGHT_WEB_SERVER_COMMAND` to use a different command. Set
+`PLAYWRIGHT_BASE_URL` to test an already running local or preview deployment. Set
+`PLAYWRIGHT_SKIP_WEB_SERVER=1` when the target server is managed separately.
+
+## CI
+
+`.github/workflows/e2e-tests.yml` runs the suite on pull requests that change app code, these
+tests, `playwright.config.js`, `next.config.js`, `package.json`, `package-lock.json`, or the
+workflow itself. Content-only PRs skip it. It also runs on every push to `main` and every Monday
+at 09:00 UTC.
 
 ## Why Playwright
 

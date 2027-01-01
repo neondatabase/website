@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/cover.png
-  alt: null
+  alt: 'Terminal window with the command npx add-skill neondatabase/agent-skills on a dark background'
 isFeatured: true
 seo:
   title: Agent Skills in 2026 - Neon
@@ -70,7 +70,7 @@ This is a meaningful step forward from having to reference MCP resources or invo
 
 If you were already coding with AI, the need for something like agent skills (and a way to distribute them) was hard to miss. We felt that pain firsthand at Neon, so before the Agent Skills spec existed, we were already experimenting with a similar idea which we called [“AI rules”.](https://neon.com/blog/ai-rules-bring-neon-context-into-your-editor)
 
-We published [Neon AI Rules](https://neon.com/docs/ai/ai-rules) as a way to give coding agents reliable, structured guidance when working with Neon, starting with agent rules, examples, and a Claude Code plugin for local development. In hindsight, AI Rules surfaced the same underlying need the Agent Skills spec formalizes today.
+We published [Neon AI Rules](https://neon.com/docs/ai/agent-skills) as a way to give coding agents reliable, structured guidance when working with Neon, starting with agent rules, examples, and a Claude Code plugin for local development. In hindsight, AI Rules surfaced the same underlying need the Agent Skills spec formalizes today.
 
 Since then, we’ve transitioned this work to Agent Skills, reshaping it based on what we’ve learned about authoring skills and adopting the folder structure introduced by Vercel. It’s all skills now, a more portable and accepted standard.
 
@@ -86,7 +86,7 @@ This installs the **`using-neon` skill**, which includes guidelines and best pra
 
 <figure>
 <a href="https://github.com/neondatabase/agent-skills">
-<img src="https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/screenshot-2026-01-22-at-100028-am-788x1024-3e4bc534.png" alt="Post image" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/agent-skills-in-2026/screenshot-2026-01-22-at-100028-am-788x1024-3e4bc534.png" alt="GitHub README for neondatabase/agent-skills, describing Agent Skills and the Using Neon skill's guides" />
 </a>
 <figcaption>https://github.com/neondatabase/agent-skills</figcaption>
 </figure>
@@ -114,7 +114,7 @@ This keeps the top-level skill small. It also makes navigation predictable: the 
 
 Another reason we rely on progressive discovery is that **skills can go stale**. Once a user installs a skill, it lives on disk until they reinstall it with `npx skills add neondatabase/agent-skills`.
 
-That works, but most users won’t update their skills often. If we packed too much static content into the skill, it would drift away from the current state of the Neon API. So instead, we keep the source of truth in one place: [the Neon documentation.](https://neon.com/docs/introduction)
+That works, but most users won’t update their skills often. If we packed too much static content into the skill, it would drift away from the current state of the Neon API. So instead, we keep the source of truth in one place: [the Neon documentation.](https://neon.com/docs)
 
 We’ve optimized our docs for AI:
 

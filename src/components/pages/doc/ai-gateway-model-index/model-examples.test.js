@@ -69,4 +69,20 @@ describe('AI Gateway model examples', () => {
     expect(getAvailableModes({ text: [], image: [] })).toEqual([]);
     expect(getInitialMode({ text: [], image: [] }, 'image')).toBe('text');
   });
+
+  it('renders AI SDK, Mastra, TypeScript, Python, and cURL for an embedding model', () => {
+    const languages = getLanguagesForMode(
+      {
+        embeddings: resolveModel(modelsData, capabilities, 'gte-large-en', 'embeddings')?.examples,
+      },
+      'embeddings'
+    );
+
+    expect(languages.map(({ key }) => key)).toEqual(['aisdk', 'mastra', 'ts', 'python', 'curl']);
+    expect(languages.find(({ key }) => key === 'aisdk')?.install).toBe(
+      'npm i ai @neon/ai-sdk-provider'
+    );
+    expect(languages.find(({ key }) => key === 'mastra')?.install).toBe('npm i @mastra/core');
+    expect(languages.find(({ key }) => key === 'ts')?.code).toContain('client.embeddings.create');
+  });
 });

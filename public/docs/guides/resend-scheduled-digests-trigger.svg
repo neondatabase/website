@@ -1,0 +1,79 @@
+<svg viewBox="0 28 880 246" width="880" height="246" xmlns="http://www.w3.org/2000/svg" data-name="resend-scheduled-digests-trigger" role="img" aria-label="The weekly-digest schedule trigger calls /digest every Monday at 09:00 UTC with the X-Neon-Trigger-Invocation-Id header, which clients cannot set. A call without it gets 401. A run that fails returns 500, and Neon retries it for up to 72 hours.">
+<defs><marker id="resend-scheduled-digests-trigger-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--arrow)"/></marker><marker id="resend-scheduled-digests-trigger-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--green)"/></marker></defs>
+<style>
+  svg[data-name="resend-scheduled-digests-trigger"] {
+    --heading: #111214; --text: #303236; --muted: #6B6F76; --line: #B5B8BE; --arrow: #8A8F98;
+    --green: #12865F; --brand: #16A06D; --fg: #000000; --no: #8A8F98;
+  }
+  :where(.dark) svg[data-name="resend-scheduled-digests-trigger"] {
+    --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+    --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg:root[data-name="resend-scheduled-digests-trigger"] {
+      --heading: #FAFAFA; --text: #E4E5E7; --muted: #A1A4AA; --line: #4C4F55; --arrow: #80848C;
+      --green: #00E599; --brand: #34D59A; --fg: #FFFFFF; --no: #80848C;
+    }
+  }
+  svg[data-name="resend-scheduled-digests-trigger"] text { font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; }
+  svg[data-name="resend-scheduled-digests-trigger"] .title { font-size: 17px; font-weight: 600; fill: var(--heading); letter-spacing: -0.2px; }
+  svg[data-name="resend-scheduled-digests-trigger"] .label { font-size: 14.5px; font-weight: 600; fill: var(--text); }
+  svg[data-name="resend-scheduled-digests-trigger"] .t { font-size: 13px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-trigger"] .small { font-size: 12.5px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-trigger"] .code, svg[data-name="resend-scheduled-digests-trigger"] .small.code { font-family: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace; font-size: 12px; fill: var(--muted); }
+  svg[data-name="resend-scheduled-digests-trigger"] .green { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .small.ok { fill: var(--green); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-trigger"] .small.no { fill: var(--muted); font-weight: 500; }
+  svg[data-name="resend-scheduled-digests-trigger"] .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-trigger"] .box.accent { stroke: var(--green); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-trigger"] .box.dashed { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-trigger"] .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg[data-name="resend-scheduled-digests-trigger"] .chip.ok { stroke: var(--green); stroke-dasharray: none; }
+  svg[data-name="resend-scheduled-digests-trigger"] .code.ok { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .pill { fill: none; stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-trigger"] .pill.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .pill.no { stroke: var(--no); stroke-dasharray: 4 3; }
+  svg[data-name="resend-scheduled-digests-trigger"] .mark { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg[data-name="resend-scheduled-digests-trigger"] .mark.ok { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .mark.no { stroke: var(--no); }
+  svg[data-name="resend-scheduled-digests-trigger"] .ln { fill: none; stroke: var(--arrow); stroke-width: 1.5; }
+  svg[data-name="resend-scheduled-digests-trigger"] .ln.green { stroke: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .ln.dash { stroke-dasharray: 5 4; }
+  svg[data-name="resend-scheduled-digests-trigger"] .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg[data-name="resend-scheduled-digests-trigger"] .tick { fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .badge { fill: none; stroke: var(--green); stroke-width: 1.25; }
+  svg[data-name="resend-scheduled-digests-trigger"] .num { font-size: 11.5px; font-weight: 600; fill: var(--green); }
+  svg[data-name="resend-scheduled-digests-trigger"] .lane { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  svg[data-name="resend-scheduled-digests-trigger"] .tick.off { fill: var(--line); }
+</style>
+  <rect x="24" y="72" width="220" height="74" rx="10" class="box"/>
+  <g transform="translate(40,86.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+  <text x="74" y="102.5" class="label" text-anchor="start">Schedule trigger</text>
+  <text x="74" y="122.5" class="code" text-anchor="start">Mon 09:00 UTC</text>
+  <path d="M244,109 L366,109" class="ln green" marker-end="url(#resend-scheduled-digests-trigger-g)"/>
+  <text x="305.0" y="100" class="small green" text-anchor="middle">trigger header</text>
+  <rect x="370" y="72" width="210" height="74" rx="10" class="box accent"/>
+  <g transform="translate(386,86.5) scale(1.3750)" fill="none"><path d="M5.66667 3.16602L1 7.83268L5.66667 12.4993" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.333 12.4993L14.9997 7.83268L10.333 3.16602" stroke="var(--brand)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="420" y="102.5" class="label" text-anchor="start">Neon Function</text>
+  <text x="420" y="122.5" class="code" text-anchor="start">POST /digest</text>
+  <rect x="24" y="186" width="220" height="60" rx="10" class="box dashed"/>
+  <g transform="translate(40,203.5) scale(0.9167)" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></g>
+  <text x="74" y="219.5" class="label" text-anchor="start">Anyone else</text>
+  <path d="M244,216 L475,216 L475,150" class="ln dash" marker-end="url(#resend-scheduled-digests-trigger-a)"/>
+  <text x="360" y="206" class="small" text-anchor="middle">no trigger header</text>
+  <path d="M580,90 L636,66" class="ln green" marker-end="url(#resend-scheduled-digests-trigger-g)"/>
+  <path d="M580,109 L636,127" class="ln dash" marker-end="url(#resend-scheduled-digests-trigger-a)"/>
+  <path d="M580,128 L636,187" class="ln dash" marker-end="url(#resend-scheduled-digests-trigger-a)"/>
+  <rect x="640" y="48" width="216" height="34" rx="17" class="pill ok"/>
+  <path d="M656 65 l4 4 l8 -8" class="mark ok"/>
+  <text x="676" y="70" class="small ok" text-anchor="start">200: digests sent</text>
+  <rect x="640" y="110" width="216" height="34" rx="17" class="pill no"/>
+  <path d="M656 122 l9 10 M665 122 l-9 10" class="mark no"/>
+  <text x="676" y="132" class="small no" text-anchor="start">no header: 401</text>
+  <rect x="640" y="170" width="216" height="34" rx="17" class="pill no"/>
+  <path d="M656 182 l9 10 M665 182 l-9 10" class="mark no"/>
+  <text x="676" y="192" class="small no" text-anchor="start">error: 500</text>
+  <text x="640" y="230" class="small" text-anchor="start">Neon retries a failed run</text>
+  <text x="640" y="250" class="small" text-anchor="start">for up to 72 hours</text>
+</svg>

@@ -4,7 +4,7 @@
  * 1. Snapshot the production branch (baseline).
  * 2. Create a child branch from production (sandbox).
  * 3. SQL mutation step omitted; this package uses only @neon/sdk (no DB query client).
- * 4. Logical snapshots are **root-branch only** in the Neon API for non-root branches.
+ * 4. Only root branches support snapshots, so the demo child cannot be snapshotted.
  * 5. Restore the baseline snapshot onto the child branch (undo / rewind).
  *
  * @see https://neon.com/docs/ai/ai-database-versioning
@@ -31,12 +31,15 @@ const demoBranchName =
   process.env.VERSION_DEMO_BRANCH_NAME ?? `versioning-demo-${runId}`;
 
 console.error("[versioning-flow] 1/5 Snapshot production branch (baseline)...");
-const baseline = await neon.snapshots.create(projectId, prodBranchId, {
+const baseline = await neon.snapshots.create({
+  projectId,
+  branchId: prodBranchId,
   name: baselineName,
 });
 
 console.error("[versioning-flow] 2/5 Create child branch from production...");
-const demoBranch = await neon.branches.create(projectId, {
+const demoBranch = await neon.branches.create({
+  projectId,
   name: demoBranchName,
   parent_id: prodBranchId,
 });
@@ -52,7 +55,9 @@ console.error(
 console.error(
   "[versioning-flow] 5/5 Restore baseline snapshot onto demo branch (rewind)...",
 );
-await neon.snapshots.restore(projectId, baseline.id, {
+const restored = await neon.snapshots.restore({
+  projectId,
+  snapshotId: baseline.id,
   targetBranchId: demoBranch.id,
   finalize: true,
   name: `before_restore_${runId}`,
@@ -65,6 +70,7 @@ console.log(
       productionBranchId: prodBranchId,
       baselineSnapshotId: baseline.id,
       demoBranchId: demoBranch.id,
+      restoredBranchId: restored.id,
       demoBranchName,
       afterSnapshotId: null,
       afterSnapshotNote:
