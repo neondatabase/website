@@ -21,7 +21,7 @@ redirectFrom:
   - /docs/introduction/branch-restore
   - /docs/introduction/restore
   - /docs/introduction/instant-restore
-updatedOn: '2026-12-30T21:58:49.517Z'
+updatedOn: '2026-12-31T20:56:12.505Z'
 ---
 
 <InfoBlock>
@@ -313,7 +313,7 @@ To delete a backup branch:
 
 With the CLI, run `neon branches delete <backup branch name>`.
 
-If you cannot delete a backup branch, you can still free up its storage space. If you're certain you no longer need the data in a backup branch, connect to the branch and drop its databases or tables. **Be sure to connect to the correct branch when doing this**. You can connect to a backup branch just like any other branch via the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or an SQL client like [psql](/docs/connect/query-with-psql-editor).
+If you cannot delete a backup branch, you can still free up its storage space. If you're certain you no longer need the data in a backup branch, connect to the branch and drop its databases or tables. **Be sure to connect to the correct branch when doing this**. A backup branch has no compute, so add one first, with `neon branches add-compute <backup branch name> --type read_write`. Without `--type`, the compute is read-only, and dropping tables fails. You can then connect to it just like any other branch via the [Neon SQL Editor](/docs/get-started/query-with-neon-sql-editor) or an SQL client like [psql](/docs/connect/query-with-psql-editor).
 
 To keep your **Branches** page organized, consider renaming backup branches that you plan to keep. For example, you can prefix their names with a `z` to move them to the bottom of the list. See [Rename a branch](/docs/manage/branches#rename-a-branch) for details.
 

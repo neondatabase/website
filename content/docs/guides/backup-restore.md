@@ -17,7 +17,7 @@ redirectFrom:
   - /docs/postgres/backup-restore/snapshots
   - /docs/guides/snapshots
   - /docs/introduction/snapshots
-updatedOn: '2026-12-18T16:21:47.223Z'
+updatedOn: '2027-01-01T16:01:57.050Z'
 ---
 
 <Admonition type="note" title="Snapshots">
@@ -111,7 +111,7 @@ To restore a branch to an earlier point in time, use the syntax `^self` in the `
 neon branches restore development ^self@2025-01-01T00:00:00Z --preserve-under-name development_old
 ```
 
-This command resets the target branch `development` to its state at the start of 2025. The timestamp must fall within the branch's [history window](/docs/postgres/backup-restore/history-window), so use a more recent time if your project's history is shorter. The command also preserves the original state of the branch in a backup file called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self).
+This command resets the target branch `development` to its state at the start of 2025. The timestamp must fall within the branch's [history window](/docs/postgres/backup-restore/history-window), so use a more recent time if your project's history is shorter. The command also preserves the original state of the branch in a backup branch called `development_old` using the `preserve-under-name` parameter (mandatory when resetting to self). The backup branch has no compute, so `neon psql development_old` fails until you add one with `neon branches add-compute development_old`. The added compute is a read replica by default, so pass `--type read_write` if you need to write to the backup.
 
 For full CLI documentation for `branches restore`, see [branches restore](/docs/cli/branches#restore).
 

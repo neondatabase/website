@@ -9,7 +9,7 @@ summary: >-
   reference when you need custom sign-up and sign-in forms. Requires Next.js
   App Router.
 enableTableOfContents: true
-updatedOn: '2026-12-30T19:40:08.881Z'
+updatedOn: '2026-12-31T20:56:12.505Z'
 layout: wide
 redirectFrom:
   - /docs/auth/quick-start/nextjs
@@ -26,13 +26,13 @@ This guide shows you how to integrate Managed Better Auth into a [Next.js](https
 <TwoColumnLayout.Step title="Enable Managed Better Auth in your Neon project">
 <TwoColumnLayout.Block>
 
-If you don't have a Neon project yet, create one at [console.neon.tech](https://console.neon.tech).
+If you don't have a Neon project yet, create one at [console.neon.tech](https://console.neon.tech), or run `neon projects create --no-secrets --set-context`, which also links the current directory to the new project (add `--org-id` if you have more than one organization).
 
 In the Neon Console, open the **Better Auth** page and click **enable it yourself**, then copy your Auth URL from **Settings** > **Better Auth** > **Project Info**.
 
 **Console path:** **Settings** > **Better Auth** > **Project Info**
 
-To enable it from a terminal instead, in a directory linked to your project with `neon link` or `neon init`, set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth), then `neon env pull`.
+To enable it from a terminal instead, in a directory linked to your project (with `neon link`, `neon init`, or `--set-context` as above), set `auth: true` in your [`neon.ts`](/docs/reference/neon-ts) and run `neon deploy`. It enables Auth on the linked branch and writes `NEON_AUTH_BASE_URL` to your env file. You can also run [`neon neon-auth enable`](/docs/cli/neon-auth), then `neon env pull --service auth`.
 
 </TwoColumnLayout.Block>
 <TwoColumnLayout.Block label="Console">

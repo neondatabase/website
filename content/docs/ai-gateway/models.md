@@ -305,7 +305,18 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
         "completion": "0.0000045",
         "input_cache_read": "0.000000075"
       },
-      "per_request_limits": null
+      "per_request_limits": null,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools"
+      ]
     }
   ]
 }
@@ -330,7 +341,7 @@ curl "$NEON_AI_GATEWAY_BASE_URL/v1/models" \
   | jq -r '.data[] | select(.enabled) | .id'
 ```
 
-To list the models that support tool calling, filter on `supported_parameters` instead: `jq -r '.data[] | select(.supported_parameters | index("tools")) | .id'`.
+To list the models that support tool calling, filter on `supported_parameters` instead: `jq -r '.data[] | select(.supported_parameters | index("tools")) | .id'`. This filter covers chat completions. Some models, such as `gpt-6-2-sol`, don't list `tools` but accept them on other endpoints. See [Tool calling](/docs/ai-gateway/chat-completions#tool-calling).
 
 ## Provider terms
 

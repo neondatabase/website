@@ -200,7 +200,7 @@ A credit balance below the minimum. The response includes a link to add credits:
 
 This block has no `Retry-After` header and doesn't clear on its own. [Buy credits](/docs/ai-gateway/prepaid-credits#buy-or-top-up-credits), or turn on [automatic top-up](/docs/ai-gateway/prepaid-credits#automatic-top-up) so it doesn't happen again.
 
-**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, [raise your limits](/docs/ai-gateway/models#raise-your-limits). See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
+**Fix:** Check the `Retry-After` header. If present, the block is temporary and lifts at that time; retry with exponential backoff. If absent, the block lasts until it's resolved: for a low credit balance, add credits; for a limit, [raise your limits](/docs/ai-gateway/models#raise-your-limits). The messages say to ask support, but Free and Launch plans can't request an increase. If your organization is unverified, [verify with LinkedIn](/docs/ai-gateway/models#verify-with-linkedin) instead. See [Rate limits](/docs/ai-gateway/models#rate-limits) for details.
 
 ---
 

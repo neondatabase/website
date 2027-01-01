@@ -10,7 +10,7 @@ summary: >-
   branch for a single database and does not support projects with IP Allow or
   Private Networking configured.
 enableTableOfContents: true
-updatedOn: '2026-12-31T15:48:43.199Z'
+updatedOn: '2026-12-31T20:56:12.505Z'
 ---
 
 This guide walks you through enabling the Data API, creating a table with RLS, and running your first query.
@@ -374,6 +374,8 @@ curl -X POST 'https://your-data-api-endpoint/rest/v1/posts' \
   -H 'Content-Type: application/json' \
   -d '{"content": "Hello world"}'
 ```
+
+To insert several rows, send a JSON array. Every object must have the same keys. If they differ, the request fails with `400` and `PGRST102` ("Empty or invalid json"), and `Prefer: missing=default` alone doesn't fix it. Add a `columns` parameter that lists every key, such as `?columns=content,is_published`, and send `-H 'Prefer: missing=default'`. A key an object leaves out then gets the column default.
 
 A PATCH or DELETE on a row that RLS hides from you, such as another user's row, doesn't fail. It changes nothing and returns `204`, the same as a successful write. To see which rows changed, add `-H 'Prefer: return=representation'`: the response is `200` with the changed rows, or `[]` if no row matched. A PATCH that violates a policy's `WITH CHECK`, such as setting `user_id` to another user, returns `403`.
 
