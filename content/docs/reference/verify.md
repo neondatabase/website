@@ -11,7 +11,7 @@ summary: >-
   return values.
 tag: new
 enableTableOfContents: true
-updatedOn: '2027-01-01T13:08:43.211Z'
+updatedOn: '2027-01-01T14:05:42.844Z'
 ---
 
 `@neon/verify` gives your tests a way to check things that ordinary assertions miss: a race between two writes, a query that sends one statement too many, a migration that locks a busy table, or a query that slows down as the table grows. The helpers run inside your tests and go through a [node-postgres](https://node-postgres.com) pool, so they work with any Postgres database. On Neon, give the tests a branch of their own, because the helpers write rows and, in one case, commit migrations.
@@ -42,7 +42,7 @@ npm install --save-dev @neon/verify
 
 ## Set up a test database
 
-The helpers write rows, so run them against a database that you can throw away. On Neon, create a branch. A new branch starts with the tables and rows of its parent. If your project is linked with [`neon link`](/docs/cli/link), run:
+The helpers write rows, so run them against a database that you can throw away. On Neon, create a branch. A new branch starts with the tables and rows of its parent. Run [`neon link`](/docs/cli/link) in your project directory first, or add `--project-id` to each command. Then run:
 
 ```sh
 neon branches create --name test --no-secrets
@@ -77,10 +77,17 @@ The test needs this table:
 CREATE TABLE workshops (id serial PRIMARY KEY, seats int NOT NULL);
 ```
 
-Set up Vitest to load the test environment and allow 30 seconds per test. A race against a remote database can take longer than Vitest's default 5 seconds.
+Create it on the `test` branch:
+
+```sh
+neon psql test -- -c "CREATE TABLE workshops (id serial PRIMARY KEY, seats int NOT NULL);"
+```
+
+Set up Vitest to load the test environment and allow 30 seconds per test. A race against a remote database can take longer than Vitest's default 5 seconds. This example uses Vitest 4, because Vitest 5 needs Node.js 22.12 or later. Set the package to ES modules so Vitest loads the config without a warning.
 
 ```sh
 npm install --save-dev vitest@4
+npm pkg set type=module
 ```
 
 ```ts
@@ -151,6 +158,8 @@ Only statements that go through `pool` are counted. Statements sent by another p
 
 ```ts
 import { countQueries } from "@neon/verify";
+import { expect, test } from "vitest";
+import { pool } from "./book";
 
 test("listing tasks takes the same queries for 5 or 50", async () => {
   const small = await countQueries(pool, () => listTasks({ limit: 5 }));
@@ -171,13 +180,7 @@ rehearseMigration(pool, { migrations, transaction?, deployed? }): Promise<Migrat
 `rehearseMigration` commits the migrations. Point `pool` at a disposable copy of your database that holds realistic data, such as a new Neon branch, and connect directly, not through a pooler. The pool needs at least two connections.
 </Admonition>
 
-On Neon, `neon env pull` writes a `DATABASE_URL_UNPOOLED` variable for the direct connection, next to the pooled `DATABASE_URL`. Build the pool from that variable:
-
-```ts
-import { Pool } from "pg";
-
-const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED, max: 2 });
-```
+On Neon, `neon env pull` writes a `DATABASE_URL_UNPOOLED` variable for the direct connection, next to the pooled `DATABASE_URL`. The script below connects through it.
 
 | Option        | Type                                       | Description                                                                                                         |
 | ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
@@ -213,34 +216,70 @@ Each `breaking` entry has a `change` and a `table`, and sometimes a `column`:
 
 An entry without `column` is about the table. Names are the old ones, and a table outside `public` includes its schema. A new table, an optional column, a wider `varchar` or `numeric`, and a new enum value aren't reported. Changing `integer` to `bigint` is reported, because node-postgres returns a `bigint` as a string. Constraints, triggers, functions, and views aren't compared.
 
-```ts
+The example needs a `tasks` table on the `test` branch. The migration casts `status` to `int`, so its values must be numeric strings:
+
+```sql
+CREATE TABLE tasks (
+  id serial PRIMARY KEY,
+  workspace_id int NOT NULL,
+  title text NOT NULL,
+  status text NOT NULL
+);
+INSERT INTO tasks (workspace_id, title, status)
+SELECT n % 50, 'Task ' || n, (n % 3)::text FROM generate_series(1, 1000) AS n;
+```
+
+```sh
+neon psql test -- -c "CREATE TABLE tasks (id serial PRIMARY KEY, workspace_id int NOT NULL, title text NOT NULL, status text NOT NULL); INSERT INTO tasks (workspace_id, title, status) SELECT n % 50, 'Task ' || n, (n % 3)::text FROM generate_series(1, 1000) AS n;"
+```
+
+Save this as `rehearse.mjs` and run it with `node --env-file=.env.test.local rehearse.mjs`. It commits the migration, so run it once per test branch.
+
+```js
+// rehearse.mjs
+import { Pool } from "pg";
 import { rehearseMigration } from "@neon/verify";
 
-const reports = await rehearseMigration(pool, {
-  migrations: [
-    {
-      name: "0008_task_status",
-      statements: ["ALTER TABLE tasks ALTER COLUMN status TYPE int USING status::int"],
-    },
-  ],
-});
-// [{
-//   name: "0008_task_status",
-//   blocked: [{ statement: "ALTER TABLE tasks …", table: "tasks", ms: 14012 }],
-//   breaking: [{ change: "retyped", table: "tasks", column: "status", from: "text", to: "integer" }],
-// }]
+const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED, max: 2 });
+
+try {
+  const reports = await rehearseMigration(pool, {
+    migrations: [
+      {
+        name: "0008_task_status",
+        statements: ["ALTER TABLE tasks ALTER COLUMN status TYPE int USING status::int"],
+      },
+    ],
+  });
+  console.dir(reports, { depth: null });
+} finally {
+  await pool.end();
+}
+```
+
+It prints one report per migration, similar to this:
+
+```text
+[{
+  name: "0008_task_status",
+  blocked: [{ statement: "ALTER TABLE tasks …", table: "tasks", ms: 14012 }],
+  breaking: [{ change: "retyped", table: "tasks", column: "status", from: "text", to: "integer" }],
+}]
 ```
 
 Some of these locks also block reads. The lock that `ALTER COLUMN ... TYPE` takes is one of them.
 
 To rehearse pending migrations one call at a time, read the deployed schema once and pass it to each call. Otherwise, each call compares against the schema before its own migration, and a column that one migration adds and the next one renames isn't reported.
 
-```ts
+Replace the `rehearseMigration` call in `rehearse.mjs` with this loop. `pending` is an array of `{ name, statements }` objects, one for each migration that your tool hasn't applied yet.
+
+```js
 import { readSchema, rehearseMigration } from "@neon/verify";
 
 const deployed = await readSchema(pool);
 for (const migration of pending) {
-  await rehearseMigration(pool, { migrations: [migration], deployed });
+  const reports = await rehearseMigration(pool, { migrations: [migration], deployed });
+  console.dir(reports, { depth: null });
 }
 ```
 
@@ -266,6 +305,8 @@ buffersRead(pool, { query, sizes, seed }): Promise<BuffersReadResult[]>
 
 ```ts
 import { buffersRead } from "@neon/verify";
+import { expect, test } from "vitest";
+import { pool } from "./book";
 
 test("the newest tasks stay cheap to read", async () => {
   const results = await buffersRead(pool, {
@@ -273,7 +314,7 @@ test("the newest tasks stay cheap to read", async () => {
     sizes: [1_000, 10_000, 100_000],
     seed: (client, first, last) =>
       client.query(
-        "INSERT INTO tasks (id, workspace_id, title) SELECT n, n % 50, 'Task' FROM generate_series($1::int, $2::int) AS n",
+        "INSERT INTO tasks (workspace_id, title, status) SELECT n % 50, 'Task', '0' FROM generate_series($1::int, $2::int) AS n",
         [first, last],
       ),
   });
