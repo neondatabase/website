@@ -3,6 +3,7 @@ import fs from 'fs';
 import matter from 'gray-matter';
 
 const { GUIDES_DIR_PATH } = require('../constants/content');
+const { GUIDES_BASE_PATH } = require('../constants/guides');
 
 const { getPostSlugs, getPostBySlug } = require('./api-content');
 
@@ -41,6 +42,30 @@ const getGuideFrontmatter = (slug) => {
   } catch (_e) {
     return null;
   }
+};
+
+// A guide in a series sets `parentGuide` to the slug of the series' main guide. URLs stay flat, and
+// the parent shows up in the breadcrumbs. `breadcrumbTitle` is the short name used there.
+const getGuideParent = ({ parentGuide } = {}) => {
+  const parent = parentGuide ? getGuideFrontmatter(parentGuide) : null;
+  if (!parent) return null;
+
+  return { title: parent.breadcrumbTitle ?? parent.title, slug: parentGuide };
+};
+
+const getGuideBreadcrumbs = (data) => {
+  const parent = getGuideParent(data);
+
+  return [
+    { title: 'Community', slug: 'community/community-intro' },
+    { title: 'Guides', slug: 'guides' },
+    ...(parent
+      ? [
+          { title: parent.title, href: `${GUIDES_BASE_PATH}${parent.slug}` },
+          { title: data.breadcrumbTitle ?? data.title },
+        ]
+      : []),
+  ];
 };
 
 const getGuideNavigationItems = async () => {
@@ -115,6 +140,8 @@ export {
   getAuthors,
   getGuideAuthorIds,
   getGuideAuthors,
+  getGuideBreadcrumbs,
   getGuideNavigationItems,
+  getGuideParent,
   getNavigationLinks,
 };

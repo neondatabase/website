@@ -27,10 +27,12 @@ const Breadcrumbs = ({ className, breadcrumbs, baseUrl = DOCS_BASE_PATH }) => (
       <HomeIcon aria-hidden />
     </Link>
 
-    {breadcrumbs.map(({ title, slug }, index) => {
+    {breadcrumbs.map(({ title, slug, href: customHref }, index) => {
       const isLast = index === breadcrumbs.length - 1;
       let href;
-      if (slug === 'guides') {
+      if (customHref) {
+        href = customHref;
+      } else if (slug === 'guides') {
         href = LINKS.guides;
       } else if (slug === 'faqs') {
         href = LINKS.faqs;
@@ -41,7 +43,7 @@ const Breadcrumbs = ({ className, breadcrumbs, baseUrl = DOCS_BASE_PATH }) => (
       return (
         <Fragment key={index}>
           <span>/</span>
-          {slug ? (
+          {slug || customHref ? (
             <Link className={linkClassName} to={href}>
               {title}
             </Link>
@@ -68,6 +70,7 @@ Breadcrumbs.propTypes = {
     PropTypes.exact({
       title: PropTypes.string.isRequired,
       slug: PropTypes.string,
+      href: PropTypes.string,
     })
   ).isRequired,
   baseUrl: PropTypes.string.isRequired,
