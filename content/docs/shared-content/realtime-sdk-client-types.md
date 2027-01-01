@@ -91,13 +91,13 @@ An error reported by a live-query subscription.
 
 | Name        | Type               | Description                                                            |
 | ----------- | ------------------ | ---------------------------------------------------------------------- |
-| `cause?`    | `unknown`          |                                                                        |
+| `cause?`    | `unknown`          | Inherited from `Error`.                                                |
 | `code`      | `readonly string`  | Stable machine-readable error code.                                    |
-| `message`   | `string`           |                                                                        |
-| `name`      | `string`           |                                                                        |
+| `message`   | `string`           | Inherited from `Error`.                                                |
+| `name`      | `string`           | Inherited from `Error`.                                                |
 | `retryable` | `readonly boolean` | Whether reconnecting or obtaining a fresh sealed query may recover it. |
 | `sqlState?` | `readonly string`  | PostgreSQL SQLSTATE supplied for an authenticated debug query failure. |
-| `stack?`    | `string`           |                                                                        |
+| `stack?`    | `string`           | Inherited from `Error`.                                                |
 
 ### MaterializedLiveQueryOptions (#client-materializedlivequeryoptions)
 

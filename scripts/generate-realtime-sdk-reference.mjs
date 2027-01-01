@@ -658,6 +658,25 @@ function memberDetailNeeded(member, index) {
   );
 }
 
+/**
+ * For an undocumented member inherited from a type outside the SDK (an Error subclass's
+ * `message`, a TanStack DB config's `id`), say where it comes from instead of leaving the
+ * cell blank. The external type's own docs aren't in the artifact.
+ */
+const UTILITY_TYPES = new Set(['Omit', 'Pick', 'Partial', 'Required', 'Readonly']);
+
+export function inheritedNote(member) {
+  const from = member.inheritedFrom?.name;
+  if (!from || !member.flags?.isExternal) return '';
+  const owner = from.split('.')[0];
+  // `Omit<BaseCollectionConfig, ...>` reports `Omit` as the owner; name the package instead.
+  if (UTILITY_TYPES.has(owner)) {
+    const pkg = member.inheritedFrom.package;
+    return pkg && pkg !== 'typescript' ? `Inherited from \`${pkg}\`.` : '';
+  }
+  return owner ? `Inherited from \`${owner}\`.` : '';
+}
+
 function memberRows(child, index, detailAnchors) {
   const rows = [];
   for (const member of child.children ?? []) {
@@ -670,7 +689,7 @@ function memberRows(child, index, detailAnchors) {
     rows.push([
       name,
       `\`${readonlyPrefix(member)}${renderMemberType(member)}\``,
-      summaryCell(comment, index),
+      summaryCell(comment, index) || inheritedNote(member),
     ]);
   }
   for (const signature of child.indexSignatures ?? []) {

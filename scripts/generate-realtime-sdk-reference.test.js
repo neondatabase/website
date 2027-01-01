@@ -19,6 +19,7 @@ import {
   declaredAnchorIds,
   generatePages,
   kindLabel,
+  inheritedNote,
   modulePageSlug,
   pruneInheritedExternalStatics,
   readManifest,
@@ -805,5 +806,24 @@ describe('re-exports and inherited members', () => {
     const names = pruned.children[0].children[0].children.map((member) => member.name);
     expect(names).toEqual(['code', 'message', 'ownStatic']);
     expect(artifact.children[0].children[0].children).toHaveLength(4);
+  });
+});
+
+describe('inheritedNote', () => {
+  const member = (name, pkg) => ({
+    flags: { isExternal: true },
+    inheritedFrom: { type: 'reference', target: -1, name, package: pkg },
+  });
+
+  it('names the external owner of an undocumented inherited member', () => {
+    expect(inheritedNote(member('Error.message', 'typescript'))).toBe('Inherited from `Error`.');
+  });
+
+  it('names the package when the owner is a utility type such as Omit', () => {
+    expect(inheritedNote(member('Omit.id', '@tanstack/db'))).toBe('Inherited from `@tanstack/db`.');
+  });
+
+  it('adds nothing for members declared in the SDK', () => {
+    expect(inheritedNote({ flags: {} })).toBe('');
   });
 });

@@ -249,14 +249,14 @@ A malformed envelope or unsupported shared-endpoint operation.
 
 #### Members (#backend-queryrequesterror-members)
 
-| Name          | Type                                                                                                   | Description |
-| ------------- | ------------------------------------------------------------------------------------------------------ | ----------- |
-| `constructor` | `new (code: "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED", message: string) => QueryRequestError` |             |
-| `cause?`      | `unknown`                                                                                              |             |
-| `code`        | `readonly "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED"`                                          |             |
-| `message`     | `string`                                                                                               |             |
-| `name`        | `readonly "QueryRequestError"`                                                                         |             |
-| `stack?`      | `string`                                                                                               |             |
+| Name          | Type                                                                                                   | Description             |
+| ------------- | ------------------------------------------------------------------------------------------------------ | ----------------------- |
+| `constructor` | `new (code: "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED", message: string) => QueryRequestError` |                         |
+| `cause?`      | `unknown`                                                                                              | Inherited from `Error`. |
+| `code`        | `readonly "INVALID_QUERY_REQUEST" \| "SUBSETS_NOT_SUPPORTED"`                                          |                         |
+| `message`     | `string`                                                                                               | Inherited from `Error`. |
+| `name`        | `readonly "QueryRequestError"`                                                                         |                         |
+| `stack?`      | `string`                                                                                               | Inherited from `Error`. |
 
 ### PaginationColumn (#backend-paginationcolumn)
 
