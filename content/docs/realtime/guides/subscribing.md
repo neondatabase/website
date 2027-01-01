@@ -4,7 +4,7 @@ subtitle: 'Subscribe to live queries using the Realtime client.'
 summary: >-
   Subscribe to live queries from trusted backend code or the browser. Fetch sealed queries from your API, handle every callback and renew sealed queries before they expire.
 enableTableOfContents: true
-updatedOn: '2026-12-23T13:53:10.638Z'
+updatedOn: '2026-12-31T18:01:37.640Z'
 ---
 
 Once you've [defined](./queries) and [sealed](./queries#sealing-queries) a query, you can [subscribe&nbsp;to&nbsp;it](#subscribe-to-the-sealed-query) using the [low&#8209;level Realtime&nbsp;client](../sdks/typescript/client#client-createrealtimeclient).
@@ -355,7 +355,7 @@ A callback that returns a malformed sealed query or a different query fingerprin
 
 ## Handle errors
 
-When automatic recovery stops, the subscription moves to `error`, and its `error` is a [`LiveQueryError`](../sdks/typescript/client#client-livequeryerror) with:
+When automatic recovery stops, the subscription moves to `error`, and its `error` is a [`LiveQueryError`](../sdks/typescript/client-types#client-livequeryerror) with:
 
 - `code`: a stable, machine-readable error code
 - `message`: a description of the failure
@@ -386,7 +386,7 @@ export const client = createRealtimeClient({
 })
 ```
 
-Entries go to the console unless you pass a [`logger`](../sdks/typescript/client#client-realtimelogger), which receives each [entry](../sdks/typescript/client#client-realtimelogentry) instead. An entry has a `level`, a `message`, a `timestamp` and a stable `event` name, like `connection_lost` or `subscription_failed`. Match on `event`, not on `message`:
+Entries go to the console unless you pass a [`logger`](../sdks/typescript/client-types#client-realtimelogger), which receives each [entry](../sdks/typescript/client-types#client-realtimelogentry) instead. An entry has a `level`, a `message`, a `timestamp` and a stable `event` name, like `connection_lost` or `subscription_failed`. Match on `event`, not on `message`:
 
 ```ts
 logger: (entry) => {

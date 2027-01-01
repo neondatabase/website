@@ -10,7 +10,7 @@ summary: >-
   Security policies via the Data API. All auth state lands directly in your
   Neon database with no sync delay, and each branch holds isolated auth data.
 enableTableOfContents: true
-updatedOn: '2026-12-11T21:59:22.802Z'
+updatedOn: '2026-12-31T17:46:04.686Z'
 ---
 
 This guide explains the authentication flow: how sign-in works from SDK call to session creation.
@@ -34,6 +34,8 @@ Your Neon Database (neon_auth schema)
 All authentication data (users, sessions, OAuth configurations) lives in your database's `neon_auth` schema. You can query these tables directly with SQL for debugging, analytics, or custom logic.
 
 ## Complete sign-in flow
+
+The email and password flow below requires **Sign-in with Email** in your project's **Settings** → **Better Auth**. Email and password sign-up and [Email OTP](/docs/auth/guides/plugins/email-otp) require this setting too. [Magic Link](/docs/auth/guides/plugins/magic-link) has its own setting and works whether email and password sign-in is on or off.
 
 Here's what happens when a user signs in, from your code to the database:
 
