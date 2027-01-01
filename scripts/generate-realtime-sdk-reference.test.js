@@ -20,6 +20,7 @@ import {
   generatePages,
   kindLabel,
   modulePageSlug,
+  pruneInheritedExternalStatics,
   readManifest,
   referencePartials,
   renderModulePartial,
@@ -739,5 +740,70 @@ describe('vendored artifact', () => {
     walk(artifact, '$');
     expect(found).toEqual([]);
     expect(JSON.stringify(artifact)).not.toMatch(/"\/(Users|home|private|tmp|var)\//);
+  });
+});
+
+describe('re-exports and inherited members', () => {
+  const text = (value) => ({ summary: [{ kind: 'text', text: value }] });
+
+  it('gives a re-export row the summary of the declaration it points at', () => {
+    const moduleEntry = {
+      id: 0,
+      name: 'Fixture',
+      kind: 2,
+      children: [
+        {
+          id: 1,
+          name: 'Original',
+          kind: 2097152,
+          flags: {},
+          comment: text('One or more values.'),
+          type: { type: 'intrinsic', name: 'string' },
+        },
+        { id: 2, name: 'Alias', kind: 4194304, flags: {}, target: 1 },
+      ],
+      groups: [
+        { title: 'Type Aliases', children: [1] },
+        { title: 'References', children: [2] },
+      ],
+    };
+    const artifact = { children: [moduleEntry] };
+    const markdown = renderModulePartial(moduleEntry, 'fixture', buildSymbolIndex(artifact));
+    const row = markdown.split('\n').find((line) => line.startsWith('| [`Alias`]'));
+    expect(row).toContain('One or more values.');
+  });
+
+  it('drops static members inherited from outside the SDK and keeps inherited instance members', () => {
+    const inherited = (name) => ({ type: 'reference', target: -1, name: `Error.${name}` });
+    const artifact = {
+      children: [
+        {
+          name: 'Backend',
+          children: [
+            {
+              name: 'QueryRequestError',
+              children: [
+                { name: 'code', flags: {} },
+                {
+                  name: 'message',
+                  flags: { isExternal: true },
+                  inheritedFrom: inherited('message'),
+                },
+                {
+                  name: 'prepareStackTrace',
+                  flags: { isExternal: true, isStatic: true },
+                  inheritedFrom: inherited('prepareStackTrace'),
+                },
+                { name: 'ownStatic', flags: { isStatic: true } },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const pruned = pruneInheritedExternalStatics(artifact);
+    const names = pruned.children[0].children[0].children.map((member) => member.name);
+    expect(names).toEqual(['code', 'message', 'ownStatic']);
+    expect(artifact.children[0].children[0].children).toHaveLength(4);
   });
 });

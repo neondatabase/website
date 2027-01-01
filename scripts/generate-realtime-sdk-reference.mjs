@@ -80,6 +80,24 @@ export function readArtifact(root = REPO_ROOT) {
   return JSON.parse(readFileSync(resolve(root, VENDORED_PATH), 'utf8'));
 }
 
+/**
+ * Drop static members a class inherits from a type outside the SDK, such as the V8 helpers
+ * (`captureStackTrace`, `prepareStackTrace`, `stackTraceLimit`) an Error subclass gets from
+ * @types/node. They aren't Realtime API. Inherited instance members (`message`, `stack`) stay.
+ * Returns a copy; the vendored artifact is left as is.
+ */
+export function pruneInheritedExternalStatics(node) {
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node)) return node.map(pruneInheritedExternalStatics);
+  const copy = { ...node };
+  if (Array.isArray(node.children)) {
+    copy.children = node.children
+      .filter((child) => !(child.inheritedFrom && child.flags?.isExternal && child.flags?.isStatic))
+      .map(pruneInheritedExternalStatics);
+  }
+  return copy;
+}
+
 export function assertVersions(artifact) {
   if (artifact.schemaVersion !== SUPPORTED_SCHEMA_VERSION) {
     throw new Error(
@@ -251,6 +269,8 @@ export function buildSymbolIndex(artifact, partials = []) {
         slug,
         page: owners.get(child.id).pageSlug,
         anchorId: ids.get(child.id) ?? `${slug}-${slugify(child.name)}`,
+        // A re-export carries no comment of its own, so its table row reads this one.
+        comment: child.comment ?? child.signatures?.[0]?.comment,
       });
     }
   }
@@ -838,7 +858,7 @@ export function renderModulePartial(
  */
 export async function generatePages({ artifact, manifest, root = REPO_ROOT } = {}) {
   const resolvedManifest = manifest ?? readManifest(root);
-  const resolvedArtifact = artifact ?? readArtifact(root);
+  const resolvedArtifact = pruneInheritedExternalStatics(artifact ?? readArtifact(root));
   assertVersions(resolvedArtifact);
 
   // Enforce module order: every module in the artifact must be in modules,
