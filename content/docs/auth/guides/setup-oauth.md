@@ -207,10 +207,10 @@ Managed Better Auth checks the request before it starts the link:
 
 The provider account isn't linked when the provider redirects back. Managed Better Auth sends the browser to your `callbackURL` with a `neon_auth_session_verifier` query parameter, and the link is saved only when your app redeems that verifier. It must be redeemed from the same browser and the same session that started the link.
 
-Use `@neon/auth` 0.9.0 or later. The SDK redeems the verifier for you in either setup:
+Use `@neon/auth` 0.9.0 or later. The SDK redeems the verifier for you:
 
-- The [auth handler](/docs/auth/reference/nextjs-server#auth-handler) redeems it when the page calls `getSession()`.
-- The [middleware](/docs/auth/reference/nextjs-server#auth-middleware) redeems it when the browser loads the page.
+- In the browser, `authClient.getSession()` on the `callbackURL` page sends the verifier from the page URL, as in [Handle the callback](#handle-the-callback). This works in any app, and in Next.js the call goes through the [auth handler](/docs/auth/reference/nextjs-server#auth-handler).
+- In Next.js, the [middleware](/docs/auth/reference/nextjs-server#auth-middleware) also redeems it when the browser loads the page.
 
 If you mount the auth handler somewhere other than `/api/auth` and use the middleware, set the middleware's `basePath` to that path. See the middleware [parameters](/docs/auth/reference/nextjs-server#parameters-2).
 
