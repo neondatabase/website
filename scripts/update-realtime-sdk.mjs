@@ -53,6 +53,8 @@ async function main() {
       ignoreDeprecations: '6.0',
     },
     include: sourceDirs.flatMap((dir) => [`${dir}/**/*.ts`, `${dir}/**/*.tsx`]),
+    // Tests aren't part of the public API, and their Node typings can fail to compile here.
+    exclude: sourceDirs.flatMap((dir) => [`${dir}/**/*.test.ts`, `${dir}/**/*.test.tsx`]),
   };
   writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2));
 

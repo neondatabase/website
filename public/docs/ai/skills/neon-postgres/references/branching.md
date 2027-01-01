@@ -50,20 +50,21 @@ Link: https://neon.com/docs/introduction/branching.md
 ### Steps
 
 1. Settle the tool path first (see [Selection order](#selection-order)): verify the CLI with `neon --version`, and fall back to MCP only if the CLI isn't usable.
-2. Ensure project context is set (`neon set-context --project-id <your-project-id>`) or include `--project-id` on commands.
-3. Create the branch:
+2. Pick an expiry for the branch: an RFC 3339 timestamp at most 30 days from now.
+3. Ensure project context is set (`neon set-context --project-id <your-project-id>`) or include `--project-id` on commands.
+4. Create the branch:
 
    ```bash
    neon branches create \
      --name <branch-name> \
      --parent <parent-branch-id-or-name> \
-     --expires-at 2026-12-15T18:02:16Z
+     --expires-at <timestamp>
    ```
 
-4. Optionally fetch a connection string for the new branch:
+5. To connect to it, write its variables to an env file. Don't print the connection string, because it contains the password:
 
    ```bash
-   neon connection-string <branch-name>
+   neon env pull --branch <branch-name> --file <env-file>
    ```
 
 ## Create a Schema-Only Branch (Beta, Sensitive Data)
@@ -82,7 +83,7 @@ Link: https://neon.com/docs/guides/branching-schema-only.md
      --name <schema-only-branch-name> \
      --parent <parent-branch-id-or-name> \
      --schema-only \
-     --expires-at 2026-12-15T18:02:16Z
+     --expires-at <timestamp>
    ```
 
    If multiple projects exist, include `--project-id`:
@@ -93,7 +94,7 @@ Link: https://neon.com/docs/guides/branching-schema-only.md
      --parent <parent-branch-id-or-name> \
      --schema-only \
      --project-id <your-project-id> \
-     --expires-at 2026-12-15T18:02:16Z
+     --expires-at <timestamp>
    ```
 
 ### Beta Support Guidance (Mandatory)
@@ -179,14 +180,14 @@ If the user asks for process recommendations (not just a single command), sugges
 
 After branch creation, ask whether the user wants to update local environment credentials to point at the new branch.
 
-- Ask: "Do you want me to update your `.env` `DATABASE_URL` to this new branch connection string?"
-- If yes, write the new branch connection string to the requested env file/key.
-- If no, leave credentials unchanged and share the connection string for manual use.
+- Ask: "Do you want your local env file to point at the new branch?"
+- If yes, run `neon checkout <branch-name>`, which pulls the branch's variables.
+- If no, leave the file unchanged and give the user the branch name. Never put a connection string in the chat, a log, or a commit, because it contains the password.
 - Never overwrite an existing env key without explicit confirmation.
 
 ## Neon Infrastructure as Code (`neon.ts`)
 
-Beyond creating branches imperatively (CLI / MCP / API above), you can **program what configuration new branches receive** declaratively in `neon.ts` — Neon's infrastructure-as-code file (see the `neon` skill for the full reference). The `branch` property is a function of the branch being evaluated that returns its settings, so every branch born from your project gets a consistent lifecycle and compute profile without per-branch flags.
+Use `neon.ts` to set expiry and compute limits when `neon checkout` creates a branch. Match ephemeral branches by name. `branch.isDefault` is unset during creation.
 
 ```bash
 npm i @neon/config
@@ -198,15 +199,14 @@ import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
   branch: (branch) => {
-    if (branch.exists) return {}; // never reconcile existing branches
-    if (branch.isDefault) return { protected: true };
-    if (branch.name.startsWith("preview/") || branch.name.startsWith("dev")) {
+    if (branch.exists) return {};
+    if (branch.name.startsWith("preview/") || branch.name.startsWith("dev-")) {
       return {
         parent: "main",
         ttl: "7d", // ephemeral: auto-expire 7 days after creation (max 30d)
         postgres: {
           computeSettings: {
-            autoscalingLimitMinCu: 0.25, // scale to zero
+            autoscalingLimitMinCu: 0.25,
             autoscalingLimitMaxCu: 1, // keep throwaway branches cheap
             suspendTimeout: "5m",
           },
@@ -218,15 +218,13 @@ export default defineConfig({
 });
 ```
 
-The closure receives a read-only descriptor of the target branch — `name`, `exists`, `isDefault`, `parentId`, and more — and returns the tuning to apply: `parent`, `ttl` (auto-expiry), `protected`, and `postgres.computeSettings`. This is the declarative complement to the **Ephemeral lifecycle hygiene** and per-PR / per-test patterns above: instead of remembering `--expires-at` on every `neon branches create`, the TTL and compute profile live in version control and apply to every matching branch.
-
-Because `neon checkout` applies this policy when it **creates** a branch, a fresh `preview/*` or `dev-*` branch comes up already expiring and scaled-to-zero. Checking out an _existing_ branch doesn't reconcile it — run `neon deploy` (alias for `neon config apply`) to apply changes to a branch that already exists.
+The `branch.exists` guard skips these settings even on `neon deploy`.
 
 ## Branching in CI/CD
 
 Common CI/CD use cases for Neon branches:
 
-- **Per-PR preview deployments:** Branch on PR open, deploy the preview against it, delete on close. Each PR gets an isolated database branch. Injecting the branch's `DATABASE_URL` into the deployed app is hosting-provider-specific — see [preview-branches-with-cloudflare](https://github.com/neondatabase/preview-branches-with-cloudflare), [preview-branches-with-vercel](https://github.com/neondatabase/preview-branches-with-vercel), or [preview-branches-with-fly](https://github.com/neondatabase/preview-branches-with-fly) for tested patterns.
+- **Per-PR preview deployments:** Branch on PR open, deploy the preview against it, delete on close. Each PR gets an isolated database branch. Neon Functions deployed to that branch receive its `DATABASE_URL` automatically. For other hosts, see [preview-branches-with-cloudflare](https://github.com/neondatabase/preview-branches-with-cloudflare), [preview-branches-with-vercel](https://github.com/neondatabase/preview-branches-with-vercel), or [preview-branches-with-fly](https://github.com/neondatabase/preview-branches-with-fly) for tested patterns.
 - **Migration testing in CI:** Run risky schema changes against a branch with production-like data before merge.
 - **Schema diff visibility:** Use the [schema-diff GitHub Action](https://github.com/marketplace/actions/neon-schema-diff-github-action) to auto-comment a DB-layer diff on the PR.
 
@@ -242,8 +240,8 @@ Common CI/CD use cases for Neon branches:
 2. Share docs link: https://neon.com/docs/introduction/branching
 3. Check the tool path first (CLI with `neon --version`; MCP only if the CLI isn't usable).
 4. Provide commands:
-   - `neon branches create --name migration-test --parent main --expires-at 2026-12-15T18:02:16Z`
-   - `neon connection-string migration-test`
+   - `neon branches create --name migration-test --parent main --expires-at <timestamp>`
+   - `neon checkout migration-test`
 
 ### Example 2: Sensitive data development workflow
 
@@ -255,7 +253,7 @@ Common CI/CD use cases for Neon branches:
 2. Share docs link: https://neon.com/docs/guides/branching-schema-only
 3. Check the tool path first (CLI with `neon --version`; MCP only if the CLI isn't usable).
 4. Provide command:
-   - `neon branches create --name compliance-dev --parent main --schema-only --project-id <your-project-id> --expires-at 2026-12-15T18:02:16Z`
+   - `neon branches create --name compliance-dev --parent main --schema-only --project-id <your-project-id> --expires-at <timestamp>`
 5. Mention Beta support path:
    - https://console.neon.tech/app/projects?modal=feedback
    - https://neon.com/discord

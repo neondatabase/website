@@ -17,11 +17,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/cover.jpg
-  alt: null
+  alt: 'Gray spheres on a dark background, two of them linked by yellow and white strands'
 isFeatured: false
 seo:
-  title: Introducing Same-Region Read Replicas to Serverless Postgres - Neon
-  description: Unlocking database efficiency and scalability
+  title: Introducing Same-Region Read Replicas to Serverless Postgres
+  description: 'How Neon same-region read replicas work: computes that read from the primary''s storage with no data copying, and scale independently down to zero.'
   keywords: []
   noindex: false
   ogTitle: Introducing Same-Region Read Replicas to Serverless Postgres - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/image-7-1024x576-b3bbff6d.jpg)
+![Gray spheres linked by yellow and white strands on a dark background, illustrating read replicas](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/image-7-1024x576-b3bbff6d.jpg)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post refers to the Pro plan, which Neon no longer offers. Neon's plans are now Free, Launch, and Scale. Read replicas are available on every plan, including Free (up to 3 read replica computes per project). See [read replicas](/docs/introduction/read-replicas) and the [plans documentation](/docs/introduction/plans).
@@ -67,7 +67,7 @@ In PostgreSQL, a read replica is a copy of the primary database. It is synchroni
 
 Traditional read replicas are primarily used for scaling read operations. They are also used for reporting and analytics, as running these resource-intensive queries on the primary database can impact performance. Additionally, they serve as a disaster recovery strategy.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/what-are-postgresql-read-replicas-1024x316-dbe7356b.png)
+![Diagram: writes and schema changes go to the primary, which replicates to Replica 1 through Replica N that serve reads](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/what-are-postgresql-read-replicas-1024x316-dbe7356b.png)
 
 ## Replication and Synchronization
 
@@ -98,7 +98,7 @@ Replicas then update cache pages in the shared buffers. This ensures eventual co
 
 Read-replicas instances behave similarly to any Neon compute instance. Read replicas can independently scale up or down to zero, which makes them pair well with Neon’s autoscaling feature for varying workloads.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/screenshot-2023-07-11-at-144648-1024x519-5a7a8a09.png)
+![Screenshot of the Neon Console: Edit compute endpoint dialog with Read-only compute type and autoscaling from 1 to 5 vCPU](https://cdn.neonapi.io/public/images/pages/blog/introducing-same-region-read-replicas-to-serverless-postgres/screenshot-2023-07-11-at-144648-1024x519-5a7a8a09.png)
 
 ## Benefits of Using Neon’s Read Replicas in PostgreSQL
 

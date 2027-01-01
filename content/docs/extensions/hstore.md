@@ -9,7 +9,7 @@ summary: >-
   overhead and supports GIN and GiST indexes for key-level filtering on large
   datasets.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:04:03.596Z'
 ---
 
 The `hstore` extension is a flexible way to store and manipulate sets of key-value pairs within a single Postgres value. It works well for semi-structured data or data without a rigid schema.
@@ -179,7 +179,7 @@ This query returns the following:
 | 5  | Laptop |
 ```
 
-## `Hstore` functions
+## `hstore` functions
 
 The `hstore` extension also adds functions to manipulate the `hstore` data. We go over some examples below.
 
@@ -198,7 +198,7 @@ This query returns the following:
 ```text
 | id | name   | keys                             |
 |----|--------|----------------------------------|
-| 1  | Laptop | {brand,price,weight,screen_size} |
+| 5  | Laptop | {brand,price,weight,screen_size} |
 ```
 
 **Convert hstore to JSON**
@@ -226,15 +226,15 @@ This query returns the following:
 ```text
 | id | key              | value |
 |----|------------------|-------|
-| 1  | brand            | Nikon |
-| 2  | price            | 1200  |
-| 3  | megapixels       | 24    |
+| 4  | brand            | Nikon |
+| 4  | price            | 1200  |
+| 4  | megapixels       | 24    |
 | 4  | video_resolution | 4K    |
 ```
 
 ## Comparing `hstore` with `JSON`
 
-The `hstore` and `JSON` data types can be both used to store semi-structured data. `Hstore` has a flat data model; both keys and values must be strings. This makes it more efficient for simple key-value data.
+The `hstore` and `JSON` data types can be both used to store semi-structured data. `hstore` has a flat data model; both keys and values must be strings. This makes it more efficient for simple key-value data.
 
 In contrast, `JSON` supports a variety of data types, and can also store nested data structures. This makes it more flexible, but trades off some performance.
 
@@ -242,10 +242,10 @@ In contrast, `JSON` supports a variety of data types, and can also store nested 
 
 Indexing can improve the performance of queries involving `hstore` data, particularly for large datasets.
 
-`Hstore` supports the regular `btree` and `hash` indexes. However, this is only useful for equality comparisons of the entire `hstore` value, since these indexes have no knowledge of its substructure.
+`hstore` supports the regular `btree` and `hash` indexes. However, this is only useful for equality comparisons of the entire `hstore` value, since these indexes have no knowledge of its substructure.
 
 ```sql
-CREATE INDEX btree_idx_attributes ON product USING hash (attributes);
+CREATE INDEX hash_idx_attributes ON product USING hash (attributes);
 ```
 
 For queries that involve key-level filtering, like the `@>` or the `?` operators, the `GIN` and `GIST` indexes are more useful. The indexes can be created as shown in this example:

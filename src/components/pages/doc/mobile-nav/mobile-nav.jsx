@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import ChevronIcon from 'icons/chevron-down.inline.svg';
 import CornerIcon from 'icons/corner-left.inline.svg';
 import { cn } from 'utils/cn';
+import getDefaultPrefetch from 'utils/get-default-prefetch';
 import normalizeDocNavigationPath from 'utils/normalize-doc-navigation-path';
 
 import Icon from '../menu/icon';
@@ -65,7 +66,9 @@ const NodeLink = ({ className, node }) => {
   const href = node.slug || '#';
   const external = isExternalSlug(href);
   const Comp = external ? 'a' : Link;
-  const extraProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  const extraProps = external
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : { prefetch: getDefaultPrefetch(href) };
 
   return (
     <Comp

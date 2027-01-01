@@ -1,5 +1,5 @@
 ---
-updatedOn: '2026-10-09T09:39:55.552Z'
+updatedOn: '2026-12-10T21:25:44.344Z'
 ---
 
 Managed Better Auth lets you add authentication to your app in seconds. User data is stored directly in your database, so you can query and join it just like any other table.
@@ -33,7 +33,7 @@ If you're using the [Vercel-Managed Integration](https://vercel.com/marketplace/
 **Clone our template** for the fastest way to see Managed Better Auth in action.
 
 ```bash shouldWrap
-git clone https://github.com/neondatabase-labs/{templateRepo}.git
+git clone https://github.com/neondatabase/{templateRepo}.git
 ```
 
 Or **add Managed Better Auth** to an existing project.
@@ -68,7 +68,7 @@ SELECT * FROM neon_auth.user;
 
 Want to learn more or go deeper?
 
-- [How Managed Better Auth works](/docs/guides/neon-auth-how-it-works): See a before and after showing the benefits of having your user data right in your database
-- [Managed Better Auth tutorial](/docs/guides/neon-auth-demo): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
-- [Best Practices & FAQ](/docs/guides/neon-auth-best-practices): Tips, patterns, and troubleshooting
+- [How Managed Better Auth works](/docs/auth/about): See a before and after showing the benefits of having your user data right in your database
+- [Managed Better Auth tutorial](/docs/auth/migrate/from-legacy-auth): Walk through our demo app for more examples of how Managed Better Auth can simplify your code
+- [Best Practices & FAQ](/docs/auth/about): Tips, patterns, and troubleshooting
 - [Manage Managed Better Auth via the API](/docs/auth/guides/manage-auth-api): Automate and manage Managed Better Auth via the API

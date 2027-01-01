@@ -6,19 +6,22 @@
 const { render, toText } = require('@copybook/core');
 
 // The note is defined in agent-prompts.mjs, which Node.js 22.12+ can require.
-const { skillsNote } = require('./agent-prompts.mjs');
+const { platformNote, skillsNote } = require('./agent-prompts.mjs');
 
+const AGENT_PLATFORM_NOTE = toText(render(platformNote));
 const AGENT_SKILLS_NOTE = toText(render(skillsNote));
 
-// The lines under a page's location line: the docs index, then the skills note as its own
-// paragraph in the same blockquote. Every generated .md page builds its header from this.
-// Changelog markdown passes { skills: false }.
-const agentHeaderLines = ({ skills = true } = {}) => [
+// The lines under a page's location line: what Neon offers and where pricing lives, the docs
+// index, then the skills note as its own paragraph in the same blockquote. Every generated .md
+// page builds its header from this. Changelog markdown passes { platform: false, skills: false }.
+const agentHeaderLines = ({ platform = true, skills = true } = {}) => [
+  ...(platform ? [`> ${AGENT_PLATFORM_NOTE}`] : []),
   '> Full Neon documentation index: https://neon.com/docs/llms.txt',
   ...(skills ? ['>', `> ${AGENT_SKILLS_NOTE}`] : []),
 ];
 
 module.exports = {
+  AGENT_PLATFORM_NOTE,
   AGENT_SKILLS_NOTE,
   agentHeaderLines,
 };

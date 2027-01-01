@@ -4,7 +4,7 @@ subtitle: "Learn how to expose Neon operations as tools in your own agent runtim
 author: dhanush-reddy
 enableTableOfContents: true
 createdAt: '2026-09-04T00:00:00.000Z'
-updatedOn: '2026-09-14T06:50:40.725Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 If you're embedding Neon operations into your own agent runtime, you need a way to expose them as tools: an MCP server for your team, an agent built with a framework like Mastra or Eve, or a dev tool that resets test data. The Model Context Protocol (MCP) lets you publish a catalog of tools that any MCP client can call over stdio or HTTP.
@@ -15,12 +15,18 @@ The hosted [Neon MCP Server](/docs/ai/neon-mcp-server) already gives you this by
 
 Choose the approach that fits your workflow:
 
-| Approach                                      | When to use it                       | What you get                                                                                                     |
-| --------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Hosted Neon MCP Server                        | Connect your own agent to Neon       | Full catalog of workflow and API tools, OAuth, read-only mode, and project scoping. No code to maintain.          |
-| Custom server with `@neon/tools` (this guide) | Embed Neon tools in your own runtime | Subset catalog, project injection, custom names and descriptions, logging, and multi-tenant HTTP.                |
+| Approach                                      | When to use it                       | What you get                                                                                             |
+| --------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Hosted Neon MCP Server                        | Connect your own agent to Neon       | Full catalog of workflow and API tools, OAuth, read-only mode, and project scoping. No code to maintain. |
+| Custom server with `@neon/tools` (this guide) | Embed Neon tools in your own runtime | Subset catalog, project injection, custom names and descriptions, logging, and multi-tenant HTTP.        |
 
 In this tutorial, you'll build a minimal MCP server with five project and branch tools, run it over stdio, and connect it to Claude Code. You'll then customize it with project injection, custom names and descriptions, and logging. Finally, you'll serve the same catalog remotely over HTTP so multiple agents can call it with their own credentials. The same pattern scales when you add snapshots, endpoints, auth, storage, and functions that the `@neon/tools` package already exposes.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="BqRhBq-_kgE" title="MCP Just Got a Whole Lot Better" />
+
+This 6-minute video explains why MCP servers should expose workflow tools now that clients handle progressive tool discovery and code mode, and how the Neon tools package turns the Neon SDK into tool calls for the Neon MCP server and agent frameworks.
 
 ## How credentials flow
 

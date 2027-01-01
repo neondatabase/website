@@ -11,7 +11,7 @@ summary: >-
   every row, so performance degrades on large tables. Combine with
   `pg_stat_activity` to map PIDs to queries and users.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T12:34:40.371Z'
 ---
 
 The `pgrowlocks` extension provides a function to inspect active row-level locks for a specified table within your Postgres database. This is invaluable for diagnosing lock contention issues, understanding which specific rows are currently locked, and identifying the transactions or processes holding these locks. By offering a detailed, real-time view of row locks, `pgrowlocks` helps developers and database administrators troubleshoot performance bottlenecks related to concurrent data access.
@@ -48,7 +48,7 @@ Key columns in the output include:
 - `locker` (`xid`): The Transaction ID (or Multixact ID if `multi` is true) of the transaction holding the lock
 - `multi` (`boolean`): True if `locker` is a Multixact ID (indicating multiple transactions might be involved, for example, for shared locks).
 - `xids` (`xid[]`): An array of Transaction IDs that are holding locks on this specific row. This is particularly informative when `multi` is true.
-- `modes` (`text[]`): An array listing the lock modes held by the corresponding `xids` on the row. Common modes include `For Key Share`, `For Share`, `For No Key Update`, `For Update`, and `Update`.
+- `modes` (`text[]`): An array listing the lock modes held by the corresponding `xids` on the row. Common modes include `For Key Share`, `For Share`, `For No Key Update`, `For Update`, and `No Key Update`, which a non-key `UPDATE` takes.
 - `pids` (`integer[]`): An array of Process IDs (PIDs) of the backend database sessions holding the locks. This helps identify the specific connections.
 
 **Example: Observing active row locks**

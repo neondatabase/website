@@ -4,6 +4,7 @@ subtitle: "Live queries that update your app's UI the moment your data changes."
 summary: >-
   Neon's Realtime makes any SQL query live. Subscribe in realtime to your Lakebase Postgres database. Develop apps and agents with end-to-end reactivity using type-safe live queries and optimistic mutations.
 enableTableOfContents: true
+tag: beta
 titleWidth: '530'
 redirectFrom:
   - /docs/realtime
@@ -12,7 +13,7 @@ redirectFrom:
   - /docs/introduction/realtime
   - /docs/guides/realtime
   - /docs/guides/neon-realtime
-updatedOn: '2026-11-20T15:53:09.183Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 <div className="mb-6">
@@ -22,6 +23,12 @@ updatedOn: '2026-11-20T15:53:09.183Z'
 Build apps and agents whose UIs update the moment your data changes. Realtime makes [any SQL query](/docs/realtime/guides/queries) live, so you can [subscribe](/docs/realtime/guides/subscribing) to your [Lakebase Postgres](/docs/postgres/overview) database and get end-to-end, type-safe reactivity with [live queries](/docs/realtime/guides/reactivity) and [optimistic mutations](/docs/realtime/guides/mutations).
 
 <AgentPrompt title="Set up with your agent" src="/prompts/realtime-landing.md" buttonText="Copy prompt" />
+
+## Watch it in the video
+
+<YoutubeIframe embedId="DgdKM5SHG8M" title="Neon Realtime: live SQL queries in Postgres" />
+
+This 2-minute video introduces Neon Realtime with a live Kanban board, then shows the pattern: define a query, seal it, subscribe from React with useLiveQuery, and update the UI optimistically.
 
 ## Get started
 
@@ -39,7 +46,7 @@ neon realtime enable
 
 <Admonition type="important" title="Before you enable Realtime">
 - Your project must be in a [supported region](#which-regions-is-it-enabled-in).
-- Your project must run Postgres 18. Realtime isn't available on other Postgres versions yet, including Postgres 19.
+- Your project must run Postgres 18 or 19.
 - Enabling Realtime turns on [logical replication](/docs/guides/logical-replication-neon) for the whole project. This permanently changes `wal_level` to `logical` and restarts all computes in the project, on all branches, so active connections drop and reconnect. Disabling Realtime later doesn't turn logical replication off.
 </Admonition>
 
@@ -103,7 +110,7 @@ const query = db.select().from(messages)
 [Seal the live queries](/docs/realtime/guides/queries#sealing-queries) to safely [expose them to your frontend](/docs/realtime/guides/queries#exposing-queries):
 
 ```ts filename="your-api-server.ts"
-const sealedQuery = await realtime.seal({ query })
+const sealedQuery = await realtime.query(query).seal()
 ```
 
 ---
@@ -154,7 +161,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 
 const loadMessages = createServerFn({ method: "GET" }).handler(async () => {
-  const [initialData, sealedQuery] = await Promise.all([query, realtime.seal({ query })])
+  const [initialData, sealedQuery] = await Promise.all([query, realtime.query(query).seal()])
 
   return { initialData, sealedQuery }
 })
@@ -292,7 +299,7 @@ See [Using a query builder or ORM](/docs/realtime/guides/queries#using-a-query-b
 
 Realtime supports any read-only, deterministic SQL query that [Postgres supports](/postgresql/tutorial/select), including joins, aggregates, window functions and [sub-queries](/postgresql/tutorial/subquery).
 
-Queries can't have side effects, and any functions they use must be deterministic, so you can't use `now()` or `gen_random_uuid()`. Complex queries add write-processing latency, especially on larger datasets.
+Queries can't have side effects. Functions generally need deterministic results under Realtime's fixed execution environment, so you can't use `now()` or `gen_random_uuid()`. Specific [extension contracts](/docs/realtime/reference/extensions) allow PostGIS transforms with fixed spatial reference data and BM25 search whose scores and rankings may stay stale. Complex queries add write-processing latency, especially on larger datasets.
 
 See [Defining live queries](/docs/realtime/guides/queries#defining-live-queries) for the details.
 
@@ -304,7 +311,7 @@ No. You enable it per project and branch. Child branches created from a Realtime
 
 Enable it on a branch with [`neon realtime enable`](/docs/cli/realtime#enable). Or, if you manage your project with `neon.ts`, declare it with `neon config add realtime` and apply it with `neon deploy`. You can also enable it in the Neon Console. See the [Quickstart](/docs/realtime/quickstart) for more details.
 
-Realtime isn't available on [Claimable projects](/docs/reference/claimable-neon) until they're claimed.
+Realtime is available on unclaimed [Claimable projects](/docs/reference/claimable-neon) created in a supported region. Claiming the project rotates its Realtime secret.
 
 </FaqItem>
 

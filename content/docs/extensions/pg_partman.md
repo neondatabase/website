@@ -1,6 +1,6 @@
 ---
 title: The pg_partman extension
-subtitle: Manage large Postgres tables using the PostgreSQL Partition Manager extension
+subtitle: Manage large Postgres tables using the Postgres Partition Manager extension
 summary: >-
   pg_partman is a Postgres extension that automates time-based and number-based
   range partition creation and maintenance on large tables, removing the need
@@ -11,7 +11,7 @@ summary: >-
   `create_parent()`, setting retention policies, and uniqueness constraint
   rules for partitioned tables.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-28T16:11:31.856Z'
 ---
 
 `pg_partman` is a Postgres extension that simplifies the management of partitioned tables. Partitioning refers to splitting a single table into smaller pieces called `partitions`. This is done based on the values in a key column or set of columns. Even though partitions are stored as separate physical tables, the partitioned table can still be queried as a single logical table. This can significantly enhance query performance and also help you manage the data lifecycle of tables that grow very large.
@@ -19,7 +19,7 @@ updatedOn: '2026-06-05T17:20:32.620Z'
 While Postgres natively supports partitioning a table, `pg_partman` helps set up and manage partitioned tables:
 
 - **Automated partition creation**: `pg_partman` automatically creates new partitions as new records are inserted, based on a specified interval for the partition key.
-- **Automated maintenance**: `pg_partman` bundles a background worker process that manages maintenance tasks without needing an external scheduler or cron job. For example, it can automatically detach old partitions from the main table based on a retention policy, run `analyze` on partitions to update statistics, and more.
+- **Automated maintenance**: `pg_partman` runs maintenance tasks, such as detaching old partitions based on a retention policy and running `analyze` on partitions. On Neon, schedule maintenance with [pg_cron](/docs/extensions/pg_cron). The background worker that ships with `pg_partman` isn't configured on Neon.
 
 <CTA />
 
@@ -50,23 +50,23 @@ GRANT ALL ON SCHEMA partman TO partman_user;
 GRANT ALL ON ALL TABLES IN SCHEMA partman TO partman_user;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA partman TO partman_user;
 GRANT EXECUTE ON ALL PROCEDURES IN SCHEMA partman TO partman_user;
-GRANT ALL ON SCHEMA '{WORKING_SCHEMA_NAME}' TO partman_user;
-GRANT TEMPORARY ON DATABASE '{WORKING_DATABASE_NAME}' to partman_user; -- allow creation of temp tables to move data out of default
+GRANT ALL ON SCHEMA {WORKING_SCHEMA_NAME} TO partman_user;
+GRANT TEMPORARY ON DATABASE {WORKING_DATABASE_NAME} TO partman_user; -- allow creation of temp tables to move data out of default
 ```
 
 If the role needs to create schemas, you'll have to grant `CREATE` on the database as well. This is only required if you give the role above the `CREATE` privilege on pre-existing schemas that will contain partition sets.
 
 ```sql
-GRANT CREATE ON DATABASE '{WORKING_DATABASE_NAME}' TO partman_user;
+GRANT CREATE ON DATABASE {WORKING_DATABASE_NAME} TO partman_user;
 ```
 
-When you create a new `Neon` project, the default database name is `neondb` and the default schema name is `public`. Replace `{WORKING_DATABASE_NAME}` and `{WORKING_SCHEMA_NAME}` with the actual database and schema names you want to manage the partitioned tables in. To find out more about the privileges needed to run `pg_partman`, refer to the [pg_partman documentation](https://github.com/pgpartman/pg_partman).
+When you create a new Neon project, the default database name is `neondb` and the default schema name is `public`. Replace `{WORKING_DATABASE_NAME}` and `{WORKING_SCHEMA_NAME}` with the actual database and schema names you want to manage the partitioned tables in. To find out more about the privileges needed to run `pg_partman`, refer to the [pg_partman documentation](https://github.com/pgpartman/pg_partman).
 
 For information about using the Neon SQL Editor, see [Query with Neon's SQL Editor](/docs/get-started/query-with-neon-sql-editor). For information about using the `psql` client with Neon, see [Connect with psql](/docs/connect/query-with-psql-editor).
 
 **Version Compatibility:**
 
-`pg_partman` works with Postgres 14 and above, complementing the native partitioning features introduced in these versions.
+`pg_partman` 5.5.0 is available on Postgres 14 through 18. It isn't available on Postgres 19 yet. It complements the native partitioning features in these versions.
 
 ## Why partition your data?
 
@@ -104,7 +104,7 @@ ALTER TABLE measurement DETACH PARTITION measurement_y2005m10;
 
 `pg_partman` supports creating partitions that are number or time-based, with each partition covering a range of values. It's designed for cases where partitions need to be created automatically as new records come in. So, list partitioning isn't applicable since the partition key values are not known in advance.
 
-## Example: Partitioning user-activity data
+## Partitioning user-activity data example
 
 Consider a social media platform that tracks user interactions in their website application, such as likes, comments, and shares. The data is stored in a table called `user_activities`, where `activity_type` stores the type of activity and the other columns store additional information about the activity.
 
@@ -125,13 +125,18 @@ CREATE TABLE user_activities (
 PARTITION BY RANGE (activity_time);
 ```
 
-To create a partition for each week of activity data, you can run the following query:
+To create a partition for each week of activity data, you can run the following query. The `p_start_partition` parameter sets the first partition. Without it, `pg_partman` creates partitions only around the current date, and the sample data from 2024 would go into the default partition:
 
 ```sql
-SELECT create_parent('public.user_activities', 'activity_time', '1 week');
+SELECT partman.create_parent(
+  p_parent_table := 'public.user_activities',
+  p_control := 'activity_time',
+  p_interval := '1 week',
+  p_start_partition := '2024-03-11'
+);
 ```
 
-This will create a new partition for each week of data in the `user_activities` table. We can insert some sample data into the table:
+This creates a partition for each week from the start date to the present, plus four weeks ahead (the default `premake` value). With the start date above, that's about 147 partitions. We can insert some sample data into the table:
 
 ```sql
 INSERT INTO user_activities (activity_time, activity_type, content_id, user_id)
@@ -166,51 +171,65 @@ This query returns the following results:
 ```text
  activity_id |     activity_time      | activity_type | content_id | user_id
 -------------+------------------------+---------------+------------+---------
-          16 | 2024-03-20 08:00:00+00 | like          |       1006 |     106
-          17 | 2024-03-21 14:15:00+00 | share         |       1007 |     107
-          18 | 2024-03-22 11:30:00+00 | like          |       1008 |     108
-          19 | 2024-03-23 16:45:00+00 | comment       |       1009 |     109
-          20 | 2024-03-24 20:00:00+00 | share         |       1010 |     110
+           6 | 2024-03-20 08:00:00+00 | like          |       1006 |     106
+           7 | 2024-03-21 14:15:00+00 | share         |       1007 |     107
+           8 | 2024-03-22 11:30:00+00 | like          |       1008 |     108
+           9 | 2024-03-23 16:45:00+00 | comment       |       1009 |     109
+          10 | 2024-03-24 20:00:00+00 | share         |       1010 |     110
 (5 rows)
 ```
 
-To see the list of all partitions created for the `user_activities` table, you can run the following query:
+The `activity_id` values depend on the insert order in your database.
+
+To see the partitions created for the `user_activities` table, you can run the following query. This example limits the output to the first eight rows:
 
 ```sql
-SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'user_activities_%';
+SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'user_activities_%' ORDER BY table_name LIMIT 8;
 ```
 
 This will return the following results:
 
 ```text
-        table_name
----------------------------
- user_activities_p20240329
- user_activities_p20240405
- user_activities_p20240315
- user_activities_p20240322
- user_activities_p20240412
- user_activities_p20240419
- user_activities_p20240426
+         table_name
+-----------------------------
  user_activities_default
- user_activities_p20240301
- user_activities_p20240308
-(10 rows)
+ user_activities_p20240311
+ user_activities_p20240318
+ user_activities_p20240325
+ user_activities_p20240401
+ user_activities_p20240408
+ user_activities_p20240415
+ user_activities_p20240422
+(8 rows)
 ```
 
-`pg_partman` automatically created tables for weekly intervals close to the current data. As more data is inserted, it will create new partitions. Additionally, there is a `user_activities_default` table that stores data that doesn't fit into any of the existing partitions.
+`pg_partman` created a weekly partition for each week from the start date. The sample rows from March 2024 are in the matching weekly partitions. The `user_activities_default` table stores rows that don't fit into any existing partition, so it stays empty here.
 
 ### Data retention policies
 
 To make sure that old data is automatically removed from the main table, you can set up a retention policy:
 
 ```sql
-UPDATE part_config
+UPDATE partman.part_config
 SET retention = '4 weeks', retention_keep_table = true
 WHERE parent_table = 'public.user_activities';
 ```
 
-The background worker process that comes bundled with `pg_partman` automatically detaches the old partitions that are older than 4 weeks from the main table. Since we've set `retention_keep_table` to `true`, the old partitions are kept as separate tables, and not dropped from the database.
+Maintenance detaches partitions older than 4 weeks from the main table. Since `retention_keep_table` is `true`, the old partitions stay in the database as separate tables. Running maintenance detaches the partitions. You can run it manually:
+
+```sql
+SELECT partman.run_maintenance('public.user_activities');
+```
+
+To run maintenance automatically on Neon, schedule it with `pg_cron`. Enable `pg_cron` first by following the [pg_cron setup steps](/docs/extensions/pg_cron), which set `cron.database_name` through the API and restart the compute. Then schedule the job in the database that you use for `pg_partman`:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+SELECT cron.schedule('partman-maintenance', '0 * * * *', 'CALL partman.run_maintenance_proc()');
+```
+
+This runs maintenance every hour. The job runs as the role that scheduled it.
 
 ## Additional considerations
 
@@ -220,7 +239,7 @@ If you have an existing table that you want to partition, you can use `pg_partma
 
 We describe the `offline` method here, where queries to the existing table are stopped while the data is being copied over to the new partitioned table. It is also possible to achieve this while keeping the existing table operational, but it involves more complex steps. For more details, refer to the [pg_partman documentation](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman_howto.md).
 
-#### Example: Partitioning an existing table
+#### Partitioning an existing table example
 
 To illustrate, we recreate the `test_user_activities` table from the previous example but without specifying partitioning:
 
@@ -273,21 +292,22 @@ CREATE TABLE public.test_user_activities (
 PARTITION BY RANGE (activity_time);
 ```
 
-We were using a `SERIAL` column for `activity_id` in the original table. If you want to keep the same sequence for the new table, you can set the sequence value to the last value of the original table:
+The `activity_id` column uses a `SERIAL` sequence. Renaming the original table doesn't rename its sequence, so the new table gets its own sequence. Set the new table's sequence to the highest `activity_id` in the original table. Run this before you move the data in step 4:
 
 ```sql
-SELECT setval('public.test_user_activities_activity_id_seq', (SELECT MAX(activity_id) FROM public.old_user_activities));
+SELECT setval(pg_get_serial_sequence('public.test_user_activities', 'activity_id'), (SELECT MAX(activity_id) FROM public.old_user_activities));
 ```
 
 In general, we also need to ensure other properties from the old table, such as privileges, constraints, defaults, indexes, etc. are also applied to the new table.
 
-3. Use the `create_parent()` function provided by `pg_partman` to set up partitioning on the new table:
+3. Use the `create_parent()` function provided by `pg_partman` to set up partitioning on the new table. The `p_start_partition` parameter makes sure the 2024 rows have a partition:
 
 ```sql
 SELECT partman.create_parent(
   p_parent_table := 'public.test_user_activities',
   p_control := 'activity_time',
-  p_interval := '1 week'
+  p_interval := '1 week',
+  p_start_partition := '2024-03-11'
 );
 ```
 
@@ -349,9 +369,9 @@ ALTER TABLE user_activities ADD CONSTRAINT unique_activity UNIQUE (activity_id, 
 
 ## Conclusion
 
-By leveraging `pg_partman`, you can significantly enhance the native partitioning functionality of Postgres, particularly for large-scale and time-series datasets. The extension simplifies partition management, automates retention and archival tasks, and improves query performance.
+By using `pg_partman`, you can extend the native partitioning functionality of Postgres, particularly for large-scale and time-series datasets. The extension simplifies partition management, automates retention and archival tasks, and improves query performance.
 
 ## Reference
 
 - [pg_partman Documentation](https://github.com/pgpartman/pg_partman)
-- [PostgreSQL Partitioning Documentation](https://www.postgresql.org/docs/current/ddl-partitioning.html)
+- [Postgres partitioning documentation](https://www.postgresql.org/docs/current/ddl-partitioning.html)

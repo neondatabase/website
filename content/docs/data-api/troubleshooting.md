@@ -6,10 +6,10 @@ summary: >-
   root causes, and fixes. Common failures covered include JWT audience mismatch,
   missing or expired tokens, neon_superuser permission denied, and PostgreSQL
   error 42501 on the authenticated role. Also addresses RLS returning unexpected
-  rows, stale schema cache hiding new tables, and OpenAPI spec "Entry not
-  found" errors.
+  rows, stale schema cache hiding new tables, and OpenAPI spec "Could not find
+  the table" errors.
 enableTableOfContents: true
-updatedOn: '2026-11-09T22:07:35.000Z'
+updatedOn: '2026-12-30T15:59:39.480Z'
 ---
 
 <InfoBlock>
@@ -115,12 +115,12 @@ Navigate to your Auth URL with `/reference` appended (for example, `https://ep-e
 3. Call `GET /get-session` and copy the JWT from the `Set-Auth-Jwt` response header.
 4. Use that JWT in your Data API requests.
 
-For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+For step-by-step instructions, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## Permission denied for table
 
 ```bash
-{"code":"42501","detail":null,"hint":null,"message":"permission denied for table your_table_name"}
+{"code":"42501","details":null,"hint":null,"message":"permission denied for table your_table_name"}
 ```
 
 ### Why this happens (#why-this-happens-2)
@@ -205,22 +205,25 @@ CREATE POLICY "Users insert own data" ON your_table_name
 
 See [Access control & security](/docs/data-api/access-control) for more examples.
 
-## OpenAPI spec returns "Entry not found"
+## OpenAPI spec returns "Could not find the table"
 
-```bash
-{"message":"Entry 'openapi.json' not found"}
+```json
+{"code":"PGRST205","details":null,"hint":null,"message":"Could not find the table 'public.openapi.json' in the schema cache"}
 ```
 
 ### Why this happens (#why-this-happens-4)
 
-The OpenAPI schema feature is disabled in your Data API configuration.
+The Data API returns this error when its **OpenAPI specification** setting is **Disabled**.
 
 ### Fix (#fix-6)
 
-1. Go to **Postgres database** > **Data API** in the Neon Console
-2. Open the **Settings** tab
-3. Enable the **OpenAPI schema** toggle
-4. Try your request again
+1. Go to **Postgres database** > **Data API** in the Neon Console and click **Configure Data API**. This opens **Settings** > **Postgres**
+2. In the Data API section, turn on **Show advanced**
+3. Set **OpenAPI specification** to **Ignore privileges**
+4. Click **Save**
+5. Try your request again
+
+With **Ignore privileges**, the spec lists every table in your exposed schemas, including tables the signed-in role has no grants on.
 
 ## Can't access OpenAPI spec
 
@@ -235,7 +238,7 @@ curl -X GET 'https://your-data-api-endpoint/rest/v1/openapi.json' \
   -H 'Authorization: Bearer YOUR_JWT_TOKEN'
 ```
 
-To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-neon-auth).
+To get a JWT token for testing, see [Testing with Managed Better Auth](/docs/data-api/get-started#testing-with-managed-better-auth).
 
 ## New table not found or returns empty schema
 

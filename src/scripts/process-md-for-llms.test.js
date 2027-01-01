@@ -5,10 +5,16 @@ import path from 'path';
 import matter from 'gray-matter';
 import { describe, it, expect, vi } from 'vitest';
 
-import { AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import { AGENT_PLATFORM_NOTE, AGENT_SKILLS_NOTE } from '../constants/agent-directives.js';
+import {
+  GENERATED_PAGE_MARKDOWN_PATHS,
+  STANDALONE_PAGE_MARKDOWN_SOURCES,
+} from '../constants/content';
+import { SPONSORED_PROJECTS } from '../constants/sponsored-projects.js';
 
 import {
   processFile,
+  processStandalonePages,
   generateRouteIndex,
   buildNavigationMap,
   buildNavigationFooter,
@@ -16,6 +22,42 @@ import {
   addNavigationContext,
   stripNavigationContext,
 } from './process-md-for-llms.js';
+
+describe('Standalone page markdown', () => {
+  it('serves every standalone page from its generated markdown path', () => {
+    for (const route of Object.keys(STANDALONE_PAGE_MARKDOWN_SOURCES)) {
+      expect(GENERATED_PAGE_MARKDOWN_PATHS[route]).toBe(`/md/${route}.md`);
+    }
+  });
+
+  it('writes each standalone page to public/md with the page header', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'standalone-page-'));
+    await fs.mkdir(path.join(root, 'content/pages'), { recursive: true });
+    await fs.writeFile(
+      path.join(root, 'content/pages/example.md'),
+      '---\ntitle: Example page\nsummary: A short summary.\n---\n\n## Section\n\nBody text.\n'
+    );
+
+    const written = await processStandalonePages({ example: 'content/pages/example.md' }, root);
+    const output = await fs.readFile(path.join(root, 'public/md/example.md'), 'utf-8');
+
+    expect(written).toEqual([path.join(root, 'public/md/example.md')]);
+    expect(output).toContain('> Summary: A short summary.');
+    expect(output).toContain('# Example page');
+    expect(output).toContain('## Section');
+  });
+
+  it('converts the real /platforms page', async () => {
+    const { content } = await processFile(
+      STANDALONE_PAGE_MARKDOWN_SOURCES.platforms,
+      'https://neon.com/platforms',
+      process.cwd()
+    );
+
+    expect(content).toContain('# Embedded Postgres');
+    expect(content).not.toContain('<DetailIconCards');
+  });
+});
 
 // Test actual file conversion - the important stuff
 describe('MDX to Markdown Conversion', () => {
@@ -89,7 +131,7 @@ describe('MDX to Markdown Conversion', () => {
     });
 
     it('should unwrap QuoteBlocksWrapper and preserve all quotes', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const projectRoot = process.cwd();
 
@@ -136,8 +178,8 @@ describe('MDX to Markdown Conversion', () => {
 
       // Per-provider tables render under each tab
       expect(result).toContain('#### OpenAI');
-      expect(result).toContain('`gpt-5`');
-      expect(result).toContain('[GPT-5](https://neon.com/docs/ai-gateway/models/gpt-5.md)');
+      expect(result).toContain('`gpt-5-5`');
+      expect(result).toContain('[GPT-5.5](https://neon.com/docs/ai-gateway/models/gpt-5-5.md)');
 
       // Examples differ by model, so the index links to generated detail pages
       // instead of advertising a generic snippet that may not work.
@@ -194,6 +236,24 @@ Be careful with this setting.
       expect(result).not.toContain('<StatBlock');
     });
 
+    it('should list each sponsored project as a link', async () => {
+      const result = await processInlineMdx(`
+<SponsoredProjects />
+`);
+      const links = SPONSORED_PROJECTS.map(({ name, url }) => `[${name}](${url})`);
+      expect(result).toContain(`Proudly sponsoring: ${links.join(', ')}.`);
+      expect(result).not.toContain('<SponsoredProjects');
+    });
+
+    it('renders ImageWithCommand as an image, description, and shell command', async () => {
+      const result = await processInlineMdx(`
+<ImageWithCommand src="/setup.jpg" alt="Editor" width={800} height={600} loading="eager" description="Set up your agent." command="npx neon@latest init" />
+`);
+      expect(result).toContain('![Editor](https://neon.com/setup.jpg)');
+      expect(result).toContain('Set up your agent.\n\n```bash\nnpx neon@latest init\n```');
+      expect(result).not.toMatch(/ImageWithCommand|width:|loading:/);
+    });
+
     it('should drop image render flags from the markdown mirror', async () => {
       const result = await processInlineMdx(`
 ![A restored branch](/use-cases/large-databases/restore-branch-diagram.svg 'square priority')
@@ -218,6 +278,16 @@ Be careful with this setting.
       expect(result).toContain(
         '- [Next.js Guide](https://neon.com/docs/guides/nextjs): Connect Next.js to Neon'
       );
+    });
+
+    it('should convert DetailIconCards without href to bold titles', async () => {
+      const result = await processInlineMdx(`
+<DetailIconCards>
+<a description="One-time or monthly" icon="github">GitHub Sponsors payment</a>
+</DetailIconCards>
+`);
+      expect(result).toContain('- **GitHub Sponsors payment**: One-time or monthly');
+      expect(result).not.toContain('undefined');
     });
 
     it('should remove CopyPrompt and NeedHelp', async () => {
@@ -521,7 +591,7 @@ ${mdxContent}`;
     });
 
     it('should handle QuoteBlock with object author and link in real file', async () => {
-      const inputPath = 'content/pages/use-cases/dev-test.md';
+      const inputPath = 'content/pages/use-cases/unused/dev-test.md';
       const pageUrl = 'https://neon.com/use-cases/dev-test';
       const { content: result } = await processFile(inputPath, pageUrl, process.cwd());
 
@@ -851,6 +921,24 @@ Built for apps${NBSP}and${NBSP}agents.
       expect(footer).toContain('---');
     });
 
+    it('should keep absolute and root-relative sibling URLs as they are', () => {
+      const navMap = new Map();
+      navMap.set('ai-gateway/coding-agents', {
+        sectionName: 'Coding agents',
+        urlPrefix: 'docs',
+        siblings: [
+          { title: 'Aider', slug: 'https://neon.com/guides/aider-neon-ai-gateway' },
+          { title: 'Pi', slug: '/guides/pi-neon-ai-gateway' },
+        ],
+      });
+
+      const footer = buildNavigationFooter('ai-gateway/coding-agents', navMap);
+
+      expect(footer).toContain('- [Aider](https://neon.com/guides/aider-neon-ai-gateway)');
+      expect(footer).toContain('- [Pi](https://neon.com/guides/pi-neon-ai-gateway)');
+      expect(footer).not.toContain('/docs/https://');
+    });
+
     it('should omit current page from footer', () => {
       const navMap = new Map();
       navMap.set('get-started/connect-neon', {
@@ -990,7 +1078,8 @@ Built for apps${NBSP}and${NBSP}agents.
   });
 
   describe('Page header', () => {
-    const INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const BARE_INDEX_LINE = '> Full Neon documentation index: https://neon.com/docs/llms.txt\n';
+    const INDEX_LINE = `> ${AGENT_PLATFORM_NOTE}\n${BARE_INDEX_LINE}`;
     const SKILLS_LINE = `>\n> ${AGENT_SKILLS_NOTE}\n\n`;
 
     it('should include location and index for pages in nav map', () => {
@@ -1045,9 +1134,11 @@ Built for apps${NBSP}and${NBSP}agents.
 
     it('should give changelog markdown the index line only', () => {
       const navMap = new Map();
-      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader(null, navMap, 'changelog/2026-01-01.md')).toBe(`${BARE_INDEX_LINE}\n`);
       // The combined changelog page, which aggregates every entry
-      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(`${INDEX_LINE}\n`);
+      expect(buildPageHeader('changelog', navMap, 'docs/changelog.md')).toBe(
+        `${BARE_INDEX_LINE}\n`
+      );
     });
 
     it('should skip the skills line and feedback footer on the combined changelog', () => {
@@ -1376,7 +1467,9 @@ describe('FAQ markdown', () => {
     const index = await fs.readFile(path.join(outputDir, 'faqs.md'), 'utf-8');
     expect(index).toContain('- [Can I change regions?](https://neon.com/faqs/a.md): No.');
     expect(index).toContain('- [No summary](https://neon.com/faqs/b.md)\n');
-    expect(index).toMatch(/^> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /);
+    expect(index).toMatch(
+      /^> Neon is a [^\n]*\n> Full Neon documentation index: [^\n]*\n>\n> Agent skills: /
+    );
     await fs.rm(outputDir, { recursive: true, force: true });
   });
 });

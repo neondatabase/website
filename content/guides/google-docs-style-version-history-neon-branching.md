@@ -4,7 +4,7 @@ subtitle: Recreate a Google Docs style version history flow on Postgres with a b
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2026-05-04T00:00:00.000Z'
-updatedOn: '2026-11-24T10:56:47.700Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 If you have used Google Docs version history, you know you can jump to an older version, compare it to what you have now, and roll back without losing the thread of what changed. Relational databases usually give you one live schema and one head revision, unless you add your own audit tables or event sourcing.
@@ -145,7 +145,7 @@ When the user saves the document, the server:
 
 Because branches are always created from the production branch, each snapshot branch contains all rows and references up to the point of creation. A restore brings the entire database state (not just a single row) back to that point, since every branch is a consistent snapshot of the full database at save time.
 
-![](/guides/images/google-docs-style-version-history-neon-branching/versions.png)
+![](https://cdn.neonapi.io/public/guides/images/google-docs-style-version-history-neon-branching/versions.png)
 
 ## Preview and compare old versions
 
@@ -156,7 +156,7 @@ You can implement that in two ways:
 - **Read from the catalog row:** Compare the current editor buffer to `document_versions.document_json` for the selected `id`. This is simple and always consistent with what you stored on production.
 - **Read from the snapshot branch:** Connect with the stored branch URI and run queries against tables as they existed on that branch. Use this when the truth lives across tables or when you want to validate migrations against historical state.
 
-![](/guides/images/google-docs-style-version-history-neon-branching/diff.png)
+![](https://cdn.neonapi.io/public/guides/images/google-docs-style-version-history-neon-branching/diff.png)
 
 The [reference demo](#demo) uses a line-based diff in the UI (baseline versus current) so users see additions and removals in green and red, similar to Google Docs.
 

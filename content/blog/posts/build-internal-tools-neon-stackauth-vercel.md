@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/cover.jpg
-  alt: null
+  alt: 'User Management table with Admin and User roles above Neon, Vercel and Stack Auth app icons'
 isFeatured: false
 seo:
   title: 'Build Internal Tools Using Neon, StackAuth, and Vercel - Neon'
@@ -43,7 +43,7 @@ Built using Neon, StackAuth, and Vercel’s free plans, it provides a secure and
 
 It comes preconfigured with a Postgres database, API routes, authentication, authorization, and a built-in admin panel – everything you need to get an application running fast.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxfj6c0nuxt89qqfyneetach634xaq9jgw2q5ojp8ybftxjwapxvnojpvw1it1vltqu4xwmlk3fycosttbptlecppct9rdarwne8ml5kq5iskuynom8y2ufefxpkyh52ahjzaqca-9bee3474.gif)
+![Animated GIF: signing up through the template's Create a new account page with GitHub, Google or email options](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxfj6c0nuxt89qqfyneetach634xaq9jgw2q5ojp8ybftxjwapxvnojpvw1it1vltqu4xwmlk3fycosttbptlecppct9rdarwne8ml5kq5iskuynom8y2ufefxpkyh52ahjzaqca-9bee3474.gif)
 
 ## Getting Started with the Template
 
@@ -71,7 +71,7 @@ npx drizzle-kit push
 
 Head to the Auth tab in the Neon console and claim the project with your Stack Auth account. From there, create two project roles: `admin` and `user,` where `user` is contained within `admin`. Your Project Permissions section should look like this afterward:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxestncszpceuwuozduko8kgejehm6oaqlmhkwlmbjpknte4dqmiiif4h9psez0kcwan0pl49qqnfss5fvzs7o1bgqoc3mzfoajqrnv7mnlwg2h6unwx98ionx8zinpnsvp8q-d59584e5.png)
+![Stack Auth Project Permissions page listing admin and user roles, with admin containing the user permission](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxestncszpceuwuozduko8kgejehm6oaqlmhkwlmbjpknte4dqmiiif4h9psez0kcwan0pl49qqnfss5fvzs7o1bgqoc3mzfoajqrnv7mnlwg2h6unwx98ionx8zinpnsvp8q-d59584e5.png)
 
 Once that’s done, boot up the project locally, log in, and head over to `/setup` to claim your admin privileges.
 
@@ -85,7 +85,7 @@ In this template, only authorized users can access the tools. The application ad
 
 Managing access is straightforward via the built-in admin panel at `/tools/admin`. Admins can assign or revoke privileges to other users, giving you complete control over your application’s access policies. These rules are meant to cover most of the common scenarios you might face, but since it’s a template, you can easily update it to add features like regex validation or subdomain whitelisting.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxdcglkl6jusdo7m7dhoobjwx6q1nn0sb2lcudwrmm0ykgxkju98l9zooaue3txalrmsppij1phvcbirutr8ktgs-adomvkryohvcgwjhoxykcrpep7xt1froy7k9dsja7k-zca-68303c2f.png)
+![Template admin panel with whitelisted domains, whitelisted emails, blacklisted emails and a user list with an Admin role](https://cdn.neonapi.io/public/images/pages/blog/build-internal-tools-neon-stackauth-vercel/ad4nxdcglkl6jusdo7m7dhoobjwx6q1nn0sb2lcudwrmm0ykgxkju98l9zooaue3txalrmsppij1phvcbirutr8ktgs-adomvkryohvcgwjhoxykcrpep7xt1froy7k9dsja7k-zca-68303c2f.png)
 
 ## Database and Logic with Neon and Next.js
 

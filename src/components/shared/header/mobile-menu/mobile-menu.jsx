@@ -4,6 +4,7 @@ import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { useContext, useState } from 'react';
 
+import StatusTag from 'components/pages/doc/tag';
 import Button from 'components/shared/button';
 import InkeepTrigger from 'components/shared/inkeep-trigger';
 import Link from 'components/shared/link';
@@ -62,7 +63,7 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                 className="flex gap-x-3.5 md:flex-col md:gap-y-9"
               >
                 <ul className="grid w-full grid-cols-2 gap-x-8 gap-y-9 pt-3 md:grid-cols-1 sm:grid-cols-2 xs:grid-cols-1">
-                  {sections.map(({ title, items, variant }, index) => (
+                  {sections.map(({ title, items, variant, footerLink }, index) => (
                     <li
                       key={index}
                       className={cn(variant === 'cards' && 'flex flex-col md:col-span-full')}
@@ -75,12 +76,13 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                       {variant === 'cards' ? (
                         <MenuFeatureCards
                           items={items}
+                          footerLink={footerLink}
                           className="w-full flex-col gap-y-4 md:flex-row md:gap-x-4 sm:max-w-[480px] sm:flex-col sm:gap-y-6"
                           linkProps={{ tagName: 'MobileMenu' }}
                         />
                       ) : (
                         <ul className="flex flex-col gap-5">
-                          {items.map(({ title, description, to, isExternal }) => (
+                          {items.map(({ title, description, to, isExternal, tag }) => (
                             <li key={title}>
                               <Link
                                 className="grid gap-y-2 text-[13px] leading-tight tracking-snug text-gray-new-40 dark:text-gray-new-60"
@@ -88,8 +90,9 @@ const MobileMenuItem = ({ text, to, sections, ...otherProps }) => {
                                 isExternal={isExternal}
                                 tagName="MobileMenu"
                               >
-                                <span className="text-lg leading-none font-medium tracking-extra-tight text-black-pure dark:text-white sm:text-base">
+                                <span className="flex items-center gap-x-2 text-lg leading-none font-medium tracking-extra-tight text-black-pure dark:text-white sm:text-base">
                                   {title}
+                                  {tag && <StatusTag label={tag} size="xs" theme="green" />}
                                 </span>
 
                                 {description}
@@ -122,6 +125,7 @@ MobileMenuItem.propTypes = {
           text: PropTypes.string,
           to: PropTypes.string,
           isExternal: PropTypes.bool,
+          tag: PropTypes.string,
         })
       ),
     })

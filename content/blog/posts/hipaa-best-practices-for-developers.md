@@ -18,12 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-best-practices-for-developers/cover.jpg
-  alt: null
+  alt: 'Glowing caduceus medical symbol on a purple and black background'
 isFeatured: false
 seo:
-  title: >-
-    Handling Protected Health Information Under HIPAA: Best Practices for
-    Developers - Neon
+  title: Handling Protected Health Information Under HIPAA - Neon
   description: >-
     Get some tips on how to navigate HIPAA as a developer. Including best
     practices for storing, de-identifying, and securing PHI in your app.
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/hipaa-best-practices-for-developers/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/hipaa-best-practices-for-developers/neon-hipaa-1024x576-5757ec55.jpg)
+![Purple caduceus medical symbol representing HIPAA and protected health information](https://cdn.neonapi.io/public/images/pages/blog/hipaa-best-practices-for-developers/neon-hipaa-1024x576-5757ec55.jpg)
 
 <Admonition type="tip" title="Need HIPAA Compliance?">
 To enable HIPAA compliance and get a BAA, follow the instructions in [Neon HIPAA compliance](https://neon.com/docs/security/hipaa) documentation.

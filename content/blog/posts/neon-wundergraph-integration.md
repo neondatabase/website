@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://neon.com/images/social-previews/index.jpg?updated=2026-01-15
-  alt: null
+  alt: 'Neon, a Databricks company: Ship faster with application backends for teams and agents, on a dark background'
 isFeatured: false
 seo:
   title: Introducing the Neon integration on WunderGraph - Neon
-  description: >-
-    Learn how to connect your Neon project to WunderGraph using the newly
-    released integration.
+  description: 'WunderGraph is an open-source Backend for Frontend framework whose managed cloud added a Neon integration that sets the database connection string automatically.'
   keywords: []
   noindex: false
   ogTitle: Introducing the Neon integration on WunderGraph - Neon
@@ -35,7 +33,16 @@ seo:
     https://neon.com/images/social-previews/index.jpg?updated=2026-01-15
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-wundergraph-integration/neon-wundergraph-1-1024x538-505b8c9e.png)
+<Admonition type="info" title="At a glance">
+WunderGraph is an open-source Backend for Frontend framework whose managed cloud added a Neon integration that sets the database connection string automatically.
+
+- **Use case:** [Platforms](/platforms)
+- **Neon features:** Lakebase Postgres
+- **From the story:**
+  - The integration syncs your Neon database settings and automatically sets the database connection string.
+</Admonition>
+
+![Neon logo plus the WunderGraph logo above the text WunderGraph integration](https://cdn.neonapi.io/public/images/pages/blog/neon-wundergraph-integration/neon-wundergraph-1-1024x538-505b8c9e.png)
 
 [WunderGraph](https://wundergraph.com/) is an [open-source](https://github.com/wundergraph/wundergraph) Backend for Frontend (BFF) Framework designed to optimize Developer Workflows through API Composition. Developers can compose multiple APIs into a single unified interface and generate typesafe API clients that include authentication and file uploads.
 

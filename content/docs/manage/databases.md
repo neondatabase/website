@@ -9,14 +9,14 @@ summary: >-
   ALTER TABLE ... OWNER TO or REASSIGN OWNED.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-03T00:39:27.000Z'
+updatedOn: '2026-12-11T18:47:41.571Z'
 ---
 
-A database is a container for SQL objects such as schemas, tables, views, functions, and indexes. In the [Neon object model](/docs/concepts/the-object-model), a database exists within a branch of a project. There is a limit of 500 databases per branch.
+A database is a container for SQL objects such as schemas, tables, views, functions, and indexes. In the [Neon object model](/docs/concepts/the-object-model), a database exists within a branch of a project. There is a limit of 500 databases per branch. Creating more fails with a `databases limit exceeded` error.
 
 If you do not specify your own database name when creating a project, your project's default branch is created with a database called `neondb`, which is owned by your project's default role (see [Manage roles](/docs/manage/roles) for more information). You can create your own databases in a project's default branch or in a child branch.
 
-All databases in Neon are created with a `public` schema. SQL objects are created in the `public` schema, by default. For more information about the `public` schema, refer to [The Public schema](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PUBLIC), in the _PostgreSQL documentation_.
+All databases in Neon are created with a `public` schema. SQL objects are created in the `public` schema, by default. For more information about the `public` schema, refer to [The Public schema](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PUBLIC), in the _Postgres documentation_.
 
 <Admonition type="note">
 As of Postgres 15, only a database owner has the `CREATE` privilege on a database's `public` schema. For other users, the `CREATE` privilege must be granted manually via a `GRANT CREATE ON SCHEMA public TO <username>;` statement. For more information, see [Public schema privileges](/docs/manage/database-access#public-schema-privileges).
@@ -49,7 +49,7 @@ The role that creates a database is automatically made the owner of that databas
 Create a database with [`neon databases create`](/docs/cli/databases#create). If you omit `--branch`, the CLI uses the project's default branch:
 
 ```bash
-neon databases create --name mydb --owner-name casey
+neon databases create --name mydb --owner-name casey --project-id <project_id>
 ```
 
 </TabItem>
@@ -98,6 +98,16 @@ For attribute definitions, find the [Create database](/docs/reference/api/branch
       "created_at": "2026-08-04T08:14:14Z",
       "updated_at": "2026-08-04T08:14:14Z",
       "total_duration_ms": 0
+    },
+    {
+      "id": "7a3e5d2c-1b4f-4c8e-9d6a-2f0b8e1c3a57",
+      "project_id": "dry-heart-13671059",
+      "action": "epc_sync",
+      "status": "scheduling",
+      "failures_count": 0,
+      "created_at": "2026-08-04T08:14:14Z",
+      "updated_at": "2026-08-04T08:14:14Z",
+      "total_duration_ms": 0
     }
   ]
 }
@@ -131,7 +141,7 @@ Database names can't exceed 63 bytes, and some names aren't permitted. See [Rese
 List databases with [`neon databases list`](/docs/cli/databases#list). If you omit `--branch`, the CLI uses the project's default branch:
 
 ```bash
-neon databases list
+neon databases list --project-id <project_id>
 ```
 
 ```text filename="Output"
@@ -226,8 +236,18 @@ For attribute definitions, find the [Update database](/docs/reference/api/branch
       "project_id": "dry-heart-13671059",
       "branch_id": "br-morning-meadow-123456",
       "endpoint_id": "ep-holy-heart-123456",
-      "action": "apply_config",
+      "action": "update_catalog",
       "status": "running",
+      "failures_count": 0,
+      "created_at": "2026-08-04T08:17:22Z",
+      "updated_at": "2026-08-04T08:17:22Z",
+      "total_duration_ms": 0
+    },
+    {
+      "id": "c1d9f4e2-8a6b-4e3f-b7c5-5d2a9e0f1b84",
+      "project_id": "dry-heart-13671059",
+      "action": "epc_sync",
+      "status": "scheduling",
       "failures_count": 0,
       "created_at": "2026-08-04T08:17:22Z",
       "updated_at": "2026-08-04T08:17:22Z",
@@ -275,7 +295,7 @@ Deleting a database is a permanent action. All objects in the database, such as 
 Delete a database with [`neon databases delete`](/docs/cli/databases#delete):
 
 ```bash
-neon databases delete database1
+neon databases delete database1 --project-id <project_id>
 ```
 
 </TabItem>
@@ -312,8 +332,18 @@ For attribute definitions, find the [Delete database](/docs/reference/api/branch
       "project_id": "dry-heart-13671059",
       "branch_id": "br-morning-meadow-123456",
       "endpoint_id": "ep-holy-heart-123456",
-      "action": "apply_config",
+      "action": "update_catalog",
       "status": "running",
+      "failures_count": 0,
+      "created_at": "2026-08-04T08:19:39Z",
+      "updated_at": "2026-08-04T08:19:39Z",
+      "total_duration_ms": 0
+    },
+    {
+      "id": "e8b2c7a1-4d5f-4a9e-8c3b-6f1e2d0a9c73",
+      "project_id": "dry-heart-13671059",
+      "action": "epc_sync",
+      "status": "scheduling",
       "failures_count": 0,
       "created_at": "2026-08-04T08:19:39Z",
       "updated_at": "2026-08-04T08:19:39Z",
@@ -374,7 +404,7 @@ Deletion is permanent. All schemas, tables, indexes, and other objects in the da
 
 ## Transfer database table ownership between roles
 
-In Neon, roles created via the Console, CLI, or API are members of `neon_superuser` but are not full Postgres superusers. This means you can't directly transfer ownership of a database table from one role to another using `ALTER TABLE ... OWNER TO`.
+In Neon, roles created via the Console, CLI, or API are members of `neon_superuser` but are not full Postgres superusers. This means that, by default, you can't directly transfer ownership of a database table from one role to another using `ALTER TABLE ... OWNER TO`.
 
 The workaround is to introduce a shared group role that both roles belong to. You transfer ownership to the group, then the destination role can claim ownership for itself.
 
@@ -382,7 +412,7 @@ The workaround is to introduce a shared group role that both roles belong to. Yo
 In the example below, `current_owner`, `new_owner`, and `table_owners` are placeholder role and group names. Replace them with names from your own environment.
 </Admonition>
 
-1. Connect as the owner of the database (or another role that can create roles) and run:
+1. Connect as the owner of the database and run:
 
    ```sql
    -- Create a group role with no login
@@ -449,6 +479,7 @@ REASSIGN OWNED BY table_owners TO new_owner;
 
 <Admonition type="note">
 - `REASSIGN OWNED` runs in the current database context, so run it in each database where you need to transfer ownership.
+- `REASSIGN OWNED` also reassigns any databases the role owns, not just objects in the current database. If `current_owner` owns other databases, they move to `table_owners` and then to `new_owner` too.
 - `REASSIGN OWNED` reassigns ownership only. It does not change existing `GRANT` permissions or default privileges.
 </Admonition>
 

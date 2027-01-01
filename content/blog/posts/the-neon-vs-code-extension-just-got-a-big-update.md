@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/cover.jpg
-  alt: null
+  alt: 'VS Code window with a Neon for VS Code update card listing new developer features and faster workflows'
 isFeatured: false
 seo:
   title: The Neon VS Code Extension Just Got a Big Update - Neon
@@ -33,13 +33,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/neon-vs-code-1-1024x576-fc0fc6bc.jpg)
+![VS Code window with a Neon for VS Code update card listing new developer features and faster workflows](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/neon-vs-code-1-1024x576-fc0fc6bc.jpg)
 
 If you’ve a VS Code user, you might remember the Neon extension under its earlier name, [Neon Local Connect](https://neon.com/blog/neon-now-runs-in-vs-code). We recently shipped an update for the extension with much more complete functionality: it now understands the repository you have open, detects real Neon connection strings in your project, and lets you connect to the corresponding Neon project and branch with a click. You can explore schemas, manage tables, run queries, and switch branches, all without leaving VS Code.
 
 **Get it** [here](https://marketplace.visualstudio.com/items?itemName=databricks.neon-local-connect).
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/screenshot-2026-01-22-at-60418-pm-1024x752-750ba20e.png)
+![Visual Studio Marketplace page for the Neon - Serverless Postgres extension by Databricks with an Install button](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/screenshot-2026-01-22-at-60418-pm-1024x752-750ba20e.png)
 
 ## How the extension evolved
 
@@ -86,11 +86,11 @@ Once connected, the extension turns VS Code into a window onto your Neon databas
 
 Once you’re connected, the extension shows which Neon project and branch your editor is currently working against. From there, you can move beyond a single environment. The extension isn’t limited to the branch wired into your app – you can browse all available projects and branches and connect to any of them directly:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-12-1024x704-9aaf2fab.png)
+![Neon VS Code extension Branch Connection panel with organization, project and branch dropdowns and a Connect button](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-12-1024x704-9aaf2fab.png)
 
 Switching branches (e.g. for moving between dev, staging, or testing work) happens at the Neon level and is immediately reflected in the editor:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-13-1d434095.png)
+![Neon VS Code extension branch dropdown listing test-env, staging, new-feature and main, plus Create new branch](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-13-1d434095.png)
 
 The “All branches” view lets you inspect and connect to branches across projects:
 
@@ -110,7 +110,7 @@ Another update with the new version: when you authenticate the Neon VS Code exte
 
 MCP support can also be disabled entirely from the extension settings, in which case the configuration is removed and won’t be reinstalled automatically, or [switched to ‘read-only’ mode to ensure that any potentially destructive actions are disabled in the MCP server.](https://neon.com/blog/mcp-safety-cheatsheet#use-read-only-mode)
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-15-1024x460-448dab42.png)
+![Neon VS Code extension MCP Server panel showing Neon MCP server is configured, a read-only mode toggle and mcp.json](https://cdn.neonapi.io/public/images/pages/blog/the-neon-vs-code-extension-just-got-a-big-update/image-15-1024x460-448dab42.png)
 
 ## Try the new workflow
 

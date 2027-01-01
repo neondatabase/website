@@ -39,17 +39,18 @@ const MarkdownViewIcon = (props) => (
   </svg>
 );
 
-const Changelog = ({ posts }) => (
+const Changelog = ({ posts, hasMore }) => (
   <>
     <Hero />
     {/* <SubscribeForm className="mt-3.5" /> */}
     <SubscribeForm />
-    <ChangelogList className="mt-14" posts={posts} />
+    <ChangelogList className="mt-14" posts={posts} hasMore={hasMore} />
   </>
 );
 
 Changelog.propTypes = {
   posts: PropTypes.arrayOf(PropTypes.object).isRequired,
+  hasMore: PropTypes.bool,
 };
 
 const Post = ({
@@ -75,6 +76,7 @@ const Post = ({
   isChangelog = false,
   isPostgres = false,
   changelogPosts = [],
+  changelogHasMore = false,
   currentSlug,
   gitHubPath,
   markdownPath,
@@ -188,7 +190,7 @@ const Post = ({
         )}
 
         {isChangelog ? (
-          <Changelog currentSlug={currentSlug} posts={changelogPosts} />
+          <Changelog currentSlug={currentSlug} posts={changelogPosts} hasMore={changelogHasMore} />
         ) : (
           <article>
             {isFaq ? (
@@ -330,6 +332,7 @@ Post.propTypes = {
       content: PropTypes.string,
     })
   ),
+  changelogHasMore: PropTypes.bool,
   currentSlug: PropTypes.string.isRequired,
   gitHubPath: PropTypes.string.isRequired,
   markdownPath: PropTypes.string,

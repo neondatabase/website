@@ -3,12 +3,12 @@ title: 'How do I create a new database in my Neon project?'
 subtitle: 'Add a database from the Console, the Neon CLI, or with a CREATE DATABASE statement.'
 enableTableOfContents: true
 createdAt: '2026-05-18T00:00:00.000Z'
-updatedOn: '2026-09-23T21:00:25.204Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 redirectFrom: []
 previousLink:
-  title: 'How do I connect my application to my Neon database using the connection string?'
-  slug: connect-application-using-connection-string
+  title: 'How do I give each coding agent its own copy of the production database?'
+  slug: copy-production-database-for-coding-agents
 nextLink:
   title: 'How do I create a new project in Neon?'
   slug: create-new-neon-project

@@ -4,13 +4,16 @@ subtitle: Add an OAuth-protected MCP server to your app so ChatGPT, Claude, and 
 author: tony-dang
 enableTableOfContents: true
 createdAt: '2026-11-18T00:00:00.000Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 Your users already ask agents like ChatGPT and Claude to do work for them. An MCP server lets those agents use your app too: they call the tools you expose, signed in as the user they act for.
 
 This guide shows you how to build an MCP server for an existing app. The server runs on [Neon Functions](/docs/compute/functions/overview), and [Managed Better Auth](/docs/auth/overview) secures it with OAuth, so users sign in with the account they already have. A coding agent with the Neon agent skills writes most of the code. You'll read what it built at each step, test the server, and connect it to ChatGPT.
 
-<YoutubeIframe embedId="xwgdvbpVMG8" />
+<YoutubeIframe embedId="xwgdvbpVMG8" title="Every app needs an MCP server: here's how to build one" />
+
+The 15-minute video follows the same build: installing the Neon agent skills, turning on Managed Better Auth and its OAuth provider, having a coding agent build the MCP server, deploying the frontend, testing with MCPJam and Manufact, and connecting ChatGPT.
 
 The example app is [mcp/place](https://github.com/thisistonydang/mcp-place-demo), a shared 5 by 5 grid with no controls in the UI. The only way to paint a square is to ask an agent. If you'd rather write every file by hand, [Build an MCP server with Managed Better Auth](/docs/compute/functions/mcp-server) covers the same setup with the Neon CLI and Next.js.
 
@@ -18,7 +21,7 @@ The example app is [mcp/place](https://github.com/thisistonydang/mcp-place-demo)
 
 When a user asks ChatGPT to "make A1 red," ChatGPT calls a `paint_square` tool on the MCP server. The server writes the color to Lakebase Postgres, and [Neon Realtime](/docs/realtime/overview) pushes the change to every browser showing the grid.
 
-![The agent calls tools on an MCP server that runs as a Neon Function, protected by Managed Better Auth. The function writes to Lakebase Postgres, and Neon Realtime updates the web app.](/guides/images/mcp-server-neon-functions/01-architecture.png)
+![The agent calls tools on an MCP server that runs as a Neon Function, protected by Managed Better Auth. The function writes to Lakebase Postgres, and Neon Realtime updates the web app.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/01-architecture.png)
 
 The pieces:
 
@@ -68,7 +71,7 @@ export const canvasSquares = pgTable(
 );
 ```
 
-![Each row in canvas_squares is one square on the grid. Updating a row's color changes the square in the browser.](/guides/images/mcp-server-neon-functions/03-app-and-database.png)
+![Each row in canvas_squares is one square on the grid. Updating a row's color changes the square in the browser.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/03-app-and-database.png)
 
 The repo doesn't create the table or deploy the function for you. Set up the starting app on your Neon project:
 
@@ -145,11 +148,11 @@ To check your work against the demo, compare it with commit [`445bb51`](https://
 
 When an agent first connects, the MCP server has to answer one question: which user is this agent acting for? OAuth answers it. The user signs in, approves the agent, and the agent gets an access token it sends with every request.
 
-![The first request has no token and gets a 401. The agent sends the user to the auth server to sign in and give consent, receives an access token, and calls the MCP server with it.](/guides/images/mcp-server-neon-functions/04-oauth-flow.png)
+![The first request has no token and gets a 401. The agent sends the user to the auth server to sign in and give consent, receives an access token, and calls the MCP server with it.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/04-oauth-flow.png)
 
 The OAuth provider plugin runs this flow for you. To turn it on, Managed Better Auth needs three URLs:
 
-![The OAuth provider settings in the Neon Console need a login page URL and a consent page URL from your web app, and the URL of the MCP server function.](/guides/images/mcp-server-neon-functions/05-oauth-settings.png)
+![The OAuth provider settings in the Neon Console need a login page URL and a consent page URL from your web app, and the URL of the MCP server function.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/05-oauth-settings.png)
 
 The app doesn't have a sign-in page, a consent page, or an MCP server yet. The next step builds all three.
 
@@ -157,7 +160,7 @@ The app doesn't have a sign-in page, a consent page, or an MCP server yet. The n
 
 The MCP server exposes one tool, `paint_square`. It takes a column, a row, and a color. When the agent calls it, the server writes the color to the square's row, and Realtime updates the grid.
 
-![The user asks the agent to paint A1 red. The agent calls paint_square with x "A", y 1, and color "red", the MCP server writes the row, and the canvas updates.](/guides/images/mcp-server-neon-functions/06-tool-call.png)
+![The user asks the agent to paint A1 red. The agent calls paint_square with x "A", y 1, and color "red", the MCP server writes the row, and the canvas updates.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/06-tool-call.png)
 
 Give your coding agent this prompt:
 
@@ -282,7 +285,7 @@ Back in **Settings** > **Better Auth**, check two things:
 
 Test the server before you connect a production client. Copy the MCP server URL from the OAuth provider section. It ends in `/mcp`.
 
-![Testing goes from protocol checks with MCP Inspector or mcporter, to cross-client testing with MCPJam, to store readiness checks with Manufact, to production clients.](/guides/images/mcp-server-neon-functions/07-testing-path.png)
+![Testing goes from protocol checks with MCP Inspector or mcporter, to cross-client testing with MCPJam, to store readiness checks with Manufact, to production clients.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/07-testing-path.png)
 
 For low-level checks, [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is the official testing tool from the MCP project, and [mcporter](https://github.com/steipete/mcporter) tests servers from the command line. This guide uses two tools with a web UI: MCPJam and Manufact.
 
@@ -330,7 +333,7 @@ server.registerTool(
 );
 ```
 
-![paint_square sets readOnlyHint to false, and destructiveHint, idempotentHint, and openWorldHint to true.](/guides/images/mcp-server-neon-functions/08-tool-annotations.png)
+![paint_square sets readOnlyHint to false, and destructiveHint, idempotentHint, and openWorldHint to true.](https://cdn.neonapi.io/public/guides/images/mcp-server-neon-functions/08-tool-annotations.png)
 
 Set the annotations to match what each of your tools does:
 

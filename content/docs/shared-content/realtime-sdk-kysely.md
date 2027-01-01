@@ -9,7 +9,7 @@
 ### kyselyAdapter (#kysely-kyselyadapter)
 
 ```ts
-function kyselyAdapter(): RealtimeAdapter<KyselySelectQuery>
+function kyselyAdapter(): RealtimeAdapter<KyselySelectQuery, KyselySubsetTypes>
 ```
 
 Prepare concrete Kysely selects as live queries.
@@ -22,4 +22,4 @@ never connects to or executes against the configured Kysely database.
 
 #### Returns (#kysely-kyselyadapter-returns)
 
-`RealtimeAdapter<KyselySelectQuery>`
+`RealtimeAdapter<KyselySelectQuery, KyselySubsetTypes>`

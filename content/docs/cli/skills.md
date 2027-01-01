@@ -9,7 +9,7 @@ summary: >-
   skills to their latest versions, and `neon skills status` to check whether
   they're current.
 enableTableOfContents: true
-updatedOn: '2026-11-18T05:11:04.729Z'
+updatedOn: '2026-12-08T05:30:18.610Z'
 ---
 
 The `skills` command installs [Neon agent skills](/docs/ai/agent-skills) into your coding agents, so tools like Cursor and Claude Code know how to work with Neon's Postgres, AI Gateway, Object Storage, and Functions.
@@ -26,7 +26,7 @@ With no flags it runs an interactive walkthrough: pick the agents, then the skil
 For the full setup, use [`neon init`](/docs/cli/init). For just one piece: `neon skills` (skills), [`neon plugins`](/docs/cli/plugins) (skills and MCP), or [`neon mcp`](/docs/cli/mcp) (MCP server).
 </Callout>
 
-`skills` runs via `npx`, so it needs Node.js 22.20.0+; older or missing Node stops the command with an upgrade message.
+`skills` runs via `npx`, so it needs Node.js 22.20.0+; older or missing Node stops the command with an upgrade message. Installing and updating also need Git, because the skills CLI clones the Neon skills repositories.
 
 <CliSubcommands command="skills" />
 

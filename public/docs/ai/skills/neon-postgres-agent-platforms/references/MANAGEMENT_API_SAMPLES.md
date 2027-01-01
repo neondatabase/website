@@ -1,235 +1,127 @@
-# Management API samples (`scripts/`)
+# Management API samples
 
-Small **Node.js + TypeScript** scripts that call Neon’s official **[Management API TypeScript SDK](https://neon.com/docs/reference/typescript-sdk.md)** ([`@neon/sdk`](https://registry.npmjs.org/@neon/sdk)) via **`createNeonClient`**. These scripts use **no other Neon npm packages**. Sources live in **[`scripts/`](../scripts/)**; **`npm run build`** runs **`tsc`** and emits **`dist/scripts/*.js`** per **[`tsconfig.json`](../scripts/tsconfig.json)**. **`npm run typecheck`** runs **`tsc --noEmit`** (no emit). Scripts **`import "dotenv/config"`** so variables from **`.env`** load automatically; run with **`node dist/scripts/<name>.js`** or **`npm run …`** (each npm script runs **`build`** then **`node dist/scripts/...`**).
+Run the commands below from the installed skill's [scripts/](../scripts/)
+directory or `skills/neon-postgres-agent-platforms/scripts` in a clone.
+Use Node.js 20.19.0 or later and `npm ci`. Each npm shortcut builds the TypeScript
+samples first. For just the JSON output of a command, build once with
+`npm run build`, then run `node dist/scripts/<name>.js` with the same arguments.
 
-**When we say “Neon TypeScript SDK” in this samples catalog, we mean [`@neon/sdk`](https://registry.npmjs.org/@neon/sdk) and nothing else**, not `@neondatabase/serverless`, `@neondatabase/neon-js`, `@neondatabase/toolkit`, or any other Neon package. To give agents Management API access without writing tool handlers, use [`@neon/tools`](https://www.npmjs.com/package/@neon/tools) as described in [SDK vs agent tools](../SKILL.md#sdk-vs-agent-tools).
+`npm run auth-users -- meta` needs no credentials. For API calls, supply
+`NEON_API_KEY` and the inputs below through the environment. The samples
+also load `.env` via `dotenv`. Keep credentials and command output that
+contains them out of logs and source control.
 
-Use these to prototype **per-tenant provisioning**, **fleet branching/snapshot orchestration**, **database versioning** (snapshots + restore), **org transfer** (free ↔ paid org), **consumption** polling, and **Neon Auth management** endpoints, not introductory app connectivity (that is **`neon-postgres`** + app docs).
+The scripts use [@neon/sdk](https://neon.com/docs/reference/typescript-sdk.md).
+[utils.ts](../scripts/utils.ts) enables `throwOnError` and `waitForReadiness`
+and resolves the default branch by its `default` flag. For agent-facing tools
+see [SDK vs agent tools](../SKILL.md#sdk-vs-agent-tools).
 
-### Fleet provisioning and org layout
+## Projects and branches
 
-Agent Program teams usually maintain **two Neon orgs** (sponsored free vs paid) and route **`NEON_ORG_ID`** per customer tier when calling **`create-project.ts`**. Upgrades use **`transfer-project.ts`** with a **personal** API key; fleet-wide usage uses **`consumption-query.ts`** with **`NEON_ORG_ID`**.
+Use the organization key and `NEON_ORG_ID` for the tenant's tier. Both create
+commands accept an optional `NEON_PROJECT_NAME`. They set compute defaults;
+add your tier's quotas as shown in [Provision a tenant](../SKILL.md#provision-a-tenant).
+Save `projectId` in your tenant record and `databaseUrl` in the app's secret
+store. Set `NEON_PROJECT_ID` for subsequent branch, Auth and snapshot commands.
 
-For the full mapping (keys, patterns, which script covers which fleet operation), see **[Fleet and org model (summary) in README](../../../README.md#fleet-and-org-model-summary)**.
+| Command | Behavior and inputs |
+| --- | --- |
+| `npm run neon:list-projects` | List accessible project IDs and names. |
+| `npm run create-project` | Create a project and return `projectId`, `databaseUrl` and `name`. |
+| `npm run create-project-with-auth` | Also enable Managed Better Auth on the default branch and return `branchId` and `neonAuth`. Optionally set `NEON_AUTH_DATABASE_NAME`. |
+| `npm run branch -- list` | List branch IDs, names, creation times and parent IDs. |
+| `npm run branch -- create <name>` | Create a child of the default branch or `NEON_PARENT_BRANCH_ID`. |
+| `npm run delete-branch` | Delete `NEON_BRANCH_ID`. |
+| `npm run delete-project` | Delete `NEON_PROJECT_ID` and its resources. |
 
-### Application REST API vs Neon Management API
+## Org transfer
 
-Scripts in **`scripts/`** call Neon’s **Management API** (`console.neon.tech`, `@neon/sdk`), provisioning, branches, snapshots, org transfer, consumption, Neon Auth management endpoints.
+`npm run transfer` requires a personal key, `NEON_SOURCE_ORG_ID`,
+`NEON_DESTINATION_ORG_ID` and either `NEON_PROJECT_IDS` (comma-separated)
+or `NEON_PROJECT_ID`. The list takes precedence. The script only moves the
+projects. Follow [Change a tenant's tier](../SKILL.md#change-a-tenants-tier)
+for preflight checks, quota updates and project-scoped key replacement.
 
-For **`curl`** examples aimed at **your product’s own REST API** (checkpoints, versions, etc.), see **[application-rest-api/CURL_REFERENCE.md](application-rest-api/CURL_REFERENCE.md)**. Those routes are **not** Neon control-plane calls. **Compound checkpoints** are described in **[COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md](COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md)**.
+## Consumption API (v2)
 
----
+`npm run consumption` reads `NEON_ORG_ID`, `CONSUMPTION_FROM` and
+`CONSUMPTION_TO` (RFC 3339). It calls `consumption.perProjectV2` and
+collects every page with `.all()`.
 
-## Prerequisites
+| Optional input | Meaning |
+| --- | --- |
+| `CONSUMPTION_GRANULARITY` | `hourly`, `daily` (default) or `monthly`. See [window limits](https://neon.com/docs/guides/consumption-metrics.md#date-format-range-and-granularity). |
+| `CONSUMPTION_PROJECT_IDS` | Comma-separated project IDs. This command ignores `NEON_PROJECT_ID`. |
+| `CONSUMPTION_LIMIT` | Page size. |
+| `CONSUMPTION_METRICS` | Comma-separated [project metrics](https://neon.com/docs/guides/consumption-metrics.md#metrics) that replace the [defaults](../scripts/consumption-query.ts). |
 
-| Requirement | Notes |
-|-------------|--------|
-| Node.js **20+** | Enables `node --env-file=.env` (or export vars manually). |
-| `NEON_API_KEY` | [API key](https://neon.com/docs/manage/api-keys.md). **Organization** keys cover one org; **personal** keys can transfer projects across orgs. **Project-scoped** keys are limited to one project (good for per-tenant runtime automation; cannot create org-wide resources or new projects). |
-| `NEON_ORG_ID` | Often required when creating projects with a personal key. |
-| **`.env`** | Create a local **`.env`** file, **`NEON_API_KEY`** required; scripts load it via **`dotenv`**. You can still use **`node --env-file=.env …`** if you prefer explicit loading. |
-
-Install dependencies:
-
-```bash
-cd neon-for-agent-platforms/skills/neon-postgres-agent-platforms/scripts
-npm install
-touch .env
-# Set NEON_API_KEY=... and any IDs your scripts need (see tables below)
-npm run build
-```
-
-Run a compiled script (**from `scripts/`**, same directory as **`package.json`**):
-
-```bash
-node dist/scripts/list-projects.js
-# Or: npm run neon:list-projects
-```
-
-After editing **`scripts/**/*.ts`**, run **`npm run build`** again (or rely on npm scripts that invoke **`build`** first).
-
----
-
-## Script catalog
-
-| Script | npm shortcut | What it does |
-|--------|----------------|----------------|
-| [`scripts/list-projects.ts`](../scripts/list-projects.ts) | `npm run neon:list-projects` | Lists **project id** and **name** (Management API). |
-| [`scripts/create-project.ts`](../scripts/create-project.ts) | `npm run create-project` | Creates a Neon **project**; prints `projectId` and `DATABASE_URL`. Waits for initial operations to finish. |
-| [`scripts/create-project-with-auth.ts`](../scripts/create-project-with-auth.ts) | `npm run create-project-with-auth` | Same as **create-project**, then enables Neon Auth on the default branch (**Better Auth**). Saves Auth keys once, see stderr note. |
-| [`scripts/delete-project.ts`](../scripts/delete-project.ts) | `npm run delete-project` | **Deletes** a project by id (destructive). |
-| [`scripts/branch.ts`](../scripts/branch.ts) | `npm run branch` | **`list`**, JSON list of branches. **`create <name>`**, new branch from **main** / **production** (or `NEON_PARENT_BRANCH_ID`). |
-| [`scripts/snapshot.ts`](../scripts/snapshot.ts) | `npm run snapshot` | Creates a **logical snapshot** on the default branch. Optional **`NEON_SNAPSHOT_EXPIRES_AT`** (RFC 3339) for auto-deletion per [cleanup strategy](https://neon.com/docs/ai/ai-database-versioning.md#cleanup-strategy). |
-| [`scripts/list-snapshots.ts`](../scripts/list-snapshots.ts) | `npm run list-snapshots` | **Lists** all snapshots for **`NEON_PROJECT_ID`**. |
-| [`scripts/delete-snapshot.ts`](../scripts/delete-snapshot.ts) | `npm run delete-snapshot` | **Deletes** one snapshot by **`NEON_SNAPSHOT_ID`** (polls operations). |
-| [`scripts/rename-snapshot.ts`](../scripts/rename-snapshot.ts) | `npm run rename-snapshot` | **PATCH** rename, **`NEON_SNAPSHOT_NEW_NAME`**. |
-| [`scripts/delete-branch.ts`](../scripts/delete-branch.ts) | `npm run delete-branch` | **Deletes** a branch by **`NEON_BRANCH_ID`** (e.g. orphaned **`main (old)`** after restore); destructive. |
-| [`scripts/versioning-flow.ts`](../scripts/versioning-flow.ts) | `npm run versioning-flow` | **Versioning demo**: snapshot production → child branch → **restore** baseline onto child (Management API only; no bundled SQL driver). See [AI database versioning](https://neon.com/docs/ai/ai-database-versioning.md). |
-| [`scripts/restore-snapshot.ts`](../scripts/restore-snapshot.ts) | `npm run restore-snapshot` | **One-shot restore**: applies an existing snapshot id to a target branch id. |
-| [`scripts/promote-safe-production.ts`](../scripts/promote-safe-production.ts) | `npm run promote-safe -- <subcommand>` | **[Promoting Postgres safely](https://neon.com/blog/promoting-postgres-changes-safely-production)**, `bootstrap-dev`, `promote`, `refresh-dev`, `rollback-prod`. |
-| [`scripts/transfer-project.ts`](../scripts/transfer-project.ts) | `npm run transfer` | Moves project(s) between orgs (e.g. sponsored → paid). Needs **personal** API key + permissions. **422** if any listed project has a **GitHub or Vercel** integration ([transfer limits](https://neon.com/docs/manage/orgs-project-transfer.md#via-api-for-automation-or-large-numbers-of-projects)). |
-| [`scripts/consumption-query.ts`](../scripts/consumption-query.ts) | `npm run consumption` | **`GET /consumption_history/v2/projects`**, usage-based metrics aligned with billing. |
-| [`scripts/auth-users.ts`](../scripts/auth-users.ts) | `npm run auth-users` | Neon **Auth** REST: **`meta`** (no API call, prints routing + SQL hint), **`create`**, **`delete`**. Requires Auth enabled on the branch first. |
-
-**Restore / bootstrap:** If the API returns **`ROOT_BRANCHES_LIMIT_EXCEEDED`**, the project has hit Neon’s **root-branch** limit for your plan. Delete old branches (preview restores, `bootstrap-*`, `before_restore_*`, orphaned **`main (old)`**) using **`delete-branch.ts`** or the Console, or point **`NEON_PROJECT_ID`** at an emptier project.
-
-### Compound checkpoints (agent platforms)
-
-These scripts cover **Neon snapshot + restore + branch ops** only, the **database slice** of a version. For agent platforms, a checkpoint usually binds **source revision**, **Neon snapshot/branch ids**, **secrets/env**, **deployment or preview URL**, **agent run metadata**, and **rollback/promotion state**. See **[COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md](COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md)**. Generic Neon branching guidance stays in **`neon-postgres`**.
-
----
-
-## Environment variables (by script)
-
-Create a local **`.env`** file and set only what you need.
-
-### Always
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_API_KEY` | All scripts |
-
-### Projects
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_ORG_ID` | `create-project.ts` (often required with personal keys) |
-| `NEON_PROJECT_NAME` | `create-project.ts` (optional; default `tenant-<timestamp>`) |
-| `NEON_PROJECT_ID` | `delete-project`, `branch`, `snapshot`, `list-snapshots`, `delete-snapshot`, `rename-snapshot`, `delete-branch`, `promote-safe-production`, `versioning-flow`, `auth-users`, `restore-snapshot` (with snapshot vars). Not used by `consumption-query.ts` (see **`CONSUMPTION_PROJECT_IDS`** below). |
-
-### Branches
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_PARENT_BRANCH_ID` | `branch.ts create`, optional; defaults to production branch id |
-| `NEON_BRANCH_ID` | `auth-users.ts`, **`delete-branch.ts`** |
-| `NEON_PROD_BRANCH_ID` | **`promote-safe-production.ts`**, optional; defaults to **main** / **production** branch |
-| `NEON_DEV_BRANCH_ID` | **`promote-safe-production.ts`**, required for **`promote`** and **`refresh-dev`** |
-| `NEON_BOOTSTRAP_DEV_BRANCH_NAME` | **`promote-safe-production.ts bootstrap-dev`**, default `dev` |
-| `NEON_SNAPSHOT_BOOTSTRAP_NAME` | **`bootstrap-dev`**, optional snapshot label |
-| `NEON_SNAPSHOT_PRE_PROMOTION_NAME`, `NEON_SNAPSHOT_DEV_CANDIDATE_NAME` | **`promote`**, optional snapshot labels |
-| `NEON_SNAPSHOT_REFRESH_NAME` | **`refresh-dev`**, optional |
-| `NEON_RESTORE_BACKUP_BRANCH_NAME` | **`promote-safe-production`** restore steps, optional backup branch name prefix |
-
-### Snapshots & versioning
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_SNAPSHOT_NAME` | `snapshot.ts`, optional label |
-| `NEON_SNAPSHOT_EXPIRES_AT` | `snapshot.ts`, optional RFC 3339 auto-deletion time |
-| `NEON_SNAPSHOT_LSN` | `snapshot.ts`, optional; mutually exclusive with default timestamp (advanced) |
-| `NEON_SNAPSHOT_ID` | `restore-snapshot.ts`, **`delete-snapshot.ts`**, **`rename-snapshot.ts`**, **`promote-safe-production.ts rollback-prod`** |
-| `NEON_SNAPSHOT_NEW_NAME` | **`rename-snapshot.ts`** |
-| `NEON_TARGET_BRANCH_ID` | `restore-snapshot.ts` |
-| `VERSION_BASELINE_NAME`, `VERSION_DEMO_BRANCH_NAME` | `versioning-flow.ts`, optional branch/snapshot name overrides |
-
-### Org transfer
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_SOURCE_ORG_ID`, `NEON_DESTINATION_ORG_ID` | `transfer-project.ts` |
-| `NEON_PROJECT_IDS` or `NEON_PROJECT_ID` | Comma-separated or single project id |
-
-Projects linked to **GitHub** or **Vercel** in Neon cannot be transferred; the transfer API responds with **422** for those project IDs. Remove or re-home the integration first, or provision a fresh project in the destination org. See [Transfer projects](https://neon.com/docs/manage/orgs-project-transfer.md).
-
-### Consumption API (v2)
-
-| Variable | Used by |
-|----------|---------|
-| `NEON_ORG_ID` | `consumption-query.ts` |
-| `CONSUMPTION_FROM`, `CONSUMPTION_TO` | RFC 3339 range |
-| `CONSUMPTION_GRANULARITY` | `hourly` \| `daily` \| `monthly` |
-| `CONSUMPTION_METRICS` | Optional comma list (defaults include compute + storage + transfer) |
-| `CONSUMPTION_PROJECT_IDS` | Optional comma-separated Neon project ids to include (this script does **not** read `NEON_PROJECT_ID`) |
-| `CONSUMPTION_LIMIT`, `CONSUMPTION_CURSOR` | Pagination |
-
-**Legacy account endpoint:** the legacy `GET /api/v2/consumption_history/account` endpoint has been retired. Use this repo’s **`consumption-query.ts`** (`GET /consumption_history/v2/projects`) for invoice-aligned, per-project metrics instead. If you still need legacy metric shapes, see [Query consumption metrics (legacy)](https://neon.com/docs/guides/consumption-metrics-legacy.md).
-
-**`metrics` values (v2):** pass a subset or all of: `compute_unit_seconds`, `root_branch_bytes_month`, `child_branch_bytes_month`, `instant_restore_bytes_month`, `snapshot_storage_bytes_month`, `public_network_transfer_bytes`, `private_network_transfer_bytes`, `extra_branches_month`. These are the strings accepted in `CONSUMPTION_METRICS` and by the API `metrics` parameter ([consumption metrics guide](https://neon.com/docs/guides/consumption-metrics.md#required-parameters)).
-
-### Neon Auth users
-
-| Variable | Used by |
-|----------|---------|
-| `USER_EMAIL`, `USER_NAME` | `auth-users.ts create` |
-| `AUTH_USER_ID` | `auth-users.ts delete` |
-
-Enable Auth on the branch once: `POST .../projects/{id}/branches/{id}/auth` with `better_auth`, see [Manage Neon Auth via the API](https://neon.com/docs/auth/guides/manage-auth-api.md).
-
----
-
-## Typical flows
-
-Commands below assume **current working directory** is **`scripts/`** (where **`dist/scripts/`** is written after **`npm run build`**).
-
-### Provision fleet tenants (free vs paid org)
-
-1. Store **`NEON_ORG_ID`** for each Neon org (free pool vs paid pool) and choose an **API key** that can create projects there ([details](../../../README.md#fleet-and-org-model-summary)).
-2. For each new customer, set **`NEON_ORG_ID`** (and optionally **`NEON_PROJECT_NAME`**) and run:
+For example, with the required inputs set:
 
 ```bash
-node --env-file=.env dist/scripts/create-project.js
+CONSUMPTION_METRICS=compute_unit_seconds,functions_invocations,ai_gateway_total_tokens,object_storage_bytes_month npm run consumption
 ```
 
-3. Persist **`projectId`** and **`DATABASE_URL`** from the JSON output in your control-plane database.
+For per-branch attribution and metrics available only at project level, see
+[Track consumption](pricing-and-plan-features.md#track-consumption).
 
-### Spin up a single tenant project
+## Managed Better Auth
 
-```bash
-node --env-file=.env dist/scripts/create-project.js
-```
+`npm run auth-users -- meta` distinguishes application users from Postgres
+roles. To manage app users, [enable Auth](https://neon.com/docs/auth/guides/manage-auth-api.md)
+on the branch first. Use `base_url` for Managed Better Auth. Store any
+one-time keys returned at creation securely; they may be empty for `better_auth`.
 
-### List branches, then create a branch (tenant sandbox / preview)
+Set `NEON_PROJECT_ID` and `NEON_BRANCH_ID` for both commands:
 
-```bash
-node --env-file=.env dist/scripts/branch.js list
-node --env-file=.env dist/scripts/branch.js create my-feature
-```
+- `npm run auth-users -- create` requires `USER_EMAIL` and accepts `USER_NAME`.
+- `npm run auth-users -- delete` deletes `AUTH_USER_ID`.
 
-Use this pattern to script **per-tenant** sandboxes from your control plane. Tutorials on branching concepts for a single app belong in **`neon-postgres`** and Neon’s branching guides, not duplicated here.
+## Snapshots and versioning
 
-### Database versioning (snapshots + restore)
+Use a disposable project for the demos. Snapshots require a root branch.
+Check [available branch and snapshot slots](pricing-and-plan-features.md)
+before starting. The commands below leave resources for you to inspect and
+clean up.
 
-End-to-end demo (creates a **child branch** named `versioning-demo-<timestamp>`):
+| Command | Behavior and inputs |
+| --- | --- |
+| `npm run snapshot` | Snapshot the default branch. Optional: `NEON_SNAPSHOT_NAME`, `NEON_SNAPSHOT_EXPIRES_AT` (RFC 3339) and `NEON_SNAPSHOT_LSN` instead of the current timestamp. |
+| `npm run list-snapshots` | List the project's snapshots. |
+| `npm run rename-snapshot` | Rename `NEON_SNAPSHOT_ID` to `NEON_SNAPSHOT_NEW_NAME`. |
+| `npm run delete-snapshot` | Delete `NEON_SNAPSHOT_ID`. |
+| `npm run versioning-flow` | Snapshot the default branch, create a child and restore the baseline onto the child. Optional: `VERSION_BASELINE_NAME`, `VERSION_DEMO_BRANCH_NAME`. |
+| `npm run restore-snapshot` | Immediately replace `NEON_TARGET_BRANCH_ID` with the contents of `NEON_SNAPSHOT_ID`. |
 
-```bash
-node --env-file=.env dist/scripts/versioning-flow.js
-```
+### Promotion and rollback
 
-Restore an arbitrary snapshot onto a branch:
+Run `npm run promote-safe -- <subcommand>`. Production defaults to the
+project's default branch; override with `NEON_PROD_BRANCH_ID`. Promotion
+replaces production's Postgres data, including Managed Better Auth data.
+The promoted snapshot omits writes made only to production since dev diverged.
+[Restores leave Object Storage and deployed Functions unchanged](https://neon.com/docs/concepts/branch-your-backend#limits-and-caveats).
+Coordinate any changes to them separately before resuming traffic.
 
-```bash
-node --env-file=.env dist/scripts/restore-snapshot.js
-# Needs NEON_SNAPSHOT_ID and NEON_TARGET_BRANCH_ID in .env
-```
+| Subcommand | Effect | Optional names |
+| --- | --- | --- |
+| `bootstrap-dev` | Snapshot production and restore to a separate dev root branch. Save `newDevBranchId` as `NEON_DEV_BRANCH_ID`. | `NEON_BOOTSTRAP_DEV_BRANCH_NAME`, `NEON_SNAPSHOT_BOOTSTRAP_NAME` |
+| `promote` | Snapshot production for rollback, snapshot the dev root `NEON_DEV_BRANCH_ID`, then replace production. Needs two free manual snapshot slots, so it won't fit the sponsored tier. | `NEON_SNAPSHOT_PRE_PROMOTION_NAME`, `NEON_SNAPSHOT_DEV_CANDIDATE_NAME` |
+| `refresh-dev` | Snapshot production and replace `NEON_DEV_BRANCH_ID`. | `NEON_SNAPSHOT_REFRESH_NAME` |
+| `rollback-prod` | Replace production with `NEON_SNAPSHOT_ID`, for example the `rollbackSnapshotId` from `promote`. | |
 
-### Move a customer from free org to paid org
+If an older `bootstrap-dev` replaced production, verify the active production
+ID and correct `NEON_PROD_BRANCH_ID` first. If the saved dev branch was
+deleted, unset `NEON_DEV_BRANCH_ID`. Run `bootstrap-dev` again with
+`NEON_BOOTSTRAP_DEV_BRANCH_NAME` set to an unused name, then save the new dev ID.
 
-```bash
-node --env-file=.env dist/scripts/transfer-project.js
-```
+The three replacement commands accept `NEON_RESTORE_BACKUP_BRANCH_NAME`.
+Each snapshot can be finalized only once. Track that status before offering
+another rollback, including for the baseline used by `versioning-flow`.
+After **any finalized restore**, use `restoredBranchId` for the new active
+branch. Keep the original target ID for cleanup. Update stored branch IDs
+and any corresponding environment variables, refresh connection strings for
+protected targets and verify the app before deleting the previous branch.
+See [database versioning](https://neon.com/docs/ai/ai-database-versioning.md).
 
-### Poll usage (invoice-aligned metrics)
-
-```bash
-node --env-file=.env dist/scripts/consumption-query.js
-```
-
-### Neon Auth app users (REST)
-
-```bash
-node --env-file=.env dist/scripts/auth-users.js meta
-```
-
----
-
-## Shared helpers
-
-[`scripts/utils.ts`](../scripts/utils.ts) holds **shared helpers** on top of the same **`@neon/sdk`** surface: a configured client factory (`neonClient` — `throwOnError` + `waitForReadiness`) and default-branch resolution (`getProductionBranchId`). The SDK itself handles **readiness polling**, retries, and typed errors, so the scripts no longer hand-roll an operation poller. For agent-facing Management API tools, see [SDK vs agent tools](../SKILL.md#sdk-vs-agent-tools).
-
----
-
-## Related docs
-
-- [README — fleet and org model](../../../README.md#fleet-and-org-model-summary) · [Neon Auth API](https://neon.com/docs/auth/guides/manage-auth-api.md) · [Postgres roles](https://neon.com/docs/manage/roles.md) · [Consumption metrics](https://neon.com/docs/guides/consumption-metrics.md).
-- [README](../../../README.md), Agent Program model (two orgs, keys, skills).
+The scripts handle the Neon part of a [compound checkpoint](COMPOUND_CHECKPOINTS_FOR_AGENT_PLATFORMS.md).
+The [example app routes](application-rest-api/CURL_REFERENCE.md) illustrate
+how your platform can expose that workflow to users.

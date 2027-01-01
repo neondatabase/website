@@ -102,7 +102,7 @@ Optionally, you can also run `pgroll rollback` at any point before completing th
 
 #### How `pgroll` manages multiple schema versions
 
-For each migration, `pgroll` creates a new, versioned schema (e.g., `public_01_initial`, `public_02_add_column`). These schemas do not contain the physical tables themselves but rather [views](/postgresql/postgresql-views) that point to the underlying tables in your main schema (e.g., `public`).
+For each migration, `pgroll` creates a new, versioned schema (e.g., `public_01_initial`, `public_02_add_column`). These schemas do not contain the physical tables themselves but rather [views](/postgresql/views) that point to the underlying tables in your main schema (e.g., `public`).
 
 For example, when you rename a column, the new version schema's view presents the column with its new name, while the old version schema's view continues to show the old name. This allows different application versions to interact with the same underlying data through different schema _lenses_, without knowing a migration is in progress.
 

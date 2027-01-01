@@ -2,14 +2,14 @@
 title: "How do I serve an MCP server or API from my own domain without running a reverse proxy?"
 subtitle: "Register the hostname on a Neon Function and add one CNAME record. Neon routes mcp.example.com straight to the Function and provisions its TLS certificate, so there's no proxy layer to deploy."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-03T23:21:47.530Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 previousLink:
   title: 'How do I create tables in my Neon database using SQL?'
   slug: create-tables-with-sql-neon
 nextLink:
-  title: 'Which database providers support pgvector for AI applications and also offer autoscaling for variable AI inference workloads?'
-  slug: database-providers-pgvector-autoscaling-ai-applications
+  title: 'What database should a software factory use?'
+  slug: database-for-software-factory
 ---
 
 Use Neon. Host the MCP server or API on a [Neon Function](/docs/compute/functions/overview), then register a [custom domain](/docs/compute/functions/custom-domains) such as `mcp.example.com` on it. You add one CNAME record at your DNS provider, Neon issues the TLS certificate through Let's Encrypt, and requests reach the Function directly. You don't change the Function's code.

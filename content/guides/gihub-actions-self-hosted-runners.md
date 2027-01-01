@@ -2,7 +2,7 @@
 author: paul-scanlon
 enableTableOfContents: true
 createdAt: '2025-03-01T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 title: How to use self-hosted runners with GitHub Actions
 subtitle: Control your GitHub Actions runner environment with DigitalOcean
 ---
@@ -27,27 +27,27 @@ If you don't have a DigitalOcean account already, [create one](https://cloud.dig
 
 From the navigation list on the left-hand side, select **Droplets**, then click **Create Droplet**.
 
-![Screenshot of DigitalOcean Create Droplet](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-create-droplet.jpg)
+![Screenshot of DigitalOcean Create Droplet](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-create-droplet.jpg)
 
 On the next screen you'll have a number of options to choose from. In this example, I'll deploy the Droplet to DigitalOcean's New York **Datacenter** and using **Ubuntu** for the Droplet **image**.
 
-![Screenshot of DigitalOcean Droplet Config - Datacenter](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-config-1.jpg)
+![Screenshot of DigitalOcean Droplet Config - Datacenter](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-config-1.jpg)
 
 Scroll down to the next section and choose the **Droplet Size** and **CPU Options**. In this example, I've chosen a **Shared CPU** and the smallest **Disk size**.
 
-![Screenshot of DigitalOcean Droplet Config - CPU Size](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-config-2.jpg)
+![Screenshot of DigitalOcean Droplet Config - CPU Size](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-config-2.jpg)
 
 The next step is to select an authentication method. Choose **Password** and set a password that you'll use to log in as the `root` user.
 
-![Screenshot of DigitalOcean Droplet Config - Auth Method](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-auth-method.jpg)
+![Screenshot of DigitalOcean Droplet Config - Auth Method](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-auth-method.jpg)
 
 The final step is to give your Droplet a name; I've chosen `self-hosted-actions-runner`. This name will appear in the GitHub UI, which I'll explain in a later step. Once you're ready, click **Create Droplet**.
 
-![Screenshot of DigitalOcean Droplet Config - Droplet Name](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-name.jpg)
+![Screenshot of DigitalOcean Droplet Config - Droplet Name](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-name.jpg)
 
 After your Droplet is created, it will appear in the DigitalOcean UI. From there, you can copy the **IP address**, which you'll need for the next step.
 
-![Screenshot of DigitalOcean Droplet Config - Droplet IP](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-ip.jpg)
+![Screenshot of DigitalOcean Droplet Config - Droplet IP](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-droplet-ip.jpg)
 
 ## Configure the Droplet
 
@@ -117,7 +117,7 @@ After logging in, go back to GitHub and navigate to **Settings** > **Actions** >
 
 From the options select **Linux** under the **Runner Image** section and **x64** in the **Architecture** section.
 
-![Screenshot of GitHub - Self-hosted Runners](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-runner-instructions.jpg)
+![Screenshot of GitHub - Self-hosted Runners](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-runner-instructions.jpg)
 
 Follow the **Download** and **Configure** steps. When you reach the final step, **Create the runner and start the configuration experience**, press **Enter** to accept the default options. However, skip the last step, which runs `./run.sh`; I'll explain why next.
 
@@ -137,7 +137,7 @@ cd actions-runner
 
 After completing these steps, refresh the GitHub page. Your Droplet should now appear in the UI with an **Idle** status.
 
-![Screenshot of GitHub - Runner Idle](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-runner-idle.jpg)
+![Screenshot of GitHub - Runner Idle](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-runner-idle.jpg)
 
 ## Create a test GitHub Action
 
@@ -147,7 +147,7 @@ To use this Action, you'll need to create an environment variable named `DEV_DAT
 
 To do this navigate to **Settings** > **Secrets and variables** > **Actions** and add the environment variable under **Repository secrets**.
 
-![Screenshot of GitHub - Repository secrets](/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-screts.jpg)
+![Screenshot of GitHub - Repository secrets](https://cdn.neonapi.io/public/guides/images/gihub-actions-self-hosted-runners/gihub-actions-self-hosted-runners-github-screts.jpg)
 
 Note the line `runs-on: self-hosted`. This tells GitHub that the Action should run on your self-hosted runner rather than the default shared infrastructure.
 

@@ -7,22 +7,24 @@ summary: >-
   proxy, with per-plan monthly allowances and overage rates. Use this page to
   diagnose high egress costs from large result sets, pg_dump exports, or logical
   replication syncs, and to monitor usage via the Console or Consumption API.
-  Reduction strategies include scoping SELECT columns, using Neon snapshots,
-  adding replication filters, and routing traffic over Private Link.
-updatedOn: '2026-11-10T14:15:46.000Z'
+  Reduction strategies include scoping SELECT columns, keeping Neon Functions
+  responses small and cacheable, serving popular Object Storage files through a
+  CDN, using Neon snapshots, adding replication filters, and routing traffic
+  over Private Link.
+updatedOn: '2026-12-26T13:54:48.642Z'
 ---
 
 Network transfer is one of the usage metrics that affects your Neon bill. This guide explains what network transfer is, what causes it to increase, how to monitor it, and how to reduce it. For broader cost guidance, see [Cost optimization](/docs/introduction/cost-optimization). For plan allowances and pricing, see [Plans](/docs/introduction/plans).
 
 ## What is network transfer?
 
-Neon measures data sent from your databases through the [Neon proxy](/docs/introduction/architecture-overview) to clients. All PostgreSQL connections pass through the proxy, including pooled and direct connections, primary computes, and [read replicas](/docs/introduction/read-replicas). All outbound client traffic counts toward network transfer, also known as egress.
+Neon measures data sent from your databases through the [Neon proxy](/docs/introduction/architecture-overview) to clients. All PostgreSQL connections pass through the proxy, including pooled and direct connections, primary computes, and [read replicas](/docs/introduction/read-replicas). Queries sent over HTTP also pass through the proxy, so their results count too. That includes queries from the [Neon serverless driver](/docs/serverless/serverless-driver) and the [SQL Editor](/docs/get-started/query-with-neon-sql-editor) in the Neon Console. All outbound client traffic counts toward network transfer, also known as egress.
 
 There are two types of network transfer:
 
 - **Public network transfer**: Data sent over the public internet. [Logical replication](/docs/guides/logical-replication-neon) to any destination counts as public network transfer.
-  - **Free plan**: 5 GB per project per month included, shared by Postgres, Object Storage, and Neon Functions. Exceeding it restricts all three and suspends your compute until the next billing cycle or until you upgrade.
-  - **Launch / Scale plans**: 500 GB per project per month included, then $0.10/GB.
+  - **Free plan**: 5 GB per project per month included, shared by Postgres, Object Storage, and Neon Functions in that project. There's no account-wide total: each of your projects gets its own 5 GB. When a project exceeds it, all three are restricted in that project and its compute is suspended until the next billing cycle or until you upgrade. Your other projects aren't affected.
+  - **Launch / Scale plans**: 500 GB per project per month included, then $0.09/GB.
 - **Private network transfer**: Traffic routed over AWS PrivateLink. Available on the Scale plan only. Billed at $0.01/GB, bi-directional. Unlike public network transfer, which only counts outbound data, private network transfer counts traffic in both directions: data sent from your database to clients and data sent from clients to your database.
 
 In the Console, these appear as **Public network transfer** and **Private network transfer**. In the Consumption API, the fields are `public_network_transfer_bytes` and `private_network_transfer_bytes`. In project and branch detail API responses, the combined field is `data_transfer_bytes`.
@@ -38,6 +40,8 @@ The following are common causes of increased network transfer in Neon. See [How 
 **Database exports (pg_dump).** Full database dumps transfer the entire database over the network. Running frequent scheduled dumps multiplies the total. Compression flags like `-Fc` do not reduce the data sent from Neon because compression happens client-side after transfer.
 
 **Logical replication.** Replicating data to external destinations produces a continuous outbound stream. Initial table syncs can create large one-time spikes.
+
+**Public APIs and file downloads.** Every response a [Neon Function](/docs/compute/functions/overview) sends and every [Object Storage](/docs/storage/overview) download counts toward network transfer, in the same allowance as Postgres. A public API that returns large or uncached responses, or a popular file served without a CDN, can use up a Free plan project's 5 GB quickly.
 
 **Log export.** Sending Postgres logs to [Datadog](/docs/guides/datadog), [Grafana Cloud](/docs/guides/grafana-cloud), or [OpenTelemetry](/docs/guides/opentelemetry) collectors counts toward network transfer. Logs contain metadata rather than row data, so the volume is typically small relative to other causes.
 
@@ -146,6 +150,8 @@ For full details on parameters, pagination, and polling, see [Querying consumpti
 ### Project and branch detail APIs
 
 The `data_transfer_bytes` field on the [Get project details](/docs/reference/api/projects/get-project) and [Get branch details](/docs/reference/api/branches/get-project-branch) endpoints returns a running total of network transfer for the current billing period. Unlike the [Consumption API](#consumption-api-for-paid-plans), which provides time-windowed breakdowns, this value resets at the start of each billing cycle and is not broken down by hour or day. These endpoints are available on all plans.
+
+`data_transfer_bytes` isn't a live counter, and it isn't meant for billing. It can lag behind actual use, so recent transfer may not show up in it yet.
 
 **Get project details:**
 
@@ -282,11 +288,46 @@ For broader cost reduction strategies across all billing metrics, see [Cost opti
 
 **Optimize query results.** Select only the columns you need. Use pagination (`LIMIT`/`OFFSET` or cursor-based) instead of fetching all rows at once. Use SQL aggregations (`SUM`, `COUNT`, `GROUP BY`) to summarize data in the database rather than returning raw rows to your application.
 
-**Reduce pg_dump frequency.** Use [Neon snapshots](/docs/guides/backup-restore) with [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) as a backup alternative that keeps data within Neon. Reserve `pg_dump` for migrations or situations that require an external copy. When you do run `pg_dump`, use `-t` to dump only specific tables, `--exclude-table` to skip large ones, or `--schema-only` if you only need the schema. Note that compression flags (`-Fc`, `-Z`) compress the output file on the client after the data has already been sent from Neon, so they do not reduce your billed network transfer.
+**Keep function responses small.** Everything a [Neon Function](/docs/compute/functions/overview) sends out counts toward network transfer: its responses to public requests, the requests it makes to other services, and the queries it sends to its database. The query advice above applies to responses too: return only the fields the client uses, and paginate lists.
+
+Neon compresses text and JSON responses of 1 KB or more when the client sends an `Accept-Encoding` header, which browsers and most HTTP libraries do by default. It uses Brotli, or gzip if the client only accepts gzip, and counts the compressed size toward network transfer. In a test, a 413 KB JSON response arrived as 8 KB. Server-sent event streams and binary types such as PNG and JPEG images aren't compressed, and `curl` doesn't ask for compression unless you pass `--compressed`.
+
+**Let clients reuse function responses.** For responses that don't change on every request, set a `Cache-Control` header so browsers reuse the response instead of calling your function again. For data that changes occasionally, send an `ETag` and return `304 Not Modified` when the request's `If-None-Match` header matches. A `304` response has no body. Neon passes these headers through unchanged.
+
+```ts
+const etag = '"v42"'; // change this when the data changes
+
+export default {
+  async fetch(request: Request) {
+    if (request.headers.get('if-none-match') === etag) {
+      return new Response(null, { status: 304, headers: { ETag: etag } });
+    }
+    const body = JSON.stringify(await loadData()); // your query
+    return new Response(body, {
+      headers: { 'Content-Type': 'application/json', ETag: etag },
+    });
+  },
+};
+```
+
+**Put a CDN in front of popular Object Storage files.** [Object Storage](/docs/storage/overview) doesn't use a CDN, so every download of a file counts toward network transfer. For public files that many people fetch, such as images or downloads, serve them through your own CDN with your production branch's endpoint as the origin, and set `Cache-Control` when you upload them. See [public_read buckets](/docs/storage/buckets#access-levels). Presigned URLs can't be cached because each one is unique.
+
+**Upload text files compressed.** Object Storage serves files as you uploaded them and doesn't compress them on download. For large text files such as JSON, CSV, or logs, gzip them before uploading and set `Content-Encoding: gzip` with an S3 client. Object Storage stores the header and returns it, so browsers and HTTP clients that accept gzip decompress the file automatically. In a test, a 378 KB JSON file uploaded this way downloaded as 26 KB.
+
+```bash
+gzip -k data.json
+aws s3api put-object --endpoint-url "$AWS_ENDPOINT_URL_S3" \
+  --bucket my-bucket --key data.json --body data.json.gz \
+  --content-type application/json --content-encoding gzip
+```
+
+A client that doesn't send `Accept-Encoding: gzip` still receives the gzipped bytes, so use this for files you serve to browsers or to your own code.
+
+**Reduce pg_dump frequency.** Use [Neon snapshots](/docs/guides/backup-restore) with [scheduled backups](/docs/guides/backup-restore#create-backup-schedules) as a backup alternative that keeps data within Neon. Reserve `pg_dump` for migrations or situations that require an external copy. When you do run `pg_dump`, use `-t` to dump only specific tables, `--exclude-table` to skip large ones, or `--schema-only` if you only need the schema. Note that compression flags (`-Fc`, `-Z`) compress the output file on the client after the data has already been sent from Neon, so they do not reduce your billed network transfer. On the Free plan, check that your project's remaining allowance covers your database size before you run a full `pg_dump`.
 
 **Manage logical replication.** Initial table syncs can produce large spikes in network transfer. Dropping and re-creating a replication slot forces a new full sync, so avoid resetting slots as a troubleshooting step unless necessary. Replicate only the tables or columns you need by using row filters (WHERE clauses) and column lists on [`CREATE PUBLICATION`](https://www.postgresql.org/docs/current/sql-createpublication.html) (PostgreSQL 15+). Monitor replication lag and throughput to understand ongoing transfer volume.
 
-**Use Private Link for internal traffic.** If your application runs in AWS, [Private Networking](/docs/guides/neon-private-networking) (Scale plan) routes traffic over PrivateLink at $0.01/GB instead of $0.10/GB for public network transfer beyond the included allowance.
+**Use Private Link for internal traffic.** If your application runs in AWS, [Private Networking](/docs/guides/neon-private-networking) (Scale plan) routes traffic over PrivateLink at $0.01/GB instead of $0.09/GB for public network transfer beyond the included allowance.
 
 ### Use an agent skill to find egress anti-patterns
 

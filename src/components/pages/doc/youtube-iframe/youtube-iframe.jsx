@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
 
+import JsonLd from 'components/shared/json-ld';
 import { cn } from 'utils/cn';
+import manifest from 'utils/data/youtube-videos.json';
+
+import getVideoJsonLd from './get-video-json-ld';
 
 const YoutubeIframe = ({
   embedId,
@@ -30,6 +34,8 @@ const YoutubeIframe = ({
     params.set('controls', '0');
   }
 
+  const videoJsonLd = getVideoJsonLd(embedId, manifest);
+
   return (
     <figure
       className={cn(
@@ -48,6 +54,7 @@ const YoutubeIframe = ({
         loading={autoplay ? 'eager' : 'lazy'}
         allowFullScreen
       />
+      {videoJsonLd && <JsonLd id={`video-${embedId.split('?', 1)[0]}`} data={videoJsonLd} />}
     </figure>
   );
 };

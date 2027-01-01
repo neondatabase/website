@@ -12,7 +12,7 @@ summary: >-
   for B-tree fragmentation metrics. GIN and hash index stats are covered by
   `pgstatginindex()` and `pgstathashindex()`.
 enableTableOfContents: true
-updatedOn: '2026-07-22T19:54:54.241Z'
+updatedOn: '2026-11-29T12:21:56.756Z'
 ---
 
 The `pgstattuple` extension provides a suite of functions to inspect the physical storage of Postgres tables and indexes at a detailed, tuple (row) level. It offers insights into issues like table and index bloat, fragmentation, and overall space utilization, which are crucial for performance tuning and storage management.
@@ -139,7 +139,10 @@ The `pgstattuple_approx(relation regclass)` function offers a faster way to get 
 SELECT * FROM pgstattuple_approx('your_table_name');
 ```
 
-Use this function for large tables where a full `pgstattuple()` scan would be too slow or resource-intensive for frequent checks. - Output columns are similar to `pgstattuple()`, but with `approx_` prefixes for estimated values (for example, `approx_tuple_count`, `approx_free_space`). - `dead_tuple_count` and `dead_tuple_len` are exact.
+Use this function for large tables where a full `pgstattuple()` scan would be too slow or resource-intensive for frequent checks.
+
+- The output columns are similar to `pgstattuple()`, but estimated values use an `approx_` prefix (for example, `approx_tuple_count` and `approx_free_space`).
+- `dead_tuple_count` and `dead_tuple_len` are exact.
 
 ### Analyzing B-tree index statistics with `pgstatindex()`
 

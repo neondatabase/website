@@ -196,7 +196,7 @@ first_name  |  last_name
 ...
 ```
 
-### 3\) EXISTS and NULL example
+### 4\) EXISTS and NULL example
 
 The following example returns all rows from the `customer` table because the subquery in the `EXISTS` operator returns `NULL`:
 

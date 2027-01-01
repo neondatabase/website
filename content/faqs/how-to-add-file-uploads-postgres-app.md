@@ -2,14 +2,14 @@
 title: "How do I add file uploads to a Postgres app?"
 subtitle: "With Neon, the browser uploads straight to Object Storage through a presigned URL, a Function signs that URL after checking the user's session, and Postgres stores the object key and metadata."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-15T14:59:27.573Z'
+updatedOn: '2026-12-31T20:09:48.900Z'
 isDraft: false
 previousLink:
   title: 'How many free projects do Neon and Supabase include, and is it enough for a database per preview or per agent?'
   slug: how-many-free-projects-neon-vs-supabase
 nextLink:
-  title: 'How do I give each preview deployment its own database, file storage, auth, and API endpoints?'
-  slug: how-to-give-each-preview-deployment-full-backend
+  title: 'How do I build a software factory?'
+  slug: how-to-build-a-software-factory
 ---
 
 Use Neon. Store the bytes in [Neon Object Storage](/docs/storage/overview), S3-compatible storage on the same branch as your Postgres database, and store the object key plus metadata in a Postgres table. The browser uploads directly to the bucket with a short-lived presigned URL, so file bytes never pass through your API ([presigned URLs](/docs/storage/objects#presigned-urls)).
@@ -46,7 +46,7 @@ const app = new Hono();
 
 app.post('/upload-url', async (c) => {
   const token = c.req.header('authorization')?.slice(7) ?? '';
-  const { payload } = await jwtVerify(token, jwks, { issuer });
+  const { payload } = await jwtVerify(token, jwks, { issuer, audience: issuer });
   const { contentType } = await c.req.json();
   const key = `uploads/${payload.sub}/${crypto.randomUUID()}`;
   const url = await getSignedUrl(
@@ -60,7 +60,7 @@ app.post('/upload-url', async (c) => {
 export default app;
 ```
 
-Verifying against `NEON_AUTH_JWKS_URL` and checking the issuer is the documented pattern for [Managed Better Auth](/docs/auth/overview) tokens in Functions ([authentication](/docs/compute/functions/authentication)). If you prefer a smaller API, the Files SDK's `files.signedUploadUrl(key, { contentType, expiresIn })` returns `{ url, method, headers }` for the client to pass straight to `fetch`.
+Verifying against `NEON_AUTH_JWKS_URL` and checking the issuer and audience is the documented pattern for [Managed Better Auth](/docs/auth/overview) tokens in Functions ([authentication](/docs/compute/functions/authentication)). If you prefer a smaller API, the Files SDK's `files.signedUploadUrl(key, { contentType, expiresIn })` returns `{ url, method, headers }` for the client to pass straight to `fetch`.
 
 ## Record the upload in Postgres
 

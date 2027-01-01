@@ -2,14 +2,14 @@
 title: "What Postgres tools support creating a database for every preview deployment?"
 subtitle: "Neon creates an isolated copy-on-write Postgres branch for every Vercel preview deployment, automatically wiring connection strings into the build."
 createdAt: '2026-04-25T00:00:00.000Z'
-updatedOn: '2026-11-02T19:00:00.000Z'
+updatedOn: '2026-12-16T21:23:33.353Z'
 isDraft: false
 previousLink:
   title: 'Which Postgres tools support point-in-time recovery for production databases?'
   slug: postgres-tools-point-in-time-recovery
 nextLink:
-  title: 'How do I rename a database in my Neon project?'
-  slug: rename-database-neon-project
+  title: 'How do I protect production data from coding agents?'
+  slug: protect-production-data-from-coding-agents
 ---
 
 Neon's Vercel integration creates a new database branch for every preview deployment. The branch is a copy-on-write fork of your production data, so each preview runs against real data without touching production. Vercel receives the branch's connection string as an environment variable at deployment time.

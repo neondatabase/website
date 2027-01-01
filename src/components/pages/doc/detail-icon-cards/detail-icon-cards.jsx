@@ -275,6 +275,18 @@ const DetailIconCards = ({
         // this flag, so cards without a lockup render exactly as before.
         const isLockup = appearance === 'home' && !withNumbers && !!lockup && !!Icon;
 
+        const isStatic = !href;
+        const Card = isStatic ? 'div' : Link;
+        const cardProps = isStatic
+          ? {}
+          : { to: href, tagName: 'DocsNavCard', tagText: children, ...(target && { target }) };
+        const cardThemeClassName = isStatic
+          ? cardTheme.card
+              .split(' ')
+              .filter((className) => !className.includes('hover:'))
+              .join(' ')
+          : cardTheme.card;
+
         return (
           <li
             className={cn(
@@ -283,19 +295,17 @@ const DetailIconCards = ({
             )}
             key={index}
           >
-            <Link
+            <Card
               className={cn(
-                'group/detail-card relative flex w-full flex-col p-5 transition-colors duration-200',
+                'relative flex w-full flex-col p-5 transition-colors duration-200',
+                !isStatic && 'group/detail-card',
                 cols === 3 && appearance !== 'home' && 'p-4 md:p-5',
                 appearance === 'home' && (isLockup ? 'p-[15px]' : 'min-h-[173.75px] p-4'),
-                withNumbers &&
-                  'bg-[#479A79] text-white hover:bg-[#2F7B5D] dark:bg-[#2F7B5D] dark:hover:bg-[#479A79]',
-                !withNumbers && cardTheme.card
+                withNumbers && 'bg-[#479A79] text-white dark:bg-[#2F7B5D]',
+                withNumbers && !isStatic && 'hover:bg-[#2F7B5D] dark:hover:bg-[#479A79]',
+                !withNumbers && cardThemeClassName
               )}
-              to={href}
-              tagName="DocsNavCard"
-              tagText={children}
-              {...(target && { target })}
+              {...cardProps}
             >
               {(withNumbers || cardTheme.withPattern) && (
                 <Image
@@ -412,7 +422,7 @@ const DetailIconCards = ({
                   {description}
                 </p>
               </div>
-            </Link>
+            </Card>
           </li>
         );
       })}

@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/cover.jpg
-  alt: null
+  alt: 'Coupon reading 100k off for the first year with Y Combinator and Neon Postgres stamps'
 isFeatured: false
 seo:
   title: 'Calling all YC startups: we have a special deal for you - Neon'
-  description: '$100k /year worth of credits. Plus, we’ll match any competitor’s offer'
+  description: 'Y Combinator startups can claim $100k in Neon credits for their first year, and Neon will match a better competitor offer. How to apply and why to branch.'
   keywords: []
   noindex: false
   ogTitle: 'Calling all YC startups: we have a special deal for you - Neon'
@@ -34,13 +34,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/neon-yc-startups-1024x576-8807df5a.jpg)
+![Neon coupon for Y Combinator startups: 100k off for the first year, with a Neon Postgres stamp](https://cdn.neonapi.io/public/images/pages/blog/calling-all-yc-startups-we-have-a-special-deal-for-you/neon-yc-startups-1024x576-8807df5a.jpg)
 
 YC startups: we know the grind (customer obsession, rapid iterations, the need to scale _with tight budgets_) so we’re rolling out a special deal for you.
 
 **If you’re in Y Combinator, you can claim $100k worth of Neon credits for your first year. And if you stumble upon a better deal somewhere else, let us know. We’ll match it.**
 
-To apply, just leave us your email [here](https://neon.tech/yc-startups).
+To apply, just leave us your email [here](https://neon.com/startups).
 
 ## Why building on Neon
 
@@ -59,4 +59,4 @@ Multiple database branches can be used simultaneously to test different fixes or
 
 ## Jump aboard
 
-If you’re a YC startup, [send us your contact info](https://neon.tech/yc-startups) and claim your deal.
+If you’re a YC startup, [send us your contact info](https://neon.com/startups) and claim your deal.

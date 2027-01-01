@@ -767,7 +767,7 @@ type User struct {
 
 For more complex indexing requirements, use migrations as shown in the previous section.
 
-For more information on indexing and optimizing database performance, see the [Postgres indexes tutorial](/postgresql/postgresql-indexes).
+For more information on indexing and optimizing database performance, see the [Postgres indexes tutorial](/postgresql/indexes).
 
 ## Complete application example
 

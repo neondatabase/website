@@ -1,0 +1,48 @@
+.track {
+  --gap: 2.5rem;
+  gap: var(--gap);
+  overflow: clip;
+}
+
+.track::before,
+.track::after {
+  width: 8%;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .track:hover ul {
+    animation-play-state: paused;
+  }
+}
+
+.track:active ul {
+  animation-play-state: paused;
+}
+
+/* Keep every project reachable when navigating with the keyboard or without motion. */
+.track:has(a:focus-visible) {
+  overflow-x: auto;
+}
+
+.track:has(a:focus-visible) ul {
+  animation: none;
+}
+
+.track:has(a:focus-visible)::before,
+.track:has(a:focus-visible)::after,
+.track:has(a:focus-visible) ul[aria-hidden='true'] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    overflow-x: auto;
+  }
+
+  .track::before,
+  .track::after,
+  .track ul[aria-hidden='true'] {
+    display: none;
+  }
+}

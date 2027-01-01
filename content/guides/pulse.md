@@ -2,7 +2,7 @@
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-12-17T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 title: Building a real-time AI voice assistant with ElevenLabs
 subtitle: A step-by-step guide to building your own AI voice assistant in a Next.js application with ElevenLabs and Postgres
 ---
@@ -77,19 +77,19 @@ Use this connection string as an environment variable designated as `DATABASE_UR
 
 To create a customizable agent, go to ElevenLabs' [AI Agents](https://elevenlabs.io/app/conversational-ai) and click the `Create an AI agent` button.
 
-![](/guides/images/pulse/agent-1.png)
+![](https://cdn.neonapi.io/public/guides/images/pulse/agent-1.png)
 
 Next, give it a name and select the kind of agent you want. For this guide, start with a `Blank template`.
 
-![](/guides/images/pulse/agent-2.png)
+![](https://cdn.neonapi.io/public/guides/images/pulse/agent-2.png)
 
 Next, copy the Agent ID displayed just below the customized name of your agent (here, `Custom`). You will use this Agent ID as the `AGENT_ID` environment variable in your application.
 
-![](/guides/images/pulse/agent-3.png)
+![](https://cdn.neonapi.io/public/guides/images/pulse/agent-3.png)
 
 Next, go to `Advanced > Client Events` in your Agent settings, and add two events named `agent_response` and `user_transcript`.
 
-![](/guides/images/pulse/agent-4.png)
+![](https://cdn.neonapi.io/public/guides/images/pulse/agent-4.png)
 
 Finally, go to [API Keys](https://elevenlabs.io/app/settings/api-keys), create an API key and use the value obtained as `XI_API_KEY` environment variable in your application.
 

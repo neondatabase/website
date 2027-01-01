@@ -874,7 +874,7 @@ describe('toAgentMarkdown', () => {
   it('adds the index and agent skills lines under the breadcrumb only with pageHeader', () => {
     const page = toAgentMarkdown(op, { pageHeader: true });
     expect(page).toMatch(
-      /^> API Reference \/ Project \/ List projects\n> Full Neon documentation index: https:\/\/neon\.com\/docs\/llms\.txt\n>\n> Agent skills: /
+      /^> API Reference \/ Project \/ List projects\n> Neon is a [^\n]*\n> Full Neon documentation index: https:\/\/neon\.com\/docs\/llms\.txt\n>\n> Agent skills: /
     );
     expect(page.split(AGENT_SKILLS_NOTE)).toHaveLength(2);
     // Per-tag pages reuse toAgentMarkdown for each operation, so the default stays bare.
@@ -1040,7 +1040,9 @@ describe('generateApiMd', () => {
     // api.md is included in the docs llms-full.txt, which strips each page's header with
     // stripNavigationContext(). A header it doesn't recognize would leave the agent lines in.
     const md = generateApiMd({});
-    expect(md).toMatch(/^> This page location: API Reference\n> Full Neon documentation index: /);
+    expect(md).toMatch(
+      /^> This page location: API Reference\n> Neon is a [^\n]*\n> Full Neon documentation index: /
+    );
     expect(md).toContain(AGENT_SKILLS_NOTE);
     const stripped = stripNavigationContext(md);
     expect(stripped.startsWith('# Neon API Reference')).toBe(true);

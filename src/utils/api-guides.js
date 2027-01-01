@@ -21,7 +21,7 @@ const getAuthor = (id) => {
     return {
       slug: id,
       ...authorData,
-      photo: `/guides/authors/${id}.jpg`,
+      photo: authorData.photo ?? `/guides/authors/${id}.jpg`,
     };
   } catch (_e) {
     return null;

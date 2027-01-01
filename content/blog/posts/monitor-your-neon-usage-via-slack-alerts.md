@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/screenshot-2025-01-31-at-104751percente2percent80percentafam-1024x525-412d68b7.png
-  alt: null
+  alt: 'Slack message from the Neon app listing Usage Statistics, Data Transfer, Compute time and Storage'
 isFeatured: false
 seo:
   title: Monitor Your Neon Usage Via Slack Alerts - Neon
@@ -33,13 +33,13 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/screenshot-2025-01-31-at-104751percente2percent80percentafam-1024x525-412d68b7.png
 ---
 
-![Post image](https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/screenshot-2025-01-31-at-104751percente2percent80percentafam-1024x525-412d68b7.png)
+![Illustration of a Neon Slack app message with usage statistics for data transfer, compute time and storage](https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/screenshot-2025-01-31-at-104751percente2percent80percentafam-1024x525-412d68b7.png)
 
 <Admonition type="warning" title="Update (November 2025)">
 This version of the Slack App is now deprecated. If you're looking for something similar, [tell us on Discord](https://neon.com/discord).
 </Admonition>
 
-We’ve shipped a Slack app to make it easier to monitor your Neon consumption metrics. By adding the app to your Slack, **you’ll receive automatic notifications when you reach your plan limits for compute hours, storage, or data transfer.** To install the app, follow the instructions [here](https://neon.com/docs/manage/slack-app#setup).
+We’ve shipped a Slack app to make it easier to monitor your Neon consumption metrics. By adding the app to your Slack, **you’ll receive automatic notifications when you reach your plan limits for compute hours, storage, or data transfer.** To install the app, follow the instructions here.
 
 <video autoPlay muted loop width="1920" height="1080">
 <source src="https://cdn.neonapi.io/public/videos/pages/blog/monitor-your-neon-usage-via-slack-alerts/slack-app-ffd470ab.mp4" />
@@ -49,7 +49,7 @@ We’ve shipped a Slack app to make it easier to monitor your Neon consumption m
 
 **If you install the Neon Slack app, this will happen automatically.** When you reach a limit, you’ll see a notification like this:
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/ad4nxdvq1dlojpfhbwsa2ecjyjynati0ewi6w4mvsrdijuj415d3jfn2egwrvgs1d-qal5d82xkek499ehl5as7lb07s1jjqcokdc4caphynov5jfblkd0wfrx7recvwahavbr2d1y-13198715.png)
+![Neon Slack App alert, Compute Limit Approaching: 183.1 of 191.9 Free Plan compute hours used this month](https://cdn.neonapi.io/public/images/pages/blog/monitor-your-neon-usage-via-slack-alerts/ad4nxdvq1dlojpfhbwsa2ecjyjynati0ewi6w4mvsrdijuj415d3jfn2egwrvgs1d-qal5d82xkek499ehl5as7lb07s1jjqcokdc4caphynov5jfblkd0wfrx7recvwahavbr2d1y-13198715.png)
 
 You can also check at any moment how your consumption is doing. To do so, run this command in a Slack DM:
 
@@ -63,4 +63,4 @@ And you’ll see a summary of the main usage metrics:
 
 ## Install it and tell us what you think
 
-[Follow the instructions in the docs](https://neon.com/docs/manage/slack-app#setup) to install the app and view the full list of available commands. If there are other notifications you’d like to see in Slack, let us know by running `/neon feedback` in a Slack DM!
+[Follow the instructions in the docs (archived)](https://github.com/neondatabase/website/blob/906fcd0c04a78a553f180ec7beba40abc6b00d4c/content/docs/manage/slack-app.md#setup) to install the app and view the full list of available commands. If there are other notifications you’d like to see in Slack, let us know by running `/neon feedback` in a Slack DM!

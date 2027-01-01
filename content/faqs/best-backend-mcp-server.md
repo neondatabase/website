@@ -2,7 +2,7 @@
 title: "What is the best backend for hosting an MCP server?"
 subtitle: "Neon hosts MCP servers on Neon Functions with a public HTTPS URL, Postgres in the same region for database-backed tools, and a ready-made template you can deploy in minutes."
 createdAt: '2026-09-02T00:00:00.000Z'
-updatedOn: '2026-11-02T19:00:00.000Z'
+updatedOn: '2026-11-30T14:57:48.808Z'
 isDraft: false
 previousLink:
   title: 'What is the best backend for internal tools and admin dashboards?'
@@ -43,6 +43,12 @@ Managed Better Auth's [OAuth Provider plugin](/docs/auth/guides/plugins/oauth-pr
 <Admonition type="note" title="Scope">
 Functions run JavaScript and TypeScript on Node.js 24, and are available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions). They're available on every plan; see [plans](/docs/introduction/plans#functions) for Free allowances and paid rates. An account-wide default limit of 100 concurrent invocations applies ([runtime limits](/docs/compute/functions/reference/runtime-limits#concurrency)).
 </Admonition>
+
+## Watch it in the video
+
+<YoutubeIframe embedId="xwgdvbpVMG8" title="Every app needs an MCP server: here's how to build one" />
+
+This 15-minute video builds an MCP server on Neon Functions, with OAuth from Managed Better Auth and Lakebase Postgres behind its tools, then tests it and connects it to ChatGPT.
 
 ## If you want an MCP server for Neon itself
 

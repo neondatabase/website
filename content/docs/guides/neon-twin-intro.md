@@ -12,10 +12,10 @@ summary: >-
   production fidelity your workflow requires.
 enableTableOfContents: true
 isDraft: false
-updatedOn: '2026-11-13T19:02:39.000Z'
+updatedOn: '2026-12-12T14:19:44.251Z'
 ---
 
-<CTA title="Explore our dev/test use case" description="Move development and testing to Neon; keep production right where it is.<br/><br/>Read more about our dev/test use case <a href='/use-cases/dev-test'>here</a>."></CTA>
+<CTA title="Explore branching workflows" description="Move development and testing to Neon; keep production right where it is.<br/><br/>Read more about branching workflows <a href='/use-cases/branching-workflows'>here</a>."></CTA>
 
 ## What is a Neon Twin?
 

@@ -44,6 +44,15 @@ const createResult = (services = []) => ({
       ...(services.includes('auth')
         ? { auth: { base_url: 'https://preview.example.com/auth' } }
         : {}),
+      ...(services.includes('realtime')
+        ? {
+            realtime: {
+              url: 'wss://ep-preview.rt.example.com/',
+              secret: 'realtime-demo-only-secret',
+              allowed_origins: [],
+            },
+          }
+        : {}),
     },
   },
   capabilities: [
@@ -86,6 +95,7 @@ describe('Claimable Neon provisioning form', () => {
     expect(screen.getByText('A temporary database is always included.')).toBeVisible();
     expect(screen.getByText('Query over HTTPS. Stays enabled after claim.')).toBeVisible();
     expect(screen.getByText('Add authentication. Stays enabled after claim.')).toBeVisible();
+    expect(screen.getByText('Live SQL queries. Stays enabled after claim.')).toBeVisible();
     expect(screen.getByText(/No account or payment details required/)).toHaveTextContent(
       'No account or payment details required. Unclaimed projects expire in 72 hours and are capped at 100 MB storage and 1 GB transfer.'
     );
@@ -94,6 +104,10 @@ describe('Claimable Neon provisioning form', () => {
       'false'
     );
     expect(screen.getByRole('button', { name: /Managed Better Auth/ })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    expect(screen.getByRole('button', { name: /Realtime/ })).toHaveAttribute(
       'aria-pressed',
       'false'
     );
@@ -109,6 +123,7 @@ describe('Claimable Neon provisioning form', () => {
       ['data-api', 'auth'],
       'This project includes Lakebase Postgres, Data API, and Auth.',
     ],
+    [['Realtime'], ['realtime'], 'This project includes Lakebase Postgres and Realtime.'],
   ])('submits the existing API contract for %j', async (labels, services, resultSummary) => {
     resolveRequest(createResult(services));
     render(<Provisioner />);
@@ -212,6 +227,48 @@ describe('Claimable Neon provisioning form', () => {
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
     });
     expect(await screen.findByRole('tooltip')).toHaveTextContent('The Data API stays enabled.');
+  });
+
+  it('capitalizes the stay-enabled list when it starts with the Data API', async () => {
+    resolveRequest(createResult(['data-api', 'realtime']));
+    render(<Provisioner />);
+    submit();
+    await screen.findByText('Project ready');
+    await waitFor(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'More info.' }));
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'The Data API and Realtime stay enabled.'
+    );
+  });
+
+  it('shows Realtime credentials and says the claim rotates the Realtime secret', async () => {
+    const result = createResult(['data-api', 'auth', 'realtime']);
+    resolveRequest(result);
+    render(<Provisioner />);
+    submit();
+    await screen.findByRole('heading', {
+      name: 'This project includes Lakebase Postgres, Data API, Auth, and Realtime.',
+    });
+    expect(screen.getByText(result.credentials.services.realtime.url)).toBeVisible();
+    expect(screen.getByText(result.credentials.services.realtime.secret)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Copy NEON_REALTIME_SECRET' }));
+    expect(copyToClipboard).toHaveBeenCalledWith(result.credentials.services.realtime.secret);
+    await waitFor(() => {
+      fireEvent.focus(screen.getByRole('button', { name: 'More info.' }));
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
+    const warning = await screen.findByRole('tooltip');
+    expect(warning).toHaveTextContent(
+      'Continuing to Neon on the claim page rotates DATABASE_URL and NEON_REALTIME_SECRET.'
+    );
+    expect(warning).toHaveTextContent(
+      'After the transfer finishes, pull new ones from the Neon console.'
+    );
+    expect(warning).toHaveTextContent(
+      'Managed Better Auth, the Data API, and Realtime stay enabled.'
+    );
   });
 
   it('shows denied capabilities without suggesting they were granted', async () => {

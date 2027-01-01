@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/email-otp
-updatedOn: '2026-11-05T12:32:49.453Z'
+updatedOn: '2027-01-01T14:26:39.879Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides full support for Email OTP plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Email OTP plugin.
@@ -28,7 +28,7 @@ Managed Better Auth UI and Neon SDK are client-side SDKs, so you only invoke the
 ## Prerequisites
 
 - A Neon project with **Auth enabled**
-- **Sign-up and Sign-in with Email** enabled in your project's **Settings** → **Better Auth**.
+- **Sign-up and Sign-in with Email** configured in your project's **Settings** → **Better Auth**. Both Email OTP and email and password sign-up require **Sign-in with Email**. Turning it off makes all Email OTP endpoints unavailable, including verification codes and OTP password reset. **Sign-up with Email** is also required for new users to register with Email OTP.
 
   <Admonition type="note" title="Email verification during sign-up">
   To use Email OTP for sign-up verification, enable **Verify at Sign-up** and select **Verification code** under **Verification method**.
@@ -56,7 +56,7 @@ import { emailOtpPlugin } from '@/lib/auth/email-otp-plugin'; // [!code ++]
 </AuthProvider>
 ```
 
-Add the plugin's views to your auth route's paths with `emailOtpPlugin().viewPaths.auth` from `@better-auth-ui/core/plugins/email-otp`. The UI plugin doesn't enable Email OTP on your branch; enable it in Managed Better Auth first.
+Add the plugin's views to your auth route's paths with `emailOtpPlugin().viewPaths.auth` from `@better-auth-ui/core/plugins/email-otp`. The UI plugin doesn't change your branch's settings; Email OTP works once **Sign-up and Sign-in with Email** is on (see [Prerequisites](#prerequisites)).
 
 Users can now sign in with Email OTP by selecting the option on the sign-in screen and entering the one-time code sent to their email.
 
@@ -102,7 +102,7 @@ export async function signInWithOtp(email: string, otp: string) {
 }
 ```
 
-> For more details, see the [Sign in with OTP code](/docs/reference/javascript-sdk#auth-signinwithemailotp) in Neon SDK.
+> For more details, see the [Sign in with OTP code](/docs/reference/javascript-sdk#auth-signinwithotp) in Neon SDK.
 
 ### Verify email with OTP
 
@@ -197,6 +197,10 @@ To sign the user out of every existing session after an OTP reset, turn on [Revo
 Email OTP codes are time-limited and rate-limited.
 
 If users exceed the allowed verification attempts, the API returns an error code like `TOO_MANY_ATTEMPTS` and the user must request a new code.
+
+Sign-in with Email OTP creates the account when the code is verified, so it follows the sign-up switch in your project's email and password settings. With sign-up disabled, a `sign-in` code request for an email with no account returns the same `200` as a request for an existing account, but no email is sent and no `send.otp` webhook fires. Verifying any code for that email then fails with `INVALID_OTP`. The identical response keeps the request from revealing which emails have accounts.
+
+If you deliver codes through a [`send.otp` webhook](/docs/auth/guides/webhooks#sendotp-event-data), a delivery failure also returns `200` to the caller, so monitor deliveries on your receiver.
 
 ## Email provider configuration
 

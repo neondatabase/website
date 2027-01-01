@@ -4,7 +4,7 @@ subtitle: Use Lakebase Postgres to orchestrate multi-node hyperparameter tuning 
 author: sam-harri
 enableTableOfContents: true
 createdAt: '2024-10-28T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 In this guide, you'll learn how to set up distributed hyperparameter tuning for machine learning models across multiple nodes using Kubernetes. You'll use Optuna, a Bayesian optimization library, to tune models built with libraries like scikit-learn, XGBoost, PyTorch, and TensorFlow/Keras.
@@ -493,7 +493,7 @@ stern .
 
 The first pod creates a new study, and the other pods join it. Each pod then runs a trial, logs the result, and creates a new trial based on the previous results stored in the database.
 
-![Stern Logs](/guides/images/optuna-hyperprameter-kubernetes/k8s-example-logs.png)
+![Stern Logs](https://cdn.neonapi.io/public/guides/images/optuna-hyperprameter-kubernetes/k8s-example-logs.png)
 
 To see Kubernetes fault tolerance in action, you can delete one of the pods, and see that the job is automatically restarted on a new pod. First, find the running pods and choose one to delete:
 
@@ -509,7 +509,7 @@ kubectl delete pod <POD_NAME>
 
 In the stern logs, you can see the pod getting removed, and a new pod being created to replace it, all while continuing the same study as before.
 
-![Delete Pod Stern Logs](/guides/images/optuna-hyperprameter-kubernetes/deletepod-logs.png)
+![Delete Pod Stern Logs](https://cdn.neonapi.io/public/guides/images/optuna-hyperprameter-kubernetes/deletepod-logs.png)
 
 ## Conclusion
 

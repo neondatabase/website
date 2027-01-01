@@ -11,6 +11,7 @@ import {
   registryCategoryLabel,
   registryEnvironmentRequiredLabel,
   registryProviderLabel,
+  registrySourceUrl,
   registryTemplateCategories,
   registryTemplateFeatures,
   registryTemplateFilters,
@@ -28,7 +29,7 @@ const absoluteUrl = (path) => (path.startsWith('/') ? `${BASE_URL}${path}` : pat
 const escapeText = (value) =>
   String(value)
     .replace(/\r?\n|\r/g, ' ')
-    .replace(/([\\`*_[\]<>])/g, '\\$1');
+    .replace(/([\\`*_[\]<>{}])/g, '\\$1');
 
 const escapeTableCell = (value) => escapeText(value).replace(/\|/g, '\\|');
 
@@ -104,7 +105,7 @@ export const renderTemplatesIndexMarkdown = (templates, installTotals = new Map(
     '# Templates for Neon Functions',
     'Open-source functions you add to a Neon project with one command.',
     [
-      'To add a template to your project, run this with the Neon CLI 8.11.0 or later:',
+      'To add a template to your project, run this with the latest Neon CLI:',
       '',
       '```bash',
       'neon functions new <id>',
@@ -136,7 +137,7 @@ export const renderTemplatesIndexMarkdown = (templates, installTotals = new Map(
       '',
       `- [Use function templates](${absoluteUrl(LINKS.functionsTemplatesDocs)}.md)`,
       `- [Contribute a function template](${absoluteUrl(LINKS.functionsRegistry)}.md)`,
-      `- [Catalog index (registry.json)](${BASE_URL}/functions/registry/registry.json)`,
+      `- [Catalog index (registry.json)](${registrySourceUrl('registry.json')})`,
       `- [Neon Functions overview](${BASE_URL}/docs/compute/functions/overview.md)`,
     ].join('\n'),
     feedbackFooter(LINKS.functionsTemplates),
@@ -206,6 +207,8 @@ export const renderTemplateMarkdown = ({
   const readmeHas = (block) => Boolean(renderedReadme?.used.has(block));
 
   const related = [
+    template.id === 'software-factory' &&
+      `- [How to build a software factory](${absoluteUrl(LINKS.softwareFactory)}.md)`,
     previous &&
       `- Previous: [${escapeText(previous.title)}](${absoluteUrl(registryTemplatePageHref(previous.id))}.md)`,
     next &&

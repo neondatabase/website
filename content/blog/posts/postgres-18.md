@@ -16,7 +16,7 @@ authors:
   - bryan-clark
 cover:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-18/cover.jpg'
-  alt: null
+  alt: 'Large brushed-metal number 18 over purple cloud shapes on a dark background, marking Postgres 18'
 isFeatured: true
 seo:
   title: 'Postgres 18 Is Out: Try it on Neon - Neon'
@@ -32,7 +32,7 @@ seo:
   image: 'https://cdn.neonapi.io/public/images/pages/blog/postgres-18/social.png'
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-18/neon-postgress-18-1-1024x576-bf6c52ad.jpg)
+![Large brushed-metal number 18 over purple cloud shapes, announcing Postgres 18 on Neon](https://cdn.neonapi.io/public/images/pages/blog/postgres-18/neon-postgress-18-1-1024x576-bf6c52ad.jpg)
 
 [Postgres 18 just shipped](https://www.postgresql.org/about/news/postgresql-18-released-3142/), and as always, it’s available in preview on Neon right away. [You can try it right now on Neon’s Free plan](https://console.neon.tech/signup), no credit card or setup required.
 
@@ -50,7 +50,7 @@ Postgres 18 comes with a ton of other exciting updates around performance, flexi
 
 ### B-tree skip scan
 
-Postgres 18 removes a long-standing limitation of multicolumn B-tree indexes. Previously, queries could only use such indexes efficiently if they included equality conditions on the leading column. [With the new skip scan optimization](https://neon.com/postgresql/postgresql-18/skip-scan-btree), Postgres can intelligently scan across distinct values in the omitted prefix columns, enabling efficient access even when the first column is not part of the filter. This is especially useful in analytics and reporting workloads where queries often vary the combinations of indexed columns.
+Postgres 18 removes a long-standing limitation of multicolumn B-tree indexes. Previously, queries could only use such indexes efficiently if they included equality conditions on the leading column. [With the new skip scan optimization](https://neon.com/postgresql/18/skip-scan-btree), Postgres can intelligently scan across distinct values in the omitted prefix columns, enabling efficient access even when the first column is not part of the filter. This is especially useful in analytics and reporting workloads where queries often vary the combinations of indexed columns.
 
 ```sql
 -- Index on 3 columns (region, category, sale_date)
@@ -67,7 +67,7 @@ GROUP BY category;
 
 ### Improved EXPLAIN output
 
-Query optimization becomes easier in Postgres 18 thanks to the expanded EXPLAIN ANALYZE output. [Buffer usage is now included by default](https://neon.com/postgresql/postgresql-18/enhanced-explain), eliminating the need to add BUFFERS manually, and new metrics show the number of index lookups performed. In verbose mode, additional details such as CPU usage and WAL writes are also included.
+Query optimization becomes easier in Postgres 18 thanks to the expanded EXPLAIN ANALYZE output. [Buffer usage is now included by default](https://neon.com/postgresql/18/enhanced-explain), eliminating the need to add BUFFERS manually, and new metrics show the number of index lookups performed. In verbose mode, additional details such as CPU usage and WAL writes are also included.
 
 ```sql
 -- Buffer statistics are always included
@@ -96,7 +96,7 @@ GROUP BY customer_id;
 
 ### Virtual generated columns by default
 
-In Postgres 18, [you can now use generated columns without increasing the on-disk size of your table data.](https://neon.com/postgresql/postgresql-18/virtual-generated-columns) These virtual generated columns allow you to speed up `INSERT` and `UPDATE` operations, and ensures that values are always up-to-date. The associated syntax has been updated accordingly, now defaulting to virtual generated columns if no generated column type was indicated (previously, `STORED` was required).
+In Postgres 18, [you can now use generated columns without increasing the on-disk size of your table data.](https://neon.com/postgresql/18/virtual-generated-columns) These virtual generated columns allow you to speed up `INSERT` and `UPDATE` operations, and ensures that values are always up-to-date. The associated syntax has been updated accordingly, now defaulting to virtual generated columns if no generated column type was indicated (previously, `STORED` was required).
 
 ```sql
 -- Virtual by default, no STORED keyword needed
@@ -112,7 +112,7 @@ GENERATED ALWAYS AS (base_price * (1 - discount_rate)) STORED;
 
 ### UUIDv7 support
 
-Postgres 18 introduces [native support for UUIDv7](https://neon.com/postgresql/postgresql-18/uuidv7-support), a new RFC-standardized format that embeds a timestamp in the UUID. Unlike the random distribution of UUIDv4, UUIDv7 values are naturally ordered, which improves B-tree index performance and cache efficiency, which can be seen in better update and insert performance.
+Postgres 18 introduces [native support for UUIDv7](https://neon.com/postgresql/18/uuidv7-support), a new RFC-standardized format that embeds a timestamp in the UUID. Unlike the random distribution of UUIDv4, UUIDv7 values are naturally ordered, which improves B-tree index performance and cache efficiency, which can be seen in better update and insert performance.
 
 ```sql
 CREATE TABLE users (
@@ -128,7 +128,7 @@ ORDER BY id;
 
 ### Improved RETURNING clause
 
-The `RETURNING` clause has also been expanded in Postgres 18 to make [both old and new row values available in a single statement.](https://neon.com/postgresql/postgresql-18/enhanced-returning) This allows developers to capture before-and-after values during INSERT, UPDATE, DELETE, or MERGE operations without triggers or additional queries.
+The `RETURNING` clause has also been expanded in Postgres 18 to make [both old and new row values available in a single statement.](https://neon.com/postgresql/18/enhanced-returning) This allows developers to capture before-and-after values during INSERT, UPDATE, DELETE, or MERGE operations without triggers or additional queries.
 
 ```sql
 -- See both old and new values in one query
@@ -150,7 +150,7 @@ RETURNING
 
 ### Temporal constraints
 
-Postgres 18 introduces [temporal integrity at the schema level](https://neon.com/postgresql/postgresql-18/temporal-constraints) with `WITHOUT OVERLAPS` for primary and unique keys, and the `PERIOD` clause for foreign keys. These constraints ensure that time ranges do not overlap incorrectly and that temporal relationships between tables remain consistent. Think of it like a [Gantt chart](https://en.wikipedia.org/wiki/Gantt_chart) – each row represents a period of validity, and temporal constraints guarantee that these “bars” on the timeline never overlap when they shouldn’t.
+Postgres 18 introduces [temporal integrity at the schema level](https://neon.com/postgresql/18/temporal-constraints) with `WITHOUT OVERLAPS` for primary and unique keys, and the `PERIOD` clause for foreign keys. These constraints ensure that time ranges do not overlap incorrectly and that temporal relationships between tables remain consistent. Think of it like a [Gantt chart](https://en.wikipedia.org/wiki/Gantt_chart) – each row represents a period of validity, and temporal constraints guarantee that these “bars” on the timeline never overlap when they shouldn’t.
 
 ```sql
 -- Prevent overlapping employment periods per employee
@@ -163,11 +163,11 @@ CREATE TABLE employees (
 
 ### OAuth authentication
 
-[Authentication in Postgres 18 can now be delegated to OAuth 2.0 identity providers,](https://neon.com/postgresql/postgresql-18/oauth-authentication) such as Google, Azure AD, or Auth0. Applications and users can connect to Postgres with access tokens rather than passwords. The feature supports the device authorization flow for CLI tools as well as direct bearer tokens for applications.
+[Authentication in Postgres 18 can now be delegated to OAuth 2.0 identity providers,](https://neon.com/postgresql/18/oauth-authentication) such as Google, Azure AD, or Auth0. Applications and users can connect to Postgres with access tokens rather than passwords. The feature supports the device authorization flow for CLI tools as well as direct bearer tokens for applications.
 
 ### NOT NULL constraints as NOT VALID
 
-Adding a `NOT NULL` constraint to a large table [no longer requires an immediate full-table scan](https://neon.com/postgresql/postgresql-18/not-null-as-not-valid). Postgres 18 allows you to mark constraints as `NOT VALID`, enforcing them for new rows immediately while deferring validation of existing data, e.g. for safer schema migrations in production.
+Adding a `NOT NULL` constraint to a large table [no longer requires an immediate full-table scan](https://neon.com/postgresql/18/not-null-as-not-valid). Postgres 18 allows you to mark constraints as `NOT VALID`, enforcing them for new rows immediately while deferring validation of existing data, e.g. for safer schema migrations in production.
 
 ```sql
 ALTER TABLE users
@@ -179,7 +179,7 @@ ALTER TABLE users VALIDATE CONSTRAINT users_email_not_null;
 
 ### Autovacuum maintenance configuration
 
-[Postgres 18 also refines autovacuum behavior](https://neon.com/postgresql/postgresql-18/autovacuum-maintenance-configuration) with new insert-specific thresholds. This allows developers to configure vacuuming more precisely for workloads where inserts dominate, preventing table bloat while reducing unnecessary maintenance load.
+[Postgres 18 also refines autovacuum behavior](https://neon.com/postgresql/18/autovacuum-maintenance-configuration) with new insert-specific thresholds. This allows developers to configure vacuuming more precisely for workloads where inserts dominate, preventing table bloat while reducing unnecessary maintenance load.
 
 ```sql
 -- Adjust active workers dynamically
@@ -208,7 +208,7 @@ Postgres’ GIN index, which is commonly used for indexing JSON[B] fields and to
 
 <YoutubeIframe embedId="nUGmpnuU9jU" isDocPost={false} />
 
-One of the biggest changes in Postgres 18 is the introduction of [asynchronous I/O](https://neon.com/postgresql/postgresql-18/asynchronous-io) for read operations. Until now, all reads in Postgres were synchronous: queries had to wait for each read to complete before continuing. Async I/O allows Postgres to issue multiple reads at once and continue execution while waiting for the results, reducing idle CPU time and improving throughput.
+One of the biggest changes in Postgres 18 is the introduction of [asynchronous I/O](https://neon.com/postgresql/18/asynchronous-io) for read operations. Until now, all reads in Postgres were synchronous: queries had to wait for each read to complete before continuing. Async I/O allows Postgres to issue multiple reads at once and continue execution while waiting for the results, reducing idle CPU time and improving throughput.
 
 <Admonition type="important" title="So, why we’re leaving this to the end?">
 While PG 18 is fully available today, Neon will still be running with `io_method = 'sync'` for a while longer, and parts of our sequential scan and prefetch code aren’t yet optimized for Postgres 18. We’re actively working on an improved I/O backend that integrates with the new asynchronous I/O system in Postgres 18, but that will take more time to land.

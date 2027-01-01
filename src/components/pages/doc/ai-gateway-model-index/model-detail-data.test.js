@@ -52,12 +52,32 @@ describe('getModelDetailPageData', () => {
     });
 
     expect(content).toContain(
-      '## Output /M\n\n$12\n\n## Image output /M\n\n$120. The cost per image depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).'
+      '## Output /M\n\n$12\n\n## Image output /M\n\n$120. The number of image tokens depends on the image size; see [Image output pricing](/docs/ai-gateway/models#image-output-pricing).'
     );
     expect(tableOfContents.slice(-2).map(({ title, id }) => ({ title, id }))).toEqual([
       { title: 'Output /M', id: 'output-m' },
       { title: 'Image output /M', id: 'image-output-m' },
     ]);
+  });
+
+  it('says a free model still needs credits', () => {
+    const { content } = getModelDetailPageData({
+      id: 'example-free-model',
+      name: 'Example Free Model',
+      labName: 'Example Lab',
+      providerName: 'Example Provider',
+      endpoints: [],
+      inputsLabel: 'text',
+      contextLabel: '1M',
+      releaseLabel: 'Dec 2026',
+      costInputLabel: 'Free',
+      costOutputLabel: 'Free',
+    });
+
+    expect(content).toContain(
+      '## Input /M\n\nFree. Your organization still needs AI Gateway credits to call this model;'
+    );
+    expect(content).toContain('## Output /M\n\nFree');
   });
 
   // No Inputs, Context, or Output /M — those describe chat completion behavior, not a fixed

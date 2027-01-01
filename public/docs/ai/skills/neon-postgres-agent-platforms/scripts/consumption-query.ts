@@ -1,12 +1,8 @@
 /**
  * GET /consumption_history/v2/projects: usage-based metrics aligned with billing.
  *
- * `metrics` must each be one of: `compute_unit_seconds`, `root_branch_bytes_month`,
- * `child_branch_bytes_month`, `instant_restore_bytes_month`, `snapshot_storage_bytes_month`,
- * `public_network_transfer_bytes`, `private_network_transfer_bytes`, `extra_branches_month`.
- *
- * The SDK's `consumption.perProjectV2` is cursor-paginated; `.all()` streams every page
- * for you (pass CONSUMPTION_LIMIT to tune the page size).
+ * CONSUMPTION_METRICS replaces the defaults with a comma-separated list of
+ * project metrics. `.all()` collects every page, regardless of page size.
  * @see https://neon.com/docs/guides/consumption-metrics
  */
 import "dotenv/config";

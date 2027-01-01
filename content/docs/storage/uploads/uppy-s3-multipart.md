@@ -7,7 +7,7 @@ summary: >-
   so credentials never reach the browser. Covers pause, resume, retry, cancel,
   parallel uploads, small-file PUTs, and POST policies.
 enableTableOfContents: true
-updatedOn: '2026-11-26T11:46:18.830Z'
+updatedOn: '2026-12-07T14:59:12.781Z'
 ---
 
 This is the recommended way to add resumable uploads to a web app. The browser uploads file parts directly to your Neon bucket. Your backend has one route that presigns each S3 request Uppy needs, so your Neon credential stays on the server and you decide which keys a user may write.
@@ -20,7 +20,7 @@ This guide uses the `signRequest` option from `@uppy/aws-s3` 6. Earlier versions
 
 ## Prerequisites
 
-- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:write` scope
+- A [bucket](/docs/storage/buckets) and a [credential](/docs/storage/authentication) with the `storage:read` and `storage:write` scopes
 - A [CORS rule](/docs/storage/uploads/resumable-uploads#cors-configuration-for-browser-uploads) on the bucket that allows your app's origin and exposes `ETag`
 
 <Steps>

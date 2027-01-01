@@ -479,7 +479,7 @@ module.exports = new NeonSearchService();
 
 This implementation includes several features:
 
-- Uses a [CTE](/postgresql/postgresql-tutorial/postgresql-cte) for better query organization
+- Uses a [CTE](/postgresql/tutorial/cte) for better query organization
 - Implements weighted ranking for title and content
 - Supports filtering by difficulty, technology, and tags
 - Prevents SQL injection with parameterized queries

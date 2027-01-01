@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/cover.png
-  alt: null
+  alt: 'Neon Launch plan pricing card: Usage-based, $5/month minimum, with a Get started button and compute hours'
 isFeatured: true
 seo:
   title: 'Neon’s New Pricing, Explained: Usage-Based, No Minimum - Neon'
@@ -31,10 +31,10 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/new-pricing-1-1024x570-0dc1bd83.png)
+![Launch plan card reading Usage-based, $5/month minimum, with a Get started button on an orange background](https://cdn.neonapi.io/public/images/pages/blog/new-usage-based-pricing/new-pricing-1-1024x570-0dc1bd83.png)
 
 <Admonition type="important" title="Pricing has changed since this post">
-This post describes the pricing Neon introduced in August 2025. As of November 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month and 1 GB of storage (up to 20 GB across all projects). Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
+This post describes the pricing Neon introduced in August 2025. As of December 2026, the Free plan includes 100 projects, each with 100 CU-hours of compute per month, 1 GB of storage (up to 20 GB across all projects), and 5 GB of egress per month. Egress has no account-wide total: each project gets its own allowance. Launch compute is $0.106 per CU-hour, Scale compute is $0.222 per CU-hour, Launch and Scale include 500 GB of egress per project per month (then $0.09/GB), and paid plans have no monthly minimum. See the [pricing page](/pricing) and the [plans documentation](/docs/introduction/plans) for current pricing and limits.
 </Admonition>
 
 We’ve just rolled out a major update to [Neon’s pricing](https://neon.com/pricing). **Starting today, our paid plans are fully usage-based.** That means you only pay for what you use, with no quotas to manage, no overages to worry about, no monthly minimum, and no need to guess how much capacity you’ll need upfront.

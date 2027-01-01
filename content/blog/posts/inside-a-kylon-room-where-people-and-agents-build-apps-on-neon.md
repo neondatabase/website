@@ -16,12 +16,12 @@ cover:
   alt: Inside a Kylon room, where people and agents build apps on Neon
 isFeatured: false
 seo:
-  title: Inside a Kylon room, where people and agents build apps on Neon - Neon
-  description: Kylon gives each workspace its own Neon project and each draft its own branch
+  title: 'Inside a Kylon room: people and agents build apps on Neon'
+  description: 'How Kylon, where teams and agents work in shared rooms, gives each workspace a Neon project and each app draft a branch, using scale-to-zero and the API.'
   keywords: []
   noindex: false
   ogTitle: Inside a Kylon room, where people and agents build apps on Neon - Neon
-  ogDescription: Kylon gives each workspace its own Neon project and each draft its own branch
+  ogDescription: 'How Kylon, where teams and agents work in shared rooms, gives each workspace a Neon project and each app draft a branch, using scale-to-zero and the API.'
   image: https://cdn.neonapi.io/public/images/pages/blog/inside-a-kylon-room-where-people-and-agents-build-apps-on-neon/social.jpg
 ---
 
@@ -70,7 +70,7 @@ Neon holds the data for the apps that customers' teams and agents build inside a
 - [Branching](https://neon.com/docs/introduction/branching): Kylon creates a branch per draft, an in-progress version of an app that an agent or a person opens to make changes, which only goes live when someone publishes it. An agent can try a change on a copy of real data while a person reviews the preview
 - [Scale-to-zero](https://neon.com/docs/introduction/scale-to-zero) and [autoscaling](https://neon.com/docs/introduction/autoscaling): most Apps sit quiet for most of the day, then get busy in bursts - for example when an agent runs a bulk import. This way of working (let the agents build lots of small, mostly idle databases) only make sense if idle state is nearly free
 - [The Neon API](https://neon.com/docs/reference/api): provisioning is fully programmatic, so agents can create and manage apps end to end
-- [Instant point-in-time restore](https://neon.com/docs/introduction/branch-restore): if an agent makes a mistake on a table, the agent itself can also easily undo it
+- [Instant point-in-time restore](https://neon.com/docs/postgres/backup-restore/branch-restore): if an agent makes a mistake on a table, the agent itself can also easily undo it
 - The [Neon MCP](https://neon.com/docs/ai/neon-mcp-server): customers with their own Neon accounts can connect it to Kylon, and their agents can work with those projects directly
 
 ### One project per app, one branch per draft

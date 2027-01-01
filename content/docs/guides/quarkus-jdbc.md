@@ -11,7 +11,7 @@ summary: >-
   connection. Covers JDK 25, Quarkus dev mode, deployment, native builds,
   troubleshooting, and Neon's other backend services from Quarkus.
 enableTableOfContents: true
-updatedOn: '2026-11-19T01:52:28.310Z'
+updatedOn: '2026-12-16T01:24:30.280Z'
 ---
 
 <PromptBlock src="/prompts/quarkus-jdbc-prompt.md" labels={["Set up your agent and follow this guide", "Look up Quarkus's docs", "Connect your Quarkus app"]} />
@@ -219,7 +219,7 @@ The guide uses the pooled string for the app, the same as the other guides' depl
 Two options change this:
 
 - Turn off Agroal's pool with `quarkus.datasource.jdbc.pooling-enabled=false`. Each request then opens a connection through the pooler, which adds latency.
-- Use the direct string for the app: `neon connection-string` without `--pooled`. Direct connections count against `max_connections`, which depends on the compute size. The [connection pooling](/docs/connect/connection-pooling) guide lists the limits. For a 0.25 CU compute, 112 connections are allowed, 7 of them reserved for the Neon superuser account, so 105 are left for your app.
+- Use the direct string for the app: `neon connection-string` without `--pooled`. Direct connections count against `max_connections`, which depends on the compute size. The [connection pooling](/docs/connect/connection-pooling) guide lists the limits. For a 0.25 CU compute, 112 connections are allowed. Four are reserved for the Neon superuser account and Neon's own monitoring sessions use a few more, so about 105 are left for your app.
 
 <Admonition type="note">
 PgJDBC switches to server-side prepared statements after five executions of the same statement (`prepareThreshold`). Neon's pooler supports protocol-level prepared statements, but this guide hasn't tested PgJDBC's default through it. If you see prepared-statement errors through the pooler, set `quarkus.datasource.jdbc.additional-jdbc-properties.prepareThreshold=0`.

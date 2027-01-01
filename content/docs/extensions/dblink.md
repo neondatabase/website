@@ -11,7 +11,7 @@ summary: >-
   connections and requires explicit column type definitions in every query
   result.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:20:30.049Z'
 ---
 
 The `dblink` extension provides the ability to connect to other Postgres databases from within your current database. This is invaluable for tasks such as data integration, cross-database querying, and building applications that span multiple database instances. `dblink` allows you to execute queries on these remote databases and retrieve the results directly into your Neon project.
@@ -47,7 +47,7 @@ The most direct way to connect is by providing a connection string. This string 
 To establish a named connection using `dblink_connect`, use the following syntax:
 
 ```sql
-SELECT dblink_connect('my_remote_db', 'host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require&channel_binding=require');
+SELECT dblink_connect('my_remote_db', 'host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require channel_binding=require');
 ```
 
 In this example:
@@ -70,11 +70,11 @@ You should receive a response like:
 You can also connect without naming the connection. This is useful for one-off queries or when you don't need to reference the connection in subsequent queries.
 
 ```sql
-SELECT dblink_connect('host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require&channel_binding=require');
+SELECT dblink_connect('host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require channel_binding=require');
 ```
 
 <Admonition type="tip" title="Did you know?">
-Multiple named connections can be open at once, but only one unnamed connection is permitted at a time. The connection will persist until closed or until the database session is ended.
+Multiple named connections can be open at once, but only one unnamed connection is open at a time. Calling `dblink_connect` without a name again replaces the open unnamed connection. The connection persists until you close it or the database session ends.
 </Admonition>
 
 ## Executing queries on the remote database
@@ -103,7 +103,7 @@ When using an unnamed connection, you can execute queries directly without refer
 
 ```sql
 SELECT *
-FROM dblink('host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require&channel_binding=require',
+FROM dblink('host=my_remote_host port=5432 dbname=my_remote_database user=my_remote_user password=my_remote_password sslmode=require channel_binding=require',
             'SELECT table_name FROM information_schema.tables WHERE table_schema = ''public''')
 AS remote_tables(table_name TEXT);
 ```
@@ -149,7 +149,7 @@ Naming your connections with `dblink_connect` can simplify your queries, especia
 
 ```sql
 -- Connect with a name
-SELECT dblink_connect('production_db', 'host=prod_host port=5432 dbname=prod_data user=reporter password=securepass sslmode=require&channel_binding=require');
+SELECT dblink_connect('production_db', 'host=prod_host port=5432 dbname=prod_data user=reporter password=securepass sslmode=require channel_binding=require');
 
 -- Execute queries using the named connection
 SELECT * FROM dblink('production_db', 'SELECT count(*) FROM orders') AS order_count(count int);
@@ -214,7 +214,7 @@ The `dblink` extension provides additional functions to help manage and interact
 
 - **Credentials:** Using `dblink` is inherently less secure than other methods of accessing remote data, as it requires storing credentials in the connection strings. For this reason, it may be preferable to use Foreign Data Wrappers or other secure methods.
 - **Network Security:** Ensure that network access is properly configured to allow connections between your Neon project and the remote database server. Firewalls and security groups might need adjustments.
-- **`sslmode`:** Always use `sslmode=require&channel_binding=require` in your connection strings to encrypt communication and ensure enhanced security against man-in-the-middle attacks.
+- **`sslmode`:** Always use `sslmode=require` and `channel_binding=require` in your connection strings to encrypt communication and protect against man-in-the-middle attacks. Keyword strings separate parameters with spaces. In a connection URI, join them with `&`.
 - **Principle of Least Privilege:** Grant only the necessary permissions to the `dblink` connecting user on the remote database.
 
 ## Better alternatives: Foreign Data Wrappers

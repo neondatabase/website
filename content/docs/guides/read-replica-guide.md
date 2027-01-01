@@ -11,7 +11,7 @@ summary: >-
   automatic synchronization of max_connections and related Postgres parameters
   between primary and replica computes.
 enableTableOfContents: true
-updatedOn: '2026-11-10T13:02:59.000Z'
+updatedOn: '2026-12-01T13:43:03.587Z'
 ---
 
 [Read replicas](/docs/introduction/read-replicas) are supported with all Neon plans. The number of read replicas you can add depends on your plan. See [Read replicas](/docs/introduction/plans#read-replicas) on the plans page. This guide steps you through the process of creating and managing read replicas.
@@ -131,7 +131,7 @@ curl -X 'GET' \
   -H "Authorization: Bearer $NEON_API_KEY"
 ```
 
-For information about obtaining the required `project_id` parameter for this command, refer to [Get endpoints](/docs/reference/api/endpoints/list-project-endpoints), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+For information about obtaining the required `project_id` parameter for this command, refer to [Get endpoints](/docs/reference/api/endpoints/list-project-endpoints), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 In the response body for this method, read replica computes are identified by the `type` value, which is `read_only`.
 </TabItem>
@@ -175,7 +175,7 @@ curl --request PATCH \
 '
 ```
 
-Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Update endpoint](/docs/reference/api/endpoints/update-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Update endpoint](/docs/reference/api/endpoints/update-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 </TabItem>
 
@@ -207,7 +207,7 @@ curl --request DELETE \
      --header "Authorization: Bearer $NEON_API_KEY"
 ```
 
-Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Delete endpoint](/docs/reference/api/endpoints/delete-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-an-api-key).
+Computes are identified by their `project_id` and `endpoint_id`. For information about obtaining the required `project_id` and `endpoint_id` parameters, refer to [Delete endpoint](/docs/reference/api/endpoints/delete-project-endpoint), in the _Neon API Reference_. For information about obtaining a Neon API key, see [Create an API key](/docs/manage/api-keys#create-a-personal-api-key).
 
 </TabItem>
 

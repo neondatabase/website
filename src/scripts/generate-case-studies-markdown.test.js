@@ -65,3 +65,30 @@ describe('renderCaseStudiesMarkdown', () => {
     expect(markdown).toContain('## More stories\n\n- [linked](https://neon.com/blog/linked-post)');
   });
 });
+
+describe('renderCaseStudiesMarkdown with Lakebase on Databricks stories', () => {
+  const lakebase = {
+    ...story('acme', '2026-01-01'),
+    title: 'Acme',
+    isInternal: false,
+    internalPostSlug: '',
+    externalUrl: 'https://www.databricks.com/customers/acme/lakebase',
+    categories: [{ slug: 'enterprise', name: 'Enterprise' }],
+    evidence: undefined,
+  };
+  const markdown = renderCaseStudiesMarkdown(
+    [story('neon-story', '2026-01-01'), lakebase],
+    useCases
+  );
+
+  it('counts only Neon stories as teams building on Neon', () => {
+    expect(markdown).toContain('How 1 teams build on Neon');
+    expect(markdown).not.toContain('## More stories');
+  });
+
+  it('lists them in their own section that links the enterprise FAQ', () => {
+    expect(markdown).toContain('## Lakebase Postgres on Databricks');
+    expect(markdown).toContain('https://neon.com/faqs/does-neon-have-enterprise-customers');
+    expect(markdown).toContain('- [Acme](https://www.databricks.com/customers/acme/lakebase)');
+  });
+});

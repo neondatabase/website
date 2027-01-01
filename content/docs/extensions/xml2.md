@@ -10,7 +10,7 @@ summary: >-
   extension predates the SQL/XML standard and is enabled with CREATE EXTENSION
   IF NOT EXISTS xml2.
 enableTableOfContents: true
-updatedOn: '2026-06-05T17:20:32.620Z'
+updatedOn: '2026-11-29T11:03:18.981Z'
 ---
 
 The `xml2` extension for Postgres provides functions to parse XML data, evaluate XPath queries against it, and perform XSLT transformations. This can be useful for applications that need to process or extract information from XML documents stored within the database.
@@ -30,7 +30,7 @@ CREATE EXTENSION IF NOT EXISTS xml2;
 Please refer to the [list of all extensions](/docs/extensions/pg-extensions) available in Neon for up-to-date extension version information.
 
 <Admonition type="note">
-The `xml2` extension was developed to provide robust XML processing capabilities within Postgres before the SQL/XML standard features were fully integrated. While it offers useful functions for XPath querying and XSLT, the SQL/XML standard now provides a more comprehensive and standardized approach to XML manipulation. 
+The `xml2` extension predates the SQL/XML standard. It provides useful functions for XPath querying and XSLT, but the SQL/XML standard now offers a more complete and standardized way to work with XML.
 </Admonition>
 
 ## `xml2` functions
@@ -180,14 +180,14 @@ SELECT * FROM
 | TOOL-005    | Mega Wrench  | 75            | Tools            |
 
 **Data type conversion:**
-`xpath_table` internally deals with string representations of XPath results. When you specify a data type (for example, `INTEGER`) in the `AS` clause, Postgres attempts to convert the string to that type. If conversion fails (for example, an empty string or non-numeric text to `INTEGER`), an error occurs. It might be safer to extract as `TEXT` and then cast explicitly if data quality is uncertain.
+`xpath_table` internally deals with string representations of XPath results. When you specify a data type (for example, `INTEGER`) in the `AS` clause, Postgres attempts to convert the string to that type. If conversion fails (for example, the text `abc` to `INTEGER`), an error occurs. It might be safer to extract as `TEXT` and then cast explicitly if data quality is uncertain.
 
 ### XSLT functions
 
 The `xml2` extension provides functions for XSLT (Extensible Stylesheet Language Transformations).
 
 - **`xslt_process(document text, stylesheet text, paramlist text) returns text`**
-  Applies the XSL `stylesheet` to the XML `document` and returns the transformed text. The `paramlist` argument accepts a string containing parameter assignments for the transformation, formatted as key-value pairs separated by commas (for example, `'name=value,debug=1'`). It's important to note that due to the straightforward parsing mechanism, individual parameter values within this list cannot themselves contain commas.
+  Applies the XSL `stylesheet` to the XML `document` and returns the transformed text. The `paramlist` argument accepts a string containing parameter assignments for the transformation, formatted as key-value pairs separated by commas (for example, `'name=value,debug=1'`). Each value is an XPath expression, so a string value needs its own quotes, for example `'greet=''Hi'''`. Without quotes, the parameter is empty. Because the list splits on commas, individual parameter values can't contain commas.
 
 - **`xslt_process(document text, stylesheet text) returns text`**
   A two-parameter version that applies the stylesheet without passing any external parameters.
@@ -231,7 +231,7 @@ The `xml2` extension lets you parse, query, and transform XML documents using XP
 
 ## Resources
 
-- [PostgreSQL `xml2` documentation](https://www.Postgres.org/docs/current/xml2.html)
-- [PostgreSQL XML Data Type](/postgresql/postgresql-tutorial/postgresql-xml-data-type)
+- [PostgreSQL `xml2` documentation](https://www.postgresql.org/docs/current/xml2.html)
+- [PostgreSQL XML Data Type](/postgresql/tutorial/xml-data-type)
 
 <NeedHelp />

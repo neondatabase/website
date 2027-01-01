@@ -4,7 +4,7 @@ subtitle: Learn how to set up and use Neon Local and the Neon VS Code extension 
 author: 'dhanush-reddy'
 enableTableOfContents: true
 createdAt: '2025-08-17T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-12-30T01:34:29.940Z'
 ---
 
 Neon's database branching lets you instantly create isolated, copy-on-write clones of your database for any task. Just as you create a Git branch for every new feature or bug fix, you can create a parallel database branch. Developers stop overwriting each other's work on a shared staging database, and each development environment starts from a copy of production data.
@@ -463,9 +463,11 @@ Using Prisma with Neon’s serverless adapters requires a similar setup to the o
 
 3. **Configure the connection**
 
+   `PrismaNeonHttp` is the export name in Prisma 7. In `@prisma/adapter-neon` 6.x, it's `PrismaNeonHTTP`.
+
    ```typescript
    import { neonConfig } from '@neondatabase/serverless';
-   import { PrismaNeon, PrismaNeonHTTP } from '@prisma/adapter-neon';
+   import { PrismaNeon, PrismaNeonHttp } from '@prisma/adapter-neon';
    import { PrismaClient } from './generated/prisma/client.js';
    import ws from 'ws';
 
@@ -485,7 +487,7 @@ Using Prisma with Neon’s serverless adapters requires a similar setup to the o
    // HTTP Client:
    // - Ideal for stateless operations and quick queries
    // - Lower overhead for single queries
-   const adapterHttp = new PrismaNeonHTTP(connectionString, {});
+   const adapterHttp = new PrismaNeonHttp(connectionString, {});
    export const prismaClientHttp = new PrismaClient({ adapter: adapterHttp });
 
    // WebSocket Client:
@@ -585,12 +587,12 @@ No other code modifications are necessary.
 
 ## Summary
 
-You set up the Neon VS Code extension to browse, query, and branch your database from the IDE, and Neon Local with Docker Compose to give your app a static `localhost` connection and ephemeral branches. As a next step, try the [example application](https://github.com/neondatabase-labs/neon-local-example-react-express-application) that uses Neon Local.
+You set up the Neon VS Code extension to browse, query, and branch your database from the IDE, and Neon Local with Docker Compose to give your app a static `localhost` connection and ephemeral branches. As a next step, try the [example application](https://github.com/neondatabase/neon-local-example-react-express-application) that uses Neon Local.
 
 ## Resources
 
 - [Neon Local documentation](/docs/local/neon-local)
 - [Neon VS Code extension](/docs/local/vscode-extension)
-- [Example application using Neon Local](https://github.com/neondatabase-labs/neon-local-example-react-express-application)
+- [Example application using Neon Local](https://github.com/neondatabase/neon-local-example-react-express-application)
 
 <NeedHelp/>

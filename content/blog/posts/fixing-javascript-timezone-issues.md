@@ -29,7 +29,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/fixing-javascript-timezone-issues/cover.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/fixing-javascript-timezone-issues/neon-timezone-1-1024x576-626b99ad.jpg)
+![Dark clock face with JS in the center and a glowing orange second hand on an orange and yellow background](https://cdn.neonapi.io/public/images/pages/blog/fixing-javascript-timezone-issues/neon-timezone-1-1024x576-626b99ad.jpg)
 
 <Admonition type="note" title="share your tips">
 This blog post is written by a Neon user as part of our Community series. Many thanks to [Deepesh Genari](https://deepeshgenani.vercel.app/) for sharing this writeup! If you use Neon and want to share your own tips with the community, [reach out to us on Discord.](https://neon.com/discord)

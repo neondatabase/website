@@ -13,7 +13,7 @@ summary: >-
   table without recursive CTEs. Enable the extension with `CREATE EXTENSION
   tablefunc` on any Lakebase Postgres database.
 enableTableOfContents: true
-updatedOn: '2026-07-31T15:27:48.506Z'
+updatedOn: '2026-11-29T11:49:11.006Z'
 ---
 
 The `tablefunc` extension for Postgres provides a powerful set of functions for transforming data directly within your database. Its primary capabilities include creating pivot tables (also known as cross-tabulations) to reshape data, generating sets of normally distributed random numbers, and querying hierarchical or tree-like data structures.
@@ -148,7 +148,7 @@ FROM crosstab(
     - `product TEXT`: Corresponds to the first column of the `source_sql_query`. Its data type should match.
     - `Q1_sales INT, Q2_sales INT, Q3_sales INT`: These are the new columns derived from the unique values in the 'category' (second) column of your `source_sql_query`. Their data types must match the 'value' (third) column of the `source_sql_query`.
     - If a row identifier/category combination doesn't exist in the source data (for example, Banana for `Q3`), the corresponding cell in the pivot table will be `NULL`.
-    - If the source data contains categories not defined in the `AS ct(...)` clause, those categories will be ignored.
+    - The single-argument form assigns categories to columns by position, in sorted order, not by name. Categories beyond the number of defined columns are dropped. A category that sorts earlier than you expect shifts the values into the wrong columns. Use the two-argument form when the category list can change.
 
 #### `crosstab()` with fixed columns (using two SQL queries)
 

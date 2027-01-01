@@ -1,17 +1,17 @@
 ---
 title: Component icon guide
-subtitle: Complete reference for all icon systems and usage
+subtitle: Icon systems and the most common icon names
 summary: >-
   Icon reference for Neon docs components, covering two systems: TechCards
   (colorful technology logos, kebab-case names) and DetailIconCards (monochrome
   feature icons). Use this page to find the exact icon name and correct component
-  when authoring cards. TechCards uses kebab-case. DetailIconCards accepts
-  camelCase or kebab-case. Also covers SVG file locations.
+  when authoring cards. Both systems use kebab-case names. Also covers SVG file
+  locations.
 enableTableOfContents: true
-updatedOn: '2026-11-06T12:04:57.000Z'
+updatedOn: '2026-12-08T00:38:15.296Z'
 ---
 
-A comprehensive guide to all icon systems used in Neon documentation. This guide helps you understand which icon system to use and how to implement them correctly.
+A guide to the icon systems used in Neon documentation. It helps you choose the right icon system and use it correctly. The icon lists cover the most common names, not every available icon.
 
 <InfoBlock>
 <DocsList title="What you will learn:">
@@ -24,7 +24,6 @@ A comprehensive guide to all icon systems used in Neon documentation. This guide
 <DocsList title="Related topics" theme="docs">
 <a href="/docs/community/component-guide">Component Guide</a>
 <a href="/docs/community/component-specialized">Component Specialized Guide</a>
-<a href="/docs/community/component-architecture">Component Architecture</a>
 <a href="/docs/community/contribution-guide">Documentation Contribution Guide</a>
 </DocsList>
 </InfoBlock>
@@ -80,8 +79,6 @@ Neon documentation uses multiple icon systems for different components. Understa
 </DetailIconCards>
 ```
 
-_For technical implementation details, see the [Icon Systems section](/docs/community/component-architecture#icon-systems) in the Component Architecture guide._
-
 ---
 
 ## Icon usage guidelines
@@ -95,7 +92,7 @@ _For technical implementation details, see the [Icon Systems section](/docs/comm
 ### Icon naming conventions
 
 - **TechCards**: Use kebab-case (for example, `node-js`, `next-js`)
-- **DetailIconCards**: Use camelCase or kebab-case as defined in the mapping
+- **DetailIconCards**: Use kebab-case as defined in the mapping
 - **File Requirements**: Ensure SVG files exist in the correct directories
 
 ### Best practices
@@ -136,14 +133,15 @@ To test if an icon works:
 2. **DetailIconCards**: Check if the icon is mapped in the component code
 3. **DocsList**: Use the built-in themes (default, docs, repo)
 
-### Getting help
+### Test before you publish
 
-- Review the [Component Architecture](/docs/community/component-architecture) for technical details
-- Test icons in a development environment before using in production
+Preview icons with `npm run dev` before you open a pull request. An unknown TechCards icon name stops the page from rendering.
 
 ---
 
-## Complete icon showcase
+## Icon showcase
+
+For every available name, see the logo files in [`public/images/technology-logos`](https://github.com/neondatabase/website/tree/main/public/images/technology-logos) (TechCards) and the `icons` map in [`detail-icon-cards.jsx`](https://github.com/neondatabase/website/blob/main/src/components/pages/doc/detail-icon-cards/detail-icon-cards.jsx) (DetailIconCards).
 
 ### TechCards Icons (Technology Logos)
 

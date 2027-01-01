@@ -25,7 +25,8 @@ Run `npx copybook status --json`, or call the `status` tool of the `copybook` MC
 - Every required param needs an `.example()` or a `.default()`.
 - Embed commands in prompts with `t.cmd(...)` instead of retyping them.
 - Never edit snapshot files by hand. `snapshot` writes them.
-- Ask before `snapshot --prune`, which deletes files, and `test --tier run`, which runs commands for real. `eval` runs only in CI.
+- Ask before `snapshot --prune`, which deletes files, and `test --tier run`, which runs commands for real. Ask before any `eval`: it runs coding agents that use credits or a subscription. Copybook-engine evals (`eval --engine copybook`) run only in CI. Gauge evals (`eval --engine gauge`) run agents in Docker, so they also run locally, and a bare `eval` outside CI runs them.
+- To check that an agent can follow a prompt, write a Gauge eval: `defineEval(prompt, { engine: "gauge", agents: ["claude-code"], criteria: [{ name, rubric }] })` in a file the config's `verify` globs match, then run `npx copybook eval --engine gauge`. See https://copybook.dev/docs/guides/gauge.
 
 ## Reference
 

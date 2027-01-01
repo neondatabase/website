@@ -22,10 +22,7 @@ isFeatured: false
 draft: false
 seo:
   title: 'Lakebase Search: vector and BM25 on Neon - Neon'
-  description: >-
-    Lakebase Search brings scalable vector and BM25 full-text search to Neon
-    via two new Postgres extensions, lakebase_vector and lakebase_text,
-    designed for separated compute and storage.
+  description: 'Lakebase Search adds the lakebase_vector and lakebase_text Postgres extensions to Neon for pgvector-compatible vector search and BM25 full-text search.'
   keywords: []
   noindex: false
   ogTitle: 'Lakebase Search: vector and BM25 on Neon - Neon'

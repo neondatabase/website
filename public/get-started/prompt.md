@@ -27,13 +27,19 @@ pnpm add -g neon@latest    # pnpm
 
 For full CLI installation options, see https://neon.com/docs/cli/install.md
 
-Immediately after the CLI is installed, launch the sign-in flow by running `neon login` (`neon auth` is an alias) and have the user finish signing in via the browser to ensure the CLI is authenticated.
+Then check whether the CLI is signed in:
+
+```bash
+neon me
+```
+
+If it fails, follow what it prints. Choose `neon login` only when the user is at this machine to finish the browser sign-in. Otherwise, if it offers `neon claim create` and the user's prompt has no project ID, follow the "Claimable Neon project" section below.
 
 ---
 
 ## Run `neon init` to connect your app to Neon, and install Neon skills and the MCP server
 
-`neon init` can create a new Neon project and connect your app to it, or connect your app to an existing Neon project. If the user's prompt includes a project ID and an organization ID, follow the instructions in the "Existing Neon project" section. Otherwise, follow the instructions in the "New Neon project" section.
+`neon init` can create a new Neon project and connect your app to it, or connect your app to an existing Neon project. If the sign-in step sent you to "Claimable Neon project", follow only that section. Otherwise, if the user's prompt includes a project ID and an organization ID, follow the instructions in the "Existing Neon project" section. Otherwise, follow the instructions in the "New Neon project" section.
 
 ### Existing Neon project
 
@@ -51,6 +57,14 @@ The supported agents are antigravity, cline, cline-cli, claude-code, claude-desk
 
 An agent that can't install skills is skipped with a warning. Agents that share a target collapse into one: Claude Desktop and Claude Code both write to claude-code, and VS Code and the GitHub Copilot CLI both write to github-copilot.
 
+`neon init` links the project's default branch, which is usually production, and writes that branch's credentials to the app's env file. If the user asks for a separate environment, such as test, development, or preview, create a branch for it right after `neon init`, before any other Neon command:
+
+```bash
+neon checkout <branch-name> --create
+```
+
+Use the branch name the user gives, or a short descriptive one such as `test`. The command creates the branch with the settings in `neon.ts`, pins it in `.neon`, and replaces the default branch's credentials in the app's env file with the new branch's, so `neon deploy` and the app use the new branch. A name that already exists is checked out without creating anything. The default `neon.ts` that `neon init` writes makes new branches expire after 7 days; the `neon checkout` output shows the date. Neon MCP tools use the default branch unless you pass a branch ID, so pass the new branch's ID from the `neon checkout` output to every MCP tool call for this work.
+
 Once done, tell the user:
 
 ```text
@@ -63,6 +77,8 @@ Neon Setup Complete
 
 ⚡ Restart your agent to load the MCP server
 ```
+
+If you created or checked out a separate branch, add `✓ Branch <branch-name> checked out` after the project line, and tell the user the date the branch expires, if it has one.
 
 And give them the link to view their linked project in the Neon Console:
 https://console.neon.tech/app/projects/<project-id>/
@@ -120,3 +136,15 @@ Neon Setup Complete
 
 And give them the link to view their new project in the Neon Console. Get `<project-id>` from the `neon init` output or the `.neon` file:
 https://console.neon.tech/app/projects/<project-id>/
+
+### Claimable Neon project
+
+Run these commands in the root directory of the user's source-code repo, using the name of the repo's directory for `<project-name>`:
+
+```bash
+neon config init --services postgres
+neon claim create --project-name <project-name>
+neon skills -y --agent <agent-name>
+```
+
+Tell the user when the project expires. To keep it, run `neon claim accept --no-open` and give them the `Verification URL` it prints.

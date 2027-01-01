@@ -20,17 +20,17 @@ cover:
 isFeatured: false
 seo:
   title: Neon is now on Discord - Neon
-  description: We're excited to announce that we've created a Neon Discord community!
+  description: 'Neon opened a Discord server for its community, with forum channels for Q&A, webinars and live events on stage channels, and a direct way to give feedback.'
   keywords: []
   noindex: false
   ogTitle: Neon is now on Discord - Neon
-  ogDescription: We're excited to announce that we've created a Neon Discord community!
+  ogDescription: 'Neon opened a Discord server for its community, with forum channels for Q&A, webinars and live events on stage channels, and a direct way to give feedback.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/social.jpg
 ---
 
 <figure>
-<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/neon-discord2-1024x576-2f580d96.jpg" alt="Neon's on Discord" />
+<img src="https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/neon-discord2-1024x576-2f580d96.jpg" alt="Metallic Discord logo on a dark and purple background" />
 <figcaption>Neon’s on Discord</figcaption>
 </figure>
 
@@ -62,6 +62,6 @@ Audio and video are first-class features of Discord. Powerful features like stag
 
 Discord’s community onboarding feature enables us to define a pleasant onboarding flow and ensure members have read our rules and have relevant roles applied to their profiles.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/screenshot-2023-12-06-at-161658-1024x577-4ed91972.png)
+![Neon Discord server introductions channel with welcome messages from Neon team members](https://cdn.neonapi.io/public/images/pages/blog/neon-is-now-on-discord/screenshot-2023-12-06-at-161658-1024x577-4ed91972.png)
 
 We’re looking forward to chatting with you on Discord and to the collaboration and sense of community it will foster!

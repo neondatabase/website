@@ -4,7 +4,7 @@ subtitle: 'Using Realtime with your Kysely schema and queries.'
 summary: >-
   Use Kysely with Neon Realtime: add the Kysely adapter, seal a Kysely select, keep live rows typed and return the txid from Kysely writes.
 enableTableOfContents: true
-updatedOn: '2026-11-18T00:59:49.148Z'
+updatedOn: '2026-12-22T18:58:34.171Z'
 ---
 
 This page shows how to build a Realtime app with [Kysely](https://kysely.dev), using your existing schema, queries, types and writes.
@@ -172,7 +172,7 @@ Where Postgres can't infer a parameter's type from the SQL, wrap the value in a 
 
 Subscribe in the browser as the [subscribing guide](../guides/subscribing) shows. The client needs no Kysely-specific parsers: its defaults decode like node-postgres, which `PostgresDialect` uses, so each live row is the same `{ id, title, completed }` (a number, a string and a boolean) that Kysely reads on the server.
 
-[`seal()`](../sdks/typescript/backend#backend-realtimeserverseal) infers the row type from the select: `realtime.seal({ query: selectTodos() })` resolves to a [`SealedLiveQuery<Todo>`](../sdks/typescript/backend#backend-sealedlivequery).
+`seal()` infers the row type from the select: `realtime.query(selectTodos()).seal()` resolves to a [`SealedLiveQuery<Todo>`](../sdks/typescript/backend#backend-sealedlivequery).
 
 - to name the row type in the browser, use `import type { Todo } from "../../src/schema.js"`. TypeScript erases the import, so Kysely and your server code stay out of the browser bundle
 - if your dialect runs on another driver, pass its parsers, such as [`postgresJsParsers`](../sdks/typescript/client#client-postgresjsparsers). For custom types, register a parser with [`defineParsers`](../sdks/typescript/client#client-defineparsers)

@@ -18,7 +18,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/cover.jpg
-  alt: null
+  alt: 'Silver microchip labeled API on a blue and green gradient shape against a dark background'
 isFeatured: true
 seo:
   title: Provision Postgres at Scale with the Neon API - Neon
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/social.png
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/neon-api-notxt-1024x576-cff0ddaa.jpg)
+![Silver microchip labeled API on a blue and green gradient, illustrating the Neon API for provisioning Postgres](https://cdn.neonapi.io/public/images/pages/blog/provision-postgres-neon-api/neon-api-notxt-1024x576-cff0ddaa.jpg)
 
 **Neon offers the most powerful Postgres API on the market for applications that need to provision and manage thousands of databases programmatically.** Whether you’re building a platform (like [Retool](https://retool.com/?igaag=167570084603&igaat=&igacm=17502105052&igacr=714762401726&igakw=retool&igamt=e&igant=g&rcid=701Qo00000jMiZyIAK&_keyword=retool&adgroupid=167570084603&utm_source=google&utm_medium=search&utm_campaign=17502105052&utm_term=retool&utm_content=714762401726&hsa_acc=7420316652&hsa_cam=17502105052&hsa_grp=167570084603&hsa_ad=714762401726&hsa_src=g&hsa_tgt=kwd-395242915847&hsa_kw=retool&hsa_mt=e&hsa_net=adwords&hsa_ver=3&gad_source=1&gbraid=0AAAAAC71fc0zfZHV9Vut9UoynHYMWUts-&gclid=Cj0KCQjwqv2_BhC0ARIsAFb5Ac9-j6ZjTXThN9FmxsqhVukOnuGf79zNslPX-mukuMqR0tOE2W3uDSEaAtXyEALw_wcB)) or deploying infrastructure through AI agents (like [Replit](https://replit.com)), Neon gives you the tools to do it efficiently and at scale.
 
@@ -51,14 +51,14 @@ The Neon API is useful for any developer, but when it comes to managing Postgres
 - **AI agents.** These are AI tools like [Replit Agent](https://neon.com/blog/looking-at-how-replit-agent-handles-databases) or [Create.xyz](https://neon.com/blog/from-idea-to-full-stack-app-in-one-conversation-with-create), which are able to dynamically deploy Postgres databases while building apps on behalf of users. These agents generate thousands of databases daily as they build and run applications, relying on Neon to provision and manage each one behind the scenes.
 
 <Admonition type="note" title="are you building something similar?">
-[Reach out to us.](https://neon.tech/contact-sales) Our team has plenty of useful advice on how to embed Postgres effectively into your platform or agent, and how to manage the fleet efficiently. We're happy to chat about your use case and explore whether Neon is the right fit!
+[Reach out to us.](https://neon.com/contact-sales) Our team has plenty of useful advice on how to embed Postgres effectively into your platform or agent, and how to manage the fleet efficiently. We're happy to chat about your use case and explore whether Neon is the right fit!
 </Admonition>
 
 ## How the Neon API Helps You Manage Thousands of Postgres DBs
 
-For platforms and agents deploying thousands of isolated databases, the Neon API offers **fine-grained control** over provisioning, scaling, and usage. Paired with Neon’s [instant provisioning](https://neon.tech/demos/instant-postgres) and [scale-to-zero](https://neon.com/docs/introduction/scale-to-zero) capabilities, it gives teams the flexibility to manage large fleets of Postgres databases programmatically, while staying cost-efficient.
+For platforms and agents deploying thousands of isolated databases, the Neon API offers **fine-grained control** over provisioning, scaling, and usage. Paired with Neon’s [instant provisioning](https://neon.com/faqs/databases-instantly-spin-up-postgres-instance) and [scale-to-zero](https://neon.com/docs/introduction/scale-to-zero) capabilities, it gives teams the flexibility to manage large fleets of Postgres databases programmatically, while staying cost-efficient.
 
-In most embedded Postgres workflows, [one Neon project maps to one Postgres database](https://neon.com/docs/use-cases/database-per-user#setting-up-neon-for-database-per-user). That means managing a fleet of databases at scale is really about managing thousands of Neon projects—the features we’ve progressively added to the Neon API, as we work with parrners, make this possible even with small teams.
+In most embedded Postgres workflows, [one Neon project maps to one Postgres database](https://neon.com/use-cases#setting-up-neon-for-database-per-user). That means managing a fleet of databases at scale is really about managing thousands of Neon projects—the features we’ve progressively added to the Neon API, as we work with parrners, make this possible even with small teams.
 
 <Admonition type="info" title="true story">
 The Retool team was able to manage [300k+ Neon projects](https://neon.com/blog/how-retool-uses-retool-and-the-neon-api-to-manage-300k-postgres-databases) with a team of one engineer.
@@ -121,7 +121,7 @@ We also have a lightweight, agent-friendly toolkit for provisioning and querying
 
 ## Wrap Up
 
-If you’re building a platform or AI agent that needs to provision and manage databases at scale, Neon is exactly what you’re looking for. [Reach out to us](https://neon.tech/contact-sales) with any questions.
+If you’re building a platform or AI agent that needs to provision and manage databases at scale, Neon is exactly what you’re looking for. [Reach out to us](https://neon.com/contact-sales) with any questions.
 
 <Admonition type="note" title="Try Neon - $100 on us">
 If you haven't tried Neon yet, [sign up via this link](https://fyi.neon.tech/credits) and get $100 in credits.

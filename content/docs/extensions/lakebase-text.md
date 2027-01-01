@@ -12,7 +12,7 @@ summary: >-
 enableTableOfContents: true
 redirectFrom:
   - /docs/extensions/lakebase_text
-updatedOn: '2026-11-21T19:20:19.492Z'
+updatedOn: '2026-12-01T18:41:20.690Z'
 ---
 
 The `lakebase_text` extension adds a `lakebase_bm25` index type to Postgres for [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) full-text search. It is a native upgrade to Postgres's built-in full-text search: standard `tsvector` type and query operators work unchanged; only the index type changes.
@@ -105,11 +105,13 @@ A `lakebase_bm25` index scan can omit any number of rows whose `<@>` value is ex
 
 ## Keep the index accurate
 
-BM25 statistics are computed at index build time and updated by VACUUM. For most workloads, regular VACUUM keeps scores accurate. After bulk-loading a large amount of new data, run VACUUM manually:
+BM25 statistics are computed at index build time. Run `VACUUM` after a bulk load to give the index a chance to incorporate buffered rows into its scoring statistics:
 
 ```sql filename="PostgreSQL"
 VACUUM documents;
 ```
+
+Small batches can remain buffered until they reach the index's merge threshold. If you need the statistics to reflect those writes immediately, rebuild the index with `REINDEX`.
 
 To maintain query and update performance, `VACUUM` must clean the index promptly. For a table dedicated to text search, Neon recommends setting `autovacuum_vacuum_insert_scale_factor` to `0` so the insert-triggered autovacuum threshold does not grow with the table:
 

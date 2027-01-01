@@ -4,7 +4,7 @@ subtitle: Build a reverse image search engine in an Astro application with Llama
 author: rishi-raj-jain
 enableTableOfContents: true
 createdAt: '2024-06-11T00:00:00.000Z'
-updatedOn: '2026-09-24T17:56:34.189Z'
+updatedOn: '2026-11-30T15:38:54.685Z'
 ---
 
 A reverse image search engine takes an image as the query and returns similar images. [Google Images](https://images.google.com/) is a widely used example. In this guide, you will build one yourself: a system that indexes images into a collection in Postgres and returns the images most similar to an uploaded one.
@@ -37,7 +37,7 @@ To get started, go to the [Neon Console](https://console.neon.tech/app/projects)
 
 Then click **Connect** on your project dashboard to open the **Connect to your branch** modal, which shows the connection string for your database. The **Connection pooling** toggle is on by default, which gives you a pooled connection string.
 
-![](/guides/images/llamaindex-postgres-search-images/create-database.png)
+![](https://cdn.neonapi.io/public/guides/images/llamaindex-postgres-search-images/create-database.png)
 
 All Neon connection strings have the following format:
 

@@ -26,18 +26,10 @@ vi.mock('next/server', () => ({
   },
 }));
 
-vi.mock('app/actions', () => ({
-  checkCookie: vi.fn(() => Promise.resolve(false)),
-  getReferer: vi.fn(() => Promise.resolve('')),
-}));
-
 // Mock fetch globally — default returns a safe no-op response so
 // the LLM beacon never throws or consumes
 // the targeted mockResolvedValueOnce set up by individual tests.
 global.fetch = vi.fn(() => Promise.resolve({ ok: true, status: 200 }));
-
-// Ensure SITE_URL is defined so the error-fallback redirect doesn't throw
-process.env.NEXT_PUBLIC_DEFAULT_SITE_URL = 'https://neon.com';
 
 // Now import middleware after all mocks are set up
 let middleware;
@@ -658,6 +650,7 @@ describe('Middleware - AI Agent Integration Tests', () => {
       // Unknown skill via a discovery alias: the rewrite target doesn't exist, so
       // return a markdown 404 (not a mislabeled read + HTML 404).
       ['unknown skill alias', '/.well-known/agent-skills/does-not-exist/SKILL.md'],
+      ['missing reference via an alias', '/.well-known/agent-skills/neon/references/gone.md'],
     ])('returns a markdown 404 for a missing %s and tracks it', async (_label, path) => {
       const req = createMockRequest(path, 'Mozilla/5.0', 'text/html');
 
@@ -687,6 +680,20 @@ describe('Middleware - AI Agent Integration Tests', () => {
       ['/skill.md alias', '/skill.md'],
       ['.well-known agent-skills alias', '/.well-known/agent-skills/neon-postgres/SKILL.md'],
       ['docs .well-known alias', '/docs/.well-known/agent-skills/neon-postgres/SKILL.md'],
+      // SKILL.md links references relatively, so agents request them under the alias too.
+      [
+        '.well-known agent-skills reference',
+        '/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
+      ['.well-known skills reference', '/.well-known/skills/neon/references/getting-started.md'],
+      [
+        'docs .well-known reference',
+        '/docs/.well-known/agent-skills/neon/references/getting-started.md',
+      ],
+      [
+        'nested .well-known reference',
+        '/.well-known/agent-skills/neon-postgres-agent-platforms/references/application-rest-api/CURL_REFERENCE.md',
+      ],
       // Route-handler sitemap and its rewrite-backed aliases: no file in public/.
       ['Markdown sitemap', '/docs/sitemap.md'],
       ['root Markdown sitemap alias', '/sitemap.md'],
@@ -709,6 +716,72 @@ describe('Middleware - AI Agent Integration Tests', () => {
         }),
       ]);
     });
+  });
+
+  describe('OAuth discovery probes', () => {
+    it.each([
+      '/.well-known/oauth-protected-resource',
+      '/.well-known/oauth-protected-resource/docs/mcp',
+      '/.well-known/oauth-authorization-server',
+      '/.well-known/oauth-authorization-server/docs/mcp',
+      '/.well-known/oauth-authorization-server/claimable/extra',
+      '/.well-known/openid-configuration',
+      '/docs/mcp/.well-known/oauth-protected-resource',
+      '/docs/mcp/.well-known/openid-configuration',
+    ])('answers %s with a small JSON 404', async (path) => {
+      const response = await middleware(
+        createMockRequest(path, 'codex-mcp-client/0.174.0', 'application/json')
+      );
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get('content-type')).toContain('application/json');
+      expect(await response.json()).toEqual(expect.objectContaining({ error: 'not_found' }));
+    });
+
+    it.each([
+      '/.well-known/oauth-authorization-server/claimable',
+      '/.well-known/oauth-authorization-server/claimable/',
+    ])('lets %s pass through to its route handler', async (path) => {
+      const response = await middleware(
+        createMockRequest(path, 'codex-mcp-client/0.174.0', 'application/json')
+      );
+
+      expect(response.type).toBe('next');
+      expect(response.status).not.toBe(404);
+    });
+
+    it('leaves other .well-known files alone', async () => {
+      const response = await middleware(
+        createMockRequest('/.well-known/security.txt', 'Mozilla/5.0', 'text/plain')
+      );
+
+      expect(response.status).not.toBe(404);
+    });
+  });
+
+  describe('Trailing punctuation on content paths', () => {
+    it.each([
+      ['/docs/introduction/regions)', '/docs/introduction/regions'],
+      ["/docs/data-types/json'", '/docs/data-types/json'],
+      ['/docs/introduction/regions%60', '/docs/introduction/regions'],
+      ['/docs/introduction/regions%22', '/docs/introduction/regions'],
+      ['/docs/introduction/regions).', '/docs/introduction/regions'],
+      ['/postgresql/tutorial/select]', '/postgresql/tutorial/select'],
+    ])('308s %s to %s', async (path, target) => {
+      const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+      expect(response.status).toBe(308);
+      expect(new URL(response.headers.get('location')).pathname).toBe(target);
+    });
+
+    it.each(['/docs/introduction/regions', '/guides/next-upload-files', '/about-us)'])(
+      'does not redirect %s',
+      async (path) => {
+        const response = await middleware(createMockRequest(path, 'Mozilla/5.0', 'text/html'));
+
+        expect(response.status).not.toBe(308);
+      }
+    );
   });
 
   describe('Single-beacon invariant on transient error', () => {
@@ -1201,6 +1274,7 @@ describe('Middleware - AI Agent Integration Tests', () => {
     it.each([
       ['/.well-known/mcp', 'curl/8.7.1', 'unknown'],
       ['/.well-known/mcp/server-card.json', 'Claude-User/1.0', 'ai-assistant'],
+      ['/.well-known/oauth-authorization-server/claimable', 'codex-mcp-client/0.174.0', 'unknown'],
       ['/models.json', 'python-requests/2.32.3', 'unknown'],
       ['/llms.txt', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'search-crawler'],
     ])('counts %s fetched by %s once as llm_reader=%s', async (pathname, userAgent, reader) => {
@@ -1451,14 +1525,11 @@ describe('Middleware - AI Agent Integration Tests', () => {
     });
 
     it('does not count people browsing marketing pages (the browser script does)', async () => {
-      const { checkCookie } = await import('app/actions');
       const response = await middleware(
         withClone(createBrowserRequest('/security', BROWSER, 'text/html'))
       );
       expect(response.type).toBe('next');
       expect(global.fetch).not.toHaveBeenCalled();
-      // The login cookie only drives / and /home.
-      expect(checkCookie).not.toHaveBeenCalled();
     });
 
     it('counts a person opening a docs .md in a browser tab as a human pageview', async () => {
@@ -1485,6 +1556,12 @@ describe('Middleware - AI Agent Integration Tests', () => {
         );
       };
       const isMatched = (pathname) => matchers().some((regex) => regex.test(pathname));
+
+      it('leaves Function Registry READMEs to the registry route', () => {
+        expect(isMatched('/functions/registry/upload-alt-text/README.md')).toBe(false);
+        expect(isMatched('/foo/bar.md')).toBe(true);
+        expect(isMatched('/functions/templates/upload-alt-text.md')).toBe(true);
+      });
 
       // Pages under src/app, as URL paths with sample values for dynamic segments.
       const appPagePaths = () => {
@@ -1609,14 +1686,24 @@ describe('Middleware - AI Agent Integration Tests', () => {
       expect(global.fetch.mock.calls[0][0]).toBe('https://neon.com/index.md');
     });
 
-    it('does NOT serve markdown for / to a real browser (falls through to next)', async () => {
-      // Browser: text/html Accept, Mozilla UA -> not an agent -> no markdown fetch
-      const req = createMockRequest('/', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+    it('serves the homepage to browsers with the old login indicator', async () => {
+      const req = createBrowserRequest('/', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+      req.headers.set('cookie', 'neon_login_indicator=');
       const res = await middleware(req);
 
-      // Not the markdown branch: either a NextResponse.next() ({type:'next'}) or
-      // the logged-in redirect. Crucially, Content-Type is not markdown.
-      expect(res.headers.get?.('Content-Type')).not.toBe('text/markdown; charset=utf-8');
+      expect(res.type).toBe('next');
+      expect(res.headers.get('Vary')).toContain('Accept');
+    });
+
+    it('redirects browsers from /home to the homepage on the request origin', async () => {
+      const req = createBrowserRequest('/home', 'Mozilla/5.0 (Macintosh) Chrome/128', 'text/html');
+      req.url = 'http://localhost:3000/home';
+      req.nextUrl = new URL(req.url);
+      req.headers.set('cookie', 'neon_login_indicator=');
+      const res = await middleware(req);
+
+      expect(res.status).toBe(307);
+      expect(res.headers.get('location')).toBe('http://localhost:3000/');
     });
   });
 

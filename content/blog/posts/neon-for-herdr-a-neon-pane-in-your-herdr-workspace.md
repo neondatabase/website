@@ -21,11 +21,11 @@ cover:
 isFeatured: false
 seo:
   title: 'Neon for Herdr: A Neon pane in your Herdr workspace - Neon'
-  description: Create branches, grab connection strings, and manage computes with one keypress
+  description: 'Neon for Herdr adds a Neon dashboard pane to your Herdr terminal workspace to create branches, copy connection strings, and manage computes with one key.'
   keywords: []
   noindex: false
   ogTitle: 'Neon for Herdr: A Neon pane in your Herdr workspace - Neon'
-  ogDescription: Create branches, grab connection strings, and manage computes with one keypress
+  ogDescription: 'Neon for Herdr adds a Neon dashboard pane to your Herdr terminal workspace to create branches, copy connection strings, and manage computes with one key.'
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/neon-for-herdr-a-neon-pane-in-your-herdr-workspace/neon-herdr-workspace.jpg
 ---

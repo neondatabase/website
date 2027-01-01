@@ -9,10 +9,10 @@ summary: >-
   preloaded on Postgres 19 projects and loads pg_plan_advice with it. Use this
   page to find a slow query, generate advice with EXPLAIN (PLAN_ADVICE), test it
   in a session, stash it for a query ID, and apply it per session, role, or
-  database. Advice stashes aren't saved across compute restarts yet.
+  database. Advice stashes persist across compute restarts and scale to zero.
 enableTableOfContents: true
 tag: new
-updatedOn: '2026-11-23T20:25:35.944Z'
+updatedOn: '2026-12-22T14:32:26.803Z'
 ---
 
 Postgres usually picks a good query plan, but not always. When the planner chooses a slow plan for an important query, the usual fixes are better statistics, a new index, or a rewritten query. Postgres 19 adds a more direct option with two modules that work together:
@@ -151,7 +151,7 @@ LIMIT 10;
 
 The planner reads `orders` backward through its primary key, newest order first, and stops after it finds 10 orders for customer 50. It expects to find them quickly, because it assumes customer 50's orders are spread evenly through the table. They aren't. They all have low order IDs, so Postgres reads and throws away 700,942 rows first.
 
-A better plan is to use `orders_customer_id_idx` to fetch customer 50's 3,000 orders and sort them. The planner already picks that plan for most customers. Customer 5,000, a self-serve customer, gets it and runs in about 1 ms.
+A better plan is to use `orders_customer_id_idx` to fetch customer 50's 3,000 orders and sort them. The planner already picks that plan for most customers. Customer 5,000, a self-serve customer, gets it and runs in about 0.1 ms.
 
 To see the planner's choices written as advice, add the `PLAN_ADVICE` option to `EXPLAIN`:
 
@@ -385,10 +385,17 @@ ALTER DATABASE neondb RESET pg_stash_advice.stash_name;
 
 ## Limitations on Neon
 
-- **Stashes don't survive a compute restart yet.** Stashes are lost when your compute restarts, including when it scales to zero and starts again. Settings made with `ALTER ROLE` and `ALTER DATABASE` are kept, but they point to a stash that no longer exists, so your queries quietly go back to the planner's own plans without an error. Keep the `pg_create_advice_stash` and `pg_set_stashed_advice` calls in a script so you can run them again after a restart. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
-- **New branches start with no stashes.** Stash contents aren't copied to child branches.
+- **Stashes are saved every 30 seconds.** Neon saves your stashes every 30 seconds and when your compute scales to zero, so they survive compute restarts and scale to zero. If your compute restarts or stops unexpectedly, changes made in the last 30 seconds can be lost. For more about restarts, see [Compute lifecycle](/docs/introduction/compute-lifecycle) and [Scale to zero](/docs/introduction/scale-to-zero).
+- **Saved stashes are limited to 1 MB.** If your stashes take more than 1 MB on disk, Neon stops saving them and they're lost at the next restart. `pg_create_advice_stash` and `pg_set_stashed_advice` return a warning while your stashes are over the limit.
+- **New branches start with no stashes.** Stash contents aren't copied to child branches. Settings made with `ALTER ROLE` and `ALTER DATABASE` are copied, but they point to a stash that doesn't exist on the new branch, so queries use the planner's own plans without an error. To use the same advice on a child branch, create the stash and its entries again on that branch.
 - **Advice can be visible to other users.** Any role can set `pg_stash_advice.stash_name`, and the PostgreSQL documentation advises assuming that advice strings may become visible to non-privileged users. Don't put sensitive information in advice strings.
 - **Stashes use shared memory.** Keep stashes small, and store advice only for the queries that need it.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="RLeBHG_jC3s" start={111} title="Postgres 19 Is Out: Everything You Need to Know" />
+
+From 1:51, the video shows when plan advice helps, using a skewed customers-and-orders example, and how pg_stash_advice applies advice by query ID without changing application SQL.
 
 ## Resources
 
@@ -396,5 +403,6 @@ ALTER DATABASE neondb RESET pg_stash_advice.stash_name;
 - [pg_stash_advice](https://www.postgresql.org/docs/19/pgstashadvice.html) in the PostgreSQL documentation
 - [pg_plan_advice: Plan Stability and User Planner Control for PostgreSQL?](https://rhaas.blogspot.com/2026/03/pgplanadvice-plan-stability-and-user.html), by Robert Haas, the modules' author
 - [PostgreSQL 19 pg_plan_advice](/postgresql/postgresql-19/pg-plan-advice) tutorial
+- [Try Postgres 19's REPACK and plan advice on a Neon branch](/guides/postgres-19-repack-plan-advice): a hands-on walkthrough that pairs plan advice with `REPACK` on a Neon branch
 
 <NeedHelp/>

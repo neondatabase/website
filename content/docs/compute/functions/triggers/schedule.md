@@ -7,7 +7,7 @@ summary: >-
   a five-field UTC cron reference, how to confirm a run in the logs, and the
   common errors.
 enableTableOfContents: true
-updatedOn: '2026-11-06T20:21:24.000Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 ---
 
 Schedule a function to run recurring work as your own code: a nightly report, a cleanup job, a periodic sync, or a health check. It runs next to your data and fires even when the compute is scaled to zero.
@@ -394,6 +394,12 @@ The request body is strict: any field not in the schema is rejected rather than 
 | Where                  | Inside the Postgres compute          | On Neon's compute, next to your data                                                         |
 | External APIs          | No                                   | Yes: HTTP, [AI Gateway](/docs/ai-gateway/overview), [Object Storage](/docs/storage/overview) |
 | Compute scaled to zero | Doesn't run                          | Runs; the invocation starts the function                                                     |
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" start={436} title="Event-Driven Architecture is Simpler Than You Think" />
+
+From 7:16, the video creates a schedule trigger in the Neon Console that runs a cleanup function every night to delete photos that have been in the trash for 30 days.
 
 ## Related
 

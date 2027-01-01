@@ -16,11 +16,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/cover.jpg
-  alt: null
+  alt: 'Notebook sketch of dev and main branches, with an arrow pulling the latest changes from main into dev'
 isFeatured: false
 seo:
   title: Announcing Branch Reset - Neon
-  description: Pull the latest data and schema from a parent branch
+  description: 'Neon branch reset overwrites a dev branch with the latest schema and data from its parent, like git reset --hard. How it works in neonctl, and its limits.'
   keywords: []
   noindex: false
   ogTitle: Announcing Branch Reset - Neon
@@ -34,11 +34,11 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/neon-database-branch-reset1-1024x576-22acba36.jpg)
+![Hand-drawn dev and main branch lines in a notebook, with a dashed arrow resetting dev from main](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/neon-database-branch-reset1-1024x576-22acba36.jpg)
 
 One of the benefits of Neon’s serverless architecture, which sets it apart from other Postgres providers, is its database branching capabilities.
 
-Neon’s [database branching](https://neon.com/docs/introduction/branching#what-is-a-branch) allows you to create an instant copy-on-write clone of your data (a child branch) that you can modify without compromising your main data (parent branch). You can use it to manage your database environments, for development purposes, or incorporate it into your CI/CD pipeline using the [Neon API](https://neon.com/docs/reference/api-reference) or [CLI](https://neon.com/docs/reference/cli-install).
+Neon’s [database branching](https://neon.com/docs/introduction/branching#what-is-a-branch) allows you to create an instant copy-on-write clone of your data (a child branch) that you can modify without compromising your main data (parent branch). You can use it to manage your database environments, for development purposes, or incorporate it into your CI/CD pipeline using the [Neon API](https://neon.com/docs/reference/api) or [CLI](https://neon.com/docs/cli/install).
 
 Today, we are announcing the release of our newest feature for your developer workflows: branch reset.
 
@@ -48,7 +48,7 @@ Imagine you’re working on a new feature in a development branch of your databa
 
 Branch reset functions much like a \`git reset –hard parent\` in traditional Git workflows. It allows you to seamlessly update your development branch with the latest schema and data from the main branch. This ensures that your work remains compatible with the most recent changes made by your team.
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/image-4-1024x600-d909f0fd.png)
+![Diagram: after Tom merges schema changes into main, Jerry's branch uses branch reset to pull them before his own changes](https://cdn.neonapi.io/public/images/pages/blog/announcing-branch-reset/image-4-1024x600-d909f0fd.png)
 
 Here’s how it works in practice.
 

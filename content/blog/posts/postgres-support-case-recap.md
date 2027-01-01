@@ -18,13 +18,11 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/cover.png
-  alt: null
+  alt: 'Black power strips with several white cables plugged in, illustrating a connection limit'
 isFeatured: false
 seo:
   title: Postgres Support Case Recap - Neon
-  description: >-
-    Resolving connection limit error: remaining connection slots are reserved
-    for non-replication superuser connections (SQLSTATE 53300)
+  description: 'How to fix the Postgres SQLSTATE 53300 connection limit error on Neon: check max_connections by compute size, drop idle connections, or use PgBouncer.'
   keywords: []
   noindex: false
   ogTitle: Postgres Support Case Recap - Neon
@@ -39,7 +37,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/social.jpg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/image-22-1024x576-b60587fc.png)
+![Power strips with every outlet filled by white cables, illustrating Postgres running out of connection slots](https://cdn.neonapi.io/public/images/pages/blog/postgres-support-case-recap/image-22-1024x576-b60587fc.png)
 
 <Admonition type="important" title="Plans have changed since this post">
 This post refers to the Pro plan, which Neon no longer offers. Neon's plans are now Free, Launch, and Scale. For larger computes, Launch supports up to 16 CU and Scale up to 56 CU. See the [plans documentation](/docs/introduction/plans).
@@ -104,7 +102,7 @@ As a Neon Free Tier user, your compute size is fixed at .25 CU, which gives you:
 You have a few options in this case:
 
 1. Find and remove long-running or idle connections.
-2. Upgrade to the [Neon Pro Plan](https://neon.com/docs/introduction/pro-plan) for larger computes with a higher max_connections setting.
+2. Upgrade to the [Neon Pro Plan](https://neon.com/docs/introduction/plans) for larger computes with a higher max_connections setting.
 3. Enable [connection pooling](https://neon.com/docs/connect/connection-pooling).
 
 ### Find and remove long-running or idle connections
@@ -140,11 +138,11 @@ Replace ‘databasename’ with the actual name of your database.
 
 ### Upgrade to the Neon Pro Plan for larger compute sizes
 
-You can upgrade to the [Neon Pro Plan](https://neon.com/docs/introduction/pro-plan) from the **Billing** page in the Neon Console. Once you are signed up, you can select a larger compute size that supports more connections. You’ll find the instructions here: [Compute size and autoscaling configuration](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration).
+You can upgrade to the [Neon Pro Plan](https://neon.com/docs/introduction/plans) from the **Billing** page in the Neon Console. Once you are signed up, you can select a larger compute size that supports more connections. You’ll find the instructions here: [Compute size and autoscaling configuration](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration).
 
 ### Connection Pooling
 
-Even with the largest compute size, the max_connections limit may not be sufficient for some applications, such as those that use serverless functions. To increase the number of connections that Neon supports, you can enable [connection pooling](https://neon.com/docs/connect/connection-pooling). All Neon plans, including the [Neon Free Tier](https://neon.com/docs/introduction/free-tier), support connection pooling.
+Even with the largest compute size, the max_connections limit may not be sufficient for some applications, such as those that use serverless functions. To increase the number of connections that Neon supports, you can enable [connection pooling](https://neon.com/docs/connect/connection-pooling). All Neon plans, including the [Neon Free Tier](https://neon.com/docs/introduction/plans), support connection pooling.
 
 Neon uses [PgBouncer](https://www.pgbouncer.org/) for connection pooling, which allows Neon to support up to 10,000 simultaneous connections.
 
@@ -172,8 +170,8 @@ Thanks for reading and stay tuned for the next ** _Support Case Recap_**!
 
 ## References
 
-- [Neon Pro Plan](https://neon.com/docs/introduction/pro-plan)
-- [Neon Free Tier](https://neon.com/docs/introduction/free-tier)
+- [Neon Pro Plan](https://neon.com/docs/introduction/plans)
+- [Neon Free Tier](https://neon.com/docs/introduction/plans)
 - [Neon Support](https://neon.com/docs/introduction/support)
 - [Connection pooling in Neon](https://neon.com/docs/connect/connection-pooling)
 - [PgBouncer](https://www.pgbouncer.org/)

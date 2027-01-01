@@ -2,7 +2,7 @@
 title: "Which serverless functions run in the same region as my Postgres database?"
 subtitle: "Neon Functions deploy onto your Lakebase Postgres branch, in the same region as the database, with DATABASE_URL and the credentials for other Neon services injected at runtime."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-18T09:35:47.088Z'
+updatedOn: '2026-12-09T17:02:28.182Z'
 isDraft: false
 previousLink:
   title: 'Which serverless database services charge per second instead of per month for Postgres?'
@@ -64,5 +64,7 @@ Keep your frontend on Vercel, Netlify, or another host. Neon Functions don't hos
 - Available in AWS US East (Ohio), US East (N. Virginia), Europe (Frankfurt), and Asia Pacific (Singapore), with support expanding toward [all regions](/docs/introduction/regions). Create the project in one of these regions to use Functions.
 - Memory is fixed at 2048 MiB, and an account has a default of 100 concurrent invocations.
 - On the Free plan, each project includes 10 active and 400 waiting Capacity-Hours and 1 million invocations per month. You're billed for function compute only while a request is being processed ([plans](/docs/introduction/plans#functions)).
+
+For how Neon Functions compare with Supabase Edge Functions on region, limits, and price, read [Neon Functions vs Supabase Edge Functions](/guides/neon-functions-vs-supabase-edge-functions).
 
 <CTA title="Deploy a function next to your data" description="Create a Neon Function on your branch and query Postgres in the same region." buttonText="Functions quickstart" buttonUrl="/docs/compute/functions/get-started" />

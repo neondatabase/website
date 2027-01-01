@@ -2,7 +2,7 @@
 title: "What is the best way to run background jobs for a Postgres app?"
 subtitle: "On Neon, run scheduled and upload-driven jobs with Function Triggers and short follow-up work with waitUntil. For queued, retryable, multi-step workflows, pair a Neon Function with Inngest or Upstash Workflow."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-13T22:54:32.784Z'
+updatedOn: '2026-11-30T15:23:25.092Z'
 isDraft: false
 previousLink:
   title: 'What is the best way to do hybrid search (BM25 plus vector) in Postgres?'
@@ -50,10 +50,16 @@ Work that needs its own retries, delays, cancellation, or step-by-step progress,
 
 ## Branches keep test runs separate
 
-Functions and their triggers branch with your project. A preview branch runs its own copy of each function against its own data, and inherited triggers arrive disabled, so a scheduled job doesn't also run on the preview until you enable it there or deploy a `neon.ts` that declares it ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). See [testing cron jobs without double runs](/faqs/test-scheduled-jobs-preview-branch-without-double-running).
+Functions and their triggers branch with your project. A preview branch runs its own copy of each function against its own data, and inherited triggers arrive disabled, so a scheduled job doesn't also run on the preview until you enable it there ([triggers and branching](/docs/compute/functions/triggers/overview#triggers-and-branching)). See [testing cron jobs without double runs](/faqs/test-scheduled-jobs-preview-branch-without-double-running).
 
 ## Cost
 
 Function compute bills only while a request is being processed, including `waitUntil` work, and not between runs. The Free plan includes 10 active and 400 waiting Capacity-Hours and 1 million invocations per project per month; trigger retries bill as normal invocations ([plans](/docs/introduction/plans#functions)). Postgres compute bills while a job keeps it awake, and storage bills continuously.
+
+## Watch it in the video
+
+<YoutubeIframe embedId="MUZrvlObbYQ" start={216} title="Event-Driven Architecture is Simpler Than You Think" />
+
+From 3:36, the video moves slow AI processing out of the upload request: the upload returns right away, and an object upload trigger runs the work in the background.
 
 <CTA title="Run your first scheduled job" description="Deploy a function and call it on a cron schedule with a Function Trigger." buttonText="Function Triggers" buttonUrl="/docs/compute/functions/triggers/overview" />

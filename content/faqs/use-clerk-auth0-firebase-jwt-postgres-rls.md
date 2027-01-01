@@ -2,14 +2,14 @@
 title: "How do I use Clerk, Auth0, or Firebase tokens with Postgres Row-Level Security?"
 subtitle: "Register your provider's JWKS URL with the Neon Data API, make sure tokens carry a role claim of authenticated, and write RLS policies on auth.user_id(). The Data API verifies each token and runs the query as that role."
 createdAt: '2026-11-02T00:00:00.000Z'
-updatedOn: '2026-11-02T00:00:00.000Z'
+updatedOn: '2026-12-16T22:27:19.564Z'
 isDraft: false
 previousLink:
-  title: 'Which tools support testing fixes against real production data?'
-  slug: tools-testing-fixes-production-data
+  title: 'How do I automatically turn GitHub issues into pull requests with AI coding agents?'
+  slug: turn-github-issues-into-pull-requests-ai-agents
 nextLink:
-  title: 'What is Lakebase Postgres, and why does it matter for app developers?'
-  slug: what-is-lakebase-postgres
+  title: 'What is a software factory?'
+  slug: what-is-a-software-factory
 ---
 
 Use the Neon [Data API](/docs/data-api/overview) with your existing provider. The Data API works with any authentication provider that issues JWTs: you give it the provider's JWKS URL, it verifies the signature on every request, and your Postgres Row-Level Security policies read the user ID from the token ([custom providers](/docs/data-api/custom-authentication-providers)). You keep Clerk, Auth0, or Firebase for sign-in and move authorization into your Lakebase Postgres database.
@@ -40,7 +40,7 @@ This is the step people miss. A valid signature doesn't decide which Postgres ro
 Managed Better Auth adds this claim for you; external providers need configuring:
 
 - **Clerk**: create a JWT template with a static claim such as `"role": "authenticated"` and request tokens with `getToken()` using that template ([Clerk JWT templates](https://clerk.com/docs/guides/sessions/jwt-templates)). Neon's docs point to a dedicated Neon template under **Configure** > **JWT Templates**.
-- **Auth0**: add the claim in an Action with `api.accessToken.setCustomClaim()` ([Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)). Auth0 limits non-namespaced custom claims on some access tokens. If your claim ends up under a different path, change the Data API's **JWT role claim key** setting (default `.role`) to match ([manage](/docs/data-api/manage#jwt-role-claim-key)).
+- **Auth0**: add the claim in an Action with `api.accessToken.setCustomClaim()` ([Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)). Auth0 limits non-namespaced custom claims on some access tokens. If your claim ends up under a different path, change the Data API's **JWT role claim key** setting (default `$.role`) to match ([manage](/docs/data-api/manage#jwt-role-claim-key)).
 - **Firebase**: set custom claims per user with the Admin SDK's `setCustomUserClaims()`. They propagate to the user's ID token, and the payload can't exceed 1,000 bytes ([Firebase custom claims](https://firebase.google.com/docs/auth/admin/custom-claims)).
 
 ## Write policies on the user ID

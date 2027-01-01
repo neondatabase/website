@@ -21,7 +21,7 @@ const ScaleYourApp = () => (
           className="mt-4.25 block font-mono text-[8rem] leading-none tracking-tighter text-gray-new-10 xl:text-[6rem] md:mt-2 md:text-[5rem]"
           aria-hidden="true"
         >
-          03
+          02
         </span>
       </div>
 

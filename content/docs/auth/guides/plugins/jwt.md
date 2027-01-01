@@ -14,7 +14,7 @@ enableTableOfContents: true
 redirectFrom:
   - /docs/auth/guides/jwt
   - /docs/auth/jwt
-updatedOn: '2026-11-18T14:08:32.901Z'
+updatedOn: '2026-11-30T20:47:45.934Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides support for JWT plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth JWT plugin.
@@ -94,7 +94,6 @@ A typical decoded JWT payload looks like this:
   "name": "User Name",
   "email": "user@email.com",
   "emailVerified": false,
-  "image": null,
   "createdAt": "2025-12-20T11:04:41.437Z",
   "updatedAt": "2025-12-20T11:04:41.437Z",
   "role": "authenticated",
@@ -108,6 +107,8 @@ A typical decoded JWT payload looks like this:
   "aud": "<YOUR_NEON_AUTH_URL_ORIGIN>"
 }
 ```
+
+The token leaves out the user's `image` to keep it small. To show a profile image, read it from the session's user object or the `neon_auth.user` table instead.
 
 ### Organization claim
 

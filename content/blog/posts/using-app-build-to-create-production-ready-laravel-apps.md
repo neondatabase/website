@@ -16,7 +16,7 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/using-app-build-to-create-production-ready-laravel-apps/cover.png
-  alt: null
+  alt: 'Terminal window with the command npx @app.build/cli --template=laravel on a green background'
 isFeatured: false
 seo:
   title: Using app.build to Create Production-Ready Laravel Apps - Neon
@@ -39,7 +39,7 @@ Since publishing this post, we’ve shifted focus. The managed version of app.bu
 
 In the [Stack Overflow 2025 Developer Survey](https://survey.stackoverflow.co/2025/), _“84% of respondents are using or planning to use AI tools in their development process.”_
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/using-app-build-to-create-production-ready-laravel-apps/ad4nxekcdhn-fszrsbhhoyhigsrpyhkzjhu2soyi0zpfphobfmbseslu2pen69hvrgqm-byjremy2o3o0x2evjt-znhyrjx-enpxqpjmmd0tesaghd5vhrnqgmrw5od2bhpoccwvolla-cd44160e.png)
+![Bar chart from the Stack Overflow 2025 Developer Survey: 50.6% of professional developers use AI tools daily](https://cdn.neonapi.io/public/images/pages/blog/using-app-build-to-create-production-ready-laravel-apps/ad4nxekcdhn-fszrsbhhoyhigsrpyhkzjhu2soyi0zpfphobfmbseslu2pen69hvrgqm-byjremy2o3o0x2evjt-znhyrjx-enpxqpjmmd0tesaghd5vhrnqgmrw5od2bhpoccwvolla-cd44160e.png)
 
 They don’t break this number down by developer language, but if they did, they would likely find a wide disparity between different languages. While TS/JS and Python coders are probably using AI every day with great success, the same can’t be said for developers using other languages.
 

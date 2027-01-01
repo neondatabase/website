@@ -18,10 +18,10 @@ authors:
 cover:
   image: >-
     https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/cover.jpg
-  alt: null
+  alt: 'Metal dial labeled Scaling on a magenta and black background'
 isFeatured: false
 seo:
-  title: How Recrowd uses Neon autoscaling to meet fluctuating demand - Neon
+  title: How Recrowd uses Neon autoscaling to meet fluctuating demand
   description: >-
     To assure good database performance during peak traffic, it's often needed
     to overprovision or to manually resize instances—not in Neon.
@@ -35,7 +35,7 @@ seo:
     https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/social.jpeg
 ---
 
-![Image](https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/neon-recrowd-1024x576-253a7d50.jpg)
+![Metal knob labeled Scaling on a magenta background, representing Neon autoscaling for Recrowd](https://cdn.neonapi.io/public/images/pages/blog/how-recrowd-uses-neon-autoscaling-to-meet-fluctuating-demand/neon-recrowd-1024x576-253a7d50.jpg)
 
 <blockquote>
 <p>“We use Neon for its great autoscaling capabilities. It allowed us to solve a huge problem with simple steps”</p>
@@ -73,7 +73,7 @@ From a user’s perspective, the process is straightforward and requires minimal
 - Once a need for scaling is detected, Neon dynamically adjusts the compute resources, which become available almost instantly. When demand diminishes, resources are scaled down.
 - This elastic scaling happens with zero downtime. Applications remain accessible, and database operations continue without interruption.
 
-Users can set [autoscaling limits](https://neon.com/docs/manage/endpoints#compute-size-and-autoscaling-configuration) to control how aggressively or conservatively resources are scaled.
+Users can set [autoscaling limits](https://neon.com/docs/manage/computes#compute-size-and-autoscaling-configuration) to control how aggressively or conservatively resources are scaled.
 
 ## Give it a try
 
@@ -82,6 +82,6 @@ Users can set [autoscaling limits](https://neon.com/docs/manage/endpoints#comput
 <cite>Pieralberto Colombo, CTO at Recrowd</cite>
 </blockquote>
 
-If you also have variable traffic, [request a Neon Enterprise trial](https://neon.tech/enterprise#request-trial) and experiment with autoscaling completely for free for 30 days.
+If you also have variable traffic, [request a Neon Enterprise trial](https://neon.com/product/lakebase#request-trial) and experiment with autoscaling completely for free for 30 days.
 
 Best of luck to Recrowd as they venture into new territories and continue to disrupt the real estate investment space!
