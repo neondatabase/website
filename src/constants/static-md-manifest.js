@@ -123,6 +123,7 @@ export const STATIC_MD_PATHS = [
   '/prompts/rust-prompt.md',
   '/prompts/sentry-neon-functions-prompt.md',
   '/prompts/serverless-driver-prompt.md',
+  '/prompts/software-factory-prompt.md',
   '/prompts/solidstart-prompt.md',
   '/prompts/sqlalchemy-prompt.md',
   '/prompts/sveltekit-prompt.md',
