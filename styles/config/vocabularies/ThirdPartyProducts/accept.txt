@@ -183,6 +183,7 @@ NuGet
 (?i)nxlog
 Nvidia
 Okta
+OLake
 (?i)openai
 Opsgenie
 Oniguruma
