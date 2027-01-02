@@ -29,6 +29,7 @@ updatedOn: '2026-12-11T11:10:29.225Z'
 <a href="https://opentelemetry.io/docs/specs/otlp/">OpenTelemetry Protocol (OTLP) Specification</a>
 <a href="https://grafana.com/docs/opentelemetry/">Grafana Labs OpenTelemetry Documentation</a>
 <a href="https://docs.newrelic.com/docs/opentelemetry/best-practices/opentelemetry-otlp/">New Relic OpenTelemetry guide</a>
+<a href="https://docs.logbrew.co/guides/opentelemetry">LogBrew OpenTelemetry guide</a>
 </DocsList>
 </InfoBlock>
 
@@ -164,6 +165,10 @@ You can enable either or both options based on your monitoring needs.
    - Europe: `https://otlp.eu01.nr-data.net`
    - See [New Relic's endpoint documentation](https://docs.newrelic.com/docs/opentelemetry/best-practices/opentelemetry-otlp/#configure-endpoint-port-protocol) for other regions
 
+   **For LogBrew**:
+   - `https://api.logbrew.co` (Neon appends `/v1/metrics` and `/v1/logs` over HTTP)
+   - See the [LogBrew OpenTelemetry guide](https://docs.logbrew.co/guides/opentelemetry) for details
+
    <Admonition type="note">
    For the HTTP protocol, provide only the **base URL** of your collector or observability platform. Neon appends the signal-specific paths:
    - `/v1/metrics` for metrics
@@ -203,6 +208,9 @@ You can enable either or both options based on your monitoring needs.
 
    **For New Relic**:
    - Use **Bearer** or **API Key** with your New Relic license key
+
+   **For LogBrew**:
+   - Use **API Key** with your LogBrew server ingest key and set **Custom header name** to `x-logbrew-key`, or use **Bearer** authentication with the same key
 
    **For other platforms**: Choose the appropriate method:
    - **Bearer**: Enter your bearer token or API key
