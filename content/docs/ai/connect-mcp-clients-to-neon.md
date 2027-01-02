@@ -1,14 +1,15 @@
 ---
 title: Set up other agents and MCP clients
-subtitle: Install Neon's agent skills and the Neon MCP Server in Devin Desktop, Cline, Zed, Gemini CLI, Kiro, Kimi Code, and other agents
+subtitle: Install Neon's agent skills and the Neon MCP Server in Agent Foundation, Devin Desktop, Cline, Zed, Gemini CLI, Kiro, Kimi Code, and other agents
 summary: >-
   Set up Neon in AI agents and MCP clients that don't have their own setup
-  page, including Antigravity, Cline, Devin Desktop, fx, Gamut, Gemini CLI,
-  Grok Build, Jules, Kimi Code, Kiro, Pi, and Zed. Install agent skills and the hosted
-  Neon MCP Server (https://mcp.neon.tech/mcp) with the Neon CLI or add-mcp, or
-  configure the server by hand with OAuth or an API key.
+  page, including Agent Foundation, Antigravity, Cline, Devin Desktop, fx,
+  Gamut, Gemini CLI, Grok Build, Jules, Kimi Code, Kiro, Pi, and Zed. Install
+  agent skills and the hosted Neon MCP Server (https://mcp.neon.tech/mcp) with
+  the Neon CLI or add-mcp, or configure the server by hand with OAuth or an
+  API key.
 enableTableOfContents: true
-updatedOn: '2026-12-03T23:58:08.124Z'
+updatedOn: '2027-01-01T10:35:59.007Z'
 ---
 
 This page covers agents and MCP clients that don't have their own setup page. If you use Claude Code, Cursor, Codex, VS Code, Claude.ai, ChatGPT, or Grok Bot, start from [Set up your AI agent](/docs/ai/agent-setup) instead.
@@ -95,6 +96,29 @@ See [Set up Neon in Cursor](/docs/ai/agent-setup/cursor).
 ### VS Code (with GitHub Copilot)
 
 See [Set up Neon in VS Code and GitHub Copilot](/docs/ai/agent-setup/vscode).
+
+## Agent Foundation (a13n)
+
+[Agent Foundation (a13n)](https://a13n.dev) is an open-source agent platform offering **Harness UI** for local interactive sessions and **Service Console** for managed multi-agent deployments.
+
+In the Service Console, open **Connections → New connection**, select the **Neon** preset, and complete the Neon OAuth flow.
+
+For Harness UI, save this Streamable HTTP configuration as `mcp/neon.yaml` beside `a13n-harness-ui.yaml`:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-neon
+name: Neon
+transport:
+  url: https://mcp.neon.tech/mcp
+  oauth:
+    registration: dcr
+```
+
+In Harness UI, open **Settings → Connections → MCP servers**, select **Neon**, and click **Connect** to authorize access in your browser. Select the server under **Chat options → Connections**. To check the connection, ask your agent to list your Neon projects.
+
+See the [Agent Foundation Neon configuration](https://a13n.dev/integrations/#neon).
 
 ## Antigravity
 
