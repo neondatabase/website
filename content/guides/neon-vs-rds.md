@@ -6,12 +6,12 @@ author: carlota-soto
 excludeFromBlog: true
 enableTableOfContents: true
 createdAt: '2027-01-01T00:00:00.000Z'
-updatedOn: '2027-01-01T15:47:29.283Z'
+updatedOn: '2027-01-02T14:37:33.872Z'
 ---
 
 ## TL;DR
 
-- Pick **Neon** if your production database has traffic that changes during the day, holds enough data that copies and restores are slow, or needs staging and development environments. Compute follows the load, and a branch or a restore takes seconds at any size.
+- Pick **Neon** if your production database has traffic that changes during the day, holds enough data that copies and restores are slow, or needs staging and development environments. Compute follows the load, and a branch or a restore takes seconds at any size. On RDS, a restore takes longer as the database grows.
 - Pick **Amazon RDS** if you run a single production database with very steady traffic, especially if your team is already heavily invested in the AWS ecosystem.
 - For a 1 TB production app with a staging and a development environment, Neon costs [about $1,150 a month and RDS about $3,879](#cost-examples).
 - You can move a production database from RDS with logical replication. RDS keeps serving traffic during the copy, and the downtime is a reboot to turn on replication, if needed, and the cutover.
@@ -34,30 +34,49 @@ A Neon compute [autoscales](/docs/introduction/autoscaling) between a minimum an
 
 An RDS instance stays the size you chose, so teams choose one that covers the busiest hour plus headroom and pay for it all day. Moving to another instance class <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ModifyInstance.Settings.html" target="_blank" rel="nofollow noopener noreferrer">causes downtime</a>, so resizing for a daily peak isn't practical.
 
+To choose a minimum and a maximum for your database, see [Neon vs Amazon RDS: compute](/guides/neon-vs-rds-compute).
+
 ### 2. Storage grows and shrinks with your data
 
 On Neon, there is no volume to provision. You pay for the data you store, so when you drop old tables or partitions, the bill goes down too.
 
 On RDS, you allocate a volume and pay for all of it, including the free space. Storage autoscaling can grow the volume for you, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html" target="_blank" rel="nofollow noopener noreferrer">up to four times in 24 hours</a>, but a volume can't shrink in place. To get a smaller one, you create a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html" target="_blank" rel="nofollow noopener noreferrer">blue/green deployment</a> or migrate to a new instance.
 
+If you've already archived data and your RDS bill didn't move, see [Neon vs Amazon RDS: storage](/guides/neon-vs-rds-storage).
+
 ### 3. Recovery doesn't depend on database size
 
-[Instant restore](/docs/postgres/backup-restore/branch-restore) returns a branch to any point in its history window, up to 7 days back on the Launch plan and 30 on the Scale plan. Lakebase Postgres keeps the history of every change in storage, so a restore points the database at an earlier moment instead of copying data. Your connection string stays the same. If you aren't sure when something went wrong, you can query the past state first.
+A hosted database can fail in three ways, and each one needs a different kind of protection:
 
-RDS point-in-time recovery <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html" target="_blank" rel="nofollow noopener noreferrer">creates a new instance</a> from a snapshot. Its status changes to "available" before the recovery is finished:
+| What fails                                                 | On Neon                                                                                                                                                                    | On Amazon RDS                                                                                                                                                                                                                                                                                 |
+| :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A region** (rare)                                        | Data is replicated [across zones](/docs/introduction/high-availability). You can [replicate to a project in another region](/docs/guides/logical-replication-neon-to-neon) | You can set up <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReplicateBackups.html" target="_blank" rel="nofollow noopener noreferrer">backup copies</a> or a replica in another region                                                                                |
+| **The server**: Postgres crashes, or a machine dies        | Compute is replaced automatically. Nothing to restore                                                                                                                      | A standby takes over if you pay for Multi-AZ. Otherwise RDS tries to recover the instance, and if it can't, you <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Status.html" target="_blank" rel="nofollow noopener noreferrer">restore from a backup</a> |
+| **The data**: a dropped table, a bad migration, corruption | [Instant restore](/docs/postgres/backup-restore/branch-restore) to an earlier moment, in seconds at any size                                                               | Restore a backup to a new instance. Takes longer as the database grows                                                                                                                                                                                                                        |
 
-- **The data is still loading.** RDS copies it from Amazon S3 to the new volume in the background, and the volume reaches <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html" target="_blank" rel="nofollow noopener noreferrer">full performance only when that completes</a>. Until then, queries can be slower than they were on the original.
-- **The loading time depends on the setup.** AWS gives a rate of up to 4 TiB an hour on gp3 and io2 Block Express volumes, so 5 TB takes more than an hour at best. On gp2 and io1, the rate varies with your workload. Several restores at once share your account's bandwidth.
-- **Snapshots load differently.** If you restore from a snapshot instead, data loads as queries ask for it. AWS suggests <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html" target="_blank" rel="nofollow noopener noreferrer">running a full-table scan</a>, such as `SELECT *`, on the tables you need first.
-- **Your application still points at the old instance.** You switch it to the new one, or copy the lost rows back.
+**Server failures are routine on Neon.** Compute runs Postgres, but the durable copy of your data lives in separate storage. Computes start, stop, and resize as part of normal operation, so replacing a failed one is the same operation, on the same connection string. On RDS, the data is attached to the server, so you protect it with a second server or with a backup.
 
-RDS keeps automated backups for <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html" target="_blank" rel="nofollow noopener noreferrer">up to 35 days</a>, a few days longer than Neon's history window.
+**When the data is wrong, a standby doesn't help.** It has the same dropped table or the same bad values. AWS states that Multi-AZ deployments <a href="https://aws.amazon.com/rds/faqs/" target="_blank" rel="nofollow noopener noreferrer">don't fail over</a> in response to "database corruption errors." The only fix is to go back to an earlier state, and this is where the two services differ most.
+
+On RDS, going back is a traditional backup and restore, and it takes longer the more data you have and the more you write:
+
+1. **Create a new instance.** RDS <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html" target="_blank" rel="nofollow noopener noreferrer">never restores in place</a>.
+2. **Load the snapshot** from Amazon S3 onto the new volume.
+3. **Replay the changes** made since that snapshot. RDS takes <a href="https://aws.amazon.com/rds/faqs/" target="_blank" rel="nofollow noopener noreferrer">one full snapshot a day</a>.
+4. **Wait for the data to finish loading.** The instance is marked "available" before this is done, and the volume reaches <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html" target="_blank" rel="nofollow noopener noreferrer">full performance only when loading completes</a>. AWS loads up to 4 TiB an hour on gp3 and io2 Block Express volumes, so a 16 TiB volume takes four hours at best.
+5. **Repoint your application** at the new instance, or copy the lost rows back.
+
+On Neon, there's nothing to rebuild. Lakebase Postgres doesn't overwrite old versions of your data, so the earlier state is already in storage. A restore creates a [branch](/docs/introduction/branching) at that moment, which is a metadata operation. No data is copied, so [restoring 100 TB takes as long as restoring 10 GB](/blog/inside-branch-based-restores-in-lakebase-postgres). You can [query the past state](/docs/postgres/backup-restore/time-travel-assist) before you commit to it, and your connection string stays the same.
+
+Instant restore reaches back up to 7 days on the Launch plan and 30 on the Scale plan, and [snapshots](/docs/guides/backup-restore) cover longer periods. RDS keeps automated backups for <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html" target="_blank" rel="nofollow noopener noreferrer">up to 35 days</a>. [Neon vs Amazon RDS: backup and restore](/guides/neon-vs-rds-backup-restore) walks through each kind of failure, including how to recover one table without losing newer writes.
 
 ### 4. Staging is a branch of production
 
 A Neon [branch](/docs/introduction/branching) is a copy-on-write copy of the database. It has the same data as production, it's usually ready in about a second, and it stores only what you change. Its compute has its own size and scales to zero when nobody is using it. That makes it practical to give each pull request, migration rehearsal, or coding agent its own copy of a 1 TB database.
 
 On RDS, staging is a second instance with its own volume. A new instance <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.PostgreSQL.html" target="_blank" rel="nofollow noopener noreferrer">can take up to 20 minutes</a> to become available, and one restored from production <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html" target="_blank" rel="nofollow noopener noreferrer">can't have less storage</a> than production. If you stop it to save money, RDS <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html" target="_blank" rel="nofollow noopener noreferrer">starts it again after seven days</a>, and you pay for its storage in the meantime.
+
+[Neon vs Amazon RDS: staging and branching](/guides/neon-vs-rds-branching) covers what environments cost and how to set them up.
 
 ### 5. Read replicas share storage
 
@@ -79,14 +98,14 @@ An RDS read replica is a separate instance with its own copy of the data, <a hre
 
 ### Storage and recovery
 
-| Feature                   | Neon                                                 | Amazon RDS for Postgres                                                                                                                                                                                                    |
-| :------------------------ | :--------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **What you pay for**      | Data stored, at $0.35/GB-month                       | Volume allocated, at $0.115/GB-month on gp3, or $0.23 in Multi-AZ                                                                                                                                                          |
-| **Growing**               | Automatic                                            | Manual, or storage autoscaling, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html" target="_blank" rel="nofollow noopener noreferrer">up to four changes in 24 hours</a>         |
-| **Shrinking**             | Automatic                                            | Not in place. Requires a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html" target="_blank" rel="nofollow noopener noreferrer">blue/green deployment</a> or a migration |
-| **Point-in-time restore** | In seconds, on the same branch and connection string | <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html" target="_blank" rel="nofollow noopener noreferrer">To a new instance</a>, which reaches full performance after its data loads from S3       |
-| **Restore window**        | Up to 7 days on Launch, 30 on Scale                  | <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html" target="_blank" rel="nofollow noopener noreferrer">Up to 35 days</a>                                |
-| **Cost of restore data**  | $0.20/GB-month of change history                     | Automated backups are free up to the size of your database storage                                                                                                                                                         |
+| Feature                   | Neon                                                                                                                         | Amazon RDS for Postgres                                                                                                                                                                                                    |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What you pay for**      | Data stored, at $0.35/GB-month                                                                                               | Volume allocated, at $0.115/GB-month on gp3, or $0.23 in Multi-AZ                                                                                                                                                          |
+| **Growing**               | Automatic                                                                                                                    | Manual, or storage autoscaling, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html" target="_blank" rel="nofollow noopener noreferrer">up to four changes in 24 hours</a>         |
+| **Shrinking**             | Automatic when you drop tables or partitions. After a `DELETE`, [reclaim the space](/docs/introduction/reduce-storage) first | Not in place. Requires a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html" target="_blank" rel="nofollow noopener noreferrer">blue/green deployment</a> or a migration |
+| **Point-in-time restore** | In seconds, on the same branch and connection string                                                                         | <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html" target="_blank" rel="nofollow noopener noreferrer">To a new instance</a>, which reaches full performance after its data loads from S3       |
+| **Restore window**        | Up to 7 days on Launch, 30 on Scale                                                                                          | <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html" target="_blank" rel="nofollow noopener noreferrer">Up to 35 days</a>                                |
+| **Cost of restore data**  | $0.20/GB-month of change history                                                                                             | Automated backups are free up to the size of your database storage                                                                                                                                                         |
 
 ### Environments
 
@@ -128,16 +147,18 @@ For a production app with 1 TB of data, a daily traffic peak, and staging and de
 
 </details>
 
-| If you change                                   | RDS    | Neon   |
-| :---------------------------------------------- | :----- | :----- |
-| Nothing                                         | $3,879 | $1,150 |
-| RDS production in a single zone                 | $2,725 | $1,150 |
-| One-year reserved instances, no upfront payment | $2,826 | $1,150 |
-| Neon Launch plan                                | $3,879 | $761   |
+| If you change                                                    | RDS    | Neon   |
+| :--------------------------------------------------------------- | :----- | :----- |
+| Nothing                                                          | $3,879 | $1,150 |
+| RDS production in a single zone                                  | $2,725 | $1,150 |
+| One-year reserved instances, no upfront payment                  | $2,826 | $1,150 |
+| RDS production in a single zone, and one-year reserved instances | $1,996 | $1,150 |
+| RDS staging and development stopped outside working hours        | $2,948 | $1,150 |
+| Neon Launch plan                                                 | $3,879 | $761   |
 
 ### How to compare the cost of Neon and RDS
 
-Compare what each platform charges to run the same app for a month. Pricing one RDS instance against one Neon compute, both running 24/7, leaves out the three things that make the bills different: load that changes during the day, free space on the volume, and environments other than production.
+Compare what each service charges to run the same app for a month. Pricing one RDS instance against one Neon compute, both running 24/7, leaves out the three things that make the bills different: load that changes during the day, free space on the volume, and environments other than production.
 
 | Part of the bill        | On RDS                                                                | On Neon                                                      |
 | :---------------------- | :-------------------------------------------------------------------- | :----------------------------------------------------------- |
@@ -145,9 +166,11 @@ Compare what each platform charges to run the same app for a month. Pricing one 
 | Storage                 | The volume you allocate, including free space                         | The data you store, plus restore history                     |
 | Staging and development | An instance and a volume each, charged all month                      | Branches: compute while in use, and storage for changed data |
 
-To size the RDS instance, take the 99.5th percentile of load, add 20% (<a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/rightsizing-preferences.html" target="_blank" rel="nofollow noopener noreferrer">AWS's default rightsizing settings</a>), and round up to the next instance class. Neon's [autoscaling report](/autoscaling-report) applied that rule to every production database on Neon and found that the average one would need 2.4x more compute on a provisioned platform.
+To size the RDS instance, take the 99.5th percentile of load, add 20% (<a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/rightsizing-preferences.html" target="_blank" rel="nofollow noopener noreferrer">AWS's default rightsizing settings</a>), and round up to the next instance class. Neon's [autoscaling report](/autoscaling-report) applied that rule to every production database on Neon and found that the average one would need 2.4x the compute on a provisioned service.
 
 RDS storage costs less per GB ($0.115 in a single zone, against $0.35 on Neon). RDS can be the cheaper choice for a single database with flat load, a nearly full volume, and no other environments.
+
+For more scenarios and a line-by-line price table, see [Neon vs Amazon RDS: pricing](/guides/neon-vs-rds-pricing).
 
 ## Customers who moved from RDS
 
@@ -215,7 +238,7 @@ Yes. Paid plans have no fixed storage limit ([plans](/docs/introduction/plans)).
 
 <FaqItem question="Can I shrink RDS storage?">
 
-Not in place. An RDS volume can grow but not shrink, so you need a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html" target="_blank" rel="nofollow noopener noreferrer">blue/green deployment</a> with a smaller volume, or a migration to a new instance. On Neon, storage is billed on the data you keep, so dropping old tables or partitions lowers the bill without a migration.
+Not in place. An RDS volume can grow but not shrink, so you need a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html" target="_blank" rel="nofollow noopener noreferrer">blue/green deployment</a> with a smaller volume, which must be at least 1.2 times the storage in use, or a migration to a new instance. On Neon, storage is billed on the data you keep, so dropping old tables or partitions lowers the bill without a migration.
 
 </FaqItem>
 
@@ -232,6 +255,16 @@ With [logical replication](/docs/guides/logical-replication-rds-to-neon), two sh
 </FaqItem>
 
 </Faq>
+
+## Continue the comparison
+
+<DetailIconCards>
+<a href="/guides/neon-vs-rds-backup-restore" title="Backup and restore" description="What happens when a database fails, and how long recovery takes" icon="invert">Backup and restore</a>
+<a href="/guides/neon-vs-rds-storage" title="Storage" description="Why the RDS bill stays the same after you delete data" icon="data">Storage</a>
+<a href="/guides/neon-vs-rds-compute" title="Compute" description="Size compute for a large database" icon="scale-up">Compute</a>
+<a href="/guides/neon-vs-rds-branching" title="Staging and branching" description="What staging and preview environments cost" icon="split-branch">Staging and branching</a>
+<a href="/guides/neon-vs-rds-pricing" title="Pricing" description="Compare the two bills line by line" icon="wallet">Pricing</a>
+</DetailIconCards>
 
 <MigrationHelp/>
 
