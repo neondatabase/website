@@ -10,7 +10,7 @@ summary: >-
   Admin operations require an authenticated session with HTTP-only cookies, and
   impersonation sessions are capped at 1 hour.
 enableTableOfContents: true
-updatedOn: '2026-12-30T15:59:32.382Z'
+updatedOn: '2027-01-01T15:10:45.850Z'
 ---
 
 Managed Better Auth is built on [Better Auth](https://www.better-auth.com/) and provides support for Admin plugin APIs through the Neon SDK. You do not need to manually install or configure the Better Auth Admin plugin.
@@ -31,6 +31,20 @@ The Admin plugin provides APIs to manage your users and their authentication sta
   You can assign the **admin** role to a user through the Neon Console. Open **Better Auth**, open the three-dot menu next to the user under **Recent sign ups**, and select **Make admin**.
 
   ![The Better Auth page with a user's three-dot menu open, showing Make admin](/docs/auth/make-admin.png)
+
+## Create the first admin with sign-ups disabled
+
+For invite-only auth, turn off sign-ups and create the first admin yourself with the [Neon API](/docs/reference/api):
+
+1. [Enable Managed Better Auth](/docs/auth/guides/manage-auth-api#enable-managed-better-auth) on the branch. Sign-ups start turned on.
+2. Right after, turn off sign-ups in a second request: [update the email and password configuration](/docs/reference/api/auth/update-neon-auth-email-and-password-config) with `"disable_sign_up": true`.
+3. [Create the user](/docs/reference/api/auth/create-branch-neon-auth-new-user) with their `email` and an optional `name`. The [Neon CLI](/docs/cli/neon-auth#user-create) equivalent is `neon neon-auth user create`.
+4. [Set the user's role](/docs/reference/api/auth/update-neon-auth-user-role) to `admin` with `"roles": ["admin"]`.
+
+A user created this way has no password, and their email starts unverified (`emailVerified` is `false`). Sign-ups being off doesn't block their first sign-in. They can:
+
+- **Sign in with an email code:** request a `sign-in` code and [sign in with it](/docs/auth/guides/plugins/email-otp#sign-in-with-otp). This also verifies their email.
+- **Set a password:** [reset the password with a code](/docs/auth/guides/plugins/email-otp#reset-password-with-otp), then sign in with email and password.
 
 ## Use Admin with SDK methods
 
