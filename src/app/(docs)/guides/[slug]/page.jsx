@@ -11,7 +11,9 @@ import { getPostBySlug } from 'utils/api-content';
 import {
   getGuideAuthors,
   getAllGuides,
+  getGuideBreadcrumbs,
   getGuideNavigationItems,
+  getGuideParent,
   getNavigationLinks,
 } from 'utils/api-guides';
 import getMetadata from 'utils/get-metadata';
@@ -79,23 +81,30 @@ const GuidePost = async (props) => {
     },
     publisher: { '@type': 'Organization', name: 'Neon' },
   };
+  const parent = getGuideParent(data);
+  const breadcrumbsJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Guides', path: LINKS.guides },
+      ...(parent ? [{ name: parent.title, path: `${LINKS.guides}/${parent.slug}` }] : []),
+      { name: data.title, path: `${LINKS.guides}/${slug}` },
+    ].map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: `${VERCEL_URL}${path}`,
+    })),
+  };
 
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbsJsonLd} />
       <Post
         content={content}
         data={data}
-        breadcrumbs={[
-          {
-            title: 'Community',
-            slug: 'community/community-intro',
-          },
-          {
-            title: 'Guides',
-            slug: 'guides',
-          },
-        ]}
+        breadcrumbs={getGuideBreadcrumbs(data)}
         navigationLinks={navigationLinks}
         navigationLinksBasePath={GUIDES_BASE_PATH}
         currentSlug={slug}

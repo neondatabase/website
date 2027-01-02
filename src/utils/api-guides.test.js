@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { getAllGuides, getGuideAuthorIds, getGuideAuthors } from './api-guides';
+import {
+  getAllGuides,
+  getGuideAuthorIds,
+  getGuideAuthors,
+  getGuideBreadcrumbs,
+  getGuideParent,
+} from './api-guides';
 
 describe('getGuideAuthorIds', () => {
   it('accepts a single author slug', () => {
@@ -53,5 +59,34 @@ describe('getAllGuides', () => {
       expect(guide.authors.length).toBeGreaterThan(0);
       guide.authors.forEach((author) => expect(author.name).toEqual(expect.any(String)));
     });
+  });
+});
+
+describe('getGuideBreadcrumbs', () => {
+  const base = [
+    { title: 'Community', slug: 'community/community-intro' },
+    { title: 'Guides', slug: 'guides' },
+  ];
+
+  it('links a standalone guide to the guides index only', () => {
+    expect(getGuideBreadcrumbs({ title: 'Any guide' })).toEqual(base);
+  });
+
+  it('adds the main guide and the current guide for a guide in a series', () => {
+    expect(
+      getGuideBreadcrumbs({
+        title: 'Neon vs Amazon RDS: Storage',
+        breadcrumbTitle: 'Storage',
+        parentGuide: 'neon-vs-rds',
+      })
+    ).toEqual([
+      ...base,
+      { title: 'Neon vs Amazon RDS', href: '/guides/neon-vs-rds' },
+      { title: 'Storage' },
+    ]);
+  });
+
+  it('ignores a parent guide that does not exist', () => {
+    expect(getGuideParent({ parentGuide: 'does-not-exist' })).toBeNull();
   });
 });
